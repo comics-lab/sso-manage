@@ -1,0 +1,26 @@
+# Local configuration overrides for Manage.
+#
+# These values are read by repo scripts and wiki publishing helpers to keep the
+# workspace identity, labels, and runtime behavior consistent across sessions.
+
+project_base: "."                   # Path to repo root; default "." if unset.
+project_name: "Manage"              # Human-readable project/workspace name.
+project_role: "Codex Manager of all repos"  # Short role label used in wiki/sidebar headers.
+user_name: "Richard"                # How the agent should address you.
+agent_name: "Ziggy"                 # Local name for the managing agent.
+timezone: "America/Los_Angeles"     # IANA timezone for date references.
+proof_of_truth_dir: "truth"         # Relative to project_base.
+
+dialog_dir: "logs"                  # Where to create daily dialog logs.
+
+logging_mode: "standard"            # Standard topic logs by default; detail logs only when requested.
+
+verbatim_logging:
+  enabled: false
+  purpose: "only when explicitly requested"
+  scope: "none_by_default"
+  destination: "docs/agents/chats"
+  include_intermediate_updates: false
+  include_tool_output: false
+  include_hidden_reasoning: false
+  redact_secrets: true

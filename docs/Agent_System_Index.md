@@ -1,0 +1,33 @@
+# Agent System Index
+
+## Purpose
+
+Quick map for the SSO-MANAGE agent operating system.
+
+## Core Files
+
+| File | Purpose |
+| --- | --- |
+| `AGENTS.md` | Runtime entrypoint and repo-specific operating profile |
+| `AGENTS-master.md` | Master policy profile for template discipline |
+| `config/local.yaml` | Local identity and path settings |
+| `docs/Template_Discipline.md` | The raw / curated / control-file knowledge model |
+| `docs/Startup_How_To_Guide.md` | Replayable startup sequence |
+| `docs/Agent_Registry.md` | Canonical list of available agents and what they own |
+| `docs/Director_Routing_Matrix.md` | Deterministic routing table |
+
+## Primary Agents
+
+| Agent | Persona File | Contract | Purpose |
+| --- | --- | --- | --- |
+| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/Agent_Contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, and handoff continuity |
+| Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/Agent_Contracts/Basic_Agent.md` | Maintains starter-pack setup, config, and logging baseline |
+| Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | Writes and maintains reusable scripts |
+
+## Routing Flow
+
+1. Load `AGENTS.md`.
+2. Check `docs/Agent_Registry.md`.
+3. Use `docs/Director_Routing_Matrix.md`.
+4. Load the matching persona and contract.
+5. Record durable decisions in logs.

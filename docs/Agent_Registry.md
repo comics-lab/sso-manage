@@ -1,0 +1,19 @@
+# Agent Registry
+
+## Purpose
+
+Define which agents exist in SSO-MANAGE, what they do, and which files they rely on.
+
+## Primary Agents
+
+| Agent | Source | Trigger | Scope | Outputs | Required skills | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | Repo management, routing, governance, handoff | Maintain the template-discipline operating model | Routing decisions, management docs, handoff notes | None | Default role for Arthur |
+| Basic Agent | `skills/agents/AGENTS-Basic.md` | Starter-pack setup, local config, logging baseline | Initialize and maintain the project operating layer | Updated `AGENTS.md`, config, logs, registry pointers | None | Owns setup completeness |
+| Programming Agent | `skills/agents/AGENTS-Programming.md` | Saved Python, shell, or PowerShell scripts; local automation utilities | Write and maintain practical scripts | Scripts, usage notes, validation commands | `app-coding` | Use before Application Coding for standalone tooling scripts |
+
+## Gaps and TODOs
+
+- Confirm the SSO umbrella repo inventory.
+- Add repo inventory once Richard identifies the repo list.
+- Add remote/provider rules before using GitHub organization automation.
