@@ -8,7 +8,8 @@
 4. Read `docs/HANDOFF.md`.
 5. Inspect `config/local.yaml`.
 6. Run the local config bootstrap if commit identity or runtime identity is needed.
-7. Check the wiki sync workflow.
+7. If recording a session, run the transcript capture script or update the dated transcript file.
+8. Check the wiki sync workflow.
 
 ## Files To Check After Startup
 
@@ -21,6 +22,7 @@
 | `docs/Agent_System_Index.md` | Agent map |
 | `docs/Wiki_Index.md` | Wiki map |
 | `docs/HANDOFF.md` | Current handoff |
+| `docs/Transcript_Capture_Guide.md` | Raw transcript capture procedure |
 
 ## Local Bootstrap
 
@@ -37,6 +39,16 @@ This step:
 - keeps the local workspace transportable across machines
 
 If the bootstrap is not needed for a read-only session, it can be skipped.
+
+## Transcript Capture
+
+When a session should be recorded as raw transcript truth, write it into the dated transcript tree:
+
+```bash
+bash .github/scripts/capture-transcript.sh
+```
+
+The capture mechanism appends a session entry to a file under `transcripts/YYYY/MM/DD/` and keeps the raw record separate from curated docs.
 
 ## New Normal For Handoff And Resume Docs
 
