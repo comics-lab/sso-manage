@@ -50,6 +50,7 @@ PY
 project_name="$(yaml_value project_name)"
 project_role="$(yaml_value project_role)"
 agent_name="$(yaml_value agent_name)"
+SIDEBAR_SOURCE="docs/wiki/_Sidebar.md"
 
 WIKI_REMOTE="https://x-access-token:${TOKEN}@github.com/${REPO}.wiki.git"
 
@@ -122,29 +123,6 @@ copy_pages() {
   done < "$MANIFEST"
 }
 
-build_sidebar() {
-  cat > "$1" <<SIDEBAR
-<!--
-# ${project_name}
-## ${project_role}
-aka ${agent_name}
--->
-
-- [Home](Home)
-- [Template Discipline](docs-Template_Discipline)
-  - [Purpose](docs-Template_Discipline#purpose)
-  - [The Three Layers](docs-Template_Discipline#the-three-layers)
-  - [What Should Move Forward](docs-Template_Discipline#what-should-move-forward)
-  - [SSO-MANAGE Interpretation](docs-Template_Discipline#sso-manage-interpretation)
-  - [Inheritance Rule](docs-Template_Discipline#inheritance-rule)
-  - [Practical Test](docs-Template_Discipline#practical-test)
-- [Wiki Index](docs-Wiki_Index)
-- [Agent System Index](docs-Agent_System_Index)
-- [Startup How-To Guide](docs-Startup_How_To_Guide)
-- [Handoff](docs-HANDOFF)
-SIDEBAR
-}
-
 rewrite_links() {
   local file="$1"
   python3 - "$file" "$REPO" <<'PY'
@@ -161,7 +139,11 @@ PY
 
 copy_pages
 copy_home_page
-build_sidebar "$WIKI_DIR/_Sidebar.md"
+if [[ ! -f "$SIDEBAR_SOURCE" ]]; then
+  echo "Sidebar source not found: $SIDEBAR_SOURCE"
+  exit 1
+fi
+cp -v "$SIDEBAR_SOURCE" "$WIKI_DIR/_Sidebar.md"
 for f in "$WIKI_DIR"/*.md; do rewrite_links "$f"; done
 
 if [[ "$DRY_RUN" == "1" ]]; then

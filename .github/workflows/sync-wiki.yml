@@ -24,6 +24,10 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Bootstrap local config
+        run: |
+          bash .github/scripts/bootstrap-local-config.sh
+
       - name: Run wiki sync script
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

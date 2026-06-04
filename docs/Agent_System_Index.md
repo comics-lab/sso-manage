@@ -12,6 +12,7 @@ Quick map for the SSO-MANAGE agent operating system.
 | `AGENTS-master.md` | Master policy profile for template discipline |
 | `config/local.yaml` | Local identity and path settings |
 | `docs/Template_Discipline.md` | The raw / curated / control-file knowledge model |
+| `docs/Transcript_Archive_Policy.md` | The transcript truth and archive retention model |
 | `docs/Startup_How_To_Guide.md` | Replayable startup sequence |
 | `docs/Agent_Registry.md` | Canonical list of available agents and what they own |
 | `docs/Director_Routing_Matrix.md` | Deterministic routing table |
@@ -23,6 +24,7 @@ Quick map for the SSO-MANAGE agent operating system.
 | Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/Agent_Contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, and handoff continuity |
 | Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/Agent_Contracts/Basic_Agent.md` | Maintains starter-pack setup, config, and logging baseline |
 | Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | Writes and maintains reusable scripts |
+| AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
 
 ## Routing Flow
 

@@ -11,9 +11,11 @@ Define which agents exist in SSO-MANAGE, what they do, and which files they rely
 | Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | Repo management, routing, governance, handoff | Maintain the template-discipline operating model | Routing decisions, management docs, handoff notes | None | Default role for Arthur |
 | Basic Agent | `skills/agents/AGENTS-Basic.md` | Starter-pack setup, local config, logging baseline | Initialize and maintain the project operating layer | Updated `AGENTS.md`, config, logs, registry pointers | None | Owns setup completeness |
 | Programming Agent | `skills/agents/AGENTS-Programming.md` | Saved Python, shell, or PowerShell scripts; local automation utilities | Write and maintain practical scripts | Scripts, usage notes, validation commands | `app-coding` | Use before Application Coding for standalone tooling scripts |
+| AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | Transcript retention, archive eligibility, compression, archive index maintenance | Preserve full transcript truth and manage cold storage | Archive decisions, manifests, archive index updates | None | Owns transcript archive policy operations |
 
 ## Gaps and TODOs
 
 - Confirm the SSO umbrella repo inventory.
 - Add repo inventory once Richard identifies the repo list.
 - Add remote/provider rules before using GitHub organization automation.
+- Define archive deletion approval boundaries before enabling any cleanup automation.

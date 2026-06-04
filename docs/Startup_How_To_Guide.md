@@ -7,7 +7,8 @@
 3. Read `docs/Template_Discipline.md`.
 4. Read `docs/HANDOFF.md`.
 5. Inspect `config/local.yaml`.
-6. Check the wiki sync workflow.
+6. Run the local config bootstrap if commit identity or runtime identity is needed.
+7. Check the wiki sync workflow.
 
 ## Files To Check After Startup
 
@@ -20,6 +21,22 @@
 | `docs/Agent_System_Index.md` | Agent map |
 | `docs/Wiki_Index.md` | Wiki map |
 | `docs/HANDOFF.md` | Current handoff |
+
+## Local Bootstrap
+
+When starting a session that may write commits, publish wiki content, or archive transcript material, run the local configuration bootstrap first:
+
+```bash
+bash .github/scripts/bootstrap-local-config.sh
+```
+
+This step:
+
+- reads `config/local.yaml`
+- applies the configured `user_name` to local git identity
+- keeps the local workspace transportable across machines
+
+If the bootstrap is not needed for a read-only session, it can be skipped.
 
 ## New Normal For Handoff And Resume Docs
 
