@@ -1,0 +1,46 @@
+name: Archive Transcript Truth
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without writing archives"
+        required: false
+        default: "true"
+      delete_originals:
+        description: "Delete source directories after archive verification"
+        required: false
+        default: "false"
+  schedule:
+    - cron: '17 3 1 * *'
+
+concurrency:
+  group: transcript-archive-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  archive-transcripts:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Bootstrap local config
+        run: |
+          bash .github/scripts/bootstrap-local-config.sh
+
+      - name: Run transcript archive script
+        env:
+          TRANSCRIPT_ROOT: transcripts
+          ARCHIVE_ROOT: archive/transcripts
+          HOT_DAYS: 30
+          WARM_DAYS: 180
+          ARCHIVE_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run || 'false' }}
+          DELETE_ARCHIVE_SOURCES: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.delete_originals || 'false' }}
+          VERIFY_BEFORE_DELETE: 1
+        run: |
+          bash .github/scripts/archive-transcripts.sh

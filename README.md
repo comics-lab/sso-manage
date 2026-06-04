@@ -20,18 +20,9 @@ It is not the application. It is the curated operating layer that keeps project 
 
 ## Current Entry Points
 
-- [Template Discipline](docs-Template_Discipline)
-- [Wiki Index](docs-Wiki_Index)
-- [Agent System Index](docs-Agent_System_Index)
-- [Startup How-To Guide](docs-Startup_How_To_Guide)
-- [Handoff](docs-HANDOFF)
-- [Resume](docs-RESUME)
-
----
-
-[Template Discipline](docs-Template_Discipline)
-[Wiki Index](docs-Wiki_Index)
-[Agent System Index](docs-Agent_System_Index)
-[Startup How-To Guide](docs-Startup_How_To_Guide)
-[Handoff](docs-HANDOFF)
-[Resume](docs-RESUME)
+- [Template Discipline](docs/Template_Discipline.md)
+- [Wiki Index](docs/Wiki_Index.md)
+- [Agent System Index](docs/Agent_System_Index.md)
+- [Startup How-To Guide](docs/Startup_How_To_Guide.md)
+- [Handoff](docs/HANDOFF.md)
+- [Resume](docs/RESUME.md)
