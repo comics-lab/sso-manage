@@ -166,6 +166,8 @@ if [[ "$DRY_RUN" == "1" ]]; then
   echo "Dry run output written to: $WIKI_DIR"
 else
   cd "$WIKI_DIR"
+  git config user.name "${GIT_AUTHOR_NAME:-github-actions[bot]}"
+  git config user.email "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
   git add .
   git commit -m "Sync markdown -> wiki"
   git push origin HEAD:master
