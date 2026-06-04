@@ -124,9 +124,11 @@ copy_pages() {
 
 build_sidebar() {
   cat > "$1" <<SIDEBAR
+<!--
 # ${project_name}
 ## ${project_role}
 aka ${agent_name}
+-->
 
 - [Home](Home)
 - [Template Discipline](docs-Template_Discipline)

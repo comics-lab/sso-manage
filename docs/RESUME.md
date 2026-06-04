@@ -1,0 +1,20 @@
+# SSO-MANAGE Resume
+
+## Resume Order
+
+1. `AGENTS.md`
+2. `AGENTS-master.md`
+3. `docs/HANDOFF.md`
+4. `docs/Template_Discipline.md`
+5. `docs/Wiki_Index.md`
+6. `docs/Agent_System_Index.md`
+
+## Resume Goal
+
+Continue shaping SSO-MANAGE as the template-discipline workspace for the SSO repo family.
+
+## Active Notes
+
+- The wiki sync is already working.
+- The repo should stay lean and template-first.
+- Future content should separate raw source, curated wiki pages, and control files.

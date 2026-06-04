@@ -3,19 +3,24 @@
 ## Current State
 
 - Repo: `SSO-MANAGE`
-- Purpose: template-discipline workspace for the SSO repo family
-- Wiki: planned / curated for inheritable knowledge
+- Purpose: template-discipline workspace for the Student Systems Operations repo family
+- Wiki: enabled and syncing successfully
 - Home source: `README.md`
 - Main discipline page: `docs/Template_Discipline.md`
+- Wiki sync workflow: `.github/workflows/sync-wiki.yml`
+- Wiki sync script: `.github/scripts/sync-to-wiki.sh`
+- Local config: `config/local.yaml`
 
 ## What Is Working
 
-- Core agent files are in place.
-- The repo now has a curated template-discipline direction.
+- GitHub repo exists at `csu-co-pomona/SSO-MANAGE`
+- Wiki sync is established
+- Template-discipline pages are the curated wiki core
 
 ## What To Do Next
 
-1. Keep pruning non-template baggage.
-2. Tighten the agent contracts to enforce the raw / curated / control split.
-3. Add the GitHub repo under `csu-co-pomona` once auth and local state are ready.
-4. Keep the wiki focused on inherited knowledge rather than raw history.
+1. Start a fresh terminal in `~/Projects/SSO-MANAGE`.
+2. Read `AGENTS.md`, `AGENTS-master.md`, `docs/HANDOFF.md`, and `docs/Template_Discipline.md`.
+3. Use the repo root as the working directory for any new Codex session.
+4. Keep the raw / curated / control split visible in future docs.
+5. If needed, use `gh auth token` and export `WIKI_PUSH_TOKEN` before running wiki sync.
