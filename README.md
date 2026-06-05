@@ -20,6 +20,7 @@ It is not the application. It is the curated operating layer that keeps project 
 
 ## Current Entry Points
 
+- [SSO-MANAGE Overview](docs/SSO_Manage_Overview.md)
 - [Template Discipline](docs/Template_Discipline.md)
 - [Wiki Index](docs/Wiki_Index.md)
 - [Agent System Index](docs/Agent_System_Index.md)

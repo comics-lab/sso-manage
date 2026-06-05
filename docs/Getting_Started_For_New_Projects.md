@@ -1,5 +1,7 @@
 # Getting Started for a New SSO Project
 
+> Read this first: [SSO-MANAGE Overview](SSO_Manage_Overview.md)
+
 ## Scenario
 
 You work in the SSO department, you are a developer, and you are starting a new project that will likely use two or three GitHub repositories. You have been told that SSO-MANAGE can help.

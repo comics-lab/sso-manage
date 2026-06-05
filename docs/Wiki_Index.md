@@ -7,6 +7,7 @@ This page is the authoritative list of pages that should exist in the SSO-MANAGE
 ## Top-Level Wiki Pages
 
 - [Home](Home)
+- [SSO-MANAGE Overview](SSO_Manage_Overview.md)
 - [Template Discipline](Template_Discipline.md)
 - [Agent System Index](Agent_System_Index.md)
 - [Agent Registry](Agent_Registry.md)

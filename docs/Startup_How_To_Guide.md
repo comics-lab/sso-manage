@@ -1,5 +1,7 @@
 # Startup How-To Guide
 
+> Read this first: [SSO-MANAGE Overview](SSO_Manage_Overview.md)
+
 ## Prompt Sequence
 
 1. Read `AGENTS.md`.
