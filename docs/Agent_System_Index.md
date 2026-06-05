@@ -14,6 +14,8 @@ Quick map for the SSO-MANAGE agent operating system.
 | `docs/Template_Discipline.md` | The raw / curated / control-file knowledge model |
 | `docs/Transcript_Archive_Policy.md` | The transcript truth and archive retention model |
 | `docs/Getting_Started_For_New_Projects.md` | Entry guide for new SSO projects that will use SSO-MANAGE |
+| `docs/Project_Inventory_Template.md` | Blank inventory form for a new SSO project |
+| `docs/Project_Inventory_Script_Contract.md` | Inventory-driven rendering and scaffolding contract |
 | `docs/Startup_How_To_Guide.md` | Replayable startup sequence |
 | `docs/Agent_Registry.md` | Canonical list of available agents and what they own |
 | `docs/Director_Routing_Matrix.md` | Deterministic routing table |
@@ -26,6 +28,7 @@ Quick map for the SSO-MANAGE agent operating system.
 | Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/Agent_Contracts/Basic_Agent.md` | Maintains starter-pack setup, config, and logging baseline |
 | Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | Writes and maintains reusable scripts |
 | AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
+| AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/Agent_Contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
 
 ## Routing Flow
 

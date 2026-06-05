@@ -14,6 +14,8 @@ This page is the authoritative list of pages that should exist in the SSO-MANAGE
 - [Transcript Archive Policy](Transcript_Archive_Policy.md)
 - [Transcript Archive Manifest Template](Transcript_Archive_Manifest_Template.md)
 - [Getting Started for New Projects](Getting_Started_For_New_Projects.md)
+- [Project Inventory Template](Project_Inventory_Template.md)
+- [Project Inventory Script Contract](Project_Inventory_Script_Contract.md)
 - [Startup How-To Guide](Startup_How_To_Guide.md)
 - [Handoff](HANDOFF.md)
 

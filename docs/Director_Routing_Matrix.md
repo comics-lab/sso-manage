@@ -12,6 +12,7 @@ Deterministic routing from intent to the right owner.
 | Repo-wide coordination, handoff, governance | Managing Agent |
 | Saved scripts and local automation | Programming Agent |
 | Transcript archive policy, retention, compression, and archive index maintenance | AGENT-ARCHIVE |
+| Project inventory parsing, README/wiki rendering, and scaffold generation | AGENT-INVENTORY |
 | Curated docs and wiki structure | Managing Agent |
 | Raw-vs-curated knowledge split | Managing Agent |
 

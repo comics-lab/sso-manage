@@ -14,7 +14,10 @@ Start here:
 4. Read `docs/Template_Discipline.md`.
 5. Use `scripts/start-codex.sh` when you want the repo startup order.
 6. Use `config/local.yaml` to establish local identity and workspace settings.
-7. Use the repo indexes to route work instead of storing decisions in chat.
+7. Use the repo indexes to route work instead of storing decisions in chat:
+   - `docs/Agent_System_Index.md` tells you which control file or agent owns the task.
+   - `docs/Agent_Registry.md` tells you which agent is responsible.
+   - `docs/Director_Routing_Matrix.md` gives you the routing rule when the choice is ambiguous.
 
 ## What SSO-MANAGE Is Doing for You
 
@@ -41,6 +44,18 @@ Make sure the repo has the expected control files and startup docs:
 - `docs/Wiki_Index.md`
 - `docs/Startup_How_To_Guide.md`
 
+For a new project, the fastest path is usually:
+
+- create a small repo template or starter scaffold that already contains these files
+- copy or generate the control files from that template
+- then customize the values in `config/local.yaml` and the project-specific docs
+
+In practice, a template repo plus a bootstrap script is the most portable setup:
+
+- the template repo gives you a known-good starting structure
+- the bootstrap script fills in local identity and working defaults
+- the project-specific repo then becomes a normal working repo rather than a blank slate
+
 ### 2. Decide the repo set
 
 If you expect 2 or 3 GitHub repos, name them early and keep a simple inventory.
@@ -53,6 +68,34 @@ For example:
 
 The exact split matters less than having a written list.
 
+Example inventory:
+
+| Repo | Purpose | Owner | Belongs Here | Does Not Belong Here |
+| --- | --- | --- | --- | --- |
+| `sso-project-app` | Application code, domain features, tests | `<owner>` | app code, tests, feature work | ops scripts, project docs, handoff notes |
+| `sso-project-ops` | Scripts, deployment helpers, repo governance | `<owner>` | automation, bootstrap scripts, support tooling | app features, raw transcripts, curated docs |
+| `sso-project-docs` | Project docs, runbooks, onboarding notes | `<owner>` | curated docs, runbooks, setup notes | app code, deployment logic, transient chat notes |
+
+Use the table in one of two ways:
+
+1. **Fill it in manually on a GitHub page**
+   - Copy the table into the project README or onboarding page.
+   - Replace `<owner>` and the placeholder rows with real repo names and responsibilities.
+   - Keep the completed table in a visible landing page so the team can find it quickly.
+
+2. **Use it as a script input**
+   - Treat each row as a small structured record.
+   - Feed the rows into a setup or bootstrap script that creates files, inserts placeholders, or validates the repo inventory.
+   - Keep the table and the script in sync so the script reflects the same inventory the README shows.
+
+The inventory should stay short and explicit:
+
+- repo name
+- purpose
+- primary owner
+- what belongs there
+- what does not belong there
+
 ### 3. Define ownership
 
 For each repo, write down:
@@ -62,14 +105,32 @@ For each repo, write down:
 - what kinds of changes belong there
 - what should stay out of it
 
+This should be recorded in the project’s own top-level README or equivalent landing doc, because ownership is part of the project’s public operating surface.
+
+If a project has multiple repos, the main repo README should include:
+
+- the repo list
+- the role of each repo
+- the owner or maintainer for each repo
+- the canonical startup and handoff links
+
 ### 4. Choose the starting agent flow
 
-Use the agent system to route work:
+Use the agent system to route work by looking up the task in the registry and routing matrix, then loading the matching persona and contract:
 
 - Basic Agent for setup and baseline config
 - Managing Agent for repo-wide coordination and governance
 - Programming Agent for reusable scripts and tooling
 - AGENT-ARCHIVE for transcript truth storage and archive maintenance
+
+“Use the system agent” in this repo means:
+
+- identify the intent
+- check `docs/Agent_System_Index.md`
+- check `docs/Agent_Registry.md`
+- use `docs/Director_Routing_Matrix.md` to choose the owner
+- load the agent persona and contract that match the task
+- record the durable decision in the right doc instead of in chat
 
 ## Recommended Startup Sequence
 
@@ -104,3 +165,15 @@ If that question is about startup, routing, handoff, or repo governance, SSO-MAN
 ## Next Step
 
 After the startup docs, create the first project inventory note and define the repos you expect to use.
+
+If you want a blank form to fill in, use `docs/Project_Inventory_Template.md` as the starting point.
+
+If you want automation support, use `docs/Project_Inventory_Script_Contract.md` as the spec for a script that can emit README/wiki content or scaffold repo files from the same inventory.
+
+If the project is new, the first README should usually answer:
+
+- what this project is
+- which repos belong to it
+- where the startup and ownership docs live
+- who the human owner/maintainer is
+- what the next setup step is
