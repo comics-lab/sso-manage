@@ -21,6 +21,7 @@
 | `docs/Template_Discipline.md` | Raw / curated / control-file discipline |
 | `docs/Agent_System_Index.md` | Agent map |
 | `docs/Wiki_Index.md` | Wiki map |
+| `docs/Getting_Started_For_New_Projects.md` | Onboarding guide for a new SSO project |
 | `docs/HANDOFF.md` | Current handoff |
 | `docs/Transcript_Capture_Guide.md` | Raw transcript capture procedure |
 
@@ -39,6 +40,33 @@ This step:
 - keeps the local workspace transportable across machines
 
 If the bootstrap is not needed for a read-only session, it can be skipped.
+
+## Recommended CLI Entry Point
+
+Use the repo wrapper when starting Codex from the terminal:
+
+```bash
+bash scripts/start-codex.sh
+```
+
+The wrapper prints the required startup order and then launches `codex`.
+
+## Resume vs Fresh Start
+
+Use `resume` only when continuing the same active Codex session and you want to preserve the prior working context.
+
+Use a fresh start when you want the repo to rebuild context from the durable handoff docs and startup sequence:
+
+- `AGENTS.md`
+- `AGENTS-master.md`
+- `docs/HANDOFF.md`
+- `docs/RESUME.md`
+- `docs/Template_Discipline.md`
+- `docs/Agent_System_Index.md`
+- `docs/Wiki_Index.md`
+- `docs/Startup_How_To_Guide.md`
+
+For this repo, the fresh start is the safer default when the task has changed, the repository state has changed, or you want the current durable truth instead of inherited session memory.
 
 ## Transcript Capture
 

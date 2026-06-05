@@ -13,6 +13,7 @@ This page is the authoritative list of pages that should exist in the SSO-MANAGE
 - [Director Routing Matrix](Director_Routing_Matrix.md)
 - [Transcript Archive Policy](Transcript_Archive_Policy.md)
 - [Transcript Archive Manifest Template](Transcript_Archive_Manifest_Template.md)
+- [Getting Started for New Projects](Getting_Started_For_New_Projects.md)
 - [Startup How-To Guide](Startup_How_To_Guide.md)
 - [Handoff](HANDOFF.md)
 

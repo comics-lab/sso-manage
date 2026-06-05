@@ -13,6 +13,7 @@ Quick map for the SSO-MANAGE agent operating system.
 | `config/local.yaml` | Local identity and path settings |
 | `docs/Template_Discipline.md` | The raw / curated / control-file knowledge model |
 | `docs/Transcript_Archive_Policy.md` | The transcript truth and archive retention model |
+| `docs/Getting_Started_For_New_Projects.md` | Entry guide for new SSO projects that will use SSO-MANAGE |
 | `docs/Startup_How_To_Guide.md` | Replayable startup sequence |
 | `docs/Agent_Registry.md` | Canonical list of available agents and what they own |
 | `docs/Director_Routing_Matrix.md` | Deterministic routing table |
