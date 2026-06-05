@@ -16,6 +16,7 @@ This page is the authoritative list of pages that should exist in the SSO-MANAGE
 - [Getting Started for New Projects](Getting_Started_For_New_Projects.md)
 - [Project Inventory Template](Project_Inventory_Template.md)
 - [Project Inventory Script Contract](Project_Inventory_Script_Contract.md)
+- [Transcript Capture Guide](Transcript_Capture_Guide.md)
 - [Startup How-To Guide](Startup_How_To_Guide.md)
 - [Handoff](HANDOFF.md)
 
