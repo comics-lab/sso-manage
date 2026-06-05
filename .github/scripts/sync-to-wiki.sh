@@ -140,6 +140,8 @@ def rewrite_link(match):
         return match.group(0)
     if target.endswith(".md"):
         page = target[:-3].replace("/", "-")
+        if not page.startswith("docs-"):
+            page = f"docs-{page}"
         return f"[{label}](https://github.com/{repo}/wiki/{page})"
     return match.group(0)
 
