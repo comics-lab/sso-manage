@@ -12,15 +12,26 @@ fi
 cat <<'EOF'
 Launching Codex with the repo startup sequence.
 If Codex opens interactively, load the following in order:
-1. AGENTS.md
-2. AGENTS-master.md
-3. docs/HANDOFF.md
-4. docs/RESUME.md
-5. docs/Template_Discipline.md
-6. docs/Agent_System_Index.md
-7. docs/Wiki_Index.md
-8. docs/Startup_How_To_Guide.md
+1. docs/SSO_Manage_Overview.md
+2. AGENTS.md
+3. AGENTS-master.md
+4. docs/HANDOFF.md
+5. docs/RESUME.md
+6. docs/Template_Discipline.md
+7. docs/Agent_System_Index.md
+8. docs/Wiki_Index.md
+9. docs/Startup_How_To_Guide.md
 EOF
+
+for arg in "$@"; do
+  if [[ "$arg" == "resume" ]]; then
+    cat <<'EOF'
+Warning: "resume" continues an existing Codex session and can bypass the fresh startup path.
+Use it only when you intentionally want to preserve the prior working context.
+EOF
+    break
+  fi
+done
 
 codex --no-alt-screen \
       --sandbox workspace-write \
