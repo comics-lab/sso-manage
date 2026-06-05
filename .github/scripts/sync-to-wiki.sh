@@ -132,7 +132,20 @@ import re, sys
 path = Path(sys.argv[1])
 repo = sys.argv[2]
 text = path.read_text(encoding='utf-8')
-text = re.sub(r'\[([^\]]+)\]\((docs/[^)]+)\)', lambda m: f"[{m.group(1)}](https://github.com/{repo}/wiki/{m.group(2)[5:-3].replace('/', '-')})" if m.group(2).endswith('.md') else m.group(0), text)
+
+def rewrite_link(match):
+    label = match.group(1)
+    target = match.group(2)
+    if target.startswith(("http://", "https://", "mailto:", "#")):
+        return match.group(0)
+    if target.endswith(".md"):
+        page = target[:-3].replace("/", "-")
+        if page.startswith("docs-"):
+            page = page[5:]
+        return f"[{label}](https://github.com/{repo}/wiki/{page})"
+    return match.group(0)
+
+text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', rewrite_link, text)
 path.write_text(text, encoding='utf-8')
 PY
 }
