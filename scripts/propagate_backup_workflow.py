@@ -28,7 +28,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--source-workflow", default=str(WORKFLOW_SOURCE))
     parser.add_argument("--target-root", default="../github-testing")
     parser.add_argument("--org", default="csu-co-pomona")
-    parser.add_argument("--include-prefix", action="append", default=["sso0-", "sso1-", "sso3-", "sso-"])
+    parser.add_argument(
+        "--include-prefix",
+        action="append",
+        default=["sso0-", "sso1-", "sso3-", "sso-", "Manage", "wsl2-config", "ap_curriculumbuilder"],
+    )
     parser.add_argument("--allow-owner", action="append", default=["EMS"])
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-dry-run", action="store_true")
