@@ -35,7 +35,10 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--allow-owner", action="append", default=["EMS"])
     parser.add_argument("--manifest", default="")
+    parser.add_argument("--report", default="")
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--start", type=int, default=0)
+    parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-dry-run", action="store_true")
     return parser.parse_args()
@@ -86,6 +89,16 @@ def is_affectable(repo: RepoInfo, prefixes: Iterable[str], allowed_owners: Itera
 
 def filter_repos(repos: Iterable[RepoInfo], prefixes: Iterable[str], allowed_owners: Iterable[str]) -> list[RepoInfo]:
     return [repo for repo in repos if is_affectable(repo, prefixes, allowed_owners)]
+
+
+def slice_repos(repos: list[RepoInfo], start: int, limit: int) -> list[RepoInfo]:
+    if start < 0:
+        raise SystemExit("--start must be >= 0")
+    if limit < 0:
+        raise SystemExit("--limit must be >= 0")
+    if limit == 0:
+        return repos[start:]
+    return repos[start : start + limit]
 
 
 def load_manifest_repos(manifest_path: Path) -> list[RepoInfo]:
@@ -180,10 +193,12 @@ def main() -> int:
         raise SystemExit(f"Source workflow not found: {source_workflow}")
 
     source_repos = load_manifest_repos(Path(args.manifest)) if args.manifest else discover_repos(args.org)
-    repos = filter_repos(source_repos, args.include_prefix, args.allow_owner)
+    repos = slice_repos(filter_repos(source_repos, args.include_prefix, args.allow_owner), args.start, args.limit)
     report = {
         "dry_run": dry_run,
         "live": args.live,
+        "start": args.start,
+        "limit": args.limit,
         "org": args.org,
         "source_workflow": str(source_workflow),
         "target_root": str(target_root),
@@ -191,11 +206,11 @@ def main() -> int:
         "repos": [repo.__dict__ for repo in repos],
     }
     print(json.dumps(report, indent=2))
-    if args.manifest:
-        manifest_path = Path(args.manifest)
-        manifest_path.parent.mkdir(parents=True, exist_ok=True)
-        manifest_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote rollout manifest to: {manifest_path}")
+    if args.report:
+        report_path = Path(args.report)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote rollout report to: {report_path}")
     if dry_run:
         target_root.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

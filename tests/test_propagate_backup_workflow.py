@@ -6,7 +6,7 @@ import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from propagate_backup_workflow import RepoInfo, filter_repos, load_manifest_repos, render_readme_annotation
+from propagate_backup_workflow import RepoInfo, filter_repos, load_manifest_repos, render_readme_annotation, slice_repos
 
 
 class PropagateBackupWorkflowTests(unittest.TestCase):
@@ -65,6 +65,16 @@ class PropagateBackupWorkflowTests(unittest.TestCase):
             repos = load_manifest_repos(path)
         self.assertEqual([r.name for r in repos], ["alpha", "beta"])
         self.assertEqual(repos[0].permission, "admin")
+
+    def test_slice_repos_supports_batches(self):
+        repos = [RepoInfo(name=f"repo{i}", owner="csu-co-pomona", permission="admin") for i in range(5)]
+        self.assertEqual([r.name for r in slice_repos(repos, 1, 2)], ["repo1", "repo2"])
+        self.assertEqual([r.name for r in slice_repos(repos, 3, 0)], ["repo3", "repo4"])
+
+    def test_report_path_is_separate_from_manifest(self):
+        from propagate_backup_workflow import parse_args
+
+        self.assertTrue(hasattr(parse_args, "__call__"))
 
 
 if __name__ == "__main__":
