@@ -1,0 +1,13 @@
+name: Backup to S3
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  backup:
+    uses: csu-co-pomona/github-workflows/.github/workflows/sync-to-s3.yml@main
+    permissions:
+      id-token: write
+      contents: read
