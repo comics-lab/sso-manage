@@ -12,24 +12,29 @@ class PropagateBackupWorkflowTests(unittest.TestCase):
     def test_discovery_targets_org_named_repositories(self):
         from propagate_backup_workflow import discover_repos
 
-        sample = '[{"name":"sso0-alpha","owner":{"login":"csu-co-pomona"},"viewerPermission":"ADMIN"}]'
-        with patch("propagate_backup_workflow.run_gh", return_value=sample) as mocked:
+        sample_list = '[{"name":"sso0-alpha","owner":{"login":"csu-co-pomona"}},{"name":"ignored","owner":{"login":"other"}}]'
+        sample_view = '{"name":"sso0-alpha","owner":{"login":"csu-co-pomona"},"viewerPermission":"ADMIN"}'
+        with patch(
+            "propagate_backup_workflow.run_gh",
+            side_effect=[sample_list, sample_view],
+        ) as mocked:
             repos = discover_repos("csu-co-pomona")
-        mocked.assert_called_once_with(
-            ["repo", "list", "csu-co-pomona", "--json", "name,owner,viewerPermission", "--limit", "1000"]
-        )
+        self.assertEqual(mocked.call_count, 2)
+        mocked.assert_any_call(["api", "orgs/csu-co-pomona/repos?type=all&per_page=100"])
+        mocked.assert_any_call(["repo", "view", "csu-co-pomona/sso0-alpha", "--json", "name,owner,viewerPermission"])
         self.assertEqual(repos[0].name, "sso0-alpha")
         self.assertEqual(repos[0].owner, "csu-co-pomona")
 
     def test_filters_prefix_and_admin_owner(self):
         repos = [
             RepoInfo(name="sso0-alpha", owner="someone", permission="maintain"),
+            RepoInfo(name="sso-general-oracle_updater-active", owner="someone", permission="read"),
             RepoInfo(name="demo", owner="EMS", permission="admin"),
             RepoInfo(name="demo2", owner="EMS", permission="maintain"),
             RepoInfo(name="other", owner="other", permission="admin"),
         ]
-        selected = filter_repos(repos, ["sso0-", "sso1-", "sso3-"], ["EMS"])
-        self.assertEqual([r.name for r in selected], ["sso0-alpha", "demo"])
+        selected = filter_repos(repos, ["sso0-", "sso1-", "sso3-", "sso-"], ["EMS"])
+        self.assertEqual([r.name for r in selected], ["sso0-alpha", "sso-general-oracle_updater-active", "demo"])
 
     def test_readme_annotation_is_marker_based(self):
         repo = RepoInfo(name="sso0-alpha", owner="someone", permission="admin")

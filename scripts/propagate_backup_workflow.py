@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+from datetime import datetime, timezone
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -27,7 +28,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--source-workflow", default=str(WORKFLOW_SOURCE))
     parser.add_argument("--target-root", default="../github-testing")
     parser.add_argument("--org", default="csu-co-pomona")
-    parser.add_argument("--include-prefix", action="append", default=["sso0-", "sso1-", "sso3-"])
+    parser.add_argument("--include-prefix", action="append", default=["sso0-", "sso1-", "sso3-", "sso-"])
     parser.add_argument("--allow-owner", action="append", default=["EMS"])
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-dry-run", action="store_true")
@@ -49,10 +50,13 @@ def run_gh(args: list[str]) -> str:
 
 
 def discover_repos(org: str) -> list[RepoInfo]:
-    raw = run_gh(["repo", "list", org, "--json", "name,owner,viewerPermission", "--limit", "1000"])
+    raw = run_gh(["api", f"orgs/{org}/repos?type=all&per_page=100"])
     payload = json.loads(raw)
+    names = [item["name"] for item in payload if item.get("owner", {}).get("login") == org]
     repos: list[RepoInfo] = []
-    for item in payload:
+    for name in names:
+        raw_view = run_gh(["repo", "view", f"{org}/{name}", "--json", "name,owner,viewerPermission"])
+        item = json.loads(raw_view)
         owner = item.get("owner", {}).get("login", "")
         repos.append(
             RepoInfo(
@@ -151,19 +155,21 @@ def main() -> int:
         raise SystemExit(f"Source workflow not found: {source_workflow}")
 
     repos = filter_repos(discover_repos(args.org), args.include_prefix, args.allow_owner)
-    print(
-        json.dumps(
-            {
-                "dry_run": dry_run,
-                "org": args.org,
-                "source_workflow": str(source_workflow),
-                "target_root": str(target_root),
-                "repo_count": len(repos),
-                "repos": [repo.__dict__ for repo in repos],
-            },
-            indent=2,
-        )
-    )
+    report = {
+        "dry_run": dry_run,
+        "org": args.org,
+        "source_workflow": str(source_workflow),
+        "target_root": str(target_root),
+        "repo_count": len(repos),
+        "repos": [repo.__dict__ for repo in repos],
+    }
+    print(json.dumps(report, indent=2))
+    if dry_run:
+        target_root.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        report_path = target_root / f"backup-propagation-dry-run-{stamp}.json"
+        report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote dry-run report to: {report_path}")
 
     for repo in repos:
         repo_dir = clone_repo(repo, target_root, dry_run)
