@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable
+
+
+WORKFLOW_SOURCE = Path(".github/workflows/backup.yml")
+README_MARKER = "<!-- sso-manage-backup-workflow -->"
+
+
+@dataclass(frozen=True)
+class RepoInfo:
+    name: str
+    owner: str
+    permission: str
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Propagate the SSO-MANAGE backup workflow to eligible GitHub repos."
+    )
+    parser.add_argument("--source-workflow", default=str(WORKFLOW_SOURCE))
+    parser.add_argument("--target-root", default="../github-testing")
+    parser.add_argument("--org", default="csu-co-pomona")
+    parser.add_argument("--include-prefix", action="append", default=["sso0-", "sso1-", "sso3-"])
+    parser.add_argument("--allow-owner", action="append", default=["EMS"])
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--no-dry-run", action="store_true")
+    return parser.parse_args()
+
+
+def should_dry_run(args: argparse.Namespace) -> bool:
+    return args.dry_run or not args.no_dry_run
+
+
+def run_gh(args: list[str]) -> str:
+    completed = subprocess.run(
+        ["gh", *args],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return completed.stdout.strip()
+
+
+def discover_repos(org: str) -> list[RepoInfo]:
+    raw = run_gh(["repo", "list", org, "--json", "name,owner,viewerPermission", "--limit", "1000"])
+    payload = json.loads(raw)
+    repos: list[RepoInfo] = []
+    for item in payload:
+        owner = item.get("owner", {}).get("login", "")
+        repos.append(
+            RepoInfo(
+                name=item["name"],
+                owner=owner,
+                permission=item.get("viewerPermission", "").lower(),
+            )
+        )
+    return repos
+
+
+def matches_prefix(name: str, prefixes: Iterable[str]) -> bool:
+    return any(name.startswith(prefix) for prefix in prefixes)
+
+
+def is_affectable(repo: RepoInfo, prefixes: Iterable[str], allowed_owners: Iterable[str]) -> bool:
+    if matches_prefix(repo.name, prefixes):
+        return True
+    return repo.owner in set(allowed_owners) and repo.permission == "admin"
+
+
+def filter_repos(repos: Iterable[RepoInfo], prefixes: Iterable[str], allowed_owners: Iterable[str]) -> list[RepoInfo]:
+    return [repo for repo in repos if is_affectable(repo, prefixes, allowed_owners)]
+
+
+def clone_repo(repo: RepoInfo, target_root: Path, dry_run: bool) -> Path:
+    target_dir = target_root / repo.name
+    if dry_run:
+        return target_dir
+    target_root.mkdir(parents=True, exist_ok=True)
+    if not target_dir.exists():
+        subprocess.run(["gh", "repo", "clone", f"{repo.owner}/{repo.name}", str(target_dir)], check=True)
+    return target_dir
+
+
+def render_readme_annotation(repo: RepoInfo) -> str:
+    return "\n".join(
+        [
+            "",
+            README_MARKER,
+            f"- Backup workflow installed from SSO-MANAGE for `{repo.name}`.",
+            "- This repo now includes `.github/workflows/backup.yml`.",
+            "",
+        ]
+    )
+
+
+def ensure_backup_workflow(repo_dir: Path, source_workflow: Path, dry_run: bool) -> bool:
+    workflow_dir = repo_dir / ".github" / "workflows"
+    workflow_path = workflow_dir / "backup.yml"
+    if dry_run:
+        return not workflow_path.exists()
+    workflow_dir.mkdir(parents=True, exist_ok=True)
+    workflow_path.write_text(source_workflow.read_text(encoding="utf-8"), encoding="utf-8")
+    return True
+
+
+def ensure_readme_annotation(repo_dir: Path, repo: RepoInfo, dry_run: bool) -> bool:
+    readme = repo_dir / "README.md"
+    if dry_run:
+        return True
+    if not readme.exists():
+        raise SystemExit(f"README.md not found in {repo_dir}")
+    current = readme.read_text(encoding="utf-8")
+    if README_MARKER in current:
+        return False
+    if dry_run:
+        return True
+    readme.write_text(current.rstrip() + render_readme_annotation(repo), encoding="utf-8")
+    return True
+
+
+def git_commit_and_push(repo_dir: Path, message: str, dry_run: bool) -> None:
+    if dry_run:
+        return
+    subprocess.run(["git", "-C", str(repo_dir), "add", "-A"], check=True)
+    status = subprocess.run(
+        ["git", "-C", str(repo_dir), "status", "--porcelain"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    if not status:
+        return
+    subprocess.run(["git", "-C", str(repo_dir), "commit", "-m", message], check=True)
+    subprocess.run(["git", "-C", str(repo_dir), "push"], check=True)
+
+
+def main() -> int:
+    args = parse_args()
+    dry_run = should_dry_run(args)
+    source_workflow = Path(args.source_workflow)
+    target_root = Path(args.target_root)
+
+    if not source_workflow.is_file():
+        raise SystemExit(f"Source workflow not found: {source_workflow}")
+
+    repos = filter_repos(discover_repos(args.org), args.include_prefix, args.allow_owner)
+    print(
+        json.dumps(
+            {
+                "dry_run": dry_run,
+                "org": args.org,
+                "source_workflow": str(source_workflow),
+                "target_root": str(target_root),
+                "repo_count": len(repos),
+                "repos": [repo.__dict__ for repo in repos],
+            },
+            indent=2,
+        )
+    )
+
+    for repo in repos:
+        repo_dir = clone_repo(repo, target_root, dry_run)
+        ensure_backup_workflow(repo_dir, source_workflow, dry_run)
+        git_commit_and_push(repo_dir, "Add backup workflow", dry_run)
+        ensure_readme_annotation(repo_dir, repo, dry_run)
+        git_commit_and_push(repo_dir, "Annotate backup workflow installation", dry_run)
+        print(f"Processed {repo.owner}/{repo.name}")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
