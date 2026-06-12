@@ -88,6 +88,25 @@ def filter_repos(repos: Iterable[RepoInfo], prefixes: Iterable[str], allowed_own
     return [repo for repo in repos if is_affectable(repo, prefixes, allowed_owners)]
 
 
+def load_manifest_repos(manifest_path: Path) -> list[RepoInfo]:
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    repos = data.get("repos")
+    if not isinstance(repos, list):
+        raise SystemExit(f"Manifest is missing a repos list: {manifest_path}")
+    parsed: list[RepoInfo] = []
+    for item in repos:
+        if not isinstance(item, dict):
+            raise SystemExit(f"Manifest repo entry is not a mapping: {manifest_path}")
+        parsed.append(
+            RepoInfo(
+                name=str(item["name"]),
+                owner=str(item["owner"]),
+                permission=str(item.get("permission", "")).lower(),
+            )
+        )
+    return parsed
+
+
 def clone_repo(repo: RepoInfo, target_root: Path, dry_run: bool) -> Path:
     target_dir = target_root / repo.name
     if dry_run:
@@ -160,7 +179,8 @@ def main() -> int:
     if not source_workflow.is_file():
         raise SystemExit(f"Source workflow not found: {source_workflow}")
 
-    repos = filter_repos(discover_repos(args.org), args.include_prefix, args.allow_owner)
+    source_repos = load_manifest_repos(Path(args.manifest)) if args.manifest else discover_repos(args.org)
+    repos = filter_repos(source_repos, args.include_prefix, args.allow_owner)
     report = {
         "dry_run": dry_run,
         "live": args.live,

@@ -2,10 +2,11 @@ import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from propagate_backup_workflow import RepoInfo, filter_repos, render_readme_annotation
+from propagate_backup_workflow import RepoInfo, filter_repos, load_manifest_repos, render_readme_annotation
 
 
 class PropagateBackupWorkflowTests(unittest.TestCase):
@@ -52,10 +53,18 @@ class PropagateBackupWorkflowTests(unittest.TestCase):
         self.assertIn("<!-- sso-manage-backup-workflow -->", annotation)
         self.assertIn("backup workflow installed", annotation.lower())
 
-    def test_manifest_and_live_gate_are_optional(self):
-        from propagate_backup_workflow import parse_args
-
-        self.assertTrue(hasattr(parse_args, "__call__"))
+    def test_manifest_loader_reads_repo_list(self):
+        payload = {
+            "repos": [
+                {"name": "alpha", "owner": "csu-co-pomona", "permission": "ADMIN"},
+                {"name": "beta", "owner": "csu-co-pomona", "permission": "READ"},
+            ]
+        }
+        path = Path("manifest.json")
+        with patch.object(Path, "read_text", return_value=json.dumps(payload)):
+            repos = load_manifest_repos(path)
+        self.assertEqual([r.name for r in repos], ["alpha", "beta"])
+        self.assertEqual(repos[0].permission, "admin")
 
 
 if __name__ == "__main__":
