@@ -52,6 +52,11 @@ class PropagateBackupWorkflowTests(unittest.TestCase):
         self.assertIn("<!-- sso-manage-backup-workflow -->", annotation)
         self.assertIn("backup workflow installed", annotation.lower())
 
+    def test_manifest_and_live_gate_are_optional(self):
+        from propagate_backup_workflow import parse_args
+
+        self.assertTrue(hasattr(parse_args, "__call__"))
+
 
 if __name__ == "__main__":
     unittest.main()

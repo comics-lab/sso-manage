@@ -34,6 +34,8 @@ def parse_args() -> argparse.Namespace:
         default=["sso0-", "sso1-", "sso3-", "sso-", "Manage", "wsl2-config", "ap_curriculumbuilder"],
     )
     parser.add_argument("--allow-owner", action="append", default=["EMS"])
+    parser.add_argument("--manifest", default="")
+    parser.add_argument("--live", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-dry-run", action="store_true")
     return parser.parse_args()
@@ -161,6 +163,7 @@ def main() -> int:
     repos = filter_repos(discover_repos(args.org), args.include_prefix, args.allow_owner)
     report = {
         "dry_run": dry_run,
+        "live": args.live,
         "org": args.org,
         "source_workflow": str(source_workflow),
         "target_root": str(target_root),
@@ -168,12 +171,20 @@ def main() -> int:
         "repos": [repo.__dict__ for repo in repos],
     }
     print(json.dumps(report, indent=2))
+    if args.manifest:
+        manifest_path = Path(args.manifest)
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote rollout manifest to: {manifest_path}")
     if dry_run:
         target_root.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         report_path = target_root / f"backup-propagation-dry-run-{stamp}.json"
         report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote dry-run report to: {report_path}")
+    if not args.live:
+        print("Live rollout disabled; use --live to clone, commit, and push.")
+        return 0
 
     for repo in repos:
         repo_dir = clone_repo(repo, target_root, dry_run)
