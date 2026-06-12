@@ -6,7 +6,7 @@ import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from propagate_backup_workflow import RepoInfo, filter_repos, load_manifest_repos, render_readme_annotation, slice_repos
+from propagate_backup_workflow import RepoInfo, filter_repos, load_manifest_repos, render_readme_annotation, repo_is_complete, repo_is_marked_skip, slice_repos
 
 
 class PropagateBackupWorkflowTests(unittest.TestCase):
@@ -75,6 +75,52 @@ class PropagateBackupWorkflowTests(unittest.TestCase):
         from propagate_backup_workflow import parse_args
 
         self.assertTrue(hasattr(parse_args, "__call__"))
+
+    def test_missing_readme_would_be_created(self):
+        from propagate_backup_workflow import ensure_readme_annotation
+        from unittest.mock import MagicMock
+
+        repo = RepoInfo(name="alpha", owner="csu-co-pomona", permission="admin")
+        repo_dir = MagicMock()
+        repo_dir.__truediv__.return_value.exists.return_value = False
+        repo_dir.__truediv__.return_value.read_text.side_effect = AssertionError("should not read")
+        wrote = ensure_readme_annotation(repo_dir, repo, dry_run=False)
+        written_path = repo_dir.__truediv__.return_value
+        written_path.write_text.assert_called_once()
+        self.assertTrue(wrote)
+
+    def test_repo_complete_skips_retry(self):
+        from unittest.mock import patch
+
+        repo_dir = Path("/tmp/repo")
+        with patch.object(Path, "exists", side_effect=[True, True]), patch.object(
+            Path, "read_text", return_value=f"# repo\n\n{render_readme_annotation(RepoInfo(name='repo', owner='x', permission='admin')).strip()}"
+        ):
+            self.assertTrue(repo_is_complete(repo_dir))
+
+    def test_push_uses_upstream_main(self):
+        from propagate_backup_workflow import git_commit_and_push
+        from unittest.mock import MagicMock
+
+        repo_dir = Path("/tmp/repo")
+        with patch("propagate_backup_workflow.time.sleep"), patch("propagate_backup_workflow.subprocess.run") as run_mock:
+            run_mock.side_effect = [
+                MagicMock(stdout="M README.md\n"),
+                MagicMock(),
+                MagicMock(),
+                MagicMock(),
+            ]
+            git_commit_and_push(repo_dir, "msg", dry_run=False, timeout_seconds=42)
+        run_mock.assert_any_call(["git", "-C", str(repo_dir), "push", "-u", "origin", "HEAD:main"], check=True, timeout=42)
+
+    def test_skip_marker_is_respected(self):
+        from unittest.mock import MagicMock, patch
+
+        repo_dir = MagicMock()
+        marker = repo_dir.__truediv__.return_value
+        marker.exists.return_value = True
+        with patch.object(Path, "exists", return_value=False):
+            self.assertTrue(repo_is_marked_skip(repo_dir))
 
 
 if __name__ == "__main__":

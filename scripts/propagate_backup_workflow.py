@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import time
 from datetime import datetime, timezone
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,6 +13,8 @@ from typing import Iterable
 
 WORKFLOW_SOURCE = Path(".github/workflows/backup.yml")
 README_MARKER = "<!-- sso-manage-backup-workflow -->"
+SKIP_MARKER = ".backup-workflow.skip.json"
+OPERATION_PAUSE_SECONDS = 10
 
 
 @dataclass(frozen=True)
@@ -26,7 +29,7 @@ def parse_args() -> argparse.Namespace:
         description="Propagate the SSO-MANAGE backup workflow to eligible GitHub repos."
     )
     parser.add_argument("--source-workflow", default=str(WORKFLOW_SOURCE))
-    parser.add_argument("--target-root", default="../github-testing")
+    parser.add_argument("--target-root", default="/home/rmleonard/Projects_local/github")
     parser.add_argument("--org", default="csu-co-pomona")
     parser.add_argument(
         "--include-prefix",
@@ -39,6 +42,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--repo-timeout", type=int, default=300)
+    parser.add_argument("--skip-on-timeout", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-dry-run", action="store_true")
     return parser.parse_args()
@@ -48,7 +53,12 @@ def should_dry_run(args: argparse.Namespace) -> bool:
     return args.dry_run or not args.no_dry_run
 
 
+def pause_for_operation() -> None:
+    time.sleep(OPERATION_PAUSE_SECONDS)
+
+
 def run_gh(args: list[str]) -> str:
+    pause_for_operation()
     completed = subprocess.run(
         ["gh", *args],
         check=True,
@@ -126,8 +136,27 @@ def clone_repo(repo: RepoInfo, target_root: Path, dry_run: bool) -> Path:
         return target_dir
     target_root.mkdir(parents=True, exist_ok=True)
     if not target_dir.exists():
+        pause_for_operation()
         subprocess.run(["gh", "repo", "clone", f"{repo.owner}/{repo.name}", str(target_dir)], check=True)
     return target_dir
+
+
+def skip_marker_path(repo_dir: Path) -> Path:
+    return repo_dir / SKIP_MARKER
+
+
+def record_skip(repo_dir: Path, repo: RepoInfo, reason: str) -> None:
+    payload = {
+        "name": repo.name,
+        "owner": repo.owner,
+        "reason": reason,
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    skip_marker_path(repo_dir).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def repo_is_marked_skip(repo_dir: Path) -> bool:
+    return skip_marker_path(repo_dir).exists()
 
 
 def render_readme_annotation(repo: RepoInfo) -> str:
@@ -156,21 +185,32 @@ def ensure_readme_annotation(repo_dir: Path, repo: RepoInfo, dry_run: bool) -> b
     readme = repo_dir / "README.md"
     if dry_run:
         return True
-    if not readme.exists():
-        raise SystemExit(f"README.md not found in {repo_dir}")
-    current = readme.read_text(encoding="utf-8")
+    current = readme.read_text(encoding="utf-8") if readme.exists() else ""
     if README_MARKER in current:
         return False
-    if dry_run:
-        return True
-    readme.write_text(current.rstrip() + render_readme_annotation(repo), encoding="utf-8")
+    content = current.rstrip()
+    if content:
+        content += "\n"
+    content += f"# {repo.name}\n\n"
+    content += render_readme_annotation(repo).lstrip("\n")
+    readme.write_text(content, encoding="utf-8")
     return True
 
 
-def git_commit_and_push(repo_dir: Path, message: str, dry_run: bool) -> None:
+def repo_is_complete(repo_dir: Path) -> bool:
+    readme = repo_dir / "README.md"
+    backup_workflow = repo_dir / ".github" / "workflows" / "backup.yml"
+    if not readme.exists() or not backup_workflow.exists():
+        return False
+    return README_MARKER in readme.read_text(encoding="utf-8")
+
+
+def git_commit_and_push(repo_dir: Path, message: str, dry_run: bool, timeout_seconds: int) -> None:
     if dry_run:
         return
+    pause_for_operation()
     subprocess.run(["git", "-C", str(repo_dir), "add", "-A"], check=True)
+    pause_for_operation()
     status = subprocess.run(
         ["git", "-C", str(repo_dir), "status", "--porcelain"],
         check=True,
@@ -179,8 +219,10 @@ def git_commit_and_push(repo_dir: Path, message: str, dry_run: bool) -> None:
     ).stdout.strip()
     if not status:
         return
+    pause_for_operation()
     subprocess.run(["git", "-C", str(repo_dir), "commit", "-m", message], check=True)
-    subprocess.run(["git", "-C", str(repo_dir), "push"], check=True)
+    pause_for_operation()
+    subprocess.run(["git", "-C", str(repo_dir), "push", "-u", "origin", "HEAD:main"], check=True, timeout=timeout_seconds)
 
 
 def main() -> int:
@@ -223,11 +265,31 @@ def main() -> int:
 
     for repo in repos:
         repo_dir = clone_repo(repo, target_root, dry_run)
-        ensure_backup_workflow(repo_dir, source_workflow, dry_run)
-        git_commit_and_push(repo_dir, "Add backup workflow", dry_run)
-        ensure_readme_annotation(repo_dir, repo, dry_run)
-        git_commit_and_push(repo_dir, "Annotate backup workflow installation", dry_run)
-        print(f"Processed {repo.owner}/{repo.name}")
+        if not dry_run and repo_is_marked_skip(repo_dir):
+            print(f"Skipping marked repo: {repo.owner}/{repo.name}")
+            continue
+        if not dry_run and repo_is_complete(repo_dir):
+            print(f"Skipping already-complete repo: {repo.owner}/{repo.name}")
+            continue
+        try:
+            ensure_backup_workflow(repo_dir, source_workflow, dry_run)
+            git_commit_and_push(repo_dir, "Add backup workflow", dry_run, args.repo_timeout)
+            ensure_readme_annotation(repo_dir, repo, dry_run)
+            git_commit_and_push(repo_dir, "Annotate backup workflow installation", dry_run, args.repo_timeout)
+            print(f"Processed {repo.owner}/{repo.name}")
+        except subprocess.TimeoutExpired:
+            if not dry_run and args.skip_on_timeout:
+                record_skip(repo_dir, repo, "timeout")
+                print(f"Marked timeout skip: {repo.owner}/{repo.name}")
+                continue
+            raise
+        except subprocess.CalledProcessError as exc:
+            if not dry_run:
+                reason = f"push-failed:{exc.returncode}"
+                record_skip(repo_dir, repo, reason)
+                print(f"Marked conflict skip: {repo.owner}/{repo.name} ({reason})")
+                continue
+            raise
 
     return 0
 
