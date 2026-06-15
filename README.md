@@ -27,3 +27,8 @@ It is not the application. It is the curated operating layer that keeps project 
 - [Startup How-To Guide](docs/Startup_How_To_Guide.md)
 - [Handoff](docs/HANDOFF.md)
 - [Resume](docs/RESUME.md)
+# SSO-MANAGE
+
+<!-- sso-manage-backup-workflow -->
+- Backup workflow installed from SSO-MANAGE for `SSO-MANAGE`.
+- This repo now includes `.github/workflows/backup.yml`.
