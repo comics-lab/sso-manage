@@ -27,6 +27,8 @@ Quick map for the SSO-MANAGE agent operating system.
 | Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/Agent_Contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, and handoff continuity |
 | Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/Agent_Contracts/Basic_Agent.md` | Maintains starter-pack setup, config, and logging baseline |
 | Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | Writes and maintains reusable scripts |
+| Thelma Agent | `skills/agents/AGENTS-Thelma.md` | `docs/Agent_Contracts/Thelma_Agent.md` | Analyzes VB.NET WebForms apps and produces operational documentation, inventories, and mappings |
+| Ariel Agent | `skills/agents/AGENTS-Ariel.md` | `docs/Agent_Contracts/Ariel_Agent.md` | Analyzes web apps and produces operational documentation, inventories, Mermaid diagrams, and drawing.io notes |
 | AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
 | AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/Agent_Contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
 

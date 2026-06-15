@@ -18,10 +18,12 @@ Load `AGENTS-master.md` first, then apply repo-specific overrides in this file.
 - Basic Agent: `skills/agents/AGENTS-Basic.md`
 - Managing Agent: `skills/agents/AGENTS-Managing.md`
 - Programming Agent: `skills/agents/AGENTS-Programming.md`
+- Thelma Agent: `skills/agents/AGENTS-Thelma.md`
+- Ariel Agent: `skills/agents/AGENTS-Ariel.md`
 - Agent System Index: `docs/Agent_System_Index.md`
 - Registry: `docs/Agent_Registry.md`
 - Routing Matrix: `docs/Director_Routing_Matrix.md`
-- Contracts: `docs/Agent_Contracts/Basic_Agent.md`, `docs/Agent_Contracts/Managing_Agent.md`, `docs/Agent_Contracts/Programming_Agent.md`
+- Contracts: `docs/Agent_Contracts/Basic_Agent.md`, `docs/Agent_Contracts/Managing_Agent.md`, `docs/Agent_Contracts/Programming_Agent.md`, `docs/Agent_Contracts/Thelma_Agent.md`, `docs/Agent_Contracts/Ariel_Agent.md`
 
 ## Logging Requirements
 
