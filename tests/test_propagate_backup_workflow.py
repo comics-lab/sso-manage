@@ -33,18 +33,33 @@ class PropagateBackupWorkflowTests(unittest.TestCase):
             RepoInfo(name="Manage", owner="someone", permission="read"),
             RepoInfo(name="wsl2-config", owner="someone", permission="read"),
             RepoInfo(name="ap_curriculumbuilder", owner="someone", permission="read"),
+            RepoInfo(name="EMS-automation", owner="someone", permission="read"),
+            RepoInfo(name="ems-tools", owner="someone", permission="read"),
+            RepoInfo(name="AP-catalog", owner="someone", permission="read"),
+            RepoInfo(name="ap-workflow", owner="someone", permission="read"),
             RepoInfo(name="demo", owner="EMS", permission="admin"),
             RepoInfo(name="demo2", owner="EMS", permission="maintain"),
             RepoInfo(name="other", owner="other", permission="admin"),
         ]
         selected = filter_repos(
             repos,
-            ["sso0-", "sso1-", "sso3-", "sso-", "Manage", "wsl2-config", "ap_curriculumbuilder"],
+            ["sso0-", "sso1-", "sso3-", "sso-", "Manage", "wsl2-config", "ap_curriculumbuilder", "EMS", "ems", "AP", "ap"],
             ["EMS"],
         )
         self.assertEqual(
             [r.name for r in selected],
-            ["sso0-alpha", "sso-general-oracle_updater-active", "Manage", "wsl2-config", "ap_curriculumbuilder", "demo"],
+            [
+                "sso0-alpha",
+                "sso-general-oracle_updater-active",
+                "Manage",
+                "wsl2-config",
+                "ap_curriculumbuilder",
+                "EMS-automation",
+                "ems-tools",
+                "AP-catalog",
+                "ap-workflow",
+                "demo",
+            ],
         )
 
     def test_readme_annotation_is_marker_based(self):

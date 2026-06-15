@@ -34,7 +34,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--include-prefix",
         action="append",
-        default=["sso0-", "sso1-", "sso3-", "sso-", "Manage", "wsl2-config", "ap_curriculumbuilder"],
+        default=[
+            "sso0-",
+            "sso1-",
+            "sso3-",
+            "sso-",
+            "Manage",
+            "wsl2-config",
+            "ap_curriculumbuilder",
+            "EMS",
+            "ems",
+            "AP",
+            "ap",
+        ],
     )
     parser.add_argument("--allow-owner", action="append", default=["EMS"])
     parser.add_argument("--manifest", default="")
