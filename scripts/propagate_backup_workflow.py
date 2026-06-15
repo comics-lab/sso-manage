@@ -39,6 +39,7 @@ def parse_args() -> argparse.Namespace:
             "sso1-",
             "sso3-",
             "sso-",
+            "SSO",
             "Manage",
             "wsl2-config",
             "ap_curriculumbuilder",
