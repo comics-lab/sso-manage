@@ -18,3 +18,4 @@ Continue shaping SSO-MANAGE as the template-discipline workspace for the SSO rep
 - The wiki sync is already working.
 - The repo should stay lean and template-first.
 - Future content should separate raw source, curated wiki pages, and control files.
+- The agent-family comparison checkpoint lives in `docs/Agent_Diff_Report.md`.
