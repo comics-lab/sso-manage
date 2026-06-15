@@ -41,12 +41,16 @@ def parse_args() -> argparse.Namespace:
             "sso-",
             "SSO",
             "Manage",
+            "Student_Systems_and_Operations",
+            "webappManage",
             "wsl2-config",
             "ap_curriculumbuilder",
             "EMS",
             "ems",
             "AP",
             "ap",
+            "API",
+            "API_",
         ],
     )
     parser.add_argument("--allow-owner", action="append", default=["EMS"])
