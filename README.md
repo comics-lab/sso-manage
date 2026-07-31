@@ -32,3 +32,5 @@ It is not the application. It is the curated operating layer that keeps project 
 <!-- sso-manage-backup-workflow -->
 - Backup workflow installed from SSO-MANAGE for `SSO-MANAGE`.
 - This repo now includes `.github/workflows/backup.yml`.
+and config/local.yaml
+
