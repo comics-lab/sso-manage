@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# Archive closed transcript date directories into a separate archive tree.
+# Defaults to dry-run behavior and requires explicit environment settings before
+# any source deletion is permitted. See docs/Transcript_Archive_Policy.md.
+
 set -euo pipefail
 
 TRANSCRIPT_ROOT="${TRANSCRIPT_ROOT:-transcripts}"

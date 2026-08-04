@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# Read local identity values from config/local.yaml and configure this checkout's
+# Git identity. This changes only local Git configuration; it does not commit,
+# push, publish wiki content, or expose credentials.
+
 set -euo pipefail
 
 CONFIG_FILE="${CONFIG_FILE:-config/local.yaml}"

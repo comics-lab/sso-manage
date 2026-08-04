@@ -4,9 +4,17 @@ on:
   push:
     branches:
       - '**'
+  # MANAGE BACKUP WORKFLOW BEGIN
+  # The push trigger performs the normal automatic backup after repository changes.
+  # workflow_dispatch permits an operator to run a backup without creating a commit.
+  # The job delegates the S3 operation to the shared reusable workflow.
+  workflow_dispatch:
+  # MANAGE BACKUP WORKFLOW END
 
 jobs:
   backup:
+    # id-token permits the reusable workflow to use the configured cloud identity.
+    # contents: read allows the reusable workflow to read repository contents.
     uses: csu-co-pomona/github-workflows/.github/workflows/sync-to-s3.yml@main
     permissions:
       id-token: write

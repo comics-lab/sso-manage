@@ -5,7 +5,7 @@
 > Agent Name: Basic Agent
 > Owner: Richard
 > Last Updated: 2026-04-28
-> Applies To: SSO-MANAGE starter-pack setup and basic operating profile maintenance
+> Applies To: Manage starter-pack setup and basic operating profile maintenance
 > Related Docs: AGENTS.md, AGENTS-master.md, docs/Agent_Registry.md, docs/Director_Routing_Matrix.md, skills/agents/AGENTS-Basic.md
 
 ---
@@ -120,4 +120,4 @@ The project needs a repeatable baseline before specialist agents can operate con
 
 ## 9) Change Log
 
-- 2026-04-28 - Initial active contract for SSO-MANAGE setup.
+- 2026-04-28 - Initial active contract for Manage setup.

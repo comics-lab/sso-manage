@@ -1,86 +1,212 @@
 # Startup How-To Guide
 
-> Read this first: [SSO-MANAGE Overview](SSO_Manage_Overview.md)
+## Purpose
+
+Use this guide to recreate the SSO-MANAGE startup sequence that established Arthur, the Basic Agent, the Managing Agent, the Programming Agent, the registry, the Director routing matrix, and standard logging.
+
+## Starting Point
+
+Run from the SSO-MANAGE repo root:
+
+```bash
+pwd
+```
+
+Expected workspace:
+
+```text
+<path-to-your-SSO-MANAGE-checkout>
+```
+
+The original starter pack source was:
+
+```text
+../LINUX/sso-basic-agent-docs-templates-active/templates/CodingProject_root/apply_starter_pack.sh
+```
 
 ## Prompt Sequence
 
-1. Read `AGENTS.md`.
-2. Read `AGENTS-master.md`.
-3. Read `docs/Template_Discipline.md`.
-4. Read `docs/HANDOFF.md`.
-5. Inspect `config/local.yaml`.
-6. Run the local config bootstrap if commit identity or runtime identity is needed.
-7. If recording a session, run the transcript capture script or update the dated transcript file.
-8. Check the wiki sync workflow.
+Use these prompts in order.
+
+### 1. Apply The Starter Pack And Start Agent Setup
+
+```text
+we need to set up basic and managing agents. start by running ../LINUX/sso-basic-agent-docs-templates-active/templates/CodingProject_root/apply_starter_pack.sh
+```
+
+Expected action:
+
+```bash
+../LINUX/sso-basic-agent-docs-templates-active/templates/CodingProject_root/apply_starter_pack.sh .
+```
+
+Expected result:
+
+```text
+Starter pack applied to: .
+```
+
+### 2. Establish Local Identity
+
+```text
+I'm Richard, and you are "Arthur"
+```
+
+Expected result:
+
+- `config/local.yaml` records Richard as user and Arthur as managing agent.
+- `AGENTS.md` records Richard/Arthur in the local operating profile.
+- Arthur becomes the default Managing Agent identity.
+
+### 3. Add A Scripting Lane
+
+```text
+you will probably end up writing and saving various python scripts, shell scripts, and powershell scripts to accomplish various tasks. the programming agent may be of use.
+```
+
+Expected result:
+
+- Programming Agent is added as the owner for saved Python, shell, and PowerShell utilities.
+- Routing sends standalone scripting work to Programming Agent before broader Application Coding.
+
+### 4. Ask For A Single Agent Map
+
+```text
+do we have a markdown that describes the location and purpose of each agent, the registry and director matrix?
+```
+
+Expected result:
+
+- `docs/Agent_System_Index.md` is created as the quick map.
+- `README.md` and `AGENTS.md` point to the index, registry, and routing matrix.
+
+### 5. Enable Verbatim Logging
+
+```text
+enable verbatim logging, so that all of the user prompts and final responses are logged for training purposes.
+```
+
+Expected result:
+
+- `config/local.yaml` enables `verbatim_logging`.
+- `docs/docs_agents_topic_based_logging.md` requires verbatim user prompts and final responses.
+- `docs/agents/chats/_topic_template.md` uses `Final Agent Response`.
+- Secrets, hidden reasoning, tool output, and intermediate updates remain outside default log scope.
+
+### 6. Confirm The Logging Change
+
+```text
+very good.
+```
+
+Expected result:
+
+- The acknowledgement is appended to `docs/agents/chats/verbatim_logging.md` under the new verbatim policy.
+
+### 7. Return To Standard Logging
+
+```text
+go back to standard logging
+```
+
+Expected result:
+
+- `config/local.yaml` sets `logging_mode: "standard"`.
+- `verbatim_logging.enabled` is set to `false`.
+- `docs/docs_agents_topic_based_logging.md` describes summary-based topic logging by default.
+- Detail or verbatim logging becomes opt-in by explicit request.
+- Existing logs are preserved append-only.
+
+### 8. Request This Startup Guide
+
+```text
+can you write up a short "how to" - that documents all of the prompting I've done to get to this point in time.?
+```
+
+Clarification:
+
+```text
+a "startup - how to - guide"
+```
+
+Expected result:
+
+- This file, `docs/Startup_How_To_Guide.md`, documents the startup prompt sequence and expected artifacts.
 
 ## Files To Check After Startup
 
 | File | Purpose |
 | --- | --- |
-| `AGENTS.md` | Runtime entrypoint |
-| `AGENTS-master.md` | Master policy profile |
-| `config/local.yaml` | Local identity and path settings |
-| `docs/Template_Discipline.md` | Raw / curated / control-file discipline |
-| `docs/Agent_System_Index.md` | Agent map |
-| `docs/Wiki_Index.md` | Wiki map |
-| `docs/Getting_Started_For_New_Projects.md` | Onboarding guide for a new SSO project |
-| `docs/HANDOFF.md` | Current handoff |
-| `docs/Transcript_Capture_Guide.md` | Raw transcript capture procedure |
+| [AGENTS.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/AGENTS.md) | Runtime entrypoint and active local operating profile |
+| [AGENTS-master.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/AGENTS-master.md) | Master operating profile inherited from the starter pack |
+| [config/local.yaml](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/config/local.yaml) | Local identity, paths, and standard logging settings |
+| [docs/Agent_System_Index.md](Agent_System_Index.md) | Quick map of agents, contracts, registry, and routing matrix |
+| [docs/Agent_Registry.md](Agent_Registry.md) | Canonical list of agents, purposes, skills, and contracts |
+| [docs/Director_Routing_Matrix.md](Director_Routing_Matrix.md) | Intent/keyword routing rules |
+| [skills/agents/AGENTS-Basic.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Basic.md) | Basic Agent persona |
+| [skills/agents/AGENTS-Managing.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Managing.md) | Managing Agent persona for Arthur |
+| [skills/agents/AGENTS-Programming.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Programming.md) | Programming Agent persona for reusable scripts |
+| [docs/Agent_Contracts/Basic_Agent.md](Agent_Contracts/Basic_Agent.md) | Basic Agent contract |
+| [docs/Agent_Contracts/Managing_Agent.md](Agent_Contracts/Managing_Agent.md) | Managing Agent contract |
+| [docs/Agent_Contracts/Programming_Agent.md](Agent_Contracts/Programming_Agent.md) | Programming Agent contract |
+| [docs/docs_agents_topic_based_logging.md](docs_agents_topic_based_logging.md) | Logging policy |
+| [docs/agents/chats/verbatim_logging.md](agents/chats/verbatim_logging.md) | Logging policy change record |
+| [docs/agents/chats/agent_setup.md](agents/chats/agent_setup.md) | Initial setup topic record |
 
-## Local Bootstrap
+## Validation Commands
 
-When starting a session that may write commits, publish wiki content, or archive transcript material, run the local configuration bootstrap first:
-
-```bash
-bash .github/scripts/bootstrap-local-config.sh
-```
-
-This step:
-
-- reads `config/local.yaml`
-- applies the configured `user_name` to local git identity
-- keeps the local workspace transportable across machines
-
-If the bootstrap is not needed for a read-only session, it can be skipped.
-
-## Recommended CLI Entry Point
-
-Use the repo wrapper when starting Codex from the terminal:
+Check the important files exist:
 
 ```bash
-bash scripts/start-codex.sh
+test -f AGENTS.md
+test -f docs/Agent_System_Index.md
+test -f docs/Agent_Registry.md
+test -f docs/Director_Routing_Matrix.md
+test -f skills/agents/AGENTS-Basic.md
+test -f skills/agents/AGENTS-Managing.md
+test -f skills/agents/AGENTS-Programming.md
+test -f docs/Agent_Contracts/Basic_Agent.md
+test -f docs/Agent_Contracts/Managing_Agent.md
+test -f docs/Agent_Contracts/Programming_Agent.md
 ```
 
-The wrapper prints the required startup order and then launches `codex`.
-
-## Resume vs Fresh Start
-
-Use `resume` only when continuing the same active Codex session and you want to preserve the prior working context.
-
-Use a fresh start when you want the repo to rebuild context from the durable handoff docs and startup sequence:
-
-- `AGENTS.md`
-- `AGENTS-master.md`
-- `docs/HANDOFF.md`
-- `docs/RESUME.md`
-- `docs/Template_Discipline.md`
-- `docs/Agent_System_Index.md`
-- `docs/Wiki_Index.md`
-- `docs/Startup_How_To_Guide.md`
-
-For this repo, the fresh start is the safer default when the task has changed, the repository state has changed, or you want the current durable truth instead of inherited session memory.
-
-## Transcript Capture
-
-When a session should be recorded as raw transcript truth, write it into the dated transcript tree:
+Check the active routing and standard logging references:
 
 ```bash
-bash .github/scripts/capture-transcript.sh
+rg -n "Arthur|Programming Agent|Agent_System_Index|logging_mode|verbatim_logging|standard logging" AGENTS.md config/local.yaml docs skills
 ```
 
-The capture mechanism appends a session entry to a file under `transcripts/YYYY/MM/DD/` and keeps the raw record separate from curated docs.
+## Startup Rule Of Thumb
+
+Start every future session by loading:
+
+1. `AGENTS.md`
+2. `docs/Agent_System_Index.md`
+3. `docs/Agent_Registry.md`
+4. `docs/Director_Routing_Matrix.md`
+5. The selected agent persona and contract
+
+Then append a concise summary of the user prompt, final outcome, changed artifacts, and validation to the relevant topic log under `docs/agents/chats/`. Use detail or verbatim logging only when Richard explicitly requests it.
 
 ## New Normal For Handoff And Resume Docs
 
-- New handoff documents should use the template-discipline format by default.
-- Existing dated handoff docs stay historical unless explicitly rewritten.
+- New handoff/resume documents should follow the Manage format introduced in the current dated handoff and resume pair.
+- Treat the new format as the default for future documents unless Richard asks for a different structure.
+- Preserve existing handoff/resume documents as historical records; do not rewrite them just to match the newer pattern.
+- When a new session needs both handoff and resume material, prefer the same structure and terminology across both documents so they can be consumed together.
+
+## To-Do
+
+- Convert the remaining plain file-path references in this guide into clickable links where it improves navigation.
+- Review the starter-pack path and validation command examples for any additional link or reference cleanup.
+
+## SSO-MANAGE Retained Extensions
+
+The merged workspace also provides optional operational lanes:
+
+- `bash .github/scripts/capture-transcript.sh` records a structured raw transcript entry when `TRANSCRIPT_SUMMARY` is supplied.
+- `bash .github/scripts/archive-transcripts.sh` evaluates closed transcript directories using the archive policy; dry-run is the default.
+- `bash scripts/project-inventory.sh --input <file> --emit-readme --dry-run` renders inventory-driven onboarding content.
+- `bash scripts/propagate-backup-workflow.sh --dry-run` plans organization-wide backup workflow propagation without changing repositories.
+
+These extensions do not replace the startup load order or the approval boundary.

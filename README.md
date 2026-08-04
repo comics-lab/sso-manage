@@ -1,36 +1,120 @@
 # SSO-MANAGE
 
-SSO-MANAGE is the template-discipline workspace for the Student Systems Operations repo family.
+SSO-MANAGE is the operator workspace for a PROJECT (collection of repos).
 
-It is not the application. It is the curated operating layer that keeps project knowledge durable, inheritable, and easy to hand off.
+This Management Agent is anthropomorphically known as 'Arthur'.
 
-## What It Is For
+It exists to keep the repo-management brain of the system durable:
 
-- template discipline and repo governance
-- curated wiki content and inheritance rules
+- agent setup and routing
+- repo comparison and migration tooling
 - handoff/resume continuity
-- agent routing for setup, management, and scripting work
-- durable logs and control files
+- wiki publishing
+- daily and topic-based logging
+- reusable documentation for future terminal switches
 
-## What It Is Not For
+This repo is not the application itself. It is the operating layer that keeps project work resumable, comparable, and transferable.
+- You can use this workspace to control and update other repos.
 
-- app feature development
-- ad hoc chat-only decision making
-- duplicating every sibling repo’s implementation detail
+---
 
-## Current Entry Points
+## Table Of Contents
 
+- [What This Repo Is](#what-this-repo-is)
+- [What It Should Be Doing](#what-it-should-be-doing)
+- [Core Entry Points](#core-entry-points)
+- [Current Operating Notes](#current-operating-notes)
+- [Key Docs](#key-docs)
+- [Wiki Navigation](#wiki-navigation)
+- [Wiki Index](#wiki-index)
+
+## What This Repo Is
+
+SSO-MANAGE is the canonical workspace for:
+
+- Arthur’s local agent operating profile
+- repo-wide standards and routing
+- handoff and resume artifacts for terminal switches
+- wiki synchronization for docs-heavy repositories
+- compare and transfer work between local mirrors and GitHub org repos
+
+It is a control room, not a product repo.
+
+## What It Should Be Doing
+
+The repo should continually do four things:
+
+1. Preserve the agent operating model in durable files.
+2. Make terminal-to-terminal switching painless through handoff and resume docs.
+3. Keep local repo mirrors comparable against authoritative GitHub copies.
+4. Publish the right documents to the wiki without breaking links.
+
+In practice, that means:
+
+- keeping `AGENTS.md`, the registry, and the routing matrix aligned
+- keeping the startup guide current
+- keeping the wiki sync script working
+- keeping repo comparison and migration notes saved in docs
+- keeping logs append-only and resumable
+
+The destination-only archive, transcript, and project-inventory tools are
+retained as supporting capabilities. They extend the operating layer without
+changing its canonical directory structure.
+
+## Core Entry Points
+
+- [Codex Startup Guide](Codex_Startup_Guide.md)
+- [Agent Governance Audit](docs/Agent_Governance_Audit.md)
+- [AGENTS.md](AGENTS.md)
+- [AGENTS-master.md](AGENTS-master.md)
+- [docs/Agent_System_Index.md](docs/Agent_System_Index.md)
+- [docs/Agent_Registry.md](docs/Agent_Registry.md)
+- [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
+- [docs/Startup_How_To_Guide.md](docs/Startup_How_To_Guide.md)
+- [docs/Project_Bootstrap_Guide.md](docs/Project_Bootstrap_Guide.md)
+- [docs/HANDOFF_2026-04-29.md](docs/HANDOFF_2026-04-29.md)
+- [docs/RESUME_2026-04-29.md](docs/RESUME_2026-04-29.md)
 - [SSO-MANAGE Overview](docs/SSO_Manage_Overview.md)
-- [Template Discipline](docs/Template_Discipline.md)
-- [Wiki Index](docs/Wiki_Index.md)
-- [Agent System Index](docs/Agent_System_Index.md)
-- [Startup How-To Guide](docs/Startup_How_To_Guide.md)
-- [Handoff](docs/HANDOFF.md)
-- [Resume](docs/RESUME.md)
-# SSO-MANAGE
+- [Getting Started for New Projects](docs/Getting_Started_For_New_Projects.md)
+- [Current Handoff](docs/HANDOFF.md)
+- [Current Resume](docs/RESUME.md)
+- [Merge Record](docs/Manage_to_SSO-MANAGE_Merge.md)
 
-<!-- sso-manage-backup-workflow -->
-- Backup workflow installed from SSO-MANAGE for `SSO-MANAGE`.
-- This repo now includes `.github/workflows/backup.yml`.
-and config/local.yaml
+## Current Operating Notes
 
+- `docs/CurriculumBuilder_Agent_Setup_Comparison.md` compares Manage to the CurriculumBuilder agent system and explains the differences.
+- `docs/token-efficiency.md` explains how to keep Codex work lean by externalizing state, scripting repeated work, and narrowing the working set.
+- `docs/HANDOFF_2026-04-29.md` and `docs/RESUME_2026-04-29.md` capture the current setup state.
+- `.github/workflows/sync-wiki.yml` syncs repo docs to the GitHub wiki.
+- `.github/scripts/sync-to-wiki.sh` is the local/wiki sync implementation.
+- `scripts/spawn_project.py` creates a conservative local scaffold for a new project.
+
+## Key Docs
+
+- [Codex Startup Guide](Codex_Startup_Guide.md)
+- [docs/Agent_Workflow_Diagram.md](docs/Agent_Workflow_Diagram.md)
+- [docs/Agent_System_Index.md](docs/Agent_System_Index.md)
+- [docs/Agent_Registry.md](docs/Agent_Registry.md)
+- [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
+- [docs/Wiki_Index.md](docs/Wiki_Index.md)
+- [docs/CurriculumBuilder_Agent_Setup_Comparison.md](docs/CurriculumBuilder_Agent_Setup_Comparison.md)
+- [docs/Arthur_Integration_How_To.md](docs/Arthur_Integration_How_To.md)
+- [docs/token-efficiency.md](docs/token-efficiency.md)
+- [docs/Manage_Runbook.md](docs/Manage_Runbook.md)
+- [docs/Startup_How_To_Guide.md](docs/Startup_How_To_Guide.md)
+- [docs/HANDOFF_2026-04-29.md](docs/HANDOFF_2026-04-29.md)
+- [docs/RESUME_2026-04-29.md](docs/RESUME_2026-04-29.md)
+
+## Wiki Navigation
+
+The GitHub wiki uses the repo docs as its content source.
+
+- The wiki `Home` page comes from this `README.md`.
+- The right-hand wiki menu is generated from `docs/` by `.github/scripts/sync-to-wiki.sh`.
+- The sync script also rewrites internal links so wiki pages point to wiki-safe URLs instead of local filesystem paths.
+
+If you want to change the right-hand wiki menu, update the `docs/` set that the sync script publishes.
+
+## Wiki Index
+
+- [docs/Wiki_Index.md](docs/Wiki_Index.md)

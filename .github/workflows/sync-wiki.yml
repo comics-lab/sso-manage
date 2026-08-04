@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/**'
       - 'README.md'
+      - 'Codex_Startup_Guide.md'
       - '.github/scripts/sync-to-wiki.sh'
       - '.github/workflows/sync-wiki.yml'
   workflow_dispatch:

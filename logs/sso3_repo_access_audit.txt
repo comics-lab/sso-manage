@@ -1,0 +1,142 @@
+FAIL	sso3-academic-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-academic-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-academic-programs-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-academic-programs-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-academicplanning-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-academicplanning-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-acuc_ehs-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-acuc_ehs-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-acuc_ehs2-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-acuc_ehs2-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-Additional_Employment-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-Additional_Employment-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-advising-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-advising-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-animalcare-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-animalcare-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-animalcare2-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-animalcare2-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-annualreports-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-annualreports-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-assigntime-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-assigntime-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-catalog-project-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-catalog-project-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-catalog-reports-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-catalog-reports-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-ccsl-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-ccsl-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-common-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-common-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-course-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-course-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-curricula-creator-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-curricula-creator-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-curriculum-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-curriculum-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-curriculum-development-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-curriculum-development-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-diag_and_test-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-diag_and_test-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-earlystart-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-earlystart-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-eco-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-eco-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-faculty-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-faculty-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-facultycenter-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-facultycenter-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-grad_pledge-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-grad_pledge-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-gs_petition-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-gs_petition-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-honors-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-honors-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-honorscollege-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-honorscollege-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-international-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-international-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-pandr-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-pandr-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-PetitionTracker-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-PetitionTracker-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-program_review-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-program_review-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-projected_crse_sched-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-projected_crse_sched-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-roomsearch-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-roomsearch-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-RoomsForEvents-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-RoomsForEvents-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-schedule-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-schedule-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-SDSP-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-SDSP-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-senate-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-senate-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-senate2-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-senate2-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-showcase-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-showcase-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-ssops-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-ssops-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-staff_awards-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-staff_awards-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-studentlearning-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-studentlearning-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-studentlearning_seniors-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-studentlearning_seniors-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-testcenter-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-testcenter-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-training_profdev-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-training_profdev-vb-active/teams/student-systems -f permission=admin
+FAIL	sso3-univ_manual-vb-active	user_admin=True	Student-Systems_admin=False	EMS_admin=False
+  - team 'Student-Systems' is not admin
+  + gh api --method PUT repos/csu-co-pomona/sso3-univ_manual-vb-active/teams/student-systems -f permission=admin
+checked=47 ok=0 fail=47

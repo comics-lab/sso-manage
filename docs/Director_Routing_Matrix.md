@@ -2,23 +2,46 @@
 
 ## Purpose
 
-Deterministic routing from intent to the right owner.
+Provide deterministic routing rules from user intent to agents, workflows, and required skills.
 
-## Routing Rules
+## Routing Table
 
-| Intent | Owner |
-| --- | --- |
-| Template discipline, setup, and bootstrap | Basic Agent |
-| Repo-wide coordination, handoff, governance | Managing Agent |
-| Saved scripts and local automation | Programming Agent |
-| VB.NET, WebForms, page index, SQL table map, output map, Thelma | Thelma Agent |
-| web app, inventory, page index, SQL table map, output map, Mermaid, drawing.io, Ariel | Ariel Agent |
-| Transcript archive policy, retention, compression, and archive index maintenance | AGENT-ARCHIVE |
-| Project inventory parsing, README/wiki rendering, and scaffold generation | AGENT-INVENTORY |
-| Curated docs and wiki structure | Managing Agent |
-| Raw-vs-curated knowledge split | Managing Agent |
+| Intent / Keywords | Primary Agent or Workflow | Required Skills | Notes |
+| --- | --- | --- | --- |
+| setup, starter pack, basic template, bootstrap, `AGENTS.md`, local config, topic log | Basic Agent | None | Use for initializing or repairing the operating layer |
+| install agent, add AGENTS.md, bootstrap another project, verify project agent support, update project operating layer | Bootstrap Agent | None | Read-only audit by default; writes require explicit approval, `--apply`, and exact target confirmation |
+| manage repos, all repos, repo registry, governance, routing, handoff, operating model | Managing Agent (Arthur) | None | Default for cross-repo coordination and management docs |
+| pull the code base, stage repo, refresh dev/test/prod, deployment pending, promote release, controller, Ziggy | Controller Agent (Ziggy) | None | Use for repo orchestration, environment alignment, and deployment state |
+| VB.NET, WebForms, page index, SQL table map, output map, Thelma | Thelma Agent | None | Use for VB.NET WebForms analysis and documentation |
+| web app, inventory, page index, SQL table map, output map, Mermaid, drawing.io, Ariel | Ariel Agent | None | Use for web-app analysis and diagram-heavy documentation |
+| transcript archive policy, retention, compression, archive index maintenance | AGENT-ARCHIVE | None | Use for transcript truth storage and archive policy |
+| project inventory parsing, README/wiki rendering, scaffold generation | AGENT-INVENTORY | None | Use for inventory-driven rendering and scaffolding |
+| new project, spawn project, project scaffold, bootstrap script, project type, SQL documentation, SQR-to-SQL, webApp analysis, Python scripting, other duties as assigned | Managing Agent (Arthur) + Project Bootstrap Script | None | Use Arthur first, then create the local scaffold with `scripts/spawn_project.py` |
+| python script, shell script, bash, powershell, ps1, utility script, local tool, saved automation | Programming Agent | `app-coding` | Use for standalone scripts Arthur may save and reuse |
+| code change, bug, error, build, application module, service, package | Application Coding | `app-coding` | Prefer minimal, tested changes |
+| runbook, documentation, docs sync, operational guide | Application Documentation | `app-documentation` | Keep docs tied to actual code behavior |
+| library, ingest, catalog, source inventory, index | Library Ingest | `library-ingest` | Use for ingestion and source catalog workflows |
+| web, API, platform, access, index service | Web Platform | `web-platform` | Use for web/API/platform surfaces |
+| monitor, alert, schedule, provider, action, incident automation | Monitor and Action | `monitor-action` | Separate detection from action when possible |
+| policy, guardrail, risk, quality gate, compliance, high impact | Policy Sentinel | `policy-sentinel` | Use at plan, risk, and quality checkpoints |
+| transcript capture, transcript archive, retention, manifest, cold storage | AGENT-ARCHIVE | None | Preserve raw transcript truth and follow the archive policy |
+| project inventory, inventory table, README rendering, wiki rendering, scaffold from inventory | AGENT-INVENTORY | None | Use inventory-driven parsing and output; do not invent inventory values |
+| propagate backup workflow, backup rollout, organization-wide backup update | Programming Agent + Managing Agent | `app-coding` | Plan first, use dry-run, and require explicit approval for live propagation |
 
-## Notes
+## Ambiguity Rules
 
-- Prefer one clear owner.
-- Keep the curated wiki layer small and stable.
+- If "Arthur" or "manager" is mentioned without a narrower domain, route to Managing Agent.
+- If "Ziggy", "controller", "stage", "promote", or "pull the code base" is mentioned, route to Controller Agent.
+- If a new project scaffold is requested, route to Managing Agent first and use `scripts/spawn_project.py` for the local bootstrap step.
+- If "basic" or "starter" is mentioned with setup/config/logging, route to Basic Agent.
+- If "Thelma", "VB.NET", "WebForms", "page index", "SQL table map", or "output map" is mentioned, route to Thelma Agent.
+- If "Ariel", "Mermaid", "drawing.io", "page index", "SQL table map", or "output map" is mentioned, route to Ariel Agent.
+- If a request is for a saved Python, shell, or PowerShell utility, route to Programming Agent unless it is clearly part of an application codebase.
+- If multiple rows match with similar confidence, ask one clarifying question unless the safe default is Managing Agent triage.
+- If no row matches, return UNKNOWN and ask for more detail.
+
+## Skill Enforcement
+
+- If a row lists a required skill, load the skill before execution.
+- If a task can mutate repo state, identify affected files or systems before edits.
+- If a task can delete, overwrite, publish, or change access, require explicit Richard approval.

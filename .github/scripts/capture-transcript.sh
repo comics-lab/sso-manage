@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# Append a structured, raw transcript record under transcripts/YYYY/MM/DD.
+# The summary is required; prompt and response fields are supplied through
+# environment variables and should be reviewed for secrets before capture.
+
 set -euo pipefail
 
 TRANSCRIPT_ROOT="${TRANSCRIPT_ROOT:-transcripts}"

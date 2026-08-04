@@ -4,10 +4,10 @@
 # workspace identity, labels, and runtime behavior consistent across sessions.
 
 project_base: "."                   # Path to repo root; default "." if unset.
-project_name: "Manage"              # Human-readable project/workspace name.
+project_name: "SSO-MANAGE"          # Human-readable project/workspace name.
 project_role: "Codex Manager of all repos"  # Short role label used in wiki/sidebar headers.
 user_name: "Richard"                # How the agent should address you.
-agent_name: "Ziggy"                 # Local name for the managing agent.
+agent_name: "Arthur"                # Local name for the managing agent.
 timezone: "America/Los_Angeles"     # IANA timezone for date references.
 proof_of_truth_dir: "truth"         # Relative to project_base.
 

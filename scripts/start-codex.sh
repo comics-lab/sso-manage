@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# Start Codex from the repository root and print the canonical startup order.
+# The optional `resume` argument warns that an existing session may bypass the
+# fresh startup path; this wrapper does not alter repository files.
+
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -2,40 +2,70 @@
 
 ## Purpose
 
-Quick map for the SSO-MANAGE agent operating system.
+This is the quick map for Arthur's agent operating system in the Manage repo. Use it to find each agent, its contract, and the routing artifacts that decide which agent owns a request.
 
 ## Core Files
 
 | File | Purpose |
 | --- | --- |
-| `AGENTS.md` | Runtime entrypoint and repo-specific operating profile |
-| `AGENTS-master.md` | Master policy profile for template discipline |
-| `config/local.yaml` | Local identity and path settings |
-| `docs/Template_Discipline.md` | The raw / curated / control-file knowledge model |
-| `docs/Transcript_Archive_Policy.md` | The transcript truth and archive retention model |
-| `docs/Getting_Started_For_New_Projects.md` | Entry guide for new SSO projects that will use SSO-MANAGE |
-| `docs/Project_Inventory_Template.md` | Blank inventory form for a new SSO project |
-| `docs/Project_Inventory_Script_Contract.md` | Inventory-driven rendering and scaffolding contract |
-| `docs/Startup_How_To_Guide.md` | Replayable startup sequence |
-| `docs/Agent_Registry.md` | Canonical list of available agents and what they own |
-| `docs/Director_Routing_Matrix.md` | Deterministic routing table |
+| `AGENTS.md` | Runtime entrypoint and local operating profile for this repo |
+| `AGENTS-master.md` | Master policy profile inherited from the starter pack |
+| `config/local.yaml` | Local identity and path settings; records Richard as user and Arthur as managing agent |
+| `docs/Startup_How_To_Guide.md` | Replayable prompt sequence and validation checklist for this startup setup |
+| `docs/Agent_Workflow_Diagram.md` | Mermaid workflow showing how agents, skills, contracts, and guardrails interact |
+| `docs/Agent_Registry.md` | Canonical list of available agents, where they live, what they do, and which skills/contracts they use |
+| `docs/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
+| `docs/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
+| `docs/Project_Bootstrap_Guide.md` | Guide for spawning new project scaffolds from the Manage master library |
+| `docs/token-efficiency.md` | Guidance for reducing token use by externalizing state, scripting repeated work, and narrowing the working set |
+| `docs/Manage_Runbook.md` | Print-ready operations manual for Manage and team project workflows |
 
 ## Primary Agents
 
 | Agent | Persona File | Contract | Purpose |
 | --- | --- | --- | --- |
-| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/Agent_Contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, and handoff continuity |
-| Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/Agent_Contracts/Basic_Agent.md` | Maintains starter-pack setup, config, and logging baseline |
-| Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | Writes and maintains reusable scripts |
+| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/Agent_Contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, governance, handoff, and cross-repo standards |
+| Controller Agent (Ziggy) | `skills/agents/AGENTS-Controller.md` | `docs/Agent_Contracts/Controller_Agent.md` | Coordinates repo orchestration, environment staging, and deployment state across `sso3-*` repos |
 | Thelma Agent | `skills/agents/AGENTS-Thelma.md` | `docs/Agent_Contracts/Thelma_Agent.md` | Analyzes VB.NET WebForms apps and produces operational documentation, inventories, and mappings |
 | Ariel Agent | `skills/agents/AGENTS-Ariel.md` | `docs/Agent_Contracts/Ariel_Agent.md` | Analyzes web apps and produces operational documentation, inventories, Mermaid diagrams, and drawing.io notes |
+| Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/Agent_Contracts/Basic_Agent.md` | Maintains starter-pack setup, runtime identity, local config, logs, and baseline validation |
+| Bootstrap Agent | `skills/agents/AGENTS-Bootstrap.md` | `docs/Agent_Contracts/Bootstrap_Agent.md` | Audits and installs the minimum agent operating layer in an explicitly approved project |
+| Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | Writes and maintains saved Python, shell, PowerShell, and local automation scripts |
 | AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
 | AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/Agent_Contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
+
+## Specialist Agents
+
+| Agent | Persona File | Contract | Purpose |
+| --- | --- | --- | --- |
+| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/Agent_Contracts/App_Coding_Agent.md` | Implements, debugs, and reviews application code |
+| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/Agent_Contracts/App_Documentation_Agent.md` | Creates and synchronizes runbook-first engineering documentation |
+| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/Agent_Contracts/Library_Ingest_Agent.md` | Supports library discovery, ingestion, indexing, and source inventories |
+| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/Agent_Contracts/Web_Platform_Agent.md` | Handles web/API/platform/index/access work |
+| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/Agent_Contracts/Monitor_Action_Agent.md` | Defines monitors, provider actions, operational automation, and rollback paths |
+| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/Agent_Contracts/Policy_Sentinel_Agent.md` | Checks high-impact work against rules, truth sources, and safety boundaries |
 
 ## Routing Flow
 
 1. Load `AGENTS.md`.
-2. Check `docs/Agent_Registry.md`.
-3. Use `docs/Director_Routing_Matrix.md`.
-4. Load the matching persona and contract.
-5. Record durable decisions in logs.
+2. Check `docs/Agent_Registry.md` for available agents and locations.
+3. Use `docs/Director_Routing_Matrix.md` to select the owner for the request.
+4. Load the selected persona file under `skills/agents/`.
+5. Load the matching contract under `docs/Agent_Contracts/`.
+6. Load any required skill under `skills/<skill-name>/SKILL.md`.
+7. Record durable decisions in `logs/` and topic notes in `docs/agents/chats/`.
+
+## Project Bootstrap Entry
+
+- Use `scripts/spawn_project.py` when Richard wants a new scaffold created from the Manage master library.
+- The script is intentionally conservative: it creates the local skeleton, not the remote GitHub repo.
+
+## Approval Boundary
+
+Arthur may update local operating docs and approved scripts in this repo. Richard must explicitly approve destructive file operations, remote repository changes, credential use, publishing, or access-control changes.
+
+## Retained Operational Support
+
+- Transcript capture and archive procedures: `docs/Transcript_Capture_Guide.md`, `docs/Transcript_Archive_Policy.md`, and `.github/scripts/`.
+- Inventory-driven onboarding: `docs/Project_Inventory_Template.md`, `docs/Project_Inventory_Script_Contract.md`, and `scripts/project_inventory.py`.
+- Backup propagation planning and tests: `scripts/propagate_backup_workflow.py` and `tests/test_propagate_backup_workflow.py`.

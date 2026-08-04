@@ -1,73 +1,349 @@
-# Scripts Usage Guide
+# Manage Scripts
 
-This directory contains local helper scripts for SSO-MANAGE.
+This directory contains local utilities for the SSO-MANAGE master library, project
+bootstrapping, GitHub repository inventory, repository comparison, access
+auditing, and workflow operations. The scripts are operator tools, not an
+unattended deployment system.
 
-## Available Scripts
+## Operating Rules
 
-### `scripts/start-codex.sh`
+1. Read the script's `--help` output and run an audit or dry-run first.
+2. Review the target paths, repository names, branch, and generated commands.
+3. Treat `--execute`, `--apply`, direct `git push`, and emitted GitHub API
+   commands as write operations requiring explicit approval.
+4. Do not place passwords, access tokens, or other credentials in scripts,
+   reports, YAML files, command history, or committed configuration.
+5. Preserve unrelated local changes. Check `git status` before and after a
+   script that can stage, commit, move, or write files.
 
-Launches Codex with the repo startup sequence printed in the correct order.
+Most repository scanners assume the working directory is the Manage repo and
+that sibling checkouts are under `../github` or `../LINUX`. Pass explicit paths
+when that layout is not present. The two repository names
+`ap_curriculumbuilder` and `github-workflows` are intentionally excluded by
+the repository-management shell scripts.
 
-Run:
+## Common Prerequisites
+
+- Python 3.10+ for the Python scripts.
+- Bash, Git, and the GitHub CLI (`gh`) for the shell scripts and GitHub-facing
+  Python scripts.
+- An authenticated GitHub CLI session for GitHub queries:
+
+  ```bash
+  gh auth status
+  ```
+
+- SSH or HTTPS Git credentials with the required repository permissions for
+  scripts that push. A successful `gh auth status` alone does not guarantee
+  that a direct Git push will be accepted by branch protection.
+
+## Script Inventory
+
+| Script | Primary purpose | Default write behavior |
+| --- | --- | --- |
+| [`bootstrap_agent.py`](bootstrap_agent.py) | Audit or install a basic Manage-compatible agent layer | Audit is read-only; writes require `--apply` and exact target confirmation |
+| [`spawn_project.py`](spawn_project.py) | Create a type-aware project scaffold | Writes a new local scaffold; does not create or clone a GitHub repo |
+| [`inventory_csu_repos.py`](inventory_csu_repos.py) | Inventory local remotes for the organization | Reads repositories; writes/replaces the report file |
+| [`clone_compare_csu_repos.py`](clone_compare_csu_repos.py) | Plan or perform clone/move and tree comparisons | Dry-run by default; `--execute` can clone or move |
+| [`csu_repo_mirror_compare.py`](csu_repo_mirror_compare.py) | Clone GitHub repos into a mirror and compare local candidates | Creates mirror/report output when requested; does not move or delete sources |
+| [`check_sso3_repo_access.py`](check_sso3_repo_access.py) | Audit user/team access on `sso3-*` repos | GitHub reads; optional report file and command text only |
+| [`grant_sso3_student_systems_admin.py`](grant_sso3_student_systems_admin.py) | Generate team-admin grant commands | GitHub reads; never executes generated grants |
+| [`remove_sso3_ems_admin.py`](remove_sso3_ems_admin.py) | Generate team-admin removal commands | GitHub reads; never executes generated removals |
+| [`update_backup_workflows.sh`](update_backup_workflows.sh) | Add/annotate manual backup dispatch in local workflows | Dry-run by default; `--apply` edits workflow files but does not commit/push |
+| [`scan_backup.sh`](scan_backup.sh) | Verify and dispatch each remote S3 backup workflow | Dispatches remote workflows; does not edit, commit, push, or wait |
+| [`scan_push.sh`](scan_push.sh) | Commit and push `config/local.yaml` in local repos | Stages, commits, and pushes directly to `main` |
+| [`scan_verify.sh`](scan_verify.sh) | Show the latest wiki-sync workflow result | Read-only GitHub status query |
+
+## Agent and Project Bootstrap
+
+### `bootstrap_agent.py`
+
+Audits a target project and can install or update the managed basic agent layer.
+It writes `AGENTS.md`, supporting documentation, and optionally
+`.github/copilot-instructions.md`. It does not perform a full audit silently,
+clone repositories, make remote changes, or install dependencies.
+
+Read-only audit:
+
+```bash
+python3 scripts/bootstrap_agent.py /path/to/project --action audit
+```
+
+Approved installation:
+
+```bash
+python3 scripts/bootstrap_agent.py /path/to/project \
+  --action install --profile basic --apply \
+  --confirm-target /resolved/path/to/project
+```
+
+Important options:
+
+- `--action audit|install|update` selects inspection or managed-block changes.
+- `--profile basic|full` records the requested governance level. `full` offers
+  a full audit; it does not run one automatically.
+- `--copilot` creates missing Copilot instructions.
+- `--confirm-target` must exactly match the resolved target when applying.
+
+The expected output identifies project files, policy state, and files reviewed
+or installed. Re-run `--action audit` after installation.
+
+### `spawn_project.py`
+
+Creates a new local scaffold under `--root` for one of `sql_docs`, `sqr_to_sql`,
+`webapp`, `python`, or `other`. Use `--type`, `--title`, and `--slug` for a
+non-interactive invocation. `--emit-gh-command` prints a suggested private
+`gh repo create` command but does not execute it.
+
+```bash
+python3 scripts/spawn_project.py --root ../github \
+  --type webapp --title "Example App" --slug example-app \
+  --emit-gh-command
+```
+
+The result is a new local directory with a README, project-specific docs,
+Mermaid/navigation drafts, and starter wiki-sync files. It refuses to replace
+an existing target. See [`../docs/Project_Bootstrap_Guide.md`](../docs/Project_Bootstrap_Guide.md).
+
+## Local Inventory and Comparison
+
+### `inventory_csu_repos.py`
+
+Recursively finds `.git` directories under `--source`, records GitHub remotes
+belonging to `csu-co-pomona`, and writes a tab-separated report to `--output`.
+It reports fetch and push URLs, local paths, owners, and duplicate repository
+names. The default source is `../LINUX`; the default output is
+`docs/csu_co_pomona_repo_inventory.tsv`.
+
+```bash
+python3 scripts/inventory_csu_repos.py \
+  --source ../LINUX \
+  --output docs/csu_co_pomona_repo_inventory.tsv
+```
+
+### `clone_compare_csu_repos.py`
+
+Reads the inventory TSV and handles one candidate per repository. Without
+`--execute`, it prints the planned operation and any tree differences. With
+`--execute`, a missing destination is cloned or moved according to
+`--prefer=clone|move`; existing Git checkouts are compared. It does not merge,
+resolve conflicts, delete sources, or push.
+
+```bash
+python3 scripts/clone_compare_csu_repos.py \
+  --inventory docs/csu_co_pomona_repo_inventory.tsv \
+  --destination ../GITHUB
+python3 scripts/clone_compare_csu_repos.py \
+  --inventory docs/csu_co_pomona_repo_inventory.tsv \
+  --destination ../GITHUB --execute --prefer clone
+```
+
+`--url-mode https|inventory` selects the clone URL source. Review the printed
+`source_only`, `target_only`, and `changed` paths before any move operation.
+
+### `csu_repo_mirror_compare.py`
+
+Builds or reuses a GitHub mirror under `--mirror-root`, finds matching local
+candidates under `--source-root`, and reports clean/dirty state, branch, commit
+differences, and candidate ambiguity. It never moves or deletes source repos.
+
+```bash
+python3 scripts/csu_repo_mirror_compare.py \
+  --source-root ../LINUX --mirror-root ../GITHUB --clone \
+  --report-out docs/csu_repo_mirror_compare_report.tsv \
+  --json-out docs/csu_repo_mirror_compare_report.json
+```
+
+Use `--force-clone` only when replacing existing mirror checkouts is explicitly
+approved. The text report is tab-separated; the JSON report is suitable for
+later analysis.
+
+## GitHub Access Audits
+
+### `check_sso3_repo_access.py`
+
+Audits every repository matching a prefix, default `sso3-`, for the current
+user's admin access, required-team admin access, and forbidden-team admin
+access. It queries GitHub through `gh api` and exits nonzero when any audit
+fails.
+
+```bash
+python3 scripts/check_sso3_repo_access.py \
+  --org csu-co-pomona --prefix sso3- --user rmleonard \
+  --required-team Student-Systems --forbidden-team EMS \
+  --report-file docs/sso3-access.tsv --emit-commands
+```
+
+`--emit-commands` prints proposed grant/removal commands as text only. It does
+not change access. The output contains one status row per repository followed
+by notes and a summary.
+
+### `grant_sso3_student_systems_admin.py`
+
+Finds `sso3-*` repos where the selected team lacks admin permission and emits
+`gh api --method PUT` commands. It performs read-only discovery and never runs
+the commands.
+
+```bash
+python3 scripts/grant_sso3_student_systems_admin.py \
+  --org csu-co-pomona --prefix sso3- --team Student-Systems \
+  --report-file docs/sso3-grant-commands.txt
+```
+
+Review the output, permissions, and repository scope before executing any
+individual command.
+
+### `remove_sso3_ems_admin.py`
+
+Finds `sso3-*` repos where the selected team has admin permission and emits
+`gh api --method DELETE` commands. It also performs read-only discovery and
+never executes the removals.
+
+```bash
+python3 scripts/remove_sso3_ems_admin.py \
+  --org csu-co-pomona --prefix sso3- --team EMS \
+  --report-file docs/sso3-remove-commands.txt
+```
+
+## Backup and Wiki Workflows
+
+These scripts use the shared workflow conventions documented in the repository
+root and `.github/workflows/`. A repository's `backup.yml` must contain a
+valid `workflow_dispatch:` trigger before `scan_backup.sh` can dispatch it.
+
+### `update_backup_workflows.sh`
+
+Scans local GitHub checkouts and plans changes to each existing
+`.github/workflows/backup.yml`. The change adds the manual `workflow_dispatch:`
+trigger and explanatory Manage comments. It does not create missing workflow
+files, commit, push, open pull requests, or touch the two excluded repos.
+
+```bash
+./scripts/update_backup_workflows.sh --root ../github
+./scripts/update_backup_workflows.sh --root ../github --apply
+```
+
+Use the first command as the required dry-run. After `--apply`, inspect each
+diff and commit/push through the normal reviewed Git process.
+
+### `scan_backup.sh`
+
+For each eligible local checkout, verifies the GitHub repo, reads the remote
+`backup.yml`, checks for `workflow_dispatch`, and dispatches `backup.yml` on
+`main`. The default root is `../github`; an alternate root is the first
+positional argument. `DELAY_SECONDS` defaults to 2.
+
+```bash
+DELAY_SECONDS=5 ./scripts/scan_backup.sh ../github
+```
+
+The output includes remote accessibility, workflow-read errors, dispatch
+success/failure, and the newest run's status, conclusion, SHA, and URL. The
+newest run may belong to a prior dispatch if GitHub has not indexed the new run
+yet, and a queued/in-progress run is not proof of a successful S3 backup.
+
+### `scan_push.sh`
+
+For each eligible local checkout on branch `main`, force-adds
+`config/local.yaml`, commits if the index is non-empty, and pushes directly to
+`origin main`. It pauses five seconds after a successful push and two seconds
+between repositories.
+
+```bash
+./scripts/scan_push.sh
+```
+
+This is a write operation. The script currently leaves the explicit
+`sync-wiki.yml` dispatch block commented because `config/local.yaml` is not a
+workflow path trigger. It does not verify wiki or S3 completion. Also inspect
+the index first: because the commit test examines all staged content,
+pre-existing staged files can be included in the generated commit.
+
+### `scan_verify.sh`
+
+Queries the newest `sync-wiki.yml` run for each eligible local checkout. It is
+read-only and does not dispatch, wait, or produce a durable CSV report.
+
+```bash
+./scripts/scan_verify.sh
+```
+
+Treat `queued` and `in_progress` as pending. A completed run should be checked
+for `conclusion=success`; investigate the workflow URL for failures.
+
+## Expected Workflow Sequence
+
+For a reviewed batch, use this order:
+
+1. Run an inventory or dry-run and review the target list.
+2. Run `update_backup_workflows.sh` without `--apply`; apply only after review.
+3. Inspect and commit/push workflow changes through normal repository review.
+4. Run `scan_push.sh` only after checking each repository's staged state.
+5. Run `scan_backup.sh` to dispatch backups and record the run URLs.
+6. Re-run `scan_verify.sh` and inspect completed wiki and backup conclusions.
+
+No script in this directory should be treated as a substitute for reviewing
+Git diffs, workflow permissions, branch protection, or GitHub run conclusions.
+
+## Retained SSO-MANAGE Utilities
+
+The destination repository contained additional utilities. They remain part of
+the merged workspace and are documented here rather than discarded.
+
+### `start-codex.sh`
+
+Changes to the repository root, prints the canonical startup order, and then
+launches `codex`. It accepts the optional `resume` argument for an explicit
+warning about continuing an existing session.
 
 ```bash
 bash scripts/start-codex.sh
+bash scripts/start-codex.sh resume
 ```
 
-### `scripts/project-inventory.sh`
+### `project_inventory.py` and `project-inventory.sh`
 
-Thin wrapper around `scripts/project_inventory.py` for inventory-driven onboarding and scaffolding.
-
-Typical use:
+The Python utility parses Markdown, CSV, or YAML project inventories and emits
+README/wiki content or scaffolds repository directories. The shell wrapper
+passes arguments through unchanged.
 
 ```bash
-bash scripts/project-inventory.sh --input docs/Project_Inventory_Template.md --dry-run
+bash scripts/project-inventory.sh --input docs/Project_Inventory_Template.md \
+  --emit-readme --dry-run
+python3 scripts/project_inventory.py --input inventory.csv \
+  --scaffold-repo --output ../github --no-dry-run
 ```
 
-### `scripts/propagate-backup-workflow.sh`
+Use exactly one of `--emit-readme`, `--emit-wiki`, or `--scaffold-repo`.
+`--dry-run` is the safe default; `--no-dry-run` permits writes.
 
-Wrapper for the backup workflow propagation tool.
+### `propagate_backup_workflow.py` and `propagate-backup-workflow.sh`
 
-It can:
-
-- read a saved repo manifest
-- batch the rollout with `--start` and `--limit`
-- write a separate report file
-- clone repos into `/home/rmleonard/Projects_local/github`
-- add `.github/workflows/backup.yml`
-- annotate `README.md`
-- commit and push when `--live` and `--no-dry-run` are supplied
-- time out a repo operation after `300` seconds by default
-
-Dry-run example:
+Discovers eligible organization repositories, plans backup workflow and README
+updates, and can clone, commit, and push when explicitly enabled. The shell
+wrapper passes all arguments to the Python utility.
 
 ```bash
-bash scripts/propagate-backup-workflow.sh \
-  --manifest /home/rmleonard/Projects_local/github/backup-rollout-manifest.json \
-  --report /home/rmleonard/Projects_local/github/backup-rollout-report.json \
-  --start 0 \
-  --limit 10 \
-  --dry-run
+bash scripts/propagate-backup-workflow.sh --dry-run --report docs/backup-plan.json
+python3 scripts/propagate_backup_workflow.py --no-dry-run \
+  --target-root ../github --report docs/backup-propagation.json
 ```
 
-Live example:
+The default is dry-run. `--no-dry-run` is a remote-impacting operation; review
+the repository scope, skip markers, permissions, and report first.
 
-```bash
-bash scripts/propagate-backup-workflow.sh \
-  --manifest /home/rmleonard/Projects_local/github/backup-rollout-manifest.json \
-  --report /home/rmleonard/Projects_local/github/backup-rollout-report.json \
-  --start 0 \
-  --limit 10 \
-  --no-dry-run \
-  --live
-```
+### Transcript scripts under `.github/scripts/`
 
-## Notes
+- `bootstrap-local-config.sh` reads `config/local.yaml` and configures only the
+  checkout-local Git identity.
+- `capture-transcript.sh` appends a structured raw record under
+  `transcripts/YYYY/MM/DD`; `TRANSCRIPT_SUMMARY` is required.
+- `archive-transcripts.sh` moves eligible closed transcript directories into
+  `archive/transcripts`; it is dry-run by default and follows the transcript
+  archive policy.
+- `sync-to-wiki.sh` publishes curated Markdown to the GitHub wiki. It requires
+  `GITHUB_REPOSITORY` and `WIKI_PUSH_TOKEN` or `GITHUB_TOKEN`; use
+  `WIKI_DRY_RUN=1` for local verification.
 
-- `--manifest` is input only.
-- `--report` is output only.
-- `--dry-run` keeps the run read-only.
-- `--live` must be paired with `--no-dry-run` for actual pushes.
-- `--repo-timeout` defaults to `300` seconds.
-- `--skip-on-timeout` marks a repo and continues when a repo exceeds the timeout.
-- Use `--start` and `--limit` to work through the manifest in batches.
+The archive workflow is manual/scheduled and retains a dry-run default. Do not
+enable source deletion until archive verification has been reviewed.

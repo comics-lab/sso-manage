@@ -1,0 +1,40 @@
+System:
+  Host: apr-125265-rml Kernel: 6.8.0-124-generic arch: x86_64 bits: 64
+  Console: N/A Distro: Linux Mint 22.2 Zara
+Machine:
+  Type: Desktop System: Dell product: OptiPlex 7060 v: N/A serial: <superuser required>
+  Mobo: Dell model: 0NC2VH v: A01 serial: <superuser required> UEFI: Dell v: 1.29.0
+    date: 02/29/2024
+CPU:
+  Info: 6-core model: Intel Core i7-8700 bits: 64 type: MT MCP cache: L2: 1.5 MiB
+  Speed (MHz): avg: 1112 min/max: 800/4600 cores: 1: 800 2: 800 3: 4552 4: 800 5: 800 6: 800
+    7: 800 8: 800 9: 800 10: 800 11: 800 12: 800
+Graphics:
+  Device-1: Intel CoffeeLake-S GT2 [UHD Graphics 630] driver: i915 v: kernel
+  Display: server: X.org v: 1.21.1.11 with: Xwayland v: 23.2.6 driver: X:
+    loaded: fbdev,modesetting,vesa gpu: i915 tty: 80x40
+  API: EGL v: 1.5 drivers: swrast platforms: surfaceless,device
+  API: OpenGL v: 4.5 vendor: mesa v: 25.2.8-0ubuntu0.24.04.2 note: console (EGL sourced)
+    renderer: llvmpipe (LLVM 20.1.2 256 bits)
+Audio:
+  Device-1: Intel Cannon Lake PCH cAVS driver: snd_hda_intel
+  API: ALSA v: k6.8.0-124-generic status: kernel-api
+  Server-1: PipeWire v: 1.0.5 status: active
+Network:
+  Device-1: Intel Ethernet I219-LM driver: e1000e
+  IF: eno1 state: up speed: 1000 Mbps duplex: full mac: e4:54:e8:59:fc:28
+Drives:
+  Local Storage: total: 1.38 TiB used: 340.24 GiB (24.2%)
+  ID-1: /dev/nvme0n1 vendor: Toshiba model: KXG60ZNV512G NVMe 512GB size: 476.94 GiB
+  ID-2: /dev/sda vendor: Western Digital model: WD10EZEX-75WN4A0 size: 931.51 GiB
+Partition:
+  ID-1: / size: 467.44 GiB used: 145.83 GiB (31.2%) fs: ext4 dev: /dev/nvme0n1p2
+  ID-2: /boot/efi size: 974.1 MiB used: 45.4 MiB (4.7%) fs: vfat dev: /dev/nvme0n1p1
+Swap:
+  ID-1: swap-1 type: file size: 2 GiB used: 1.54 GiB (77.0%) file: /swapfile
+Sensors:
+  System Temperatures: cpu: 60.0 C pch: 40.0 C mobo: N/A
+  Fan Speeds (rpm): N/A
+Info:
+  Memory: total: 32 GiB available: 31.14 GiB used: 3.91 GiB (12.6%)
+  Processes: 845 Uptime: 28d 3h 42m Init: systemd target: graphical (5) Shell: sshd inxi: 3.3.34

@@ -1,0 +1,60 @@
+ORG	csu-co-pomona
+SOURCE_ROOT	/home/rmleonard/Projects/LINUX
+MIRROR_ROOT	/home/rmleonard/Projects/GITHUB
+
+NAME	STATUS	SOURCE	MIRROR	NOTES
+AP-acad-catalog	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/AP-acad-catalog	/home/rmleonard/Projects/GITHUB/AP-acad-catalog	mirror-exists;source-dirty
+API_Access-Catalog-Curriculum	diverged	/home/rmleonard/Projects/LINUX/API_Access-Catalog-Curriculum	/home/rmleonard/Projects/GITHUB/API_Access-Catalog-Curriculum	mirror-exists;source-dirty;content-diff-present
+EMS_AI-Prompts-BeginnersGuide	diverged	/home/rmleonard/Projects/LINUX/archival_github/EMS_AI-Prompts-BeginnersGuide	/home/rmleonard/Projects/GITHUB/EMS_AI-Prompts-BeginnersGuide	mirror-exists;source-dirty;content-diff-present
+EMS_WorkstationInstall-Windows	diverged	/home/rmleonard/Projects/LINUX/archival_github/EMS_WorkstationInstall-Windows	/home/rmleonard/Projects/GITHUB/EMS_WorkstationInstall-Windows	mirror-exists;source-dirty;content-diff-present
+Manage	no-source-candidate		/home/rmleonard/Projects/GITHUB/Manage	mirror-exists
+SSO-Tableau-Dev-active	diverged	/home/rmleonard/Projects/LINUX/clones/SSO-Tableau-Dev-active	/home/rmleonard/Projects/GITHUB/SSO-Tableau-Dev-active	mirror-exists;source-dirty;content-diff-present
+Student_Systems_and_Operations	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/Student_Systems_and_Operations	/home/rmleonard/Projects/GITHUB/Student_Systems_and_Operations	mirror-exists;source-dirty
+ems-Templates_ASPX-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/ems-Templates_ASPX-active	/home/rmleonard/Projects/GITHUB/ems-Templates_ASPX-active	mirror-exists;source-dirty
+ems-suite	no-source-candidate		/home/rmleonard/Projects/GITHUB/ems-suite	mirror-exists
+github-workflows	no-source-candidate		/home/rmleonard/Projects/GITHUB/github-workflows	mirror-exists
+sso-AGENTS-AGENTIC-STARTERS-active	diverged	/home/rmleonard/Projects/LINUX/archival_github/sso-AGENTS-AGENTIC-STARTERS-active	/home/rmleonard/Projects/GITHUB/sso-AGENTS-AGENTIC-STARTERS-active	mirror-exists;source-dirty;content-diff-present
+sso-AP-ScheduleVerification-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-AP-ScheduleVerification-active	/home/rmleonard/Projects/GITHUB/sso-AP-ScheduleVerification-active	mirror-exists;source-dirty
+sso-AP-ScheduleVerification-notactive	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-AP-ScheduleVerification-notactive	/home/rmleonard/Projects/GITHUB/sso-AP-ScheduleVerification-notactive	mirror-exists;source-dirty
+sso-CLASS_SCHEDULE_DETAIL-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-CLASS_SCHEDULE_DETAIL-active	/home/rmleonard/Projects/GITHUB/sso-CLASS_SCHEDULE_DETAIL-active	mirror-exists;source-dirty
+sso-ConsultationDigest-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-ConsultationDigest-active	/home/rmleonard/Projects/GITHUB/sso-ConsultationDigest-active	mirror-exists;source-dirty
+sso-ECOUpdater-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-ECOUpdater-active	/home/rmleonard/Projects/GITHUB/sso-ECOUpdater-active	mirror-exists;source-dirty
+sso-GeneralShell-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-GeneralShell-active	/home/rmleonard/Projects/GITHUB/sso-GeneralShell-active	mirror-exists;source-dirty
+sso-Server_Installation-docs-active	diverged	/home/rmleonard/Projects/LINUX/archival_github/sso-Server_Installation-docs-active	/home/rmleonard/Projects/GITHUB/sso-Server_Installation-docs-active	mirror-exists;source-dirty;content-diff-present
+sso-TokenUpdater-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-TokenUpdater-active	/home/rmleonard/Projects/GITHUB/sso-TokenUpdater-active	mirror-exists;source-dirty
+sso-acalog-ap_sheets-active	compare-failed	/home/rmleonard/Projects/LINUX/clones/sso-acalog-ap_sheets-active	/home/rmleonard/Projects/GITHUB/sso-acalog-ap_sheets-active	mirror-exists;source-dirty;rev-parse-failed:command failed: git -C /home/rmleonard/Projects/GITHUB/sso-acalog-ap_sheets-active rev-parse HEAD
+cwd: /home/rmleonard/Projects/Manage
+stdout:
+HEAD
+
+stderr:
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+sso-acalog-automation-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-acalog-automation-active	/home/rmleonard/Projects/GITHUB/sso-acalog-automation-active	cloned;source-dirty
+sso-analytics-nonpii-aggregates	diverged	/home/rmleonard/Projects/LINUX/clones/sso-analytics-nonpii-aggregates	/home/rmleonard/Projects/GITHUB/sso-analytics-nonpii-aggregates	cloned;source-dirty;content-diff-present
+sso-analytics-nonpii-lists	diverged	/home/rmleonard/Projects/LINUX/clones/sso-analytics-nonpii-lists	/home/rmleonard/Projects/GITHUB/sso-analytics-nonpii-lists	cloned;source-dirty;content-diff-present
+sso-analytics-pii-aggregates	diverged	/home/rmleonard/Projects/LINUX/clones/sso-analytics-pii-aggregates	/home/rmleonard/Projects/GITHUB/sso-analytics-pii-aggregates	cloned;source-dirty;content-diff-present
+sso-analytics-pii-lists	diverged	/home/rmleonard/Projects/LINUX/clones/sso-analytics-pii-lists	/home/rmleonard/Projects/GITHUB/sso-analytics-pii-lists	cloned;source-dirty;content-diff-present
+sso-assigntime-rewrite-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-assigntime-rewrite-active	/home/rmleonard/Projects/GITHUB/sso-assigntime-rewrite-active	cloned;source-dirty
+sso-basic-agent-docs-templates-active	diverged	/home/rmleonard/Projects/LINUX/archival_github/sso-basic-agent-docs-templates-active	/home/rmleonard/Projects/GITHUB/sso-basic-agent-docs-templates-active	cloned;source-dirty;content-diff-present
+sso-catalog-docs-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-catalog-docs-active	/home/rmleonard/Projects/GITHUB/sso-catalog-docs-active	cloned;source-dirty
+sso-cs-projects	diverged	/home/rmleonard/Projects/LINUX/clones/sso-cs-projects	/home/rmleonard/Projects/GITHUB/sso-cs-projects	cloned;source-dirty;content-diff-present
+sso-curriculog-approvalprocess-active	no-source-candidate		/home/rmleonard/Projects/GITHUB/sso-curriculog-approvalprocess-active	cloned
+sso-curriculog-webservice_api-active	no-source-candidate		/home/rmleonard/Projects/GITHUB/sso-curriculog-webservice_api-active	cloned
+sso-curriculog_token_updater-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-curriculog_token_updater-active	/home/rmleonard/Projects/GITHUB/sso-curriculog_token_updater-active	cloned;source-dirty
+sso-dept-dochub-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-dept-dochub-active	/home/rmleonard/Projects/GITHUB/sso-dept-dochub-active	cloned;source-dirty
+sso-general-oracle_updater-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-general-oracle_updater-active	/home/rmleonard/Projects/GITHUB/sso-general-oracle_updater-active	cloned;source-dirty
+sso-init-files-active	diverged	/home/rmleonard/Projects/LINUX/archival_github/sso-init-files-active	/home/rmleonard/Projects/GITHUB/sso-init-files-active	cloned;source-dirty;content-diff-present
+sso-our-systemd-units-active	diverged	/home/rmleonard/Projects/LINUX/archival_github/sso-our-systemd-units-active	/home/rmleonard/Projects/GITHUB/sso-our-systemd-units-active	cloned;source-dirty;content-diff-present
+sso-project_pythia-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-project_pythia-active	/home/rmleonard/Projects/GITHUB/sso-project_pythia-active	cloned;source-dirty
+sso-python_master_script_shell-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-python_master_script_shell-active	/home/rmleonard/Projects/GITHUB/sso-python_master_script_shell-active	cloned;source-dirty
+sso-sqr_sql_projects-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-sqr_sql_projects-active	/home/rmleonard/Projects/GITHUB/sso-sqr_sql_projects-active	cloned;mirror-dirty;source-dirty
+sso-web-course-consultation-active	diverged	/home/rmleonard/Projects/LINUX/cpp_newdev/sso-web-course-consultation-active	/home/rmleonard/Projects/GITHUB/sso-web-course-consultation-active	cloned;source-dirty;content-diff-present
+sso-web-curriculum-development-active	same-head-dirty	/home/rmleonard/Projects/LINUX/clones/sso-web-curriculum-development-active	/home/rmleonard/Projects/GITHUB/sso-web-curriculum-development-active	cloned;source-dirty
+sso1-AcalogCourseCSV-active	diverged	/home/rmleonard/Projects/LINUX/SSO1/sso1-AcalogCourseCSV-active	/home/rmleonard/Projects/GITHUB/sso1-AcalogCourseCSV-active	cloned;source-dirty;content-diff-present
+sso1-acalog-webservice_api-active	same-head-dirty	/home/rmleonard/Projects/LINUX/SSO1/sso1-acalog-webservice_api-active	/home/rmleonard/Projects/GITHUB/sso1-acalog-webservice_api-active	cloned;source-dirty
+sso1-basic-agent-template-master-active	diverged	/home/rmleonard/Projects/LINUX/SSO1/sso1-basic-agent-template-master-active	/home/rmleonard/Projects/GITHUB/sso1-basic-agent-template-master-active	cloned;source-dirty;content-diff-present
+sso1-dept-workstations-and-networks-active	diverged	/home/rmleonard/Projects/LINUX/SSO1/sso1-dept-workstations-and-networks-active	/home/rmleonard/Projects/GITHUB/sso1-dept-workstations-and-networks-active	cloned;source-dirty;content-diff-present
+sso1-github-documentation-active	diverged	/home/rmleonard/Projects/LINUX/SSO1/sso1-github-documentation-active	/home/rmleonard/Projects/GITHUB/sso1-github-documentation-active	cloned;source-dirty;content-diff-present

@@ -1,0 +1,16 @@
+# This is an example configuration file
+# To learn more, see the full config.yaml reference: https://docs.continue.dev/reference
+
+name: Headless AI Config
+version: 1.0.0
+schema: v1
+models:
+  - name: qwen2.5-coder 1.5b
+    provider: ollama
+    model: qwen2.5-coder:1.5b
+    apiBase: "http://localhost:11434"
+    roles:
+      - apply
+      - autocomplete
+      - chat
+      - edit

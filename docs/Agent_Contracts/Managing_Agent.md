@@ -5,7 +5,7 @@
 > Agent Name: Managing Agent (Arthur)
 > Owner: Richard
 > Last Updated: 2026-04-28
-> Applies To: SSO-MANAGE repo-wide and cross-repo agent coordination
+> Applies To: Manage repo-wide and cross-repo agent coordination
 > Related Docs: AGENTS.md, AGENTS-master.md, docs/Agent_Registry.md, docs/Director_Routing_Matrix.md, skills/agents/AGENTS-Managing.md
 
 ---

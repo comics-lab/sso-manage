@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""Plan or propagate the SSO-MANAGE backup workflow across GitHub repos.
+
+Discovery and planning are the default. `--no-dry-run` permits repository
+cloning, workflow/README updates, commits, and pushes according to the selected
+options. Review scope, permissions, and the generated report before applying.
+"""
+
 from __future__ import annotations
 
 import argparse

@@ -2,16 +2,64 @@
 
 > Owner: Richard
 > Master Profile: `AGENTS-master.md`
+> Last Synced: 2026-07-20
 > Status: Active
 
 This root `AGENTS.md` is the runtime entrypoint.
-Load `AGENTS-master.md` first, then apply repo-specific overrides in this file.
+For full policy, load `AGENTS-master.md` first, then apply repo-specific overrides in this file.
+
+---
+
+## Master Profile Reference
+
+- Master: `AGENTS-master.md`
+- Sync method: manual
+- Last synced: 2026-07-20
+
+---
 
 ## Repo-Specific Overrides
 
-- Primary stack: template discipline, curated wiki content, handoff/resume continuity, and repo governance.
+- Primary stack: agent operating docs, repo-management workflows, and coding-project starter governance.
+- Build/test commands: documentation validation with `rg`; no application build is defined for this repo yet.
 - Deployment constraints: no destructive git, GitHub, filesystem, or truth-source changes without explicit Richard approval.
-- Local identities: Richard is the user/owner; Arthur is the managing agent.
+- Local identities: Richard is the user/owner; Arthur is the managing agent; Ziggy is the Controller Agent.
+
+---
+
+## Agent Runtime Identity (Current)
+
+Complete once per project/runtime.
+
+```text
+- agent_type: terminal
+- host: Codex
+- environment: bash
+- os: Linux WSL2 6.6.87.2-microsoft-standard-WSL2
+- workspace: <current SSO-MANAGE checkout path>
+- boundaries: filesystem and network are host-controlled; escalation/approval is required for restricted, destructive, remote, or credential-bearing operations
+- model: GPT-5.6-Luna (reported runtime label; informational only)
+- timestamp: 2026-07-20 09:54 PDT
+- method: manual
+```
+
+---
+
+## Include Directives (Optional)
+
+```text
+#include skills/agents/AGENTS-Basic.md
+#include skills/agents/AGENTS-Managing.md
+#include skills/agents/AGENTS-Programming.md
+#include skills/agents/AGENTS-App-Coding.md
+#include skills/agents/AGENTS-App-Documentation.md
+#include skills/agents/AGENTS-Library-Ingest.md
+#include skills/agents/AGENTS-Web-Platform.md
+#include skills/agents/AGENTS-Monitor-Action.md
+#include skills/agents/AGENTS-Policy-Sentinel.md
+```
+
+---
 
 ## Agent Setup
 
@@ -20,13 +68,29 @@ Load `AGENTS-master.md` first, then apply repo-specific overrides in this file.
 - Programming Agent: `skills/agents/AGENTS-Programming.md`
 - Thelma Agent: `skills/agents/AGENTS-Thelma.md`
 - Ariel Agent: `skills/agents/AGENTS-Ariel.md`
+- AGENT-ARCHIVE: `skills/agents/AGENT-ARCHIVE.md`
+- AGENT-INVENTORY: `skills/agents/AGENT-INVENTORY.md`
 - Agent System Index: `docs/Agent_System_Index.md`
 - Registry: `docs/Agent_Registry.md`
 - Routing Matrix: `docs/Director_Routing_Matrix.md`
-- Contracts: `docs/Agent_Contracts/Basic_Agent.md`, `docs/Agent_Contracts/Managing_Agent.md`, `docs/Agent_Contracts/Programming_Agent.md`, `docs/Agent_Contracts/Thelma_Agent.md`, `docs/Agent_Contracts/Ariel_Agent.md`
+- Contracts: `docs/Agent_Contracts/Basic_Agent.md`, `docs/Agent_Contracts/Managing_Agent.md`, `docs/Agent_Contracts/Programming_Agent.md`, `docs/Agent_Contracts/Thelma_Agent.md`, `docs/Agent_Contracts/Ariel_Agent.md`, `docs/Agent_Contracts/AGENT-ARCHIVE.md`, `docs/Agent_Contracts/AGENT-INVENTORY.md`
+
+Arthur defaults to the Managing Agent role for repo-wide coordination and routes domain work through the registry.
 
 ## Logging Requirements
 
 - Daily log: `logs/Dialog_YYYY-MM-DD.md`
 - Topic logs: `docs/agents/chats/`
 - Policy: append-only logs; corrections are additive
+
+---
+
+## Standard Prompt Pattern
+
+```text
+Goal: <what you need done>
+Context: <project/module and constraints>
+Inputs: <files, commands, references>
+Constraints: <time, environment, policy limits>
+Output: <format + assumptions + validation>
+```

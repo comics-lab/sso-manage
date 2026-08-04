@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Render or scaffold project inventory content from Markdown, CSV, or YAML.
+
+The default is read-only rendering. Use one output mode and explicitly pass
+`--no-dry-run` before writing README/wiki output or scaffolding directories.
+"""
+
 from __future__ import annotations
 
 import argparse

@@ -1,0 +1,901 @@
+[
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/AP-acad-catalog.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/AP-acad-catalog",
+    "name": "AP-acad-catalog",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/AP_PROJECTS/AP-acad-catalog",
+      "/home/rmleonard/Projects/LINUX/clones/AP-acad-catalog"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/AP-acad-catalog",
+    "source_remote": "git@github.com:csu-co-pomona/AP-acad-catalog.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/API_Access-Catalog-Curriculum.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/API_Access-Catalog-Curriculum",
+    "name": "API_Access-Catalog-Curriculum",
+    "notes": [
+      "mirror-exists",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/API_Access-Catalog-Curriculum",
+      "/home/rmleonard/Projects/LINUX/clones/API_Access-Catalog-Curriculum",
+      "/home/rmleonard/Projects/LINUX/sqldev/API_Access-Catalog-Curriculum"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/API_Access-Catalog-Curriculum",
+    "source_remote": "git@github.com:csu-co-pomona/API_Access-Catalog-Curriculum.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/EMS_AI-Prompts-BeginnersGuide.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/EMS_AI-Prompts-BeginnersGuide",
+    "name": "EMS_AI-Prompts-BeginnersGuide",
+    "notes": [
+      "mirror-exists",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/EMS_PROJECTS/EMS_AI-Prompts-BeginnersGuide",
+      "/home/rmleonard/Projects/LINUX/archival_github/EMS_AI-Prompts-BeginnersGuide",
+      "/home/rmleonard/Projects/LINUX/clones/EMS_AI-Prompts-BeginnersGuide"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/archival_github/EMS_AI-Prompts-BeginnersGuide",
+    "source_remote": "git@github.com:csu-co-pomona/EMS_AI-Prompts-BeginnersGuide.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/EMS_WorkstationInstall-Windows.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/EMS_WorkstationInstall-Windows",
+    "name": "EMS_WorkstationInstall-Windows",
+    "notes": [
+      "mirror-exists",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/EMS_PROJECTS/EMS_WorkstationInstall-Windows",
+      "/home/rmleonard/Projects/LINUX/archival_github/EMS_WorkstationInstall-Windows",
+      "/home/rmleonard/Projects/LINUX/clones/EMS_WorkstationInstall-Windows"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/archival_github/EMS_WorkstationInstall-Windows",
+    "source_remote": "git@github.com:csu-co-pomona/EMS_WorkstationInstall-Windows.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/Manage.git",
+    "mirror_branch": "master",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/Manage",
+    "name": "Manage",
+    "notes": [
+      "mirror-exists"
+    ],
+    "source_branch": null,
+    "source_candidates": [],
+    "source_clean": null,
+    "source_path": null,
+    "source_remote": null,
+    "status": "no-source-candidate"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/SSO-Tableau-Dev-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/SSO-Tableau-Dev-active",
+    "name": "SSO-Tableau-Dev-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/SSO-Tableau-Dev-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/SSO-Tableau-Dev-active",
+    "source_remote": "git@github.com:csu-co-pomona/SSO-Tableau-Dev-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/Student_Systems_and_Operations.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/Student_Systems_and_Operations",
+    "name": "Student_Systems_and_Operations",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/Student_Systems_and_Operations"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/Student_Systems_and_Operations",
+    "source_remote": "git@github.com:csu-co-pomona/Student_Systems_and_Operations.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/ems-Templates_ASPX-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/ems-Templates_ASPX-active",
+    "name": "ems-Templates_ASPX-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/ems-Templates_ASPX-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/ems-Templates_ASPX-active",
+    "source_remote": "git@github.com:csu-co-pomona/ems-Templates_ASPX-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/ems-suite.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/ems-suite",
+    "name": "ems-suite",
+    "notes": [
+      "mirror-exists"
+    ],
+    "source_branch": null,
+    "source_candidates": [],
+    "source_clean": null,
+    "source_path": null,
+    "source_remote": null,
+    "status": "no-source-candidate"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/github-workflows.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/github-workflows",
+    "name": "github-workflows",
+    "notes": [
+      "mirror-exists"
+    ],
+    "source_branch": null,
+    "source_candidates": [],
+    "source_clean": null,
+    "source_path": null,
+    "source_remote": null,
+    "status": "no-source-candidate"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-AGENTS-AGENTIC-STARTERS-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-AGENTS-AGENTIC-STARTERS-active",
+    "name": "sso-AGENTS-AGENTIC-STARTERS-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/archival_github/sso-AGENTS-AGENTIC-STARTERS-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso-AGENTS-AGENTIC-STARTERS-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/archival_github/sso-AGENTS-AGENTIC-STARTERS-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-AGENTS-AGENTIC-STARTERS-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-AP-ScheduleVerification-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-AP-ScheduleVerification-active",
+    "name": "sso-AP-ScheduleVerification-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-AP-ScheduleVerification-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-AP-ScheduleVerification-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-AP-ScheduleVerification-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-AP-ScheduleVerification-notactive.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-AP-ScheduleVerification-notactive",
+    "name": "sso-AP-ScheduleVerification-notactive",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-AP-ScheduleVerification-notactive"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-AP-ScheduleVerification-notactive",
+    "source_remote": "git@github.com:csu-co-pomona/sso-AP-ScheduleVerification-notactive.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-CLASS_SCHEDULE_DETAIL-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-CLASS_SCHEDULE_DETAIL-active",
+    "name": "sso-CLASS_SCHEDULE_DETAIL-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-CLASS_SCHEDULE_DETAIL-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-CLASS_SCHEDULE_DETAIL-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-CLASS_SCHEDULE_DETAIL-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-ConsultationDigest-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-ConsultationDigest-active",
+    "name": "sso-ConsultationDigest-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-ConsultationDigest-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-ConsultationDigest-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-ConsultationDigest-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-ECOUpdater-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-ECOUpdater-active",
+    "name": "sso-ECOUpdater-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-ECOUpdater-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-ECOUpdater-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-ECOUpdater-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-GeneralShell-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-GeneralShell-active",
+    "name": "sso-GeneralShell-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-GeneralShell-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-GeneralShell-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-GeneralShell-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-Server_Installation-docs-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-Server_Installation-docs-active",
+    "name": "sso-Server_Installation-docs-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/archival_github/sso-Server_Installation-docs-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso-Server_Installation-docs-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/archival_github/sso-Server_Installation-docs-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-Server_Installation-docs-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-TokenUpdater-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-TokenUpdater-active",
+    "name": "sso-TokenUpdater-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-TokenUpdater-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-TokenUpdater-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-TokenUpdater-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-acalog-ap_sheets-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-acalog-ap_sheets-active",
+    "name": "sso-acalog-ap_sheets-active",
+    "notes": [
+      "mirror-exists",
+      "source-dirty",
+      "rev-parse-failed:command failed: git -C /home/rmleonard/Projects/GITHUB/sso-acalog-ap_sheets-active rev-parse HEAD\ncwd: /home/rmleonard/Projects/Manage\nstdout:\nHEAD\n\nstderr:\nfatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-acalog-ap_sheets-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-acalog-ap_sheets-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-acalog-ap_sheets-active.git",
+    "status": "compare-failed"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-acalog-automation-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-acalog-automation-active",
+    "name": "sso-acalog-automation-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-acalog-automation-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-acalog-automation-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-acalog-automation-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-analytics-nonpii-aggregates.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-analytics-nonpii-aggregates",
+    "name": "sso-analytics-nonpii-aggregates",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-analytics-nonpii-aggregates"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-analytics-nonpii-aggregates",
+    "source_remote": "git@github.com:csu-co-pomona/sso-analytics-nonpii-aggregates.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-analytics-nonpii-lists.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-analytics-nonpii-lists",
+    "name": "sso-analytics-nonpii-lists",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-analytics-nonpii-lists"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-analytics-nonpii-lists",
+    "source_remote": "git@github.com:csu-co-pomona/sso-analytics-nonpii-lists.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-analytics-pii-aggregates.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-analytics-pii-aggregates",
+    "name": "sso-analytics-pii-aggregates",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-analytics-pii-aggregates"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-analytics-pii-aggregates",
+    "source_remote": "git@github.com:csu-co-pomona/sso-analytics-pii-aggregates.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-analytics-pii-lists.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-analytics-pii-lists",
+    "name": "sso-analytics-pii-lists",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-analytics-pii-lists"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-analytics-pii-lists",
+    "source_remote": "git@github.com:csu-co-pomona/sso-analytics-pii-lists.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-assigntime-rewrite-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-assigntime-rewrite-active",
+    "name": "sso-assigntime-rewrite-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-assigntime-rewrite-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-assigntime-rewrite-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-assigntime-rewrite-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-basic-agent-docs-templates-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-basic-agent-docs-templates-active",
+    "name": "sso-basic-agent-docs-templates-active",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/archival_github/sso-basic-agent-docs-templates-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso-basic-agent-docs-templates-active",
+      "/home/rmleonard/Projects/LINUX/sso-basic-agent-docs-templates-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/archival_github/sso-basic-agent-docs-templates-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-basic-agent-docs-templates-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-catalog-docs-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-catalog-docs-active",
+    "name": "sso-catalog-docs-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-catalog-docs-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-catalog-docs-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-catalog-docs-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-cs-projects.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-cs-projects",
+    "name": "sso-cs-projects",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-cs-projects",
+      "/home/rmleonard/Projects/LINUX/sso-cs-projects"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-cs-projects",
+    "source_remote": "git@github.com:csu-co-pomona/sso-cs-projects.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-curriculog-approvalprocess-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-curriculog-approvalprocess-active",
+    "name": "sso-curriculog-approvalprocess-active",
+    "notes": [
+      "cloned"
+    ],
+    "source_branch": null,
+    "source_candidates": [],
+    "source_clean": null,
+    "source_path": null,
+    "source_remote": null,
+    "status": "no-source-candidate"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-curriculog-webservice_api-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-curriculog-webservice_api-active",
+    "name": "sso-curriculog-webservice_api-active",
+    "notes": [
+      "cloned"
+    ],
+    "source_branch": null,
+    "source_candidates": [],
+    "source_clean": null,
+    "source_path": null,
+    "source_remote": null,
+    "status": "no-source-candidate"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-curriculog_token_updater-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-curriculog_token_updater-active",
+    "name": "sso-curriculog_token_updater-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-curriculog_token_updater-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-curriculog_token_updater-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-curriculog_token_updater-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-dept-dochub-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-dept-dochub-active",
+    "name": "sso-dept-dochub-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-dept-dochub-active",
+      "/home/rmleonard/Projects/LINUX/sso-dept-dochub-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-dept-dochub-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-dept-dochub-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-general-oracle_updater-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-general-oracle_updater-active",
+    "name": "sso-general-oracle_updater-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-general-oracle_updater-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-general-oracle_updater-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-general-oracle_updater-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-init-files-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-init-files-active",
+    "name": "sso-init-files-active",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/archival_github/sso-init-files-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso-init-files-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/archival_github/sso-init-files-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-init-files-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-our-systemd-units-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-our-systemd-units-active",
+    "name": "sso-our-systemd-units-active",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/archival_github/sso-our-systemd-units-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso-our-systemd-units-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/archival_github/sso-our-systemd-units-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-our-systemd-units-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-project_pythia-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-project_pythia-active",
+    "name": "sso-project_pythia-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-project_pythia-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-project_pythia-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-project_pythia-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-python_master_script_shell-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-python_master_script_shell-active",
+    "name": "sso-python_master_script_shell-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-python_master_script_shell-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-python_master_script_shell-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-python_master_script_shell-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-sqr_sql_projects-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": false,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-sqr_sql_projects-active",
+    "name": "sso-sqr_sql_projects-active",
+    "notes": [
+      "cloned",
+      "mirror-dirty",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-sqr_sql_projects-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-sqr_sql_projects-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-sqr_sql_projects-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-web-course-consultation-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-web-course-consultation-active",
+    "name": "sso-web-course-consultation-active",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/cpp_newdev/sso-web-course-consultation-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/cpp_newdev/sso-web-course-consultation-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-web-course-consultation-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso-web-curriculum-development-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso-web-curriculum-development-active",
+    "name": "sso-web-curriculum-development-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/clones/sso-web-curriculum-development-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/clones/sso-web-curriculum-development-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso-web-curriculum-development-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso1-AcalogCourseCSV-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso1-AcalogCourseCSV-active",
+    "name": "sso1-AcalogCourseCSV-active",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/SSO1/sso1-AcalogCourseCSV-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso1-AcalogCourseCSV-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/SSO1/sso1-AcalogCourseCSV-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso1-AcalogCourseCSV-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso1-acalog-webservice_api-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso1-acalog-webservice_api-active",
+    "name": "sso1-acalog-webservice_api-active",
+    "notes": [
+      "cloned",
+      "source-dirty"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/SSO1/sso1-acalog-webservice_api-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/SSO1/sso1-acalog-webservice_api-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso1-acalog-webservice_api-active.git",
+    "status": "same-head-dirty"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso1-basic-agent-template-master-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso1-basic-agent-template-master-active",
+    "name": "sso1-basic-agent-template-master-active",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/SSO1/sso1-basic-agent-template-master-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso1-basic-agent-template-master-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/SSO1/sso1-basic-agent-template-master-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso1-basic-agent-template-master-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso1-dept-workstations-and-networks-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso1-dept-workstations-and-networks-active",
+    "name": "sso1-dept-workstations-and-networks-active",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/SSO1/sso1-dept-workstations-and-networks-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso1-dept-workstations-and-networks-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/SSO1/sso1-dept-workstations-and-networks-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso1-dept-workstations-and-networks-active.git",
+    "status": "diverged"
+  },
+  {
+    "github_ssh_url": "git@github.com:csu-co-pomona/sso1-github-documentation-active.git",
+    "mirror_branch": "main",
+    "mirror_clean": true,
+    "mirror_path": "/home/rmleonard/Projects/GITHUB/sso1-github-documentation-active",
+    "name": "sso1-github-documentation-active",
+    "notes": [
+      "cloned",
+      "source-dirty",
+      "content-diff-present"
+    ],
+    "source_branch": "main",
+    "source_candidates": [
+      "/home/rmleonard/Projects/LINUX/SSO1/sso1-github-documentation-active",
+      "/home/rmleonard/Projects/LINUX/clones/sso1-github-documentation-active"
+    ],
+    "source_clean": false,
+    "source_path": "/home/rmleonard/Projects/LINUX/SSO1/sso1-github-documentation-active",
+    "source_remote": "git@github.com:csu-co-pomona/sso1-github-documentation-active.git",
+    "status": "diverged"
+  }
+]

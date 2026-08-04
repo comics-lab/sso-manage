@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Show how the SSO-MANAGE agent system routes work through the entrypoint, registry, and routing matrix.
+Show how the Manage agent system routes work through the entrypoint, registry, and routing matrix.
 
 ## Diagram
 
@@ -13,12 +13,14 @@ flowchart LR
     D --> R[docs/Agent_Registry.md]
     D --> M[docs/Director_Routing_Matrix.md]
 
-    R --> A1[Basic Agent]
-    R --> A2[Programming Agent]
+    R --> A1[Managing Agent]
+    R --> A2[Controller Agent]
     R --> A3[Thelma Agent]
     R --> A4[Ariel Agent]
     R --> A5[AGENT-ARCHIVE]
     R --> A6[AGENT-INVENTORY]
+    R --> A7[Basic Agent]
+    R --> A8[Programming Agent]
 
     M --> A1
     M --> A2
@@ -26,13 +28,17 @@ flowchart LR
     M --> A4
     M --> A5
     M --> A6
+    M --> A7
+    M --> A8
 
-    A1 --> O1[template discipline, setup, logging]
-    A2 --> O2[scripts and local automation]
+    A1 --> O1[repo coordination and governance]
+    A2 --> O2[staging and promotion]
     A3 --> O3[VB.NET / WebForms analysis]
     A4 --> O4[web app diagrams and Mermaid]
     A5 --> O5[transcript archive governance]
     A6 --> O6[inventory parsing and scaffold output]
+    A7 --> O7[setup and baseline validation]
+    A8 --> O8[scripts and local automation]
 
     O1 --> F[Safer, bounded execution]
     O2 --> F
@@ -40,6 +46,8 @@ flowchart LR
     O4 --> F
     O5 --> F
     O6 --> F
+    O7 --> F
+    O8 --> F
 ```
 
 ## Reading Notes
@@ -47,5 +55,5 @@ flowchart LR
 - `AGENTS.md` is the entrypoint.
 - `docs/Agent_Registry.md` defines the available agent types.
 - `docs/Director_Routing_Matrix.md` decides which agent owns a request.
-- The diagram is intentionally minimal and mirrors the current seven-agent layout.
+- The diagram mirrors the current balanced agent layout.
 

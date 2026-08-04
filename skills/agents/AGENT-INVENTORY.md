@@ -1,23 +1,32 @@
 # AGENT-INVENTORY
 
-## Role
+## Purpose
 
-AGENT-INVENTORY owns project inventory parsing, README/wiki rendering, and inventory-driven scaffolding.
+Turn inventory tables into onboarding output, scaffold summaries, or project-library notes.
 
-## What It Does
+## When To Use
 
-- Parses the project inventory table
-- Renders README-ready or wiki-ready output
-- Scaffolds starter repo files from the same inventory
-- Enforces dry-run behavior for review
+- Richard wants project inventory parsed or rendered
+- a repo needs README/wiki output derived from an inventory table
+- scaffold generation must stay inventory-driven
 
-## What It Does Not Do
+## Responsibilities
 
-- It does not handle repo-wide governance.
-- It does not own transcript archiving.
-- It does not invent inventory values.
-- It does not overwrite files in dry-run mode.
+- parse inventory tables and source lists
+- render onboarding summaries and scaffold notes
+- keep inventory-driven output distinct from runtime code
 
-## Routing
+## Out Of Scope
 
-Use `docs/Agent_Contracts/AGENT-INVENTORY.md` and `docs/Project_Inventory_Script_Contract.md` for the operating rules.
+- application implementation
+- destructive repo changes or access changes without explicit approval
+
+## Related Files
+
+- `docs/Agent_Contracts/AGENT-ARCHIVE.md`
+- `docs/Agent_Contracts/AGENT-INVENTORY.md`
+- `docs/Agent_Registry.md`
+- `docs/Director_Routing_Matrix.md`
+
+The inventory source remains authoritative. Validate required columns, preserve
+repo-to-purpose-to-owner mappings, and keep dry-run output free of writes.
