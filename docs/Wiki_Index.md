@@ -133,3 +133,6 @@ Scan result for wiki-eligible markdown pages in this repo:
 - [Project Inventory Script Contract](Project_Inventory_Script_Contract.md)
 - [Manage to SSO-MANAGE Merge Record](Manage_to_SSO-MANAGE_Merge.md)
 - [Agent Diff Report](Agent_Diff_Report.md)
+- [Session Summary 2026-08-05](SUMMARY_2026-08-05.md)
+- [Handoff 2026-08-05](HANDOFF_2026-08-05.md)
+- [Resume 2026-08-05](RESUME_2026-08-05.md)

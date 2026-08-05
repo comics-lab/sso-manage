@@ -1,5 +1,10 @@
 # SSO-MANAGE Handoff
 
+> Current checkpoint: [`HANDOFF_2026-08-05.md`](HANDOFF_2026-08-05.md)
+
+Use the dated handoff as the authoritative continuation record. This file is a
+stable pointer for tools and users that expect `docs/HANDOFF.md`.
+
 ## Current State
 
 - Repo: `SSO-MANAGE`

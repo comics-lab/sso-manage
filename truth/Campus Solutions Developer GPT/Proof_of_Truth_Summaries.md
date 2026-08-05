@@ -1,0 +1,24 @@
+# Proof of Truth — Parseability & Summaries
+
+- **AGENTS.md / AGENTS_10.md / AGENTS_UPDATED.md** — Format: Markdown (parseable). Defines the Campus Solutions Developer GPT persona, mission (reverse-engineer SQR to SQL), tone, safety limits, and user preferences.
+- **Academic Structure Business Process Guide - Mar 2024.docx** — Format: DOCX (parseable via XML). Business process guide for creating/maintaining academic structure (plans/subplans), prerequisites, and steps for adding/discontinuing majors/minors.
+- **Campus_Solutions_Master_Index.md** — Format: Markdown (parseable). Master index/QuickStart for CS documentation; lists environment versions and where to find standards and guides.
+- **cs-common-tables-for-reporting.pdf** — Format: PDF (parseable via `pdftotext`). Lists common Campus Solutions tables available for operational reporting by security role; includes academic structure, campus community, admissions, etc.
+- **CS_DB_TABLE_INVENTORY.xlsx** — Format: XLSX (parseable via XML). Oracle table inventory with OWNER, TABLE_NAME, tablespace, stats columns; a data dictionary extract.
+- **CS_DB_VIEW_INVENTORY.xlsx** — Format: XLSX (parseable via XML). Oracle view inventory with VIEW_NAME and SQL text columns; a data dictionary extract for views.
+- **enrollment_reporting_test.md** — Format: Markdown (parseable). Shows correct join logic between PS_STDNT_ENRL, PS_CLASS_TBL, and PS_TERM_TBL for enrollment reporting, plus an ERD description. (PDF archived in `truth/Campus Solutions Developer GPT/`.)
+- **Generating XSLX Formatted Output Files from SQR.docx** — Format: DOCX (parseable via XML). How to generate native XLSX from SQR using pom_xlsx.sqc; includes include statement, parameter variables, and benefits.
+- **GPA Types and Locations.docx** — Format: DOCX (parseable via XML). Enumerates GPA types (local, transfer, cumulative, major, UD cumulative) and where to find them in PeopleSoft tables/fields (e.g., STDNT_CAR_TERM.SSR_CUM_EN_GPA).
+- **Group & Service Indicator Security Fulfillment.docx** — Format: DOCX (parseable via XML). Process for handling security requests for student groups/service indicators; roles, request details needed, and steps.
+- **Most Commonly Used Tables in EMS.docx** — Format: DOCX (parseable via XML). Lists key Admissions/Records tables (PS_ADM_APPL_PROG, PS_ACAD_PROG, etc.) with brief descriptions and navigation context.
+- **Moving SQR.docx** — Format: DOCX (parseable via XML). Procedure for promoting SQR/SQC to production: file paths, versioned naming (.001, etc.), and ServiceNow request steps.
+- **PeopleSoft_Record_Dictionary_Fields__Export Worksheet.csv** — Format: CSV (parseable). Full record dictionary export (recname, fieldname, labels, datatype, keys, prompt table, source type).
+- **PeopleSoft_Record_Dictionary_Summary.xlsx** — Format: XLSX (parseable via XML). Numeric summary/pivot-style sheet of record dictionary counts.
+- **Pomona PeopleSoft Development Standards.docx** — Format: DOCX (parseable via XML). Development standards: naming conventions for objects, documentation guidelines, revision history.
+- **ps_all_tables.xlsx** — Format: XLSX (parseable via XML). Comprehensive Oracle table catalog (owner, table name, storage stats, row counts).
+- **ps_all_views.xlsx** — Format: XLSX (parseable via XML). Comprehensive Oracle view catalog with view definitions and metadata.
+- **QuickStart_10.md / QuickStart_11.md / QuickStart.md~** — Format: Markdown (parseable). QuickStart orientation for the docs repository; points to key standards and guides for analysts/developers.
+- **QuickStart-12.pdf** — Format: PDF (parseable via `pdftotext`). One-page overview of the POMSR201 analyst CTE SQL: why a `cte_params` block, driver tables, and LISTAGG guidance.
+- **SQL and Data Standards.docx** — Format: DOCX (parseable via XML). Data standards examples: biodemographic data queries (ethnicity, URM, residency), financial aid/admissions flags; SQL snippets and field guidance.
+- **Setup, Training, URLs.txt** — Format: TXT (parseable). Persona/instructions for CS specialist assistant plus reference URLs to Oracle docs and PeopleTools guides.
+- **Student Life Cycle in PS and IDM.docx** — Format: DOCX (parseable via XML). Describes account/access lifecycle for students and includes sample SQL pulling student/intranet identity data with program/plan info.

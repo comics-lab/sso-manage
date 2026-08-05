@@ -1,0 +1,5 @@
+"SELECT *
+FROM all_views
+WHERE owner = 'SYSADM'
+  AND (VIEW_NAME LIKE 'PS_%' OR VIEW_NAME LIKE 'PS%')
+ORDER BY view_name"

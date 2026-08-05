@@ -1,0 +1,5 @@
+"select * 
+from all_tables
+WHERE owner = 'SYSADM'
+  AND (table_name LIKE 'PS_%' OR table_name LIKE 'PS%')
+order by table_name"
