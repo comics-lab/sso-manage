@@ -58,7 +58,7 @@ the repository-management shell scripts.
 
 ### `build_new_analyst_reference_guide.py`
 
-Builds `docs/New_Analyst_Reference_Guide.pdf` from the curated source list in
+Builds `docs/reference/New_Analyst_Reference_Guide.pdf` from the curated source list in
 the script. It creates a cover, linked table of contents, subject index, source
 labels, page breaks, a Pandoc-generated table of contents, and a subject index.
 It requires Pandoc and XeLaTeX; no network access or database connection is
@@ -66,7 +66,7 @@ required.
 
 ```bash
 python3 scripts/build_new_analyst_reference_guide.py \
-  --output docs/New_Analyst_Reference_Guide.pdf
+  --output docs/reference/New_Analyst_Reference_Guide.pdf
 ```
 
 Use `--keep-manuscript` when reviewing the combined Markdown input. The
@@ -132,12 +132,12 @@ Recursively finds `.git` directories under `--source`, records GitHub remotes
 belonging to `csu-co-pomona`, and writes a tab-separated report to `--output`.
 It reports fetch and push URLs, local paths, owners, and duplicate repository
 names. The default source is `../LINUX`; the default output is
-`docs/csu_co_pomona_repo_inventory.tsv`.
+`peer_repos/csu_co_pomona_repo_inventory.tsv`.
 
 ```bash
 python3 scripts/inventory_csu_repos.py \
   --source ../LINUX \
-  --output docs/csu_co_pomona_repo_inventory.tsv
+  --output peer_repos/csu_co_pomona_repo_inventory.tsv
 ```
 
 ### `clone_compare_csu_repos.py`
@@ -150,10 +150,10 @@ resolve conflicts, delete sources, or push.
 
 ```bash
 python3 scripts/clone_compare_csu_repos.py \
-  --inventory docs/csu_co_pomona_repo_inventory.tsv \
+  --inventory peer_repos/csu_co_pomona_repo_inventory.tsv \
   --destination ../GITHUB
 python3 scripts/clone_compare_csu_repos.py \
-  --inventory docs/csu_co_pomona_repo_inventory.tsv \
+  --inventory peer_repos/csu_co_pomona_repo_inventory.tsv \
   --destination ../GITHUB --execute --prefer clone
 ```
 
@@ -169,8 +169,8 @@ differences, and candidate ambiguity. It never moves or deletes source repos.
 ```bash
 python3 scripts/csu_repo_mirror_compare.py \
   --source-root ../LINUX --mirror-root ../GITHUB --clone \
-  --report-out docs/csu_repo_mirror_compare_report.tsv \
-  --json-out docs/csu_repo_mirror_compare_report.json
+  --report-out peer_repos/csu_repo_mirror_compare_report.tsv \
+  --json-out peer_repos/csu_repo_mirror_compare_report.json
 ```
 
 Use `--force-clone` only when replacing existing mirror checkouts is explicitly

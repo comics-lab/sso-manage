@@ -48,11 +48,14 @@ or misclassified reference.
 - Starting point: `AGENTS-master.md`, followed by the root entrypoint, system
   index, registry, routing matrix, and recursively referenced local governance
   files.
-- Result: **PASS** — 101 referenced local paths existed and passed basic
+- Result: **PASS** — 98 referenced local paths existed and passed basic
   semantic-fit checks.
-- External comparison references in
-  `docs/CurriculumBuilder_Agent_Setup_Comparison.md` were treated as historical
-  external references, not as SSO-MANAGE-local files.
+- Documentation layout was subsequently reorganized into `docs/BRONCODW/`,
+  `docs/reference/`, `docs/plans/`, and `docs/handoff/`; active references and
+  the analyst-guide build source were updated, followed by a passing
+  validation and wiki dry run.
+- One-off peer-repository comparisons are retained, when needed, under
+  `peer_repos/` and are not part of the active governance load chain.
 - Placeholder paths, date templates, and external sibling labels such as
   `../GITHUB` and `../LINUX` were not treated as local repository references.
 - No handoffs, logs, transcripts, truth files, or contracts were moved or

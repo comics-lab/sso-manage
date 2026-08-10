@@ -43,4 +43,4 @@ printed copy.
 - Edition date: 2026-08-10
 - Maintainer: Richard / Arthur
 - Build tool: `scripts/build_new_analyst_reference_guide.py`
-- Output: `docs/New_Analyst_Reference_Guide.pdf`
+- Output: `docs/reference/New_Analyst_Reference_Guide.pdf`

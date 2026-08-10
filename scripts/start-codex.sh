@@ -20,8 +20,8 @@ If Codex opens interactively, load the following in order:
 1. docs/SSO_Manage_Overview.md
 2. AGENTS.md
 3. AGENTS-master.md
-4. docs/HANDOFF.md
-5. docs/RESUME.md
+4. docs/handoff/HANDOFF.md
+5. docs/handoff/RESUME.md
 6. docs/Template_Discipline.md
 7. docs/Agent_System_Index.md
 8. docs/wiki/Wiki_Index.md

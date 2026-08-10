@@ -65,7 +65,7 @@ def remote_rows(repo: Path) -> list[dict[str, str]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", default="../LINUX", help="directory to scan")
-    parser.add_argument("--output", default="docs/csu_co_pomona_repo_inventory.tsv")
+    parser.add_argument("--output", default="peer_repos/csu_co_pomona_repo_inventory.tsv")
     args = parser.parse_args()
 
     source = Path(args.source).resolve()

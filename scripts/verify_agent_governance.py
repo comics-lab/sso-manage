@@ -18,7 +18,6 @@ REFERENCE_SOURCES = [
 ]
 
 EXTERNAL_REFERENCE_DOCUMENTS = {
-    "docs/CurriculumBuilder_Agent_Setup_Comparison.md",
 }
 
 PATH_PREFIXES = (

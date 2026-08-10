@@ -4,7 +4,7 @@
 > Last Updated: 2026-08-07
 > Applies To: `broncodw.oracle.cpp.edu:1521/broncodw`
 > Credentials: `BRONCODW_UID`, `BRONCODW_PW` from environment only
-> Evidence: `docs/BRONCODW_PeopleSoft_*.md`, `truth/PEOPLESOFT/`
+> Evidence: `docs/BRONCODW/`, `truth/PEOPLESOFT/`
 
 ## 1. Purpose and interpretation
 

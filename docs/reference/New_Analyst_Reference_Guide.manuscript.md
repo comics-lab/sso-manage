@@ -18,9 +18,9 @@ urlcolor: NavyBlue
 
 \newpage
 
-# New Analyst Reference Guide {#chapter-docs-new-analyst-reference-guide}
+# New Analyst Reference Guide {#chapter-docs-reference-new-analyst-reference-guide}
 
-_Source: `docs/New_Analyst_Reference_Guide.md`_
+_Source: `docs/reference/New_Analyst_Reference_Guide.md`_
 
 # New Analyst Reference Guide
 
@@ -67,7 +67,7 @@ printed copy.
 - Edition date: 2026-08-10
 - Maintainer: Richard / Arthur
 - Build tool: `scripts/build_new_analyst_reference_guide.py`
-- Output: `docs/New_Analyst_Reference_Guide.pdf`
+- Output: `docs/reference/New_Analyst_Reference_Guide.pdf`
 
 
 \newpage
@@ -150,19 +150,18 @@ changing its canonical directory structure.
 - [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
 - [docs/Startup_How_To_Guide.md](docs/Startup_How_To_Guide.md)
 - [docs/Project_Bootstrap_Guide.md](docs/Project_Bootstrap_Guide.md)
-- [docs/HANDOFF_2026-04-29.md](docs/HANDOFF_2026-04-29.md)
-- [docs/RESUME_2026-04-29.md](docs/RESUME_2026-04-29.md)
+- [docs/handoff/HANDOFF_2026-04-29.md](docs/handoff/HANDOFF_2026-04-29.md)
+- [docs/handoff/RESUME_2026-04-29.md](docs/handoff/RESUME_2026-04-29.md)
 - [SSO-MANAGE Overview](docs/SSO_Manage_Overview.md)
 - [Getting Started for New Projects](docs/Getting_Started_For_New_Projects.md)
-- [Current Handoff](docs/HANDOFF.md)
-- [Current Resume](docs/RESUME.md)
+- [Current Handoff](docs/handoff/HANDOFF.md)
+- [Current Resume](docs/handoff/RESUME.md)
 - [Merge Record](docs/Manage_to_SSO-MANAGE_Merge.md)
 
 ## Current Operating Notes
 
-- `docs/CurriculumBuilder_Agent_Setup_Comparison.md` compares Manage to the CurriculumBuilder agent system and explains the differences.
 - `docs/token-efficiency.md` explains how to keep Codex work lean by externalizing state, scripting repeated work, and narrowing the working set.
-- `docs/HANDOFF_2026-04-29.md` and `docs/RESUME_2026-04-29.md` capture the current setup state.
+- `docs/handoff/HANDOFF_2026-04-29.md` and `docs/handoff/RESUME_2026-04-29.md` capture the historical setup state.
 - `.github/workflows/sync-wiki.yml` syncs repo docs to the GitHub wiki.
 - `.github/scripts/sync-to-wiki.sh` is the local/wiki sync implementation.
 - `scripts/spawn_project.py` creates a conservative local scaffold for a new project.
@@ -171,19 +170,18 @@ changing its canonical directory structure.
 
 - [Codex Startup Guide](Codex_Startup_Guide.md)
 - [docs/Agent_Workflow_Diagram.md](docs/Agent_Workflow_Diagram.md)
-- [New Analyst Reference Guide (PDF)](docs/New_Analyst_Reference_Guide.pdf)
-- [New Analyst Reference Guide source](docs/New_Analyst_Reference_Guide.md)
+- [New Analyst Reference Guide (PDF)](docs/reference/New_Analyst_Reference_Guide.pdf)
+- [New Analyst Reference Guide source](docs/reference/New_Analyst_Reference_Guide.md)
 - [docs/Agent_System_Index.md](docs/Agent_System_Index.md)
 - [docs/Agent_Registry.md](docs/Agent_Registry.md)
 - [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
 - [docs/wiki/Wiki_Index.md](docs/wiki/Wiki_Index.md)
-- [docs/CurriculumBuilder_Agent_Setup_Comparison.md](docs/CurriculumBuilder_Agent_Setup_Comparison.md)
 - [docs/Arthur_Integration_How_To.md](docs/Arthur_Integration_How_To.md)
 - [docs/token-efficiency.md](docs/token-efficiency.md)
 - [docs/Manage_Runbook.md](docs/Manage_Runbook.md)
 - [docs/Startup_How_To_Guide.md](docs/Startup_How_To_Guide.md)
-- [docs/HANDOFF_2026-04-29.md](docs/HANDOFF_2026-04-29.md)
-- [docs/RESUME_2026-04-29.md](docs/RESUME_2026-04-29.md)
+- [docs/handoff/HANDOFF_2026-04-29.md](docs/handoff/HANDOFF_2026-04-29.md)
+- [docs/handoff/RESUME_2026-04-29.md](docs/handoff/RESUME_2026-04-29.md)
 
 ## Wiki Navigation
 
@@ -355,9 +353,17 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | `docs/Agent_Registry.md` | Canonical list of available agents, where they live, what they do, and which skills/contracts they use |
 | `docs/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
 | `docs/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
+| `docs/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
+| `archive/README.md` | Cold-storage boundary and rules for historical transcripts, handoffs, and logs |
 | `docs/Project_Bootstrap_Guide.md` | Guide for spawning new project scaffolds from the Manage master library |
 | `docs/token-efficiency.md` | Guidance for reducing token use by externalizing state, scripting repeated work, and narrowing the working set |
 | `docs/Manage_Runbook.md` | Print-ready operations manual for Manage and team project workflows |
+| `docs/wiki/Wiki_Index.md` | Canonical index of pages intended for the GitHub wiki |
+| `docs/wiki/_Sidebar.md` | Canonical sidebar source rendered by the wiki synchronization script |
+| `docs/BRONCODW/` | BRONCODW Oracle/PeopleSoft governance and annotated metadata reports |
+| `docs/reference/` | Analyst guides, generated reference artifacts, and setup reference material |
+| `docs/plans/` | Active proposals and implementation plans |
+| `docs/handoff/` | Current and dated handoff, resume, and continuation records |
 
 ## Primary Agents
 
@@ -582,7 +588,7 @@ _Source: `docs/Agent_Governance_Audit.md`_
 # Agent Governance Audit
 
 > Status: ACTIVE
-> Last Audited: 2026-07-20
+> Last Audited: 2026-08-10
 > Scope: Manage agent entrypoints, personas, skills, contracts, routing, and guardrails
 
 ## Outcome
@@ -599,6 +605,49 @@ The core Manage operating path is now explicit:
 
 The active managing identity is Arthur. Ziggy remains the Controller Agent. The model label is runtime metadata and does not grant permissions or capabilities.
 
+## Audit Cadence and Triggers
+
+Run this audit at least once per calendar month. Run it sooner whenever any
+file under `docs/Agent_Contracts/`, `skills/agents/`, or `skills/*/` changes,
+or whenever a referenced path, routing rule, truth source, archive rule, or
+logging policy changes.
+
+The audit verifies three separate properties:
+
+1. **Existence:** every referenced file exists at the stated path.
+2. **Semantic fit:** the file is what its path claims—for example, an index is
+   an index, a contract is a contract, and a skill has valid frontmatter.
+3. **Placement:** the file is stored in the correct operating layer (`truth/`,
+   `skills/`, `docs/Agent_Contracts/`, `templates/`, `logs/`, or archive).
+
+Run the repeatable check from the repository root:
+
+```bash
+python3 scripts/verify_agent_governance.py
+```
+
+Record the date, checked scope, result, warnings, and remediation in this
+document or the corresponding governance log. Do not silently repair a missing
+or misclassified reference.
+
+### Verification Record — 2026-08-10
+
+- Starting point: `AGENTS-master.md`, followed by the root entrypoint, system
+  index, registry, routing matrix, and recursively referenced local governance
+  files.
+- Result: **PASS** — 98 referenced local paths existed and passed basic
+  semantic-fit checks.
+- Documentation layout was subsequently reorganized into `docs/BRONCODW/`,
+  `docs/reference/`, `docs/plans/`, and `docs/handoff/`; active references and
+  the analyst-guide build source were updated, followed by a passing
+  validation and wiki dry run.
+- One-off peer-repository comparisons are retained, when needed, under
+  `peer_repos/` and are not part of the active governance load chain.
+- Placeholder paths, date templates, and external sibling labels such as
+  `../GITHUB` and `../LINUX` were not treated as local repository references.
+- No handoffs, logs, transcripts, truth files, or contracts were moved or
+  rewritten as part of this verification.
+
 ## Findings And Disposition
 
 | Area | Finding | Disposition |
@@ -611,6 +660,11 @@ The active managing identity is Arthur. Ziggy remains the Controller Agent. The 
 | Legacy contracts | Several older contracts reference persona/skill/truth paths not present in this checkout. | Treat them as unregistered legacy artifacts until a matching persona/skill is intentionally added. Do not route work to them. |
 | Cross-project scan | A recursive scan of `~/Projects` and its OneDrive target found no matching Data Request Vetting, Data Requests, or General Analytics persona/skill files. | No files were copied. The contracts remain historical and unregistered. |
 | Guardrails | Active persona files consistently prohibit secret logging and unapproved destructive/remote changes, but this was not stated as a cross-agent invariant. | Master profile now states the shared invariant; each contract still controls its domain. |
+| Reference integrity | The load chain beginning with `AGENTS-master.md` was checked for existence, semantic fit, and placement. | Passed on 2026-08-10 using `scripts/verify_agent_governance.py`; run monthly and on contract/skill changes. |
+| Archive boundary | The archive policy defined `archive/transcripts/` but the repository had no archive entrypoint. | Added `archive/README.md`; no historical handoffs, logs, or transcripts were moved. |
+| Logging modes | Standard and session-only detail logging existed, but entry/exit instructions for detail versus extended logging were distributed. | Added `docs/Extended_Logging_Runbook.md` and retained standard mode as the default. |
+| Error escalation | Logging policy did not explicitly require extended logging and user notification for every unresolved error. | Added automatic escalation, start notification, resolution notification, and redacted progress logging to the master profile, logging policy, configuration, and runbook. |
+| Startup permissions | Permission assumptions were not explicitly separated from repository policy or IDE trust. | Added a startup check requiring session-scoped requests for `/tmp` and the resolved repository tree; documented that VS Code Workspace Trust cannot grant Codex or host permissions. |
 
 ## Active Pairing Matrix
 
@@ -630,6 +684,11 @@ The active managing identity is Arthur. Ziggy remains the Controller Agent. The 
 | Ariel | `skills/agents/AGENTS-Ariel.md` | `docs/Agent_Contracts/Ariel_Agent.md` | none |
 | Archive | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | none |
 | Inventory | `skills/agents/AGENT-INVENTORY.md` | `docs/Agent_Contracts/AGENT-INVENTORY.md` | none |
+| Bootstrap | `skills/agents/AGENTS-Bootstrap.md` | `docs/Agent_Contracts/Bootstrap_Agent.md` | none |
+| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
+| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
+| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/Agent_Contracts/Usage_Accounting_Agent.md` | `skills/agent-usage-accounting/SKILL.md` |
 
 ## Legacy Artifacts
 
@@ -654,12 +713,17 @@ test -f AGENTS-master.md
 test -f docs/Agent_Registry.md
 test -f docs/Director_Routing_Matrix.md
 test -f docs/Agent_Governance_Audit.md
+test -f docs/Extended_Logging_Runbook.md
+test -f archive/README.md
+test -f scripts/verify_agent_governance.py
 ```
 
 Check active registry paths:
 
 ```bash
 awk -F'`' '/\| `skills\/agents|\| `docs\/Agent_Contracts/ {print $2}' docs/Agent_Registry.md | while read -r path; do test -e "$path" || printf 'MISSING: %s\n' "$path"; done
+
+python3 scripts/verify_agent_governance.py
 ```
 
 Check for stale model references in active runtime/policy files:
@@ -990,9 +1054,9 @@ Codex does not rely on a special prompt-caching workflow in this repo. The main 
 
 \newpage
 
-# BRONCODW Oracle PeopleSoft Metadata Governance {#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance}
+# BRONCODW Oracle PeopleSoft Metadata Governance {#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance}
 
-_Source: `docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`_
+_Source: `docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`_
 
 # BRONCODW Oracle/PeopleSoft Metadata Governance
 
@@ -1024,9 +1088,9 @@ The baseline is derived from:
 
 - `truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Summary.sql` and exports;
 - `truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Fields.sql` and exports;
-- `docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`;
-- `docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`;
-- `docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`;
+- `docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`;
+- `docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`;
+- `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`;
 - `truth/TRUTHS_INDEX.md` and `truth/sources_of_truth_architecture.md`.
 
 The reports record that Oracle catalog metadata cannot reproduce all PeopleTools
@@ -1138,9 +1202,9 @@ Vetting where sensitive semantics are involved.
 
 \newpage
 
-# BRONCODW PeopleSoft Record Dictionary Report {#chapter-docs-broncodw-peoplesoft-record-dictionary-report}
+# BRONCODW PeopleSoft Record Dictionary Report {#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-report}
 
-_Source: `docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`_
+_Source: `docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`_
 
 # BRONCODW PeopleSoft Record Dictionary Metadata Report
 
@@ -1263,9 +1327,9 @@ can be mapped to Oracle catalog metadata and which require PeopleTools sources.
 
 \newpage
 
-# BRONCODW PeopleSoft Record Dictionary Fields Report {#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report}
+# BRONCODW PeopleSoft Record Dictionary Fields Report {#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-fields-report}
 
-_Source: `docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`_
+_Source: `docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`_
 
 # BRONCODW PeopleSoft Record Dictionary Fields Report
 
@@ -1414,9 +1478,9 @@ or all approved BRONCODW owners and object types.
 
 \newpage
 
-# BRONCODW PeopleSoft Metadata Source Scan Report {#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report}
+# BRONCODW PeopleSoft Metadata Source Scan Report {#chapter-docs-broncodw-broncodw-peoplesoft-metadata-source-scan-report}
 
-_Source: `docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`_
+_Source: `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`_
 
 # BRONCODW PeopleSoft Metadata Source Scan Report
 
@@ -1626,7 +1690,7 @@ _Source: `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md`_
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: BRONCODW structure-only discovery and dictionary planning
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`, `truth/TRUTHS_INDEX.md`
+> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`, `truth/TRUTHS_INDEX.md`
 > Responsible Agents: Managing Agent, Policy Sentinel, Data Request Vetting
 
 ## 1) Purpose
@@ -1856,7 +1920,7 @@ _Source: `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md`_
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: curated Markdown/CSV data-dictionary artifacts
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `truth/PEOPLESOFT/`, `docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`
+> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `truth/PEOPLESOFT/`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`
 > Responsible Agents: Oracle PeopleSoft Metadata Agent, Policy Sentinel, General Analytics
 
 ## 1) Mission
@@ -1978,16 +2042,16 @@ and cost estimates labeled with currency, model, date, and source.
 This index points to the chapter containing each topic. The repository source paths shown in the entries remain authoritative.
 
 - **Agent Registry** — [Agent Registry](#chapter-docs-agent-registry) (`docs/Agent_Registry.md`)
-- **ALL_TAB_COLUMNS** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **BRONCODW** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
+- **ALL_TAB_COLUMNS** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
+- **BRONCODW** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
 - **cached input** — [Agent Usage Accounting Governance](#chapter-docs-agent-usage-accounting-governance) (`docs/Agent_Usage_Accounting_Governance.md`)
-- **field dictionary** — [BRONCODW PeopleSoft Record Dictionary Fields Report](#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report) (`docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`)
+- **field dictionary** — [BRONCODW PeopleSoft Record Dictionary Fields Report](#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-fields-report) (`docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`)
 - **handoff** — [README](#chapter-readme) (`README.md`)
-- **Oracle metadata** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **PeopleSoft dictionary** — [BRONCODW PeopleSoft Record Dictionary Report](#chapter-docs-broncodw-peoplesoft-record-dictionary-report) (`docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`)
-- **PeopleTools** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
+- **Oracle metadata** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
+- **PeopleSoft dictionary** — [BRONCODW PeopleSoft Record Dictionary Report](#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-report) (`docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`)
+- **PeopleTools** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
 - **Policy Sentinel** — [Director Routing Matrix](#chapter-docs-director-routing-matrix) (`docs/Director_Routing_Matrix.md`)
-- **read-only** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
+- **read-only** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
 - **routing** — [Director Routing Matrix](#chapter-docs-director-routing-matrix) (`docs/Director_Routing_Matrix.md`)
-- **source-of-truth** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
+- **source-of-truth** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
 - **token accounting** — [Agent Usage Accounting Governance](#chapter-docs-agent-usage-accounting-governance) (`docs/Agent_Usage_Accounting_Governance.md`)

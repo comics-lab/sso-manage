@@ -28,9 +28,9 @@ The baseline is derived from:
 
 - `truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Summary.sql` and exports;
 - `truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Fields.sql` and exports;
-- `docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`;
-- `docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`;
-- `docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`;
+- `docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`;
+- `docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`;
+- `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`;
 - `truth/TRUTHS_INDEX.md` and `truth/sources_of_truth_architecture.md`.
 
 The reports record that Oracle catalog metadata cannot reproduce all PeopleTools

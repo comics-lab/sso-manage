@@ -39,8 +39,8 @@ Make sure the repo has the expected control files and startup docs:
 - `AGENTS.md`
 - `AGENTS-master.md`
 - `config/local.yaml`
-- `docs/HANDOFF.md`
-- `docs/RESUME.md`
+- `docs/handoff/HANDOFF.md`
+- `docs/handoff/RESUME.md`
 - `docs/Template_Discipline.md`
 - `docs/Agent_System_Index.md`
 - `docs/wiki/Wiki_Index.md`

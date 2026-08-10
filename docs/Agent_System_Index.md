@@ -23,6 +23,10 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | `docs/Manage_Runbook.md` | Print-ready operations manual for Manage and team project workflows |
 | `docs/wiki/Wiki_Index.md` | Canonical index of pages intended for the GitHub wiki |
 | `docs/wiki/_Sidebar.md` | Canonical sidebar source rendered by the wiki synchronization script |
+| `docs/BRONCODW/` | BRONCODW Oracle/PeopleSoft governance and annotated metadata reports |
+| `docs/reference/` | Analyst guides, generated reference artifacts, and setup reference material |
+| `docs/plans/` | Active proposals and implementation plans |
+| `docs/handoff/` | Current and dated handoff, resume, and continuation records |
 
 ## Primary Agents
 

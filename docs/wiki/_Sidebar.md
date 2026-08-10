@@ -17,7 +17,6 @@ aka {{AGENT_NAME}}
   - [How A Team Should Integrate Arthur / Manage](docs-Arthur_Integration_How_To#how-a-team-should-integrate-arthur--manage)
   - [How Different Roles Would Use It](docs-Arthur_Integration_How_To#how-different-roles-would-use-it)
   - [Practical Adoption Path](docs-Arthur_Integration_How_To#practical-adoption-path)
-- [CurriculumBuilder vs Manage Agent Setup](docs-CurriculumBuilder_Agent_Setup_Comparison)
 - [Token Efficiency](docs-token-efficiency)
 - [Agent Usage Accounting Governance](docs-Agent_Usage_Accounting_Governance)
 - [Detail and Extended Logging Runbook](docs-Extended_Logging_Runbook)

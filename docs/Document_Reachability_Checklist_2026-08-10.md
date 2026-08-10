@@ -1,4 +1,4 @@
-# Document Reachability Checklist — 2026-08-10
+# Document Reachability Checklist — 2026-08-10 (Regenerated)
 
 ## Scope and method
 
@@ -14,13 +14,21 @@ Excluded from this pass, as requested:
 - hidden directories and files beginning with `."
 - `archive/`
 
-The scan covered 194 in-scope files. Using `README.md`, `AGENTS.md`,
+The scan covered 195 in-scope files. Using `README.md`, `AGENTS.md`,
 `AGENTS-master.md`, `docs/wiki/Wiki_Index.md`, `docs/Agent_System_Index.md`,
-`truth/TRUTHS_INDEX.md`, and `skills/README.md` where present as roots, 78
-files were reachable and 64 had no incoming reference from the scanned document
-tree. “No incoming reference” does not mean “safe to delete”; truth, logs,
-transcripts, generated artifacts, and specialist leaves are often intentionally
-not linked.
+`truth/TRUTHS_INDEX.md`, and `skills/README.md` where present as roots, the
+current reference scan found 195 referenced candidates and no files with no
+incoming reference. “No incoming reference” does not mean “safe to delete”;
+truth, logs, transcripts, generated artifacts, and specialist leaves are often
+intentionally not linked.
+
+Current layout indicators:
+
+- `docs/` contains 25 top-level files.
+- `docs/` contains 103 Markdown files recursively.
+- `peer_repos/` now contains one-off peer-repository diagnostics, inventories,
+  comparison reports, and retained snapshots. Those are intentionally outside
+  the canonical `docs/` wiki source tree.
 
 ## Review decisions
 
@@ -52,21 +60,36 @@ under `truth/`; they should not be moved merely because their names contain SQL.
 ### Workspace and generated/reference artifacts
 
 - `[ ] KEEP-LEAF` `Manage.code-workspace` — local editor workspace; link only if onboarding requires it.
-- `[ ] KEEP-LINKED` `docs/ASSIGNTIME.md` — older topic documentation; decide whether it belongs in the current wiki/index.
-- `[ ] KEEP-LINKED` `docs/ASSIGNTIME.pdf` — generated/print companion to ASSIGNTIME documentation.
-- `[ ] KEEP-LINKED` `docs/Manage_Runbook.pdf` — generated/print companion to `docs/Manage_Runbook.md`.
-- `[ ] KEEP-LEAF` `docs/New_Analyst_Reference_Guide.manuscript.md` — generated Pandoc manuscript; retain only if reproducibility review needs it.
-- `[ ] KEEP-LINKED` `docs/github-workflow-verification-comparison-2026-07-30.md` — dated workflow comparison; link from a workflow index or mark historical.
-- `[ ] KEEP-LINKED` `docs/proposal_update_manage.md` — proposal/design record; link from a decision or archive when closed.
-- `[ ] KEEP-LINKED` `docs/plan_ContractYamlAgentContextConvergence.md` — implementation plan; link from a planning index or archive when complete.
+- `[ ] KEEP-LINKED` `docs/reference/Manage_Runbook.pdf` — generated/print companion to `docs/Manage_Runbook.md`.
+- `[ ] KEEP-LEAF` `docs/reference/New_Analyst_Reference_Guide.manuscript.md` — generated Pandoc manuscript; retain only if reproducibility review needs it.
+- `[ ] KEEP-LINKED` `docs/plans/proposal_update_manage.md` — proposal/design record; link from a decision or archive when closed.
+- `[ ] KEEP-LINKED` `docs/plans/plan_ContractYamlAgentContextConvergence.md` — implementation plan; link from a planning index or archive when complete.
 - `[ ] KEEP-LINKED` `docs/handoff/SSO-MANAGE_Resume_Quickstart.md` — resume helper; link from the current handoff/resume pointers.
+
+### Peer-repository diagnostics and one-off artifacts
+
+These are intentionally retained as leaves under `peer_repos/`. They are not
+canonical truth, active governance, or ordinary wiki pages.
+
+- `[ ] KEEP-LEAF` `peer_repos/ASSIGNTIME.md` — one-off topic documentation.
+- `[ ] KEEP-LEAF` `peer_repos/ASSIGNTIME.pdf` — one-off print companion.
+- `[ ] KEEP-LEAF` `peer_repos/CurriculumBuilder_Agent_Setup_Comparison.md` — one-off comparison; active links were removed.
+- `[ ] KEEP-LEAF` `peer_repos/csu_co_pomona_repo_inventory.tsv` — regenerable inventory output.
+- `[ ] KEEP-LEAF` `peer_repos/csu_repo_mirror_compare_report.json` — regenerable comparison output.
+- `[ ] KEEP-LEAF` `peer_repos/csu_repo_mirror_compare_report.txt` — regenerable comparison output.
+- `[ ] KEEP-LEAF` `peer_repos/gh_csu-co-pomona_proposed-renames.md` — one-off rename assessment.
+- `[ ] KEEP-LEAF` `peer_repos/gh_csu-co-pomona_repo-list-final.csv` — one-off repository inventory export.
+- `[ ] KEEP-LEAF` `peer_repos/gh_csu-co-pomona_repo-list.csv` — one-off repository inventory export.
+- `[ ] KEEP-LEAF` `peer_repos/gh_csu-co-pomona_team-members.csv` — one-off team inventory export.
+- `[ ] KEEP-LEAF` `peer_repos/github-workflow-failure-analysis.md` — one-off diagnostic analysis.
+- `[ ] KEEP-LEAF` `peer_repos/github-workflow-verification-comparison-2026-07-30.md` — dated diagnostic comparison.
 
 ### Historical handoffs, logs, and transcripts
 
 These should not be moved merely because they have no incoming link. Review them
 for archive eligibility only after confirming they are not current.
 
-- `[ ] KEEP-LEAF or ARCHIVE` `docs/HANDOFF_2026-07-27.md`
+- `[ ] KEEP-LEAF or ARCHIVE` `docs/handoff/HANDOFF_2026-07-27.md`
 - `[ ] KEEP-LEAF or ARCHIVE` `docs/agents/chats/SSO-MANAGE_2026-06-25_resume-note.md`
 - `[ ] KEEP-LEAF or ARCHIVE` `logs/Dialog_2026-04-28.md`
 - `[ ] KEEP-LEAF or ARCHIVE` `logs/Dialog_2026-04-29.md`
@@ -116,6 +139,23 @@ material.
 - `[ ] KEEP-LINKED` `docs/operations/monitor_action_provider_matrix.md`
 - `[ ] KEEP-LINKED` `docs/runbooks/python_api_service_runbook.md`
 
+### Docs directory subdivision candidates
+
+These are not deletion recommendations. They are candidates for a future
+non-destructive reorganization if the top-level `docs/` directory remains too
+large:
+
+- `[x] MOVED` the four BRONCODW reports to `docs/BRONCODW/` while retaining
+  them in the documentation layer rather than `truth/`.
+- `[x] MOVED` generated analyst-guide source/artifacts and the WSL reference to
+  `docs/reference/`; build and wiki paths were updated.
+- `[x] MOVED` proposals and plans to `docs/plans/`.
+- `[x] MOVED` current and dated handoff/resume records, plus the 2026-08-05
+  summary, to `docs/handoff/`; current wrappers remain the stable entrypoints.
+- `[ ] KEEP` `docs/wiki/` as the canonical GitHub wiki source directory.
+- `[ ] KEEP` `truth/` as the authoritative-source layer, separate from reports
+  and interpretations.
+
 ### Truth and imported source material
 
 These are truth-layer or imported-source leaves. Do not move them to `SQL/`,
@@ -143,7 +183,8 @@ updating `truth/TRUTHS_INDEX.md`.
 ## Completion checklist
 
 - `[ ]` Decide each item’s disposition; do not bulk-delete based on scan output.
-- `[ ]` Add links for documents intended for wiki/onboarding use.
+- `[ ]` Add links for documents intended for wiki/onboarding use; do not add
+  one-off `peer_repos/` artifacts to the canonical wiki index.
 - `[ ]` Move only the two likely templates after updating references and review.
 - `[ ]` Archive only closed records under `archive/` with manifest/checksum rules.
 - `[ ]` Update `truth/TRUTHS_INDEX.md` if truth-layer files are reclassified.
@@ -151,6 +192,8 @@ updating `truth/TRUTHS_INDEX.md`.
 - `[ ]` Run `python3 scripts/verify_agent_governance.py` after governance,
   contract, skill, or routing changes.
 - `[ ]` Record the final disposition in the next governance audit.
+- `[ ]` If reorganizing `docs/`, move one coherent category at a time and run
+  the governance validator and wiki dry run after each category.
 
 ## Notes
 

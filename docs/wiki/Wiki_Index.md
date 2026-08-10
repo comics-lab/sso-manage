@@ -20,7 +20,6 @@ Use it to:
 - [Agent Governance Audit](../Agent_Governance_Audit.md)
 - [Detail and Extended Logging Runbook](../Extended_Logging_Runbook.md)
 - [Document Reachability Checklist](../Document_Reachability_Checklist_2026-08-10.md)
-- [CurriculumBuilder vs Manage Agent Setup](../CurriculumBuilder_Agent_Setup_Comparison.md)
 - [Token Efficiency](../token-efficiency.md)
 - [Agent Usage Accounting Governance](../Agent_Usage_Accounting_Governance.md)
 - [Manage Team Projects Runbook](../Manage_Runbook.md)
@@ -29,16 +28,16 @@ Use it to:
 - [Agent Registry](../Agent_Registry.md)
 - [Director Routing Matrix](../Director_Routing_Matrix.md)
 - [Agent Workflow Diagram](../Agent_Workflow_Diagram.md)
-- [New Analyst Reference Guide](../New_Analyst_Reference_Guide.md)
-- [Windows and WSL Developer Setup](../Windows_WSL_Developer_Setup.md)
+- [New Analyst Reference Guide](../reference/New_Analyst_Reference_Guide.md)
+- [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
 - [Topic-Based Agent Dialog Logging](../docs_agents_topic_based_logging.md)
 
 ## Core Operational Docs
 
-- [Manage Handoff 2026-04-28](../HANDOFF_2026-04-28.md)
-- [Manage Resume 2026-04-28](../RESUME_2026-04-28.md)
-- [Manage Handoff 2026-04-29](../HANDOFF_2026-04-29.md)
-- [Manage Resume 2026-04-29](../RESUME_2026-04-29.md)
+- [Manage Handoff 2026-04-28](../handoff/HANDOFF_2026-04-28.md)
+- [Manage Resume 2026-04-28](../handoff/RESUME_2026-04-28.md)
+- [Manage Handoff 2026-04-29](../handoff/HANDOFF_2026-04-29.md)
+- [Manage Resume 2026-04-29](../handoff/RESUME_2026-04-29.md)
 - [Repo Mirror Migration](../agents/chats/repo_mirror_migration.md)
 - [Verbatim Logging](../agents/chats/verbatim_logging.md)
 - [Agent Setup](../agents/chats/agent_setup.md)
@@ -64,11 +63,14 @@ Use it to:
 
 ## Reference And Operations Pages
 
+- [BRONCODW Metadata Governance](../BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md)
+- [BRONCODW Record Dictionary Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md)
+- [BRONCODW Record Dictionary Fields Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md)
+- [BRONCODW Metadata Source Scan](../BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md)
 - [Documentation Agents Logging Standard](../docs_agents_topic_based_logging.md)
-- [Windows and WSL Developer Setup](../Windows_WSL_Developer_Setup.md)
-- [CurriculumBuilder Comparison](../CurriculumBuilder_Agent_Setup_Comparison.md)
+- [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
 - [Token Efficiency](../token-efficiency.md)
-- [New Analyst Reference Guide](../New_Analyst_Reference_Guide.md)
+- [New Analyst Reference Guide](../reference/New_Analyst_Reference_Guide.md)
 - [Manage Team Projects Runbook](../Manage_Runbook.md)
 - [Operations: Domain Platform Component Map](../operations/domain_platform_component_map.md)
 - [Operations: Monitor Action Provider Matrix](../operations/monitor_action_provider_matrix.md)
@@ -114,9 +116,9 @@ Scan result for wiki-eligible markdown pages in this repo:
 
 - Orphaned wiki-eligible markdown pages: none found in the current scan.
 - Excluded from the wiki index on purpose:
-  - `docs/csu_co_pomona_repo_inventory.tsv`
-  - `docs/csu_repo_mirror_compare_report.txt`
-  - `docs/csu_repo_mirror_compare_report.json`
+  - `peer_repos/csu_co_pomona_repo_inventory.tsv`
+  - `peer_repos/csu_repo_mirror_compare_report.txt`
+  - `peer_repos/csu_repo_mirror_compare_report.json`
   - non-markdown attachments and generated artifacts
 
 ## Notes
@@ -130,8 +132,8 @@ Scan result for wiki-eligible markdown pages in this repo:
 
 - [SSO-MANAGE Overview](../SSO_Manage_Overview.md)
 - [Getting Started for New Projects](../Getting_Started_For_New_Projects.md)
-- [Current Handoff](../HANDOFF.md)
-- [Current Resume](../RESUME.md)
+- [Current Handoff](../handoff/HANDOFF.md)
+- [Current Resume](../handoff/RESUME.md)
 - [Transcript Archive Policy](../Transcript_Archive_Policy.md)
 - [Transcript Archive Manifest Template](../Transcript_Archive_Manifest_Template.md)
 - [Transcript Capture Guide](../Transcript_Capture_Guide.md)
@@ -139,6 +141,6 @@ Scan result for wiki-eligible markdown pages in this repo:
 - [Project Inventory Script Contract](../Project_Inventory_Script_Contract.md)
 - [Manage to SSO-MANAGE Merge Record](../Manage_to_SSO-MANAGE_Merge.md)
 - [Agent Diff Report](../Agent_Diff_Report.md)
-- [Session Summary 2026-08-05](../SUMMARY_2026-08-05.md)
-- [Handoff 2026-08-05](../HANDOFF_2026-08-05.md)
-- [Resume 2026-08-05](../RESUME_2026-08-05.md)
+- [Session Summary 2026-08-05](../handoff/SUMMARY_2026-08-05.md)
+- [Handoff 2026-08-05](../handoff/HANDOFF_2026-08-05.md)
+- [Resume 2026-08-05](../handoff/RESUME_2026-08-05.md)

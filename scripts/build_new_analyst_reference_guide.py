@@ -11,10 +11,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "docs" / "New_Analyst_Reference_Guide.pdf"
+DEFAULT_OUTPUT = ROOT / "docs" / "reference" / "New_Analyst_Reference_Guide.pdf"
 
 SOURCES = [
-    "docs/New_Analyst_Reference_Guide.md",
+    "docs/reference/New_Analyst_Reference_Guide.md",
     "README.md",
     "docs/Agent_Workflow_Diagram.md",
     "docs/Agent_System_Index.md",
@@ -23,10 +23,10 @@ SOURCES = [
     "docs/Agent_Governance_Audit.md",
     "docs/Agent_Usage_Accounting_Governance.md",
     "docs/token-efficiency.md",
-    "docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
-    "docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md",
-    "docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md",
-    "docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md",
+    "docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
+    "docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md",
+    "docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md",
+    "docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md",
     "docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md",
     "docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md",
     "docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md",
@@ -35,18 +35,18 @@ SOURCES = [
 
 INDEX_TERMS = {
     "Agent Registry": "docs/Agent_Registry.md",
-    "ALL_TAB_COLUMNS": "docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
-    "BRONCODW": "docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
+    "ALL_TAB_COLUMNS": "docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
+    "BRONCODW": "docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
     "cached input": "docs/Agent_Usage_Accounting_Governance.md",
-    "field dictionary": "docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md",
+    "field dictionary": "docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md",
     "handoff": "README.md",
-    "Oracle metadata": "docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
-    "PeopleSoft dictionary": "docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md",
-    "PeopleTools": "docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
+    "Oracle metadata": "docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
+    "PeopleSoft dictionary": "docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md",
+    "PeopleTools": "docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
     "Policy Sentinel": "docs/Director_Routing_Matrix.md",
-    "read-only": "docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
+    "read-only": "docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
     "routing": "docs/Director_Routing_Matrix.md",
-    "source-of-truth": "docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
+    "source-of-truth": "docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md",
     "token accounting": "docs/Agent_Usage_Accounting_Governance.md",
 }
 

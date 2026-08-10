@@ -23,7 +23,7 @@ Example:
     --mirror-root ../GITHUB \
     --org csu-co-pomona \
     --clone \
-    --report-out docs/csu_repo_mirror_compare_report.json
+    --report-out peer_repos/csu_repo_mirror_compare_report.json
 """
 
 from __future__ import annotations

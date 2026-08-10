@@ -3,7 +3,7 @@
 > Current checkpoint: [`HANDOFF_2026-08-07.md`](HANDOFF_2026-08-07.md)
 
 Use the dated handoff as the authoritative continuation record. This file is a
-stable pointer for tools and users that expect `docs/HANDOFF.md`.
+stable pointer for tools and users that expect `docs/handoff/HANDOFF.md`.
 
 ## Current State
 
@@ -26,7 +26,7 @@ stable pointer for tools and users that expect `docs/HANDOFF.md`.
 ## What To Do Next
 
 1. Start a fresh terminal in `~/Projects/SSO-MANAGE`.
-2. Read `AGENTS.md`, `AGENTS-master.md`, `docs/HANDOFF.md`, and `docs/Template_Discipline.md`.
+2. Read `AGENTS.md`, `AGENTS-master.md`, `docs/handoff/HANDOFF.md`, and `docs/Template_Discipline.md`.
 3. Review `docs/Agent_Diff_Report.md` if you need the agent-family comparison checkpoint.
 4. Use the repo root as the working directory for any new Codex session.
 5. Keep the raw / curated / control split visible in future docs.

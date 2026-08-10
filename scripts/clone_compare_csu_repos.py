@@ -73,7 +73,7 @@ def clone_url(row: dict[str, str], mode: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inventory", default="docs/csu_co_pomona_repo_inventory.tsv")
+    parser.add_argument("--inventory", default="peer_repos/csu_co_pomona_repo_inventory.tsv")
     parser.add_argument("--destination", default="../GITHUB")
     parser.add_argument("--execute", action="store_true", help="perform clone/move operations")
     parser.add_argument("--prefer", choices=["clone", "move"], default="clone")

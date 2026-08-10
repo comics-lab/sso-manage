@@ -54,7 +54,7 @@ Destination additions were merged rather than discarded:
 - `tests/test_propagate_backup_workflow.py`
 - transcript archive and capture documentation
 - project inventory documentation
-- `docs/HANDOFF.md`, `docs/RESUME.md`, and `docs/SSO_Manage_Overview.md`
+- `docs/handoff/HANDOFF.md`, `docs/handoff/RESUME.md`, and `docs/SSO_Manage_Overview.md`
 - destination wiki sidebar and related secondary navigation material
 
 ## Workflow Resolution
@@ -80,8 +80,9 @@ Destination additions were merged rather than discarded:
 ## Outstanding Review Items
 
 - Review generated PDFs and binary artifacts before relying on them as current.
-- Review historical handoff/resume files as historical records; use `docs/HANDOFF.md`
-  and `docs/RESUME.md` for current SSO-MANAGE continuation.
+- Review historical handoff/resume files as historical records; use
+  `docs/handoff/HANDOFF.md` and `docs/handoff/RESUME.md` for current
+  SSO-MANAGE continuation.
 - Treat `docs/wiki/` as the canonical wiki source directory. The sync script renders
   `docs/wiki/_Sidebar.md` into the GitHub wiki `_Sidebar.md`; review the rendered
   result against that source after synchronization.

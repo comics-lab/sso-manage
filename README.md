@@ -72,19 +72,18 @@ changing its canonical directory structure.
 - [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
 - [docs/Startup_How_To_Guide.md](docs/Startup_How_To_Guide.md)
 - [docs/Project_Bootstrap_Guide.md](docs/Project_Bootstrap_Guide.md)
-- [docs/HANDOFF_2026-04-29.md](docs/HANDOFF_2026-04-29.md)
-- [docs/RESUME_2026-04-29.md](docs/RESUME_2026-04-29.md)
+- [docs/handoff/HANDOFF_2026-04-29.md](docs/handoff/HANDOFF_2026-04-29.md)
+- [docs/handoff/RESUME_2026-04-29.md](docs/handoff/RESUME_2026-04-29.md)
 - [SSO-MANAGE Overview](docs/SSO_Manage_Overview.md)
 - [Getting Started for New Projects](docs/Getting_Started_For_New_Projects.md)
-- [Current Handoff](docs/HANDOFF.md)
-- [Current Resume](docs/RESUME.md)
+- [Current Handoff](docs/handoff/HANDOFF.md)
+- [Current Resume](docs/handoff/RESUME.md)
 - [Merge Record](docs/Manage_to_SSO-MANAGE_Merge.md)
 
 ## Current Operating Notes
 
-- `docs/CurriculumBuilder_Agent_Setup_Comparison.md` compares Manage to the CurriculumBuilder agent system and explains the differences.
 - `docs/token-efficiency.md` explains how to keep Codex work lean by externalizing state, scripting repeated work, and narrowing the working set.
-- `docs/HANDOFF_2026-04-29.md` and `docs/RESUME_2026-04-29.md` capture the current setup state.
+- `docs/handoff/HANDOFF_2026-04-29.md` and `docs/handoff/RESUME_2026-04-29.md` capture the historical setup state.
 - `.github/workflows/sync-wiki.yml` syncs repo docs to the GitHub wiki.
 - `.github/scripts/sync-to-wiki.sh` is the local/wiki sync implementation.
 - `scripts/spawn_project.py` creates a conservative local scaffold for a new project.
@@ -93,19 +92,18 @@ changing its canonical directory structure.
 
 - [Codex Startup Guide](Codex_Startup_Guide.md)
 - [docs/Agent_Workflow_Diagram.md](docs/Agent_Workflow_Diagram.md)
-- [New Analyst Reference Guide (PDF)](docs/New_Analyst_Reference_Guide.pdf)
-- [New Analyst Reference Guide source](docs/New_Analyst_Reference_Guide.md)
+- [New Analyst Reference Guide (PDF)](docs/reference/New_Analyst_Reference_Guide.pdf)
+- [New Analyst Reference Guide source](docs/reference/New_Analyst_Reference_Guide.md)
 - [docs/Agent_System_Index.md](docs/Agent_System_Index.md)
 - [docs/Agent_Registry.md](docs/Agent_Registry.md)
 - [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
 - [docs/wiki/Wiki_Index.md](docs/wiki/Wiki_Index.md)
-- [docs/CurriculumBuilder_Agent_Setup_Comparison.md](docs/CurriculumBuilder_Agent_Setup_Comparison.md)
 - [docs/Arthur_Integration_How_To.md](docs/Arthur_Integration_How_To.md)
 - [docs/token-efficiency.md](docs/token-efficiency.md)
 - [docs/Manage_Runbook.md](docs/Manage_Runbook.md)
 - [docs/Startup_How_To_Guide.md](docs/Startup_How_To_Guide.md)
-- [docs/HANDOFF_2026-04-29.md](docs/HANDOFF_2026-04-29.md)
-- [docs/RESUME_2026-04-29.md](docs/RESUME_2026-04-29.md)
+- [docs/handoff/HANDOFF_2026-04-29.md](docs/handoff/HANDOFF_2026-04-29.md)
+- [docs/handoff/RESUME_2026-04-29.md](docs/handoff/RESUME_2026-04-29.md)
 
 ## Wiki Navigation
 

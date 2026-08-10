@@ -6,7 +6,7 @@
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: BRONCODW structure-only discovery and dictionary planning
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`, `truth/TRUTHS_INDEX.md`
+> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`, `truth/TRUTHS_INDEX.md`
 > Responsible Agents: Managing Agent, Policy Sentinel, Data Request Vetting
 
 ## 1) Purpose
