@@ -53,6 +53,23 @@ the repository-management shell scripts.
 | [`scan_backup.sh`](scan_backup.sh) | Verify and dispatch each remote S3 backup workflow | Dispatches remote workflows; does not edit, commit, push, or wait |
 | [`scan_push.sh`](scan_push.sh) | Commit and push `config/local.yaml` in local repos | Stages, commits, and pushes directly to `main` |
 | [`scan_verify.sh`](scan_verify.sh) | Show the latest wiki-sync workflow result | Read-only GitHub status query |
+| [`build_new_analyst_reference_guide.py`](build_new_analyst_reference_guide.py) | Build the curated analyst reference PDF from selected Markdown | Writes only the requested local HTML/PDF output |
+
+### `build_new_analyst_reference_guide.py`
+
+Builds `docs/New_Analyst_Reference_Guide.pdf` from the curated source list in
+the script. It creates a cover, linked table of contents, subject index, source
+labels, page breaks, and page numbers. It uses only the Python standard library
+and a local Google Chrome/Chromium installation; no network access or database
+connection is required.
+
+```bash
+python3 scripts/build_new_analyst_reference_guide.py \
+  --output docs/New_Analyst_Reference_Guide.pdf
+```
+
+Use `--keep-html` when reviewing the intermediate HTML. The repository Markdown
+files remain authoritative; regenerate the PDF after substantive source changes.
 
 ## Agent and Project Bootstrap
 

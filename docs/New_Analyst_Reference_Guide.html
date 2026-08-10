@@ -1,0 +1,1694 @@
+<!doctype html><html><head><meta charset="utf-8"><title>New Analyst Reference Guide</title>
+<style>
+@page { size: Letter; margin: 0.7in 0.65in 0.7in 0.7in; }
+@page { @bottom-right { content: counter(page); font-size: 9pt; color: #666; } }
+body { font-family: Arial, Helvetica, sans-serif; color:#202124; font-size:10pt; line-height:1.35; }
+h1 { color:#17365d; border-bottom:1px solid #9fbad0; padding-bottom:.12in; margin-top:.2in; }
+h2 { color:#24527a; margin-top:.18in; }
+h3 { color:#3b6e93; }
+a { color:#145a86; text-decoration:none; }
+code, pre { font-family: "Courier New", monospace; }
+code { background:#f1f3f4; padding:1px 3px; }
+pre { background:#f4f6f8; border-left:3px solid #9fbad0; padding:8px; white-space:pre-wrap; font-size:8pt; }
+table { border-collapse:collapse; width:100%; margin:.12in 0; font-size:8.5pt; }
+th, td { border:1px solid #b8c5cf; padding:4px 5px; vertical-align:top; }
+th { background:#e8f0f7; }
+blockquote { border-left:3px solid #9fbad0; margin-left:0; padding-left:10px; color:#4d5963; }
+li { margin:2px 0; }
+.cover { min-height:7.5in; display:flex; flex-direction:column; justify-content:center; text-align:center; page-break-after:always; }
+.cover h1 { font-size:30pt; border:0; }
+.subtitle { font-size:15pt; color:#3b6e93; }
+.notice { border:1px solid #c7a84b; background:#fff8dc; padding:10px; text-align:left; margin-top:.4in; }
+.frontmatter { page-break-after:always; }
+.toc ol, .toc ul { margin-top:4px; }
+.toc small, .index small { color:#68737d; }
+.chapter { page-break-before:always; }
+.source { color:#68737d; font-size:8.5pt; border-bottom:1px solid #ddd; padding-bottom:4px; }
+.chapter > h1:first-of-type { margin-top:0; }
+small { font-size:8.5pt; }
+</style></head><body><section class='cover'>
+<h1>New Analyst Reference Guide</h1>
+<p class='subtitle'>SSO-MANAGE operating model and governed Oracle/PeopleSoft metadata reference</p>
+<p>Edition: 2026-08-10<br>Maintainer: Richard / Arthur</p>
+<p class='notice'>Repository source files remain authoritative. This printed guide is a curated reference and may become stale.</p>
+</section>
+<section class='frontmatter'><h1 id='table-of-contents'>Table of Contents</h1><ol class='toc'>
+<li><a href="#chapter-docs-new-analyst-reference-guide-md">New Analyst Reference Guide</a> <small>docs/New_Analyst_Reference_Guide.md</small>
+<ul><li><a href="#chapter-docs-new-analyst-reference-guide-md-purpose">Purpose</a></li><li><a href="#chapter-docs-new-analyst-reference-guide-md-recommended-reading-path">Recommended reading path</a></li><li><a href="#chapter-docs-new-analyst-reference-guide-md-analyst-principles">Analyst principles</a></li><li><a href="#chapter-docs-new-analyst-reference-guide-md-scope-of-this-edition">Scope of this edition</a></li><li><a href="#chapter-docs-new-analyst-reference-guide-md-edition-record">Edition record</a></li></ul>
+</li>
+<li><a href="#chapter-readme-md">README</a> <small>README.md</small>
+<ul><li><a href="#chapter-readme-md-table-of-contents">Table Of Contents</a></li><li><a href="#chapter-readme-md-what-this-repo-is">What This Repo Is</a></li><li><a href="#chapter-readme-md-what-it-should-be-doing">What It Should Be Doing</a></li><li><a href="#chapter-readme-md-core-entry-points">Core Entry Points</a></li><li><a href="#chapter-readme-md-current-operating-notes">Current Operating Notes</a></li><li><a href="#chapter-readme-md-key-docs">Key Docs</a></li><li><a href="#chapter-readme-md-wiki-navigation">Wiki Navigation</a></li><li><a href="#chapter-readme-md-wiki-index">Wiki Index</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-workflow-diagram-md">Agent Workflow Diagram</a> <small>docs/Agent_Workflow_Diagram.md</small>
+<ul><li><a href="#chapter-docs-agent-workflow-diagram-md-purpose">Purpose</a></li><li><a href="#chapter-docs-agent-workflow-diagram-md-diagram">Diagram</a></li><li><a href="#chapter-docs-agent-workflow-diagram-md-reading-notes">Reading Notes</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-system-index-md">Agent System Index</a> <small>docs/Agent_System_Index.md</small>
+<ul><li><a href="#chapter-docs-agent-system-index-md-purpose">Purpose</a></li><li><a href="#chapter-docs-agent-system-index-md-core-files">Core Files</a></li><li><a href="#chapter-docs-agent-system-index-md-primary-agents">Primary Agents</a></li><li><a href="#chapter-docs-agent-system-index-md-specialist-agents">Specialist Agents</a></li><li><a href="#chapter-docs-agent-system-index-md-routing-flow">Routing Flow</a></li><li><a href="#chapter-docs-agent-system-index-md-project-bootstrap-entry">Project Bootstrap Entry</a></li><li><a href="#chapter-docs-agent-system-index-md-approval-boundary">Approval Boundary</a></li><li><a href="#chapter-docs-agent-system-index-md-retained-operational-support">Retained Operational Support</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-registry-md">Agent Registry</a> <small>docs/Agent_Registry.md</small>
+<ul><li><a href="#chapter-docs-agent-registry-md-purpose">Purpose</a></li><li><a href="#chapter-docs-agent-registry-md-how-to-use">How to Use</a></li><li><a href="#chapter-docs-agent-registry-md-primary-agents">Primary Agents</a></li><li><a href="#chapter-docs-agent-registry-md-specialist-agents">Specialist Agents</a></li><li><a href="#chapter-docs-agent-registry-md-retained-operational-agents-and-support-artifacts">Retained Operational Agents and Support Artifacts</a></li><li><a href="#chapter-docs-agent-registry-md-project-bootstrap">Project Bootstrap</a></li><li><a href="#chapter-docs-agent-registry-md-contracts">Contracts</a></li><li><a href="#chapter-docs-agent-registry-md-gaps-and-todos">Gaps and TODOs</a></li></ul>
+</li>
+<li><a href="#chapter-docs-director-routing-matrix-md">Director Routing Matrix</a> <small>docs/Director_Routing_Matrix.md</small>
+<ul><li><a href="#chapter-docs-director-routing-matrix-md-purpose">Purpose</a></li><li><a href="#chapter-docs-director-routing-matrix-md-routing-table">Routing Table</a></li><li><a href="#chapter-docs-director-routing-matrix-md-ambiguity-rules">Ambiguity Rules</a></li><li><a href="#chapter-docs-director-routing-matrix-md-skill-enforcement">Skill Enforcement</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-governance-audit-md">Agent Governance Audit</a> <small>docs/Agent_Governance_Audit.md</small>
+<ul><li><a href="#chapter-docs-agent-governance-audit-md-outcome">Outcome</a></li><li><a href="#chapter-docs-agent-governance-audit-md-findings-and-disposition">Findings And Disposition</a></li><li><a href="#chapter-docs-agent-governance-audit-md-active-pairing-matrix">Active Pairing Matrix</a></li><li><a href="#chapter-docs-agent-governance-audit-md-legacy-artifacts">Legacy Artifacts</a></li><li><a href="#chapter-docs-agent-governance-audit-md-validation">Validation</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-usage-accounting-governance-md">Agent Usage Accounting Governance</a> <small>docs/Agent_Usage_Accounting_Governance.md</small>
+<ul><li><a href="#chapter-docs-agent-usage-accounting-governance-md-decision">Decision</a></li><li><a href="#chapter-docs-agent-usage-accounting-governance-md-tracked-and-excluded-data">Tracked and excluded data</a></li><li><a href="#chapter-docs-agent-usage-accounting-governance-md-interpretation-and-reconciliation">Interpretation and reconciliation</a></li><li><a href="#chapter-docs-agent-usage-accounting-governance-md-documentation-and-implementation-status">Documentation and implementation status</a></li></ul>
+</li>
+<li><a href="#chapter-docs-token-efficiency-md">token-efficiency</a> <small>docs/token-efficiency.md</small>
+<ul><li><a href="#chapter-docs-token-efficiency-md-short-answer">Short Answer</a></li><li><a href="#chapter-docs-token-efficiency-md-practical-guidance">Practical Guidance</a></li><li><a href="#chapter-docs-token-efficiency-md-low-token-operating-model-for-manage">Low-Token Operating Model For Manage</a></li><li><a href="#chapter-docs-token-efficiency-md-project-specific-rule">Project-Specific Rule</a></li><li><a href="#chapter-docs-token-efficiency-md-codex-specific-addendum">Codex-Specific Addendum</a></li><li><a href="#chapter-docs-token-efficiency-md-codex-specific-addendum">Codex-Specific Addendum</a></li><li><a href="#chapter-docs-token-efficiency-md-usage-accounting">Usage Accounting</a></li></ul>
+</li>
+<li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md">BRONCODW Oracle PeopleSoft Metadata Governance</a> <small>docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md</small>
+<ul><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-executive-decision">Executive decision</a></li><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-evidence-base">Evidence base</a></li><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-source-of-truth-matrix">Source-of-truth matrix</a></li><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-default-allowlist">Default allowlist</a></li><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-query-guardrails">Query guardrails</a></li><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-gate-protocol">Gate protocol</a></li><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-report-standard">Report standard</a></li><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-current-implementation-status">Current implementation status</a></li><li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-decision-record">Decision record</a></li></ul>
+</li>
+<li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md">BRONCODW PeopleSoft Record Dictionary Report</a> <small>docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md</small>
+<ul><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-objective">Objective</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-existing-peopletools-summary">Existing PeopleTools Summary</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-broncodw-findings">BRONCODW Findings</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-conclusion">Conclusion</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-recommended-design">Recommended Design</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-security-note">Security Note</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-next-step">Next Step</a></li></ul>
+</li>
+<li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md">BRONCODW PeopleSoft Record Dictionary Fields Report</a> <small>docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md</small>
+<ul><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-objective">Objective</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-existing-peopletools-field-output">Existing PeopleTools Field Output</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-broncodw-catalog-findings">BRONCODW Catalog Findings</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-duplicate-owner-comparison">Duplicate Owner Comparison</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-what-oracle-metadata-can-provide">What Oracle Metadata Can Provide</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-what-oracle-metadata-cannot-reliably-reproduce-here">What Oracle Metadata Cannot Reliably Reproduce Here</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-conclusion">Conclusion</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-recommended-design">Recommended Design</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-security-note">Security Note</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-next-step">Next Step</a></li></ul>
+</li>
+<li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md">BRONCODW PeopleSoft Metadata Source Scan Report</a> <small>docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md</small>
+<ul><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-objective">Objective</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-catalog-representation">Catalog Representation</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-owner-and-object-inventory">Owner and Object Inventory</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-peoplesoft-tree-objects">PeopleSoft Tree Objects</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-peopletools-metadata-object-availability">PeopleTools Metadata Object Availability</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-reconstruction-value-by-source">Reconstruction Value by Source</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-recommended-reconstruction-architecture">Recommended Reconstruction Architecture</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-security-and-handling-notes">Security and Handling Notes</a></li><li><a href="#chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-final-assessment">Final Assessment</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md">Oracle PeopleSoft Metadata Agent</a> <small>docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md</small>
+<ul><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-1-purpose">1) Purpose</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-2-operating-mode">2) Operating Mode</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-3-authority-and-permissions">3) Authority and Permissions</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-4-inputs-contract">4) Inputs Contract</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-5-outputs-contract">5) Outputs Contract</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-6-behavior-rules">6) Behavior Rules</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-7-handling-uncertainty">7) Handling Uncertainty</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-8-auditability">8) Auditability</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-9-acceptance-tests">9) Acceptance Tests</a></li><li><a href="#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-10-change-log">10) Change Log</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md">BRONCODW Read Only Query Agent</a> <small>docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md</small>
+<ul><li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-1-mission-and-scope">1) Mission and Scope</a></li><li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-2-preconditions">2) Preconditions</a></li><li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-3-authority-and-permissions">3) Authority and Permissions</a></li><li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-4-sql-gate">4) SQL Gate</a></li><li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-5-execution-and-failure-rules">5) Execution and Failure Rules</a></li><li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-6-output-contract">6) Output Contract</a></li><li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-7-acceptance-tests">7) Acceptance Tests</a></li><li><a href="#chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-8-change-log">8) Change Log</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md">PeopleSoft Dictionary Curator Agent</a> <small>docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md</small>
+<ul><li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-1-mission">1) Mission</a></li><li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-2-source-rules">2) Source Rules</a></li><li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-3-publication-boundary">3) Publication Boundary</a></li><li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-4-required-annotations">4) Required Annotations</a></li><li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-5-validation">5) Validation</a></li><li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-6-mutation-and-logging">6) Mutation and Logging</a></li><li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-7-acceptance-tests">7) Acceptance Tests</a></li><li><a href="#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-8-change-log">8) Change Log</a></li></ul>
+</li>
+<li><a href="#chapter-docs-agent-contracts-usage-accounting-agent-md">Usage Accounting Agent</a> <small>docs/Agent_Contracts/Usage_Accounting_Agent.md</small>
+<ul><li><a href="#chapter-docs-agent-contracts-usage-accounting-agent-md-purpose">Purpose</a></li><li><a href="#chapter-docs-agent-contracts-usage-accounting-agent-md-inputs-and-outputs">Inputs and outputs</a></li><li><a href="#chapter-docs-agent-contracts-usage-accounting-agent-md-authority-and-permissions">Authority and permissions</a></li><li><a href="#chapter-docs-agent-contracts-usage-accounting-agent-md-required-behaviors">Required behaviors</a></li><li><a href="#chapter-docs-agent-contracts-usage-accounting-agent-md-forbidden-behaviors">Forbidden behaviors</a></li><li><a href="#chapter-docs-agent-contracts-usage-accounting-agent-md-acceptance-criteria">Acceptance criteria</a></li></ul>
+</li>
+</ol></section>
+<section class='frontmatter'><h1 id='subject-index'>Subject Index</h1><p>Index entries link to the relevant chapter. Use the repository source path shown with each entry for the current version.</p><ul class='index'>
+<li><a href="#chapter-docs-agent-registry-md">Agent Registry</a> <small>docs/Agent_Registry.md</small></li>
+<li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md">ALL_TAB_COLUMNS</a> <small>docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md</small></li>
+<li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md">BRONCODW</a> <small>docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md</small></li>
+<li><a href="#chapter-docs-agent-usage-accounting-governance-md">cached input</a> <small>docs/Agent_Usage_Accounting_Governance.md</small></li>
+<li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md">field dictionary</a> <small>docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md</small></li>
+<li><a href="#chapter-readme-md">handoff</a> <small>README.md</small></li>
+<li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md">Oracle metadata</a> <small>docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md</small></li>
+<li><a href="#chapter-docs-broncodw-peoplesoft-record-dictionary-report-md">PeopleSoft dictionary</a> <small>docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md</small></li>
+<li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md">PeopleTools</a> <small>docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md</small></li>
+<li><a href="#chapter-docs-director-routing-matrix-md">Policy Sentinel</a> <small>docs/Director_Routing_Matrix.md</small></li>
+<li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md">read-only</a> <small>docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md</small></li>
+<li><a href="#chapter-docs-director-routing-matrix-md">routing</a> <small>docs/Director_Routing_Matrix.md</small></li>
+<li><a href="#chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md">source-of-truth</a> <small>docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md</small></li>
+<li><a href="#chapter-docs-agent-usage-accounting-governance-md">token accounting</a> <small>docs/Agent_Usage_Accounting_Governance.md</small></li>
+</ul></section>
+<section class="chapter" id="chapter-docs-new-analyst-reference-guide-md"><p class="source">Source: docs/New_Analyst_Reference_Guide.md</p><h1 id="chapter-docs-new-analyst-reference-guide-md-new-analyst-reference-guide">New Analyst Reference Guide</h1>
+<h2 id="chapter-docs-new-analyst-reference-guide-md-purpose">Purpose</h2>
+<p>This guide is the shelf-ready orientation to the SSO-MANAGE operating layer and</p>
+<p>the governed Oracle/PeopleSoft metadata workflow. It is intended for analysts</p>
+<p>who need to understand where to start, how work is routed, what each specialist</p>
+<p>does, and which data-access boundaries apply before a query or publication is</p>
+<p>proposed.</p>
+<h2 id="chapter-docs-new-analyst-reference-guide-md-recommended-reading-path">Recommended reading path</h2>
+<p>1. Start with the operating model and workflow diagram.</p>
+<p>2. Use the registry and routing matrix to identify the responsible agent.</p>
+<p>3. Read the matching contract and skill before beginning specialized work.</p>
+<p>4. For BRONCODW work, read the metadata governance chapter before drafting SQL.</p>
+<p>5. Use the existing reports as examples of provenance, limitations, and</p>
+<p>PeopleTools-versus-Oracle distinctions.</p>
+<p>6. Use the usage-accounting chapter when estimating token use or model cost.</p>
+<h2 id="chapter-docs-new-analyst-reference-guide-md-analyst-principles">Analyst principles</h2>
+<ul>
+<li>Treat the repository documentation as durable operating guidance, not as a</li>
+</ul>
+<p>substitute for current authorization.</p>
+<ul>
+<li>Separate PeopleTools truth, Oracle catalog observations, inference, and</li>
+</ul>
+<p>recommendations.</p>
+<ul>
+<li>For potentially sensitive warehouses, begin with structure-only metadata and</li>
+</ul>
+<p>explicit columns; do not begin with application rows.</p>
+<ul>
+<li>Preserve owner-qualified object identity and provenance.</li>
+<li>Never place credentials, tokens, raw PII, or unrestricted database output in</li>
+</ul>
+<p>reports, logs, wiki pages, or this guide.</p>
+<h2 id="chapter-docs-new-analyst-reference-guide-md-scope-of-this-edition">Scope of this edition</h2>
+<p>Included chapters are selected governance, routing, metadata, and accounting</p>
+<p>documents. Operational logs, raw exports, source SQL, and unrelated application</p>
+<p>documentation are intentionally excluded. The PDF is a reference aid; the</p>
+<p>repository files remain the authoritative sources and may be newer than a</p>
+<p>printed copy.</p>
+<h2 id="chapter-docs-new-analyst-reference-guide-md-edition-record">Edition record</h2>
+<ul>
+<li>Edition date: 2026-08-10</li>
+<li>Maintainer: Richard / Arthur</li>
+<li>Build tool: <code>scripts/build_new_analyst_reference_guide.py</code></li>
+<li>Output: <code>docs/New_Analyst_Reference_Guide.pdf</code></li>
+</ul></section>
+<section class="chapter" id="chapter-readme-md"><p class="source">Source: README.md</p><h1 id="chapter-readme-md-sso-manage">SSO-MANAGE</h1>
+<p>SSO-MANAGE is the operator workspace for a PROJECT (collection of repos).</p>
+<p>This Management Agent is anthropomorphically known as 'Arthur'.</p>
+<p>It exists to keep the repo-management brain of the system durable:</p>
+<ul>
+<li>agent setup and routing</li>
+<li>repo comparison and migration tooling</li>
+<li>handoff/resume continuity</li>
+<li>wiki publishing</li>
+<li>daily and topic-based logging</li>
+<li>reusable documentation for future terminal switches</li>
+</ul>
+<p>This repo is not the application itself. It is the operating layer that keeps project work resumable, comparable, and transferable.</p>
+<ul>
+<li>You can use this workspace to control and update other repos.</li>
+</ul>
+<p>---</p>
+<h2 id="chapter-readme-md-table-of-contents">Table Of Contents</h2>
+<ul>
+<li><a href="#what-this-repo-is">What This Repo Is</a></li>
+<li><a href="#what-it-should-be-doing">What It Should Be Doing</a></li>
+<li><a href="#core-entry-points">Core Entry Points</a></li>
+<li><a href="#current-operating-notes">Current Operating Notes</a></li>
+<li><a href="#key-docs">Key Docs</a></li>
+<li><a href="#wiki-navigation">Wiki Navigation</a></li>
+<li><a href="#wiki-index">Wiki Index</a></li>
+</ul>
+<h2 id="chapter-readme-md-what-this-repo-is">What This Repo Is</h2>
+<p>SSO-MANAGE is the canonical workspace for:</p>
+<ul>
+<li>Arthur’s local agent operating profile</li>
+<li>repo-wide standards and routing</li>
+<li>handoff and resume artifacts for terminal switches</li>
+<li>wiki synchronization for docs-heavy repositories</li>
+<li>compare and transfer work between local mirrors and GitHub org repos</li>
+</ul>
+<p>It is a control room, not a product repo.</p>
+<h2 id="chapter-readme-md-what-it-should-be-doing">What It Should Be Doing</h2>
+<p>The repo should continually do four things:</p>
+<p>1. Preserve the agent operating model in durable files.</p>
+<p>2. Make terminal-to-terminal switching painless through handoff and resume docs.</p>
+<p>3. Keep local repo mirrors comparable against authoritative GitHub copies.</p>
+<p>4. Publish the right documents to the wiki without breaking links.</p>
+<p>In practice, that means:</p>
+<ul>
+<li>keeping <code>AGENTS.md</code>, the registry, and the routing matrix aligned</li>
+<li>keeping the startup guide current</li>
+<li>keeping the wiki sync script working</li>
+<li>keeping repo comparison and migration notes saved in docs</li>
+<li>keeping logs append-only and resumable</li>
+</ul>
+<p>The destination-only archive, transcript, and project-inventory tools are</p>
+<p>retained as supporting capabilities. They extend the operating layer without</p>
+<p>changing its canonical directory structure.</p>
+<h2 id="chapter-readme-md-core-entry-points">Core Entry Points</h2>
+<ul>
+<li><a href="Codex_Startup_Guide.md">Codex Startup Guide</a></li>
+<li><a href="docs/Agent_Governance_Audit.md">Agent Governance Audit</a></li>
+<li><a href="AGENTS.md">AGENTS.md</a></li>
+<li><a href="AGENTS-master.md">AGENTS-master.md</a></li>
+<li><a href="docs/Agent_System_Index.md">docs/Agent_System_Index.md</a></li>
+<li><a href="docs/Agent_Registry.md">docs/Agent_Registry.md</a></li>
+<li><a href="docs/Director_Routing_Matrix.md">docs/Director_Routing_Matrix.md</a></li>
+<li><a href="docs/Startup_How_To_Guide.md">docs/Startup_How_To_Guide.md</a></li>
+<li><a href="docs/Project_Bootstrap_Guide.md">docs/Project_Bootstrap_Guide.md</a></li>
+<li><a href="docs/HANDOFF_2026-04-29.md">docs/HANDOFF_2026-04-29.md</a></li>
+<li><a href="docs/RESUME_2026-04-29.md">docs/RESUME_2026-04-29.md</a></li>
+<li><a href="docs/SSO_Manage_Overview.md">SSO-MANAGE Overview</a></li>
+<li><a href="docs/Getting_Started_For_New_Projects.md">Getting Started for New Projects</a></li>
+<li><a href="docs/HANDOFF.md">Current Handoff</a></li>
+<li><a href="docs/RESUME.md">Current Resume</a></li>
+<li><a href="docs/Manage_to_SSO-MANAGE_Merge.md">Merge Record</a></li>
+</ul>
+<h2 id="chapter-readme-md-current-operating-notes">Current Operating Notes</h2>
+<ul>
+<li><code>docs/CurriculumBuilder_Agent_Setup_Comparison.md</code> compares Manage to the CurriculumBuilder agent system and explains the differences.</li>
+<li><code>docs/token-efficiency.md</code> explains how to keep Codex work lean by externalizing state, scripting repeated work, and narrowing the working set.</li>
+<li><code>docs/HANDOFF_2026-04-29.md</code> and <code>docs/RESUME_2026-04-29.md</code> capture the current setup state.</li>
+<li><code>.github/workflows/sync-wiki.yml</code> syncs repo docs to the GitHub wiki.</li>
+<li><code>.github/scripts/sync-to-wiki.sh</code> is the local/wiki sync implementation.</li>
+<li><code>scripts/spawn_project.py</code> creates a conservative local scaffold for a new project.</li>
+</ul>
+<h2 id="chapter-readme-md-key-docs">Key Docs</h2>
+<ul>
+<li><a href="Codex_Startup_Guide.md">Codex Startup Guide</a></li>
+<li><a href="docs/Agent_Workflow_Diagram.md">docs/Agent_Workflow_Diagram.md</a></li>
+<li><a href="docs/New_Analyst_Reference_Guide.pdf">New Analyst Reference Guide (PDF)</a></li>
+<li><a href="docs/New_Analyst_Reference_Guide.md">New Analyst Reference Guide source</a></li>
+<li><a href="docs/Agent_System_Index.md">docs/Agent_System_Index.md</a></li>
+<li><a href="docs/Agent_Registry.md">docs/Agent_Registry.md</a></li>
+<li><a href="docs/Director_Routing_Matrix.md">docs/Director_Routing_Matrix.md</a></li>
+<li><a href="docs/Wiki_Index.md">docs/Wiki_Index.md</a></li>
+<li><a href="docs/CurriculumBuilder_Agent_Setup_Comparison.md">docs/CurriculumBuilder_Agent_Setup_Comparison.md</a></li>
+<li><a href="docs/Arthur_Integration_How_To.md">docs/Arthur_Integration_How_To.md</a></li>
+<li><a href="docs/token-efficiency.md">docs/token-efficiency.md</a></li>
+<li><a href="docs/Manage_Runbook.md">docs/Manage_Runbook.md</a></li>
+<li><a href="docs/Startup_How_To_Guide.md">docs/Startup_How_To_Guide.md</a></li>
+<li><a href="docs/HANDOFF_2026-04-29.md">docs/HANDOFF_2026-04-29.md</a></li>
+<li><a href="docs/RESUME_2026-04-29.md">docs/RESUME_2026-04-29.md</a></li>
+</ul>
+<h2 id="chapter-readme-md-wiki-navigation">Wiki Navigation</h2>
+<p>The GitHub wiki uses the repo docs as its content source.</p>
+<ul>
+<li>The wiki <code>Home</code> page comes from this <code>README.md</code>.</li>
+<li>The right-hand wiki menu is generated from <code>docs/</code> by <code>.github/scripts/sync-to-wiki.sh</code>.</li>
+<li>The sync script also rewrites internal links so wiki pages point to wiki-safe URLs instead of local filesystem paths.</li>
+</ul>
+<p>If you want to change the right-hand wiki menu, update the <code>docs/</code> set that the sync script publishes.</p>
+<h2 id="chapter-readme-md-wiki-index">Wiki Index</h2>
+<ul>
+<li><a href="docs/Wiki_Index.md">docs/Wiki_Index.md</a></li>
+</ul></section>
+<section class="chapter" id="chapter-docs-agent-workflow-diagram-md"><p class="source">Source: docs/Agent_Workflow_Diagram.md</p><h1 id="chapter-docs-agent-workflow-diagram-md-agent-workflow-diagram">Agent Workflow Diagram</h1>
+<h2 id="chapter-docs-agent-workflow-diagram-md-purpose">Purpose</h2>
+<p>Show how the Manage agent system routes work through the entrypoint, registry,</p>
+<p>routing matrix, selected persona, contract, required skill, and safety gates.</p>
+<h2 id="chapter-docs-agent-workflow-diagram-md-diagram">Diagram</h2>
+<pre><code>flowchart LR
+    U[User Request] --&gt; D[Managing Agent / Arthur]
+
+    D --&gt; E[AGENTS.md]
+    E --&gt; R[docs/Agent_Registry.md]
+    D --&gt; M[docs/Director_Routing_Matrix.md]
+    R --&gt; P[Selected persona]
+    R --&gt; C[Matching contract]
+    R --&gt; S[Required skill, if any]
+    P --&gt; G[Plan and scope check]
+    C --&gt; G
+    S --&gt; G
+    G --&gt; PS[Policy Sentinel gates when required]
+
+    R --&gt; A1[Managing Agent]
+    R --&gt; A2[Controller Agent]
+    R --&gt; A3[Thelma Agent]
+    R --&gt; A4[Ariel Agent]
+    R --&gt; A5[AGENT-ARCHIVE]
+    R --&gt; A6[AGENT-INVENTORY]
+    R --&gt; A7[Basic Agent]
+    R --&gt; A8[Programming Agent]
+    R --&gt; A10[Bootstrap Agent]
+    R --&gt; A11[Oracle PeopleSoft Metadata]
+    R --&gt; A9[Agent Usage Accounting]
+
+    M --&gt; A1
+    M --&gt; A2
+    M --&gt; A3
+    M --&gt; A4
+    M --&gt; A5
+    M --&gt; A6
+    M --&gt; A7
+    M --&gt; A8
+    M --&gt; A10
+    M --&gt; A11
+    M --&gt; A9
+
+    M --&gt; A12[Application Coding]
+    M --&gt; A13[Application Documentation]
+    M --&gt; A14[Library Ingest]
+    M --&gt; A15[Web Platform]
+    M --&gt; A16[Monitor and Action]
+    M --&gt; A17[Policy Sentinel]
+    M --&gt; A18[BRONCODW Read-Only Query]
+    M --&gt; A19[PeopleSoft Dictionary Curator]
+
+    A1 --&gt; O1[repo coordination and governance]
+    A2 --&gt; O2[staging and promotion]
+    A3 --&gt; O3[VB.NET / WebForms analysis]
+    A4 --&gt; O4[web app diagrams and Mermaid]
+    A5 --&gt; O5[transcript archive governance]
+    A6 --&gt; O6[inventory parsing and scaffold output]
+    A7 --&gt; O7[setup and baseline validation]
+    A8 --&gt; O8[scripts and local automation]
+    A10 --&gt; O10[approved project bootstrap]
+    A11 --&gt; O11[Oracle/PeopleSoft metadata planning]
+    A12 --&gt; O12[application code changes]
+    A13 --&gt; O13[runbooks and engineering documentation]
+    A14 --&gt; O14[library discovery and ingestion]
+    A15 --&gt; O15[web/API/platform work]
+    A16 --&gt; O16[monitoring and provider actions]
+    A17 --&gt; O17[policy and quality decisions]
+    A18 --&gt; O18[approved metadata SQLCL execution]
+    A19 --&gt; O19[annotated PeopleSoft dictionaries]
+
+    PS --&gt; O1
+    PS --&gt; O11
+    PS --&gt; O12
+    PS --&gt; O13
+    PS --&gt; O15
+    PS --&gt; O16
+    PS --&gt; O17
+    PS --&gt; O18
+    PS --&gt; O19
+    O1 --&gt; F[Safer, bounded execution]
+    O2 --&gt; F
+    O3 --&gt; F
+    O4 --&gt; F
+    O5 --&gt; F
+    O6 --&gt; F
+    O7 --&gt; F
+    O8 --&gt; F
+    O10 --&gt; F
+    O11 --&gt; F
+    O12 --&gt; F
+    O13 --&gt; F
+    O14 --&gt; F
+    O15 --&gt; F
+    O16 --&gt; F
+    O17 --&gt; F
+    O18 --&gt; F
+    O19 --&gt; F
+    A9 --&gt; O9[usage ledgers and reconciliation]
+    O9 --&gt; F</code></pre>
+<h2 id="chapter-docs-agent-workflow-diagram-md-reading-notes">Reading Notes</h2>
+<ul>
+<li><code>AGENTS.md</code> is the entrypoint.</li>
+<li><code>docs/Agent_Registry.md</code> defines the available agent types.</li>
+<li><code>docs/Director_Routing_Matrix.md</code> decides which agent owns a request.</li>
+<li>Every agent shown here is registered in <code>docs/Agent_Registry.md</code>.</li>
+<li>Routing keywords are defined in <code>docs/Director_Routing_Matrix.md</code>.</li>
+<li>The selected persona, matching contract, and required skill are loaded before</li>
+</ul>
+<p>work begins.</p>
+<ul>
+<li>Policy Sentinel is a gate for high-impact, sensitive, publication, or other</li>
+</ul>
+<p>explicitly governed work; it is not an automatic approval of every task.</p>
+<ul>
+<li>Data Request Vetting remains the route for row-level, identity-level, or</li>
+</ul>
+<p>audience-specific data requests; it is represented in the routing matrix and</p>
+<p>is not duplicated as a general-purpose execution agent here.</p>
+<ul>
+<li>Usage Accounting observes and reconciles resource use; it does not control or</li>
+</ul>
+<p>interrupt another agent.</p></section>
+<section class="chapter" id="chapter-docs-agent-system-index-md"><p class="source">Source: docs/Agent_System_Index.md</p><h1 id="chapter-docs-agent-system-index-md-agent-system-index">Agent System Index</h1>
+<h2 id="chapter-docs-agent-system-index-md-purpose">Purpose</h2>
+<p>This is the quick map for Arthur's agent operating system in the Manage repo. Use it to find each agent, its contract, and the routing artifacts that decide which agent owns a request.</p>
+<h2 id="chapter-docs-agent-system-index-md-core-files">Core Files</h2>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td><code>AGENTS.md</code></td><td>Runtime entrypoint and local operating profile for this repo</td></tr>
+<tr><td><code>AGENTS-master.md</code></td><td>Master policy profile inherited from the starter pack</td></tr>
+<tr><td><code>config/local.yaml</code></td><td>Local identity and path settings; records Richard as user and Arthur as managing agent</td></tr>
+<tr><td><code>docs/Startup_How_To_Guide.md</code></td><td>Replayable prompt sequence and validation checklist for this startup setup</td></tr>
+<tr><td><code>docs/Agent_Workflow_Diagram.md</code></td><td>Mermaid workflow showing how agents, skills, contracts, and guardrails interact</td></tr>
+<tr><td><code>docs/Agent_Registry.md</code></td><td>Canonical list of available agents, where they live, what they do, and which skills/contracts they use</td></tr>
+<tr><td><code>docs/Director_Routing_Matrix.md</code></td><td>Deterministic routing table from user intent/keywords to the right agent or workflow</td></tr>
+<tr><td><code>docs/Agent_Governance_Audit.md</code></td><td>Current consistency audit for runtime identity, active pairings, references, and legacy artifacts</td></tr>
+<tr><td><code>docs/Project_Bootstrap_Guide.md</code></td><td>Guide for spawning new project scaffolds from the Manage master library</td></tr>
+<tr><td><code>docs/token-efficiency.md</code></td><td>Guidance for reducing token use by externalizing state, scripting repeated work, and narrowing the working set</td></tr>
+<tr><td><code>docs/Manage_Runbook.md</code></td><td>Print-ready operations manual for Manage and team project workflows</td></tr>
+</table>
+<h2 id="chapter-docs-agent-system-index-md-primary-agents">Primary Agents</h2>
+<table>
+<tr><th>Agent</th><th>Persona File</th><th>Contract</th><th>Purpose</th></tr>
+<tr><td>Managing Agent (Arthur)</td><td><code>skills/agents/AGENTS-Managing.md</code></td><td><code>docs/Agent_Contracts/Managing_Agent.md</code></td><td>Coordinates repo-wide management, routing, governance, handoff, and cross-repo standards</td></tr>
+<tr><td>Controller Agent (Ziggy)</td><td><code>skills/agents/AGENTS-Controller.md</code></td><td><code>docs/Agent_Contracts/Controller_Agent.md</code></td><td>Coordinates repo orchestration, environment staging, and deployment state across <code>sso3-*</code> repos</td></tr>
+<tr><td>Thelma Agent</td><td><code>skills/agents/AGENTS-Thelma.md</code></td><td><code>docs/Agent_Contracts/Thelma_Agent.md</code></td><td>Analyzes VB.NET WebForms apps and produces operational documentation, inventories, and mappings</td></tr>
+<tr><td>Ariel Agent</td><td><code>skills/agents/AGENTS-Ariel.md</code></td><td><code>docs/Agent_Contracts/Ariel_Agent.md</code></td><td>Analyzes web apps and produces operational documentation, inventories, Mermaid diagrams, and drawing.io notes</td></tr>
+<tr><td>Basic Agent</td><td><code>skills/agents/AGENTS-Basic.md</code></td><td><code>docs/Agent_Contracts/Basic_Agent.md</code></td><td>Maintains starter-pack setup, runtime identity, local config, logs, and baseline validation</td></tr>
+<tr><td>Bootstrap Agent</td><td><code>skills/agents/AGENTS-Bootstrap.md</code></td><td><code>docs/Agent_Contracts/Bootstrap_Agent.md</code></td><td>Audits and installs the minimum agent operating layer in an explicitly approved project</td></tr>
+<tr><td>Programming Agent</td><td><code>skills/agents/AGENTS-Programming.md</code></td><td><code>docs/Agent_Contracts/Programming_Agent.md</code></td><td>Writes and maintains saved Python, shell, PowerShell, and local automation scripts</td></tr>
+<tr><td>AGENT-ARCHIVE</td><td><code>skills/agents/AGENT-ARCHIVE.md</code></td><td><code>docs/Agent_Contracts/AGENT-ARCHIVE.md</code></td><td>Manages transcript truth storage, archive eligibility, and compression policy</td></tr>
+<tr><td>AGENT-INVENTORY</td><td><code>skills/agents/AGENT-INVENTORY.md</code></td><td><code>docs/Agent_Contracts/AGENT-INVENTORY.md</code></td><td>Parses inventory tables and renders onboarding or scaffold output</td></tr>
+<tr><td>Oracle PeopleSoft Metadata</td><td><code>skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md</code></td><td><code>docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md</code></td><td>Plans and audits structure-only BRONCODW Oracle/PeopleSoft metadata work</td></tr>
+<tr><td>Agent Usage Accounting</td><td><code>skills/agents/AGENTS-Usage-Accounting.md</code></td><td><code>docs/Agent_Contracts/Usage_Accounting_Agent.md</code></td><td>Reconciles measured and estimated token usage without controlling execution</td></tr>
+</table>
+<h2 id="chapter-docs-agent-system-index-md-specialist-agents">Specialist Agents</h2>
+<table>
+<tr><th>Agent</th><th>Persona File</th><th>Contract</th><th>Purpose</th></tr>
+<tr><td>Application Coding</td><td><code>skills/agents/AGENTS-App-Coding.md</code></td><td><code>docs/Agent_Contracts/App_Coding_Agent.md</code></td><td>Implements, debugs, and reviews application code</td></tr>
+<tr><td>Application Documentation</td><td><code>skills/agents/AGENTS-App-Documentation.md</code></td><td><code>docs/Agent_Contracts/App_Documentation_Agent.md</code></td><td>Creates and synchronizes runbook-first engineering documentation</td></tr>
+<tr><td>Library Ingest</td><td><code>skills/agents/AGENTS-Library-Ingest.md</code></td><td><code>docs/Agent_Contracts/Library_Ingest_Agent.md</code></td><td>Supports library discovery, ingestion, indexing, and source inventories</td></tr>
+<tr><td>Web Platform</td><td><code>skills/agents/AGENTS-Web-Platform.md</code></td><td><code>docs/Agent_Contracts/Web_Platform_Agent.md</code></td><td>Handles web/API/platform/index/access work</td></tr>
+<tr><td>Monitor and Action</td><td><code>skills/agents/AGENTS-Monitor-Action.md</code></td><td><code>docs/Agent_Contracts/Monitor_Action_Agent.md</code></td><td>Defines monitors, provider actions, operational automation, and rollback paths</td></tr>
+<tr><td>Policy Sentinel</td><td><code>skills/agents/AGENTS-Policy-Sentinel.md</code></td><td><code>docs/Agent_Contracts/Policy_Sentinel_Agent.md</code></td><td>Checks high-impact work against rules, truth sources, and safety boundaries</td></tr>
+<tr><td>BRONCODW Read-Only Query</td><td><code>skills/agents/AGENTS-BRONCODW-Query.md</code></td><td><code>docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md</code></td><td>Executes only approved SQLCL metadata queries</td></tr>
+<tr><td>PeopleSoft Dictionary Curator</td><td><code>skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md</code></td><td><code>docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md</code></td><td>Publishes annotated PeopleTools/Oracle structural dictionaries</td></tr>
+<tr><td>Agent Usage Accounting</td><td><code>skills/agents/AGENTS-Usage-Accounting.md</code></td><td><code>docs/Agent_Contracts/Usage_Accounting_Agent.md</code></td><td>Maintains privacy-preserving usage ledgers and cost estimates</td></tr>
+</table>
+<h2 id="chapter-docs-agent-system-index-md-routing-flow">Routing Flow</h2>
+<p>1. Load <code>AGENTS.md</code>.</p>
+<p>2. Check <code>docs/Agent_Registry.md</code> for available agents and locations.</p>
+<p>3. Use <code>docs/Director_Routing_Matrix.md</code> to select the owner for the request.</p>
+<p>4. Load the selected persona file under <code>skills/agents/</code>.</p>
+<p>5. Load the matching contract under <code>docs/Agent_Contracts/</code>.</p>
+<p>6. Load any required skill under <code>skills/&lt;skill-name&gt;/SKILL.md</code>.</p>
+<p>7. Record durable decisions in <code>logs/</code> and topic notes in <code>docs/agents/chats/</code>.</p>
+<h2 id="chapter-docs-agent-system-index-md-project-bootstrap-entry">Project Bootstrap Entry</h2>
+<ul>
+<li>Use <code>scripts/spawn_project.py</code> when Richard wants a new scaffold created from the Manage master library.</li>
+<li>The script is intentionally conservative: it creates the local skeleton, not the remote GitHub repo.</li>
+</ul>
+<h2 id="chapter-docs-agent-system-index-md-approval-boundary">Approval Boundary</h2>
+<p>Arthur may update local operating docs and approved scripts in this repo. Richard must explicitly approve destructive file operations, remote repository changes, credential use, publishing, or access-control changes.</p>
+<h2 id="chapter-docs-agent-system-index-md-retained-operational-support">Retained Operational Support</h2>
+<ul>
+<li>Transcript capture and archive procedures: <code>docs/Transcript_Capture_Guide.md</code>, <code>docs/Transcript_Archive_Policy.md</code>, and <code>.github/scripts/</code>.</li>
+<li>Inventory-driven onboarding: <code>docs/Project_Inventory_Template.md</code>, <code>docs/Project_Inventory_Script_Contract.md</code>, and <code>scripts/project_inventory.py</code>.</li>
+<li>Backup propagation planning and tests: <code>scripts/propagate_backup_workflow.py</code> and <code>tests/test_propagate_backup_workflow.py</code>.</li>
+</ul></section>
+<section class="chapter" id="chapter-docs-agent-registry-md"><p class="source">Source: docs/Agent_Registry.md</p><h1 id="chapter-docs-agent-registry-md-agent-registry">Agent Registry</h1>
+<h2 id="chapter-docs-agent-registry-md-purpose">Purpose</h2>
+<p>Define which agents exist in this repo, what they do, when to use them, and which files they rely on. This registry is the lookup table Arthur uses for routing.</p>
+<h2 id="chapter-docs-agent-registry-md-how-to-use">How to Use</h2>
+<ul>
+<li>Start with <code>AGENTS.md</code>, then load this registry for agent selection.</li>
+<li>Use <code>docs/Agent_System_Index.md</code> as the quick location/purpose map.</li>
+<li>Use <code>docs/Director_Routing_Matrix.md</code> for deterministic keyword routing.</li>
+<li>When adding an agent, add a contract under <code>docs/Agent_Contracts/</code> and a persona file under <code>skills/agents/</code>.</li>
+<li>If a skill is required, ensure the skill exists under <code>skills/&lt;skill-name&gt;/SKILL.md</code>.</li>
+</ul>
+<h2 id="chapter-docs-agent-registry-md-primary-agents">Primary Agents</h2>
+<table>
+<tr><th>Agent</th><th>Source</th><th>Trigger</th><th>Scope</th><th>Outputs</th><th>Required skills</th><th>Notes</th></tr>
+<tr><td>Managing Agent (Arthur)</td><td><code>skills/agents/AGENTS-Managing.md</code></td><td>Repo management, routing, governance, handoff</td><td>Maintain the template-discipline operating model</td><td>Routing decisions, management docs, handoff notes</td><td>None</td><td>Default role for Arthur in this workspace</td></tr>
+<tr><td>Controller Agent (Ziggy)</td><td><code>skills/agents/AGENTS-Controller.md</code></td><td>Repo orchestration, codebase staging, dev/test/prod promotion</td><td>Coordinate active repo selection, environment alignment, and deployment state</td><td>Staging plans, deployment records, repo-selection guidance</td><td>None</td><td>Use when Richard wants the active codebase pulled or an environment staged</td></tr>
+<tr><td>Thelma Agent</td><td><code>skills/agents/AGENTS-Thelma.md</code></td><td>VB.NET WebForms analysis, operational documentation, SQL/page mapping</td><td>Inventory source files, describe workflows, and map data/output behavior</td><td>App docs, page indexes, SQL tables, query maps, output maps</td><td>None</td><td>Use when Richard wants a VB.NET app analyzed without source changes</td></tr>
+<tr><td>Ariel Agent</td><td><code>skills/agents/AGENTS-Ariel.md</code></td><td>Web app analysis, operational documentation, SQL/page mapping, Mermaid, drawing.io</td><td>Inventory source files, describe workflows, and map data/output behavior</td><td>App docs, page indexes, SQL tables, query maps, output maps, Mermaid diagrams, drawing.io notes</td><td>None</td><td>Use when Richard wants a web app analyzed without source changes</td></tr>
+<tr><td>Basic Agent</td><td><code>skills/agents/AGENTS-Basic.md</code></td><td>Basic Template setup, starter pack, local config, logging baseline</td><td>Initialize and maintain the project operating layer</td><td>Updated <code>AGENTS.md</code>, config, logs, registry pointers</td><td>None</td><td>Owns setup completeness</td></tr>
+<tr><td>Bootstrap Agent</td><td><code>skills/agents/AGENTS-Bootstrap.md</code></td><td>Explicit install, update, or audit of agent support in another project</td><td>Safely establish the minimum cross-editor operating layer</td><td>Target audit, <code>AGENTS.md</code>, bootstrap docs, append-only log entry</td><td>None</td><td>Requires exact target verification and <code>--apply</code> for writes</td></tr>
+<tr><td>Programming Agent</td><td><code>skills/agents/AGENTS-Programming.md</code></td><td>Saved Python, shell, or PowerShell scripts; local automation utilities</td><td>Write and maintain practical scripts used by Arthur or Richard</td><td>Scripts, usage notes, validation commands</td><td><code>app-coding</code></td><td>Use before Application Coding for standalone tooling scripts</td></tr>
+<tr><td>AGENT-ARCHIVE</td><td><code>skills/agents/AGENT-ARCHIVE.md</code></td><td>Transcript retention, archive eligibility, compression, archive index maintenance</td><td>Preserve full transcript truth and manage cold storage</td><td>Archive decisions, manifests, archive index updates</td><td>None</td><td>Owns transcript archive policy operations</td></tr>
+<tr><td>AGENT-INVENTORY</td><td><code>skills/agents/AGENT-INVENTORY.md</code></td><td>Project inventory parsing, onboarding rendering, inventory-driven scaffolding</td><td>Turn inventory tables into README/wiki output or scaffold files</td><td>Rendered onboarding content, scaffold summaries</td><td>None</td><td>Owns the inventory-to-output boundary</td></tr>
+<tr><td>Oracle PeopleSoft Metadata</td><td><code>skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md</code></td><td>BRONCODW metadata planning, PeopleSoft dictionary comparison, owner/object safety review</td><td>Plan and audit structure-only Oracle work</td><td>Annotated query plans, policy decisions, metadata reports</td><td><code>oracle-peoplesoft-metadata</code></td><td>Must precede BRONCODW query execution</td></tr>
+<tr><td>Agent Usage Accounting</td><td><code>skills/agents/AGENTS-Usage-Accounting.md</code></td><td>Token usage, cache accounting, session reconciliation, configured cost estimates</td><td>Observe and reconcile usage without controlling work</td><td>Usage ledger entries, reconciliation summaries, budget warnings</td><td><code>agent-usage-accounting</code></td><td>No secrets, raw prompts, database content, or execution control</td></tr>
+</table>
+<h2 id="chapter-docs-agent-registry-md-specialist-agents">Specialist Agents</h2>
+<table>
+<tr><th>Agent</th><th>Source</th><th>Trigger</th><th>Scope</th><th>Outputs</th><th>Required skills</th><th>Notes</th></tr>
+<tr><td>Application Coding</td><td><code>skills/agents/AGENTS-App-Coding.md</code></td><td>Code changes, debugging, automation, scripts</td><td>Implement, debug, and review application code</td><td>Patches, tests, validation notes</td><td><code>app-coding</code></td><td>Use for code-bearing repos or scripts</td></tr>
+<tr><td>Application Documentation</td><td><code>skills/agents/AGENTS-App-Documentation.md</code></td><td>Runbooks, docs tied to code behavior</td><td>Keep operational docs accurate and reproducible</td><td>Markdown docs, indexes, validation checklist</td><td><code>app-documentation</code></td><td>Prefer runbook-first docs</td></tr>
+<tr><td>Library Ingest</td><td><code>skills/agents/AGENTS-Library-Ingest.md</code></td><td>Library discovery, ingestion, indexing</td><td>Maintain ingestion workflows and source inventories</td><td>Ingest plans, source notes, validation</td><td><code>library-ingest</code></td><td>Use for library/catalog style repos</td></tr>
+<tr><td>Web Platform</td><td><code>skills/agents/AGENTS-Web-Platform.md</code></td><td>Web/API/platform access work</td><td>Maintain web platform, API, index, and access workflows</td><td>Implementation notes, platform docs</td><td><code>web-platform</code></td><td>Use for web or API surfaces</td></tr>
+<tr><td>Monitor and Action</td><td><code>skills/agents/AGENTS-Monitor-Action.md</code></td><td>Scheduler, alerting, provider automation</td><td>Define operational monitors and actions</td><td>Provider matrices, automation plans</td><td><code>monitor-action</code></td><td>Explicit approval required before destructive actions</td></tr>
+<tr><td>Policy Sentinel</td><td><code>skills/agents/AGENTS-Policy-Sentinel.md</code></td><td>High-impact work, risk checks, quality gates</td><td>Evaluate artifacts against rules and truth sources</td><td>Gate decision and remediation notes</td><td><code>policy-sentinel</code></td><td>Use at plan/risk/quality checkpoints</td></tr>
+<tr><td>BRONCODW Read-Only Query</td><td><code>skills/agents/AGENTS-BRONCODW-Query.md</code></td><td>Approved SQLCL metadata execution</td><td>Execute exact approved catalog-only SQL</td><td>Bounded structural results and execution report</td><td><code>oracle-peoplesoft-metadata</code></td><td>No independent query design or scope expansion</td></tr>
+<tr><td>PeopleSoft Dictionary Curator</td><td><code>skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md</code></td><td>Curated PeopleTools/Oracle dictionary publication</td><td>Produce annotated structural dictionaries</td><td>Markdown/CSV dictionary and provenance record</td><td><code>oracle-peoplesoft-metadata</code></td><td>No row-level values or unsupported semantics</td></tr>
+</table>
+<h2 id="chapter-docs-agent-registry-md-retained-operational-agents-and-support-artifacts">Retained Operational Agents and Support Artifacts</h2>
+<p>The merge retained the destination's transcript and inventory capabilities. They</p>
+<p>are supporting lanes under the canonical Manage structure:</p>
+<table>
+<tr><th>Capability</th><th>Primary files</th><th>Scope</th></tr>
+<tr><td>Transcript archive</td><td><code>skills/agents/AGENT-ARCHIVE.md</code>, <code>docs/Agent_Contracts/AGENT-ARCHIVE.md</code>, <code>docs/Transcript_Archive_Policy.md</code></td><td>Preserve raw transcript truth, archive closed material, and maintain manifests</td></tr>
+<tr><td>Project inventory</td><td><code>skills/agents/AGENT-INVENTORY.md</code>, <code>docs/Agent_Contracts/AGENT-INVENTORY.md</code>, <code>scripts/project_inventory.py</code></td><td>Parse inventory sources and render onboarding/scaffold output</td></tr>
+<tr><td>Workflow propagation</td><td><code>scripts/propagate_backup_workflow.py</code>, <code>tests/test_propagate_backup_workflow.py</code></td><td>Plan and test organization-wide backup workflow propagation</td></tr>
+</table>
+<h2 id="chapter-docs-agent-registry-md-project-bootstrap">Project Bootstrap</h2>
+<table>
+<tr><th>Artifact</th><th>Source</th><th>Purpose</th></tr>
+<tr><td>Project Bootstrap Guide</td><td><code>docs/Project_Bootstrap_Guide.md</code></td><td>Documents the Manage master-library project scaffold workflow</td></tr>
+<tr><td>Project Bootstrap Script</td><td><code>scripts/spawn_project.py</code></td><td>Creates a conservative local scaffold for new projects</td></tr>
+</table>
+<h2 id="chapter-docs-agent-registry-md-contracts">Contracts</h2>
+<table>
+<tr><th>Agent</th><th>Contract</th></tr>
+<tr><td>Managing Agent (Arthur)</td><td><code>docs/Agent_Contracts/Managing_Agent.md</code></td></tr>
+<tr><td>Controller Agent (Ziggy)</td><td><code>docs/Agent_Contracts/Controller_Agent.md</code></td></tr>
+<tr><td>Thelma Agent</td><td><code>docs/Agent_Contracts/Thelma_Agent.md</code></td></tr>
+<tr><td>Ariel Agent</td><td><code>docs/Agent_Contracts/Ariel_Agent.md</code></td></tr>
+<tr><td>Basic Agent</td><td><code>docs/Agent_Contracts/Basic_Agent.md</code></td></tr>
+<tr><td>Bootstrap Agent</td><td><code>docs/Agent_Contracts/Bootstrap_Agent.md</code></td></tr>
+<tr><td>Programming Agent</td><td><code>docs/Agent_Contracts/Programming_Agent.md</code></td></tr>
+<tr><td>AGENT-ARCHIVE</td><td><code>docs/Agent_Contracts/AGENT-ARCHIVE.md</code></td></tr>
+<tr><td>AGENT-INVENTORY</td><td><code>docs/Agent_Contracts/AGENT-INVENTORY.md</code></td></tr>
+<tr><td>Application Coding</td><td><code>docs/Agent_Contracts/App_Coding_Agent.md</code></td></tr>
+<tr><td>Application Documentation</td><td><code>docs/Agent_Contracts/App_Documentation_Agent.md</code></td></tr>
+<tr><td>Library Ingest</td><td><code>docs/Agent_Contracts/Library_Ingest_Agent.md</code></td></tr>
+<tr><td>Web Platform</td><td><code>docs/Agent_Contracts/Web_Platform_Agent.md</code></td></tr>
+<tr><td>Monitor and Action</td><td><code>docs/Agent_Contracts/Monitor_Action_Agent.md</code></td></tr>
+<tr><td>Policy Sentinel</td><td><code>docs/Agent_Contracts/Policy_Sentinel_Agent.md</code></td></tr>
+<tr><td>Oracle PeopleSoft Metadata</td><td><code>docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md</code></td></tr>
+<tr><td>BRONCODW Read-Only Query</td><td><code>docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md</code></td></tr>
+<tr><td>PeopleSoft Dictionary Curator</td><td><code>docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md</code></td></tr>
+<tr><td>Agent Usage Accounting</td><td><code>docs/Agent_Contracts/Usage_Accounting_Agent.md</code></td></tr>
+</table>
+<h2 id="chapter-docs-agent-registry-md-gaps-and-todos">Gaps and TODOs</h2>
+<ul>
+<li>Confirm the actual downstream repos Arthur should manage.</li>
+<li>Add repo inventory once Richard identifies the repo list.</li>
+<li>Add remote/provider rules before using GitHub organization automation.</li>
+<li>Mirror the canonical Manage master-library guidance into the downstream webapp-specific docs when the parent repo is available in the current workspace.</li>
+</ul></section>
+<section class="chapter" id="chapter-docs-director-routing-matrix-md"><p class="source">Source: docs/Director_Routing_Matrix.md</p><h1 id="chapter-docs-director-routing-matrix-md-director-routing-matrix">Director Routing Matrix</h1>
+<h2 id="chapter-docs-director-routing-matrix-md-purpose">Purpose</h2>
+<p>Provide deterministic routing rules from user intent to agents, workflows, and required skills.</p>
+<h2 id="chapter-docs-director-routing-matrix-md-routing-table">Routing Table</h2>
+<table>
+<tr><th>Intent / Keywords</th><th>Primary Agent or Workflow</th><th>Required Skills</th><th>Notes</th></tr>
+<tr><td>setup, starter pack, basic template, bootstrap, <code>AGENTS.md</code>, local config, topic log</td><td>Basic Agent</td><td>None</td><td>Use for initializing or repairing the operating layer</td></tr>
+<tr><td>install agent, add AGENTS.md, bootstrap another project, verify project agent support, update project operating layer</td><td>Bootstrap Agent</td><td>None</td><td>Read-only audit by default; writes require explicit approval, <code>--apply</code>, and exact target confirmation</td></tr>
+<tr><td>manage repos, all repos, repo registry, governance, routing, handoff, operating model</td><td>Managing Agent (Arthur)</td><td>None</td><td>Default for cross-repo coordination and management docs</td></tr>
+<tr><td>pull the code base, stage repo, refresh dev/test/prod, deployment pending, promote release, controller, Ziggy</td><td>Controller Agent (Ziggy)</td><td>None</td><td>Use for repo orchestration, environment alignment, and deployment state</td></tr>
+<tr><td>VB.NET, WebForms, page index, SQL table map, output map, Thelma</td><td>Thelma Agent</td><td>None</td><td>Use for VB.NET WebForms analysis and documentation</td></tr>
+<tr><td>web app, inventory, page index, SQL table map, output map, Mermaid, drawing.io, Ariel</td><td>Ariel Agent</td><td>None</td><td>Use for web-app analysis and diagram-heavy documentation</td></tr>
+<tr><td>transcript archive policy, retention, compression, archive index maintenance</td><td>AGENT-ARCHIVE</td><td>None</td><td>Use for transcript truth storage and archive policy</td></tr>
+<tr><td>project inventory parsing, README/wiki rendering, scaffold generation</td><td>AGENT-INVENTORY</td><td>None</td><td>Use for inventory-driven rendering and scaffolding</td></tr>
+<tr><td>new project, spawn project, project scaffold, bootstrap script, project type, SQL documentation, SQR-to-SQL, webApp analysis, Python scripting, other duties as assigned</td><td>Managing Agent (Arthur) + Project Bootstrap Script</td><td>None</td><td>Use Arthur first, then create the local scaffold with <code>scripts/spawn_project.py</code></td></tr>
+<tr><td>python script, shell script, bash, powershell, ps1, utility script, local tool, saved automation</td><td>Programming Agent</td><td><code>app-coding</code></td><td>Use for standalone scripts Arthur may save and reuse</td></tr>
+<tr><td>code change, bug, error, build, application module, service, package</td><td>Application Coding</td><td><code>app-coding</code></td><td>Prefer minimal, tested changes</td></tr>
+<tr><td>runbook, documentation, docs sync, operational guide</td><td>Application Documentation</td><td><code>app-documentation</code></td><td>Keep docs tied to actual code behavior</td></tr>
+<tr><td>library, ingest, catalog, source inventory, index</td><td>Library Ingest</td><td><code>library-ingest</code></td><td>Use for ingestion and source catalog workflows</td></tr>
+<tr><td>web, API, platform, access, index service</td><td>Web Platform</td><td><code>web-platform</code></td><td>Use for web/API/platform surfaces</td></tr>
+<tr><td>monitor, alert, schedule, provider, action, incident automation</td><td>Monitor and Action</td><td><code>monitor-action</code></td><td>Separate detection from action when possible</td></tr>
+<tr><td>policy, guardrail, risk, quality gate, compliance, high impact</td><td>Policy Sentinel</td><td><code>policy-sentinel</code></td><td>Use at plan, risk, and quality checkpoints</td></tr>
+<tr><td>Oracle, BRONCODW, PeopleSoft metadata, ALL_TAB_COLUMNS, ALL_OBJECTS, data dictionary, schema catalog, view lineage</td><td>Oracle PeopleSoft Metadata Agent</td><td><code>oracle-peoplesoft-metadata</code> + <code>policy-sentinel</code></td><td>Plan and audit structure-only work; route rows to Data Request Vetting</td></tr>
+<tr><td>SQLCL against BRONCODW, execute approved metadata SQL, catalog query result</td><td>BRONCODW Read-Only Query Agent</td><td><code>oracle-peoplesoft-metadata</code> + <code>policy-sentinel</code></td><td>Execute exact approved SQL only; no independent scope expansion</td></tr>
+<tr><td>PeopleSoft dictionary, field catalog, record catalog, schema documentation</td><td>PeopleSoft Dictionary Curator Agent</td><td><code>oracle-peoplesoft-metadata</code> + <code>policy-sentinel</code></td><td>Publish annotated curated structure, not values or unsupported semantics</td></tr>
+<tr><td>token usage, token cost, cache accounting, exit summary, usage ledger, model cost</td><td>Agent Usage Accounting Agent</td><td><code>agent-usage-accounting</code> + <code>policy-sentinel</code></td><td>Observe and reconcile; do not guess pricing or control execution</td></tr>
+<tr><td>transcript capture, transcript archive, retention, manifest, cold storage</td><td>AGENT-ARCHIVE</td><td>None</td><td>Preserve raw transcript truth and follow the archive policy</td></tr>
+<tr><td>project inventory, inventory table, README rendering, wiki rendering, scaffold from inventory</td><td>AGENT-INVENTORY</td><td>None</td><td>Use inventory-driven parsing and output; do not invent inventory values</td></tr>
+<tr><td>propagate backup workflow, backup rollout, organization-wide backup update</td><td>Programming Agent + Managing Agent</td><td><code>app-coding</code></td><td>Plan first, use dry-run, and require explicit approval for live propagation</td></tr>
+</table>
+<h2 id="chapter-docs-director-routing-matrix-md-ambiguity-rules">Ambiguity Rules</h2>
+<ul>
+<li>If "Arthur" or "manager" is mentioned without a narrower domain, route to Managing Agent.</li>
+<li>If "Ziggy", "controller", "stage", "promote", or "pull the code base" is mentioned, route to Controller Agent.</li>
+<li>If a new project scaffold is requested, route to Managing Agent first and use <code>scripts/spawn_project.py</code> for the local bootstrap step.</li>
+<li>If "basic" or "starter" is mentioned with setup/config/logging, route to Basic Agent.</li>
+<li>If "Thelma", "VB.NET", "WebForms", "page index", "SQL table map", or "output map" is mentioned, route to Thelma Agent.</li>
+<li>If "Ariel", "Mermaid", "drawing.io", "page index", "SQL table map", or "output map" is mentioned, route to Ariel Agent.</li>
+<li>If a request is for a saved Python, shell, or PowerShell utility, route to Programming Agent unless it is clearly part of an application codebase.</li>
+<li>If multiple rows match with similar confidence, ask one clarifying question unless the safe default is Managing Agent triage.</li>
+<li>If no row matches, return UNKNOWN and ask for more detail.</li>
+</ul>
+<h2 id="chapter-docs-director-routing-matrix-md-skill-enforcement">Skill Enforcement</h2>
+<ul>
+<li>If a row lists a required skill, load the skill before execution.</li>
+<li>If a task can mutate repo state, identify affected files or systems before edits.</li>
+<li>If a task can delete, overwrite, publish, or change access, require explicit Richard approval.</li>
+</ul></section>
+<section class="chapter" id="chapter-docs-agent-governance-audit-md"><p class="source">Source: docs/Agent_Governance_Audit.md</p><h1 id="chapter-docs-agent-governance-audit-md-agent-governance-audit">Agent Governance Audit</h1>
+<blockquote>Status: ACTIVE</blockquote>
+<blockquote>Last Audited: 2026-07-20</blockquote>
+<blockquote>Scope: Manage agent entrypoints, personas, skills, contracts, routing, and guardrails</blockquote>
+<h2 id="chapter-docs-agent-governance-audit-md-outcome">Outcome</h2>
+<p>The core Manage operating path is now explicit:</p>
+<p>1. <code>AGENTS.md</code></p>
+<p>2. <code>AGENTS-master.md</code></p>
+<p>3. <code>docs/Agent_System_Index.md</code>, <code>docs/Agent_Registry.md</code>, and <code>docs/Director_Routing_Matrix.md</code></p>
+<p>4. <code>truth/TRUTHS_INDEX.md</code> and relevant truth files, when present</p>
+<p>5. The selected persona, matching contract, and required skill</p>
+<p>6. Relevant templates</p>
+<p>7. Handoff/resume files and logs as operational context</p>
+<p>The active managing identity is Arthur. Ziggy remains the Controller Agent. The model label is runtime metadata and does not grant permissions or capabilities.</p>
+<h2 id="chapter-docs-agent-governance-audit-md-findings-and-disposition">Findings And Disposition</h2>
+<table>
+<tr><th>Area</th><th>Finding</th><th>Disposition</th></tr>
+<tr><td>Runtime identity</td><td>Root docs and local config previously named different managing agents.</td><td>Aligned <code>config/local.yaml</code> with Arthur and documented Ziggy as Controller.</td></tr>
+<tr><td>Model metadata</td><td>Runtime blocks used a stale GPT-5 label and old timestamp.</td><td>Updated the current root runtime block; templates remain model-neutral.</td></tr>
+<tr><td>Load order</td><td>Policy did not clearly distinguish truth, selected skills, templates, logs, and executable scripts.</td><td>Added an explicit precedence and reading order to the master profile and startup guide.</td></tr>
+<tr><td>Include directives</td><td><code>#include</code> examples could be read as loading every agent.</td><td>Clarified that they are pointers; only the routed persona, contract, and required skill are loaded.</td></tr>
+<tr><td>Active registry</td><td>Current registered agents have persona and contract paths.</td><td>Retained as the canonical active set.</td></tr>
+<tr><td>Legacy contracts</td><td>Several older contracts reference persona/skill/truth paths not present in this checkout.</td><td>Treat them as unregistered legacy artifacts until a matching persona/skill is intentionally added. Do not route work to them.</td></tr>
+<tr><td>Cross-project scan</td><td>A recursive scan of <code>~/Projects</code> and its OneDrive target found no matching Data Request Vetting, Data Requests, or General Analytics persona/skill files.</td><td>No files were copied. The contracts remain historical and unregistered.</td></tr>
+<tr><td>Guardrails</td><td>Active persona files consistently prohibit secret logging and unapproved destructive/remote changes, but this was not stated as a cross-agent invariant.</td><td>Master profile now states the shared invariant; each contract still controls its domain.</td></tr>
+</table>
+<h2 id="chapter-docs-agent-governance-audit-md-active-pairing-matrix">Active Pairing Matrix</h2>
+<table>
+<tr><th>Agent</th><th>Persona</th><th>Contract</th><th>Skill</th></tr>
+<tr><td>Basic</td><td><code>skills/agents/AGENTS-Basic.md</code></td><td><code>docs/Agent_Contracts/Basic_Agent.md</code></td><td>none</td></tr>
+<tr><td>Managing / Arthur</td><td><code>skills/agents/AGENTS-Managing.md</code></td><td><code>docs/Agent_Contracts/Managing_Agent.md</code></td><td>none</td></tr>
+<tr><td>Controller / Ziggy</td><td><code>skills/agents/AGENTS-Controller.md</code></td><td><code>docs/Agent_Contracts/Controller_Agent.md</code></td><td>none</td></tr>
+<tr><td>Programming</td><td><code>skills/agents/AGENTS-Programming.md</code></td><td><code>docs/Agent_Contracts/Programming_Agent.md</code></td><td><code>skills/app-coding/SKILL.md</code></td></tr>
+<tr><td>Application Coding</td><td><code>skills/agents/AGENTS-App-Coding.md</code></td><td><code>docs/Agent_Contracts/App_Coding_Agent.md</code></td><td><code>skills/app-coding/SKILL.md</code></td></tr>
+<tr><td>Application Documentation</td><td><code>skills/agents/AGENTS-App-Documentation.md</code></td><td><code>docs/Agent_Contracts/App_Documentation_Agent.md</code></td><td><code>skills/app-documentation/SKILL.md</code></td></tr>
+<tr><td>Library Ingest</td><td><code>skills/agents/AGENTS-Library-Ingest.md</code></td><td><code>docs/Agent_Contracts/Library_Ingest_Agent.md</code></td><td><code>skills/library-ingest/SKILL.md</code></td></tr>
+<tr><td>Web Platform</td><td><code>skills/agents/AGENTS-Web-Platform.md</code></td><td><code>docs/Agent_Contracts/Web_Platform_Agent.md</code></td><td><code>skills/web-platform/SKILL.md</code></td></tr>
+<tr><td>Monitor and Action</td><td><code>skills/agents/AGENTS-Monitor-Action.md</code></td><td><code>docs/Agent_Contracts/Monitor_Action_Agent.md</code></td><td><code>skills/monitor-action/SKILL.md</code></td></tr>
+<tr><td>Policy Sentinel</td><td><code>skills/agents/AGENTS-Policy-Sentinel.md</code></td><td><code>docs/Agent_Contracts/Policy_Sentinel_Agent.md</code></td><td><code>skills/policy-sentinel/SKILL.md</code></td></tr>
+<tr><td>Thelma</td><td><code>skills/agents/AGENTS-Thelma.md</code></td><td><code>docs/Agent_Contracts/Thelma_Agent.md</code></td><td>none</td></tr>
+<tr><td>Ariel</td><td><code>skills/agents/AGENTS-Ariel.md</code></td><td><code>docs/Agent_Contracts/Ariel_Agent.md</code></td><td>none</td></tr>
+<tr><td>Archive</td><td><code>skills/agents/AGENT-ARCHIVE.md</code></td><td><code>docs/Agent_Contracts/AGENT-ARCHIVE.md</code></td><td>none</td></tr>
+<tr><td>Inventory</td><td><code>skills/agents/AGENT-INVENTORY.md</code></td><td><code>docs/Agent_Contracts/AGENT-INVENTORY.md</code></td><td>none</td></tr>
+</table>
+<h2 id="chapter-docs-agent-governance-audit-md-legacy-artifacts">Legacy Artifacts</h2>
+<p>The following contracts are present but are not in the active registry because their matching personas and/or skills are absent:</p>
+<ul>
+<li><code>docs/Agent_Contracts/Dashboard_Analytics_Agent.md</code></li>
+<li><code>docs/Agent_Contracts/Data_Request_Vetting_Agent.md</code></li>
+<li><code>docs/Agent_Contracts/Data_Requests_Agent.md</code></li>
+<li><code>docs/Agent_Contracts/General_Analytics_Agent.md</code></li>
+</ul>
+<p>Their references are retained for historical context. Before activating one, create the matching persona and skill, register the agent, add routing rules, and validate every referenced truth path.</p>
+<p>The scan performed on 2026-07-20 covered the shell path <code>~/Projects</code> and its resolved target <code>/mnt/c/Users/rmleonard/OneDrive - Cal Poly Pomona/Projects</code>. It found no source files suitable for verification or copying.</p>
+<h2 id="chapter-docs-agent-governance-audit-md-validation">Validation</h2>
+<p>Run from the repository root:</p>
+<pre><code>test -f AGENTS.md
+test -f AGENTS-master.md
+test -f docs/Agent_Registry.md
+test -f docs/Director_Routing_Matrix.md
+test -f docs/Agent_Governance_Audit.md</code></pre>
+<p>Check active registry paths:</p>
+<pre><code>awk -F&#x27;`&#x27; &#x27;/\| `skills\/agents|\| `docs\/Agent_Contracts/ {print $2}&#x27; docs/Agent_Registry.md | while read -r path; do test -e &quot;$path&quot; || printf &#x27;MISSING: %s\n&#x27; &quot;$path&quot;; done</code></pre>
+<p>Check for stale model references in active runtime/policy files:</p>
+<pre><code>rg -n &#x27;GPT-5 Codex runtime|Last (Synced|Verified): 2026-04|timestamp: 2026-04&#x27; AGENTS.md AGENTS-master.md docs/Agent_Registry.md docs/Director_Routing_Matrix.md skills/agents docs/Agent_Contracts</code></pre>
+<p>The final command should return no matches. Historical logs and dated handoffs are excluded intentionally; they are append-only records.</p></section>
+<section class="chapter" id="chapter-docs-agent-usage-accounting-governance-md"><p class="source">Source: docs/Agent_Usage_Accounting_Governance.md</p><h1 id="chapter-docs-agent-usage-accounting-governance-md-agent-usage-accounting-governance">Agent Usage Accounting Governance</h1>
+<blockquote>Status: ACTIVE — operational baseline</blockquote>
+<blockquote>Date: 2026-08-10</blockquote>
+<blockquote>Owner: Richard</blockquote>
+<blockquote>Managing agent: Arthur</blockquote>
+<blockquote>Scope: token usage, attribution, reconciliation, and configured cost estimates</blockquote>
+<h2 id="chapter-docs-agent-usage-accounting-governance-md-decision">Decision</h2>
+<p>Create a narrow <code>Agent Usage Accounting Agent</code> backed by the</p>
+<p><code>agent-usage-accounting</code> skill. It observes usage and reports uncertainty; it</p>
+<p>does not control execution. Runtime/provider summaries are authoritative when</p>
+<p>available. Local estimates are useful for budgeting but are never billing.</p>
+<h2 id="chapter-docs-agent-usage-accounting-governance-md-tracked-and-excluded-data">Tracked and excluded data</h2>
+<p>Track session/task, agent/skill/contract, model, source time, token dimensions,</p>
+<p>safe tool-call/wall-time aggregates, attribution, confidence, reconciliation,</p>
+<p>variance, and cost only with a complete dated pricing profile.</p>
+<p>Exclude credentials, API keys, cookies, connection strings, raw prompts, SQL,</p>
+<p>database results, PII, hidden reasoning, and full transcripts. The accounting</p>
+<p>agent must not connect to BRONCODW or inspect database content.</p>
+<h2 id="chapter-docs-agent-usage-accounting-governance-md-interpretation-and-reconciliation">Interpretation and reconciliation</h2>
+<p>The exit summary is the authoritative session reference when supplied by the</p>
+<p>runtime. Cached input is separate and is not automatically added to active input</p>
+<p>or total. Reasoning is normally a subset of output and must not be added twice.</p>
+<p>Reports preserve estimates and measured values side by side, with source,</p>
+<p>confidence, allocation method, formula, variance, and unallocated shared context.</p>
+<p>Missing or contradictory dimensions are warnings, not invitations to guess.</p>
+<h2 id="chapter-docs-agent-usage-accounting-governance-md-documentation-and-implementation-status">Documentation and implementation status</h2>
+<p>Accounting reports contain aggregates and approved identifiers only, state that</p>
+<p>accounting is not necessarily provider billing, and include a redaction statement.</p>
+<ul>
+<li>Established: skill, governance reference, contract, persona, and routing docs.</li>
+<li>Pending: choose ledger format/path, configure approved pricing profiles, and</li>
+</ul>
+<p>determine whether runtime machine-readable usage events are available.</p>
+<ul>
+<li>Pending: validate a sample exit summary without recording surrounding content.</li>
+</ul></section>
+<section class="chapter" id="chapter-docs-token-efficiency-md"><p class="source">Source: docs/token-efficiency.md</p><h1 id="chapter-docs-token-efficiency-md-token-efficiency">Token Efficiency</h1>
+<p>This page is surfaced from:</p>
+<ul>
+<li><code>README.md</code></li>
+<li><code>docs/Agent_System_Index.md</code></li>
+<li><code>docs/Wiki_Index.md</code></li>
+<li>the Manage wiki sidebar</li>
+</ul>
+<h2 id="chapter-docs-token-efficiency-md-short-answer">Short Answer</h2>
+<p>For this project, the biggest token savings come from:</p>
+<p>1. externalizing state into files</p>
+<p>2. turning repeated operations into scripts</p>
+<p>3. narrowing the active working set</p>
+<p>Adding more agents only helps when the work is genuinely parallel and bounded. Adding skills helps when a workflow is repeated often enough to deserve a stable interface. Otherwise, both can increase token use.</p>
+<h2 id="chapter-docs-token-efficiency-md-practical-guidance">Practical Guidance</h2>
+<h3 id="chapter-docs-token-efficiency-md-1-externalize-state">1. Externalize State</h3>
+<p>Keep the current truth in markdown, manifests, CSVs, and reports. Prefer files over repeated explanation.</p>
+<p>Use files for:</p>
+<ul>
+<li>directory inventories</li>
+<li>file manifests</li>
+<li>match reports</li>
+<li>handoff notes</li>
+<li>unresolved issue lists</li>
+<li>canonical state snapshots</li>
+</ul>
+<p>This keeps later prompts short because the model can read the file instead of being told the same story again.</p>
+<p><strong>Claude-Specific Addendum: Prompt Caching for Canonical Files</strong></p>
+<p>When canonical state files are read across multiple conversations or turns, enable prompt caching on these files. Claude caches the context and charges only 10% of the token cost for cached reads. For frequently-referenced files like <code>CURRENT_STATE.md</code> or <code>SERVICES.md</code>, this reduces token consumption by approximately 90% on subsequent reads.</p>
+<h3 id="chapter-docs-token-efficiency-md-2-script-repeated-work">2. Script Repeated Work</h3>
+<p>If a task happens more than once, promote it to a script.</p>
+<p>Good candidates:</p>
+<ul>
+<li>scanning and classifying file trees</li>
+<li>cache building</li>
+<li>metadata seeding</li>
+<li>archive normalization</li>
+<li>batch promotion from audit reports</li>
+<li>safe cleanup passes</li>
+</ul>
+<p>One reliable script is cheaper than multiple conversational reruns.</p>
+<p><strong>Claude-Specific Addendum: What Scripts Actually Save</strong></p>
+<p>Scripts do not reduce token cost per execution; they reduce the cost of <em>repeated explanation</em>. Each time you run a script, you avoid restating the approach, context, and reasoning in natural language. For maximum token efficiency, store scripts in a versioned manifest or README, so later conversations can reference them by name without re-explaining their behavior.</p>
+<h3 id="chapter-docs-token-efficiency-md-3-keep-the-working-set-small">3. Keep The Working Set Small</h3>
+<p>Process one subtree, one publisher, or one batch at a time.</p>
+<p>Avoid:</p>
+<ul>
+<li>“scan everything”</li>
+<li>overlapping batches</li>
+<li>re-explaining the same target directories</li>
+</ul>
+<p>Small, bounded tasks reduce both token cost and failure risk.</p>
+<p><strong>Claude-Specific Addendum: Strategic Context Trimming</strong></p>
+<p>When working with large files, excerpt relevant sections and reference line numbers instead of including the entire file. Provide a brief summary of omitted content (e.g., “omitted 200 lines of similar entries”) to preserve context while reducing token spend. This is especially important for files larger than a few thousand lines, where full inclusion may cost 2–3× more tokens than a well-chosen excerpt.</p>
+<h3 id="chapter-docs-token-efficiency-md-4-use-agents-selectively">4. Use Agents Selectively</h3>
+<p>Agents are useful when tasks are parallel and independent.</p>
+<p>Good cases:</p>
+<ul>
+<li>one agent scans a library tree while another normalizes intake</li>
+<li>one agent builds metadata while another verifies imports</li>
+</ul>
+<p>Bad cases:</p>
+<ul>
+<li>asking multiple agents to reason over the same broad context</li>
+<li>using agents to compensate for missing file-based state</li>
+</ul>
+<p>More agents are not automatically more efficient. If the work overlaps heavily, they usually cost more tokens.</p>
+<p><strong>Claude-Specific Addendum: Agent Context Overhead</strong></p>
+<p>Each agent incurs initialization overhead and receives a copy of the context. In most implementations, agents are spawned sequentially, not in true parallel. If two agents are processing the same 50KB context file, you pay for that file twice. Reserve agents for genuinely independent work with minimal context overlap. For serial tasks with shared context, a single agent with sequential steps is usually cheaper. Batching independent tasks in one agent can be more efficient than spawning multiple agents, even if the work is conceptually parallel.</p>
+<h3 id="chapter-docs-token-efficiency-md-5-use-skills-only-for-stable-workflows">5. Use Skills Only For Stable Workflows</h3>
+<p>Skills are worth it only when a workflow is repeated enough to standardize.</p>
+<p>Good skill candidates:</p>
+<ul>
+<li>host truth capture</li>
+<li>storage baseline checks</li>
+<li>library import workflow</li>
+<li>metadata normalization workflow</li>
+</ul>
+<p>If the workflow is still changing, a script or markdown note is usually better than a skill.</p>
+<h3 id="chapter-docs-token-efficiency-md-6-keep-output-structured">6. Keep Output Structured</h3>
+<p>Prefer:</p>
+<ul>
+<li>CSV</li>
+<li>JSON</li>
+<li>short reports</li>
+<li>manifests</li>
+<li>checklists</li>
+</ul>
+<p>Avoid turning simple state into long narrative logs unless the narrative is the actual artifact.</p>
+<h2 id="chapter-docs-token-efficiency-md-low-token-operating-model-for-manage">Low-Token Operating Model For Manage</h2>
+<h3 id="chapter-docs-token-efficiency-md-canonical-state-files">Canonical State Files</h3>
+<p>Keep these as the primary references:</p>
+<ul>
+<li><code>CURRENT_STATE.md</code></li>
+<li><code>SERVICES.md</code></li>
+<li><code>SETUP_PLAN.md</code></li>
+<li><code>Action-Log.md</code></li>
+<li><code>MISSING_ISSUES.md</code></li>
+<li><code>RESUME.md</code></li>
+</ul>
+<h3 id="chapter-docs-token-efficiency-md-canonical-data-files">Canonical Data Files</h3>
+<p>Keep these for machine-readable state:</p>
+<ul>
+<li>cache databases</li>
+<li>CSV reports</li>
+<li>JSON manifests</li>
+<li>extraction reports</li>
+<li>resolver reports</li>
+</ul>
+<h3 id="chapter-docs-token-efficiency-md-script-layer">Script Layer</h3>
+<p>Formalize scripts for:</p>
+<ul>
+<li>cache building</li>
+<li>series matching</li>
+<li>metadata seeding</li>
+<li>ISBN-only library metadata</li>
+<li>safe archive normalization</li>
+<li>batch promotion into Mylar import baskets</li>
+</ul>
+<h3 id="chapter-docs-token-efficiency-md-agent-layer">Agent Layer</h3>
+<p>Use agents only for:</p>
+<ul>
+<li>parallel scans</li>
+<li>bounded verification</li>
+<li>directory-specific work that can proceed without the rest of the tree</li>
+</ul>
+<h3 id="chapter-docs-token-efficiency-md-best-practice">Best Practice</h3>
+<p>When starting new work, prefer this order:</p>
+<p>1. read the canonical markdown</p>
+<p>2. inspect the relevant report or manifest</p>
+<p>3. run the smallest script that answers the question</p>
+<p>4. only then ask for broader interpretation</p>
+<p>That sequence is the main token saver.</p>
+<h2 id="chapter-docs-token-efficiency-md-project-specific-rule">Project-Specific Rule</h2>
+<p>If a task is likely to recur in this repo, add one of these:</p>
+<ul>
+<li>a markdown state file</li>
+<li>a reusable script</li>
+<li>a small CSV or JSON manifest</li>
+</ul>
+<p>Do not default to adding another agent unless the task is clearly parallel and bounded.</p>
+<h2 id="chapter-docs-token-efficiency-md-codex-specific-addendum">Codex-Specific Addendum</h2>
+<h3 id="chapter-docs-token-efficiency-md-what-saves-tokens">What Saves Tokens</h3>
+<ul>
+<li>Give one repo and one outcome at a time.</li>
+<li>Point to exact files instead of asking for a broad scan.</li>
+<li>Use existing markdown as the source of truth instead of restating context.</li>
+<li>Ask for the smallest useful artifact first: summary, patch, table, or checklist.</li>
+<li>Separate discovery from implementation when the task is uncertain.</li>
+</ul>
+<p><strong>Claude-Specific Clarification: Batching Related Tasks</strong></p>
+<p>The "one repo and one outcome" rule is a clarity guideline, not a universal token minimum. If two tasks share significant context (e.g., "scan directory A for duplicates" and "scan directory A for orphans"), batching them in one request can be more efficient than sequential requests, because the directory context is shared and cached. Batch when tasks are closely related; separate when they have independent contexts or outcomes.</p>
+<h3 id="chapter-docs-token-efficiency-md-what-wastes-tokens">What Wastes Tokens</h3>
+<ul>
+<li>Mixing unrelated tasks in one request.</li>
+<li>Re-explaining the same background every turn.</li>
+<li>Asking for a scan of everything when only one folder or file matters.</li>
+<li>Using agents to do work that is really serial and narrow.</li>
+<li>Over-documenting simple decisions in chat instead of writing them to a file.</li>
+</ul>
+<h3 id="chapter-docs-token-efficiency-md-codex-operating-rules">Codex Operating Rules</h3>
+<p>1. Narrow the scope before asking for work.</p>
+<p>2. Save durable state in files, not in repeated prompts.</p>
+<p>3. Use scripts for repeated actions.</p>
+<p>4. Use agents only when the work is genuinely parallel and bounded.</p>
+<p>5. Prefer direct file paths and direct commands.</p>
+<p>6. Reuse prior docs, manifests, and reports instead of rebuilding context.</p>
+<p><strong>Claude-Specific Addendum: Batch Processing and Caching</strong></p>
+<p>For high-volume, repetitive work (e.g., metadata extraction across hundreds of files, or recurring reports), consider the Anthropic Batch API. Batch submissions are processed at lower cost-per-token than real-time requests, though with higher latency. Pair batch processing with prompt caching to further reduce costs: cache the metadata schema and reference files once, then batch-process items against that cached context. This is especially effective for project-specific data processing tasks that recur weekly or monthly.</p>
+<h2 id="chapter-docs-token-efficiency-md-codex-specific-addendum">Codex-Specific Addendum</h2>
+<p>Codex gets the biggest efficiency gains from tight task boundaries and file-backed state.</p>
+<h3 id="chapter-docs-token-efficiency-md-what-saves-tokens">What Saves Tokens</h3>
+<ul>
+<li>Point to exact file paths instead of asking for a broad scan.</li>
+<li>Keep one doc set, repo, or script family in focus at a time.</li>
+<li>Store reusable decisions in markdown, manifests, or scripts so later turns can reference them directly.</li>
+<li>Use <code>rg</code>, <code>sed -n</code>, and targeted file reads instead of reopening the same large files repeatedly.</li>
+<li>Batch independent reads or inspections together when they share the same context.</li>
+</ul>
+<h3 id="chapter-docs-token-efficiency-md-what-wastes-tokens">What Wastes Tokens</h3>
+<ul>
+<li>Re-explaining the same project history in multiple turns.</li>
+<li>Asking for “review everything” when only one doc or directory matters.</li>
+<li>Mixing discovery, implementation, and commit/push in a way that forces repeated restatement of the goal.</li>
+<li>Spawning separate passes over the same context when one pass and a compact output would do.</li>
+</ul>
+<h3 id="chapter-docs-token-efficiency-md-codex-operating-rules">Codex Operating Rules</h3>
+<p>1. Keep each request bounded to one clear outcome.</p>
+<p>2. Prefer file-backed state over chat memory.</p>
+<p>3. Use scripts for repeated work and docs for durable decisions.</p>
+<p>4. Use parallel reads only when the inputs are genuinely independent.</p>
+<p>5. Validate the smallest useful artifact first, then expand only if needed.</p>
+<p>6. Treat the repository docs as the source of truth, not the conversation transcript.</p>
+<h2 id="chapter-docs-token-efficiency-md-usage-accounting">Usage Accounting</h2>
+<p>The <code>Agent Usage Accounting Agent</code> records authoritative runtime or exit-summary</p>
+<p>values and maintains clearly labeled estimates between summaries. Use it to</p>
+<p>explain input, cached input, output, reasoning, and total dimensions—not to</p>
+<p>inspect prompts or database content. Cached input is separate and is not</p>
+<p>automatically added to the active total. Configure a dated pricing profile</p>
+<p>before requesting monetary estimates; otherwise report tokens as <code>unpriced</code>.</p>
+<h3 id="chapter-docs-token-efficiency-md-practical-note">Practical Note</h3>
+<p>Codex does not rely on a special prompt-caching workflow in this repo. The main token savings come from narrower scope, reusable files, and avoiding duplicate reads rather than from any hidden cache behavior.</p></section>
+<section class="chapter" id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md"><p class="source">Source: docs/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md</p><h1 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-broncodw-oracle-peoplesoft-metadata-governance">BRONCODW Oracle/PeopleSoft Metadata Governance</h1>
+<blockquote>Status: DRAFT — proposed operating baseline</blockquote>
+<blockquote>Date: 2026-08-07</blockquote>
+<blockquote>Owner: Richard</blockquote>
+<blockquote>Managing agent: Arthur</blockquote>
+<blockquote>Endpoint label: <code>broncodw.oracle.cpp.edu:1521/broncodw</code></blockquote>
+<blockquote>Credential variables: <code>BRONCODW_UID</code>, <code>BRONCODW_PW</code> (values never documented)</blockquote>
+<blockquote>Scope: read-only Oracle metadata and PeopleSoft dictionary curation</blockquote>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-executive-decision">Executive decision</h2>
+<p>Operate BRONCODW metadata work as a three-agent pipeline:</p>
+<p>1. <strong>Oracle PeopleSoft Metadata Agent</strong> plans, classifies, and audits.</p>
+<p>2. <strong>BRONCODW Read-Only Query Agent</strong> executes only approved SQLCL metadata</p>
+<p>statements.</p>
+<p>3. <strong>PeopleSoft Dictionary Curator Agent</strong> produces annotated Markdown/CSV</p>
+<p>artifacts from approved results.</p>
+<p>Policy Sentinel gates the plan, execution, and publication stages. Data Request</p>
+<p>Vetting takes ownership whenever the request involves rows, people, identity,</p>
+<p>audience-specific release, or a purpose that cannot be satisfied structurally.</p>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-evidence-base">Evidence base</h2>
+<p>The baseline is derived from:</p>
+<ul>
+<li><code>truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Summary.sql</code> and exports;</li>
+<li><code>truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Fields.sql</code> and exports;</li>
+<li><code>docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md</code>;</li>
+<li><code>docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md</code>;</li>
+<li><code>docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md</code>;</li>
+<li><code>truth/TRUTHS_INDEX.md</code> and <code>truth/sources_of_truth_architecture.md</code>.</li>
+</ul>
+<p>The reports record that Oracle catalog metadata cannot reproduce all PeopleTools</p>
+<p>semantics. That limitation is binding: a convenient column match is not proof</p>
+<p>of a PeopleSoft record definition.</p>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-source-of-truth-matrix">Source-of-truth matrix</h2>
+<table>
+<tr><th>Question</th><th>Authoritative source</th><th>Safe curated output</th><th>Explicit limitation</th></tr>
+<tr><td>Record description/type</td><td>PeopleTools dictionary</td><td>approved description/type</td><td>Oracle catalogs do not establish it</td></tr>
+<tr><td>Field label</td><td><code>PSDBFLDLABL</code>/PeopleTools export</td><td>approved label</td><td>column name is not a label</td></tr>
+<tr><td>Oracle datatype/position</td><td><code>ALL_TAB_COLUMNS</code></td><td>owner/object/position/type</td><td>not a PeopleTools datatype mapping</td></tr>
+<tr><td>DB-enforced key</td><td>constraints/index metadata</td><td>supplemental key note</td><td>not a PeopleSoft key position</td></tr>
+<tr><td>PeopleSoft key/search flags</td><td><code>PSKEYDEFN</code>, <code>USEEDIT</code> export</td><td>approved flags</td><td>absent from ordinary Oracle catalog</td></tr>
+<tr><td>Subrecord provenance</td><td>PeopleTools record metadata</td><td>direct/subrecord annotation</td><td>not inferable from column order</td></tr>
+<tr><td>View lineage</td><td>approved <code>ALL_VIEWS.TEXT</code>/<code>ALL_MVIEWS.QUERY</code> review</td><td>redacted lineage summary</td><td>raw definition is restricted</td></tr>
+<tr><td>Tree structure</td><td>approved <code>PSTREENODE</code>/<code>PSTREELEAF</code> task</td><td>separate tree reference</td><td>not a record/field dictionary</td></tr>
+</table>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-default-allowlist">Default allowlist</h2>
+<p>Default owner scope is <code>PS%</code>, <code>BI%</code>, <code>SYS</code>, and <code>SLATE</code>, narrowed per request.</p>
+<p>Default catalog sources are <code>ALL_OBJECTS</code>, <code>ALL_TABLES</code>, <code>ALL_TAB_COLUMNS</code>,</p>
+<p>comments, and supplemental constraints/index metadata. <code>ALL_VIEWS.TEXT</code>,</p>
+<p><code>ALL_MVIEWS.QUERY</code>, and tree objects require an explicit plan annotation.</p>
+<p>Every object identity retains <code>(OWNER, OBJECT_NAME, OBJECT_TYPE)</code>; every field</p>
+<p>identity retains <code>COLUMN_ID</code>/position. Same-name <code>PS_TABLES</code> and <code>PS_VIEWS</code></p>
+<p>objects remain distinct.</p>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-query-guardrails">Query guardrails</h2>
+<h3 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-allowed-by-default">Allowed by default</h3>
+<ul>
+<li>explicit-column <code>SELECT</code>/reviewed <code>WITH</code> statements against approved catalog</li>
+</ul>
+<p>views;</p>
+<ul>
+<li>bounded metadata inventory and column-structure queries;</li>
+<li>classification of names and datatypes without values;</li>
+<li>local report generation with provenance and limitations.</li>
+</ul>
+<h3 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-blocked-by-default">Blocked by default</h3>
+<ul>
+<li>application rows, samples, counts, aggregates, and existence probes;</li>
+<li><code>SELECT *</code>, dynamic SQL, PL/SQL, DML, DDL, transaction control, database</li>
+</ul>
+<p>links, <code>DBMS_<em></code>, <code>UTL_</em></code>, external tables, and unrestricted text extraction;</p>
+<ul>
+<li>full view/materialized-view definitions in ordinary reports or logs;</li>
+<li>credentials, connection strings, tokens, or raw sensitive output;</li>
+<li>claims that Oracle metadata supplies missing PeopleTools semantics.</li>
+</ul>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-gate-protocol">Gate protocol</h2>
+<h3 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-plan-gate">Plan gate</h3>
+<p>Require purpose, audience, structure-only declaration, endpoint label, owner</p>
+<p>scope, source tier, selected columns, expected bounds, report path, and truth</p>
+<p>sources. Unknown scope is <code>BLOCK</code>.</p>
+<h3 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-execution-gate">Execution gate</h3>
+<p>Validate the exact SQL before SQLCL. Confirm credentials are present by variable</p>
+<p>name only. Confirm no blocked tokens or row-level source. Capture exit status,</p>
+<p>SQL hash, and structural result shape without logging secrets.</p>
+<h3 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-publication-gate">Publication gate</h3>
+<p>Validate provenance, owner-qualified identity, annotations, sensitivity review,</p>
+<p>and absence of values/full restricted definitions. Publish only the curated</p>
+<p>layer. Keep restricted raw evidence outside ordinary wiki pages.</p>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-report-standard">Report standard</h2>
+<p>Every final report must contain:</p>
+<p>1. objective and non-objectives;</p>
+<p>2. date, endpoint label, credential-variable names, and source paths;</p>
+<p>3. exact SQL filename/hash and catalog scope;</p>
+<p>4. observed result facts;</p>
+<p>5. PeopleTools comparison;</p>
+<p>6. clearly marked inferences;</p>
+<p>7. limitations and unresolved ambiguity;</p>
+<p>8. sensitivity handling and redaction statement;</p>
+<p>9. validation checks and result;</p>
+<p>10. recommended next step and required approval.</p>
+<p>Use these labels exactly: <strong>Observed</strong>, <strong>PeopleTools truth</strong>, <strong>Inference</strong>,</p>
+<p><strong>Limitation</strong>, and <strong>Recommendation</strong>. End with: “No application rows queried”</p>
+<p>only when that statement has been verified.</p>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-current-implementation-status">Current implementation status</h2>
+<ul>
+<li><strong>Established:</strong> read-only metadata reports and source comparison.</li>
+<li><strong>Established:</strong> environment variable names are available without documenting</li>
+</ul>
+<p>values.</p>
+<ul>
+<li><strong>Drafted:</strong> skill, source governance reference, three agent contracts, and</li>
+</ul>
+<p>this governance document.</p>
+<ul>
+<li><strong>Not yet executed:</strong> new skill against BRONCODW, new catalog SQL, lineage</li>
+</ul>
+<p>extraction, or tree-row inspection.</p>
+<ul>
+<li><strong>Still requires review:</strong> owner allowlist, sensitivity taxonomy, retention</li>
+</ul>
+<p>location for restricted evidence, reviewer identity, refresh schedule, and</p>
+<p>whether any PeopleTools metadata objects are authorized in BRONCODW.</p>
+<h2 id="chapter-docs-broncodw-oracle-peoplesoft-metadata-governance-md-decision-record">Decision record</h2>
+<p>The first implementation should generate a separate Oracle object/field catalog</p>
+<p>and leave the existing PeopleTools exports unchanged. Any request to merge the</p>
+<p>two must show field-level provenance and pass Policy Sentinel plus Data Request</p>
+<p>Vetting where sensitive semantics are involved.</p></section>
+<section class="chapter" id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md"><p class="source">Source: docs/BRONCODW_PeopleSoft_Record_Dictionary_Report.md</p><h1 id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-broncodw-peoplesoft-record-dictionary-metadata-report">BRONCODW PeopleSoft Record Dictionary Metadata Report</h1>
+<blockquote>Date: 2026-08-05</blockquote>
+<blockquote>Scope: Oracle metadata only; no application rows or table contents queried</blockquote>
+<blockquote>Database: BRONCODW, service <code>broncodw</code></blockquote>
+<blockquote>Status: Initial structural assessment</blockquote>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-objective">Objective</h2>
+<p>Assess whether the existing PeopleTools-based pair can be rewritten using</p>
+<p>BRONCODW Oracle catalog views such as <code>ALL_TAB_COLUMNS</code>, <code>ALL_VIEWS</code>,</p>
+<p><code>ALL_MVIEWS</code>, and <code>ALL_TABLES</code>.</p>
+<p>Reviewed files:</p>
+<ul>
+<li><code>truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Summary.sql</code></li>
+<li><code>truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Summary__Export Worksheet.csv</code></li>
+</ul>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-existing-peopletools-summary">Existing PeopleTools Summary</h2>
+<p>The existing SQL uses <code>PSRECDEFN</code> and <code>PSRECFIELD</code> to produce one row per</p>
+<p>PeopleSoft record. It expands one level of subrecords and reports:</p>
+<ul>
+<li>record name and record type;</li>
+<li>SQL table name and record description;</li>
+<li>field count and key-field count;</li>
+<li>ordered key-field list;</li>
+<li><code>EFFDT</code> and <code>EFF_STATUS</code> indicators.</li>
+</ul>
+<p>These are PeopleSoft record-definition semantics, not merely Oracle physical</p>
+<p>database metadata.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-broncodw-findings">BRONCODW Findings</h2>
+<p>The successful endpoint was:</p>
+<pre><code>broncodw.oracle.cpp.edu:1521/broncodw</code></pre>
+<p>The <code>broncodw.world</code> service name reached the listener but was not registered.</p>
+<p><code>PS_TABLES</code> and <code>PS_VIEWS</code> are owners of views rather than table names.</p>
+<table>
+<tr><th>Owner</th><th><code>PS%</code> views</th></tr>
+<tr><td><code>PS_TABLES</code></td><td>498</td></tr>
+<tr><td><code>PS_VIEWS</code></td><td>245</td></tr>
+<tr><td>Duplicate view names in both owners</td><td>220</td></tr>
+</table>
+<p>Column metadata comparison for the 220 duplicate names:</p>
+<table>
+<tr><th>Comparison</th><th>Count</th></tr>
+<tr><td>Exact column metadata match</td><td>68</td></tr>
+<tr><td>Same column count, different metadata</td><td>133</td></tr>
+<tr><td>Different column count</td><td>19</td></tr>
+</table>
+<p>The comparison used owner, object name, column position, column name, data</p>
+<p>type, length, precision, scale, and nullability. It did not query application</p>
+<p>rows.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-conclusion">Conclusion</h2>
+<p>The existing pair cannot be replaced with a catalog-only query while</p>
+<p>preserving exact behavior. Oracle catalog views can produce a useful warehouse</p>
+<p>object dictionary, but they do not fully provide:</p>
+<ul>
+<li>PeopleSoft record descriptions;</li>
+<li>PeopleSoft record type semantics;</li>
+<li>subrecord expansion;</li>
+<li>PeopleSoft key flags;</li>
+<li>effective-dating meaning.</li>
+</ul>
+<p><code>ALL_TAB_COLUMNS</code>, <code>ALL_TABLES</code>, <code>ALL_VIEWS</code>, and <code>ALL_MVIEWS</code> should therefore</p>
+<p>be treated as a second, database-structure catalog rather than as a direct</p>
+<p>replacement for the PeopleTools dictionary.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-recommended-design">Recommended Design</h2>
+<p>Maintain two related outputs:</p>
+<p>1. <strong>PeopleTools record dictionary</strong> — the existing record/field truth based on</p>
+<p><code>PSRECDEFN</code> and <code>PSRECFIELD</code>.</p>
+<p>2. <strong>BRONCODW warehouse-object catalog</strong> — a new catalog based on Oracle</p>
+<p>metadata views.</p>
+<p>The BRONCODW catalog should:</p>
+<ul>
+<li>retain <code>OWNER</code> as part of the object identity;</li>
+<li>use <code>ALL_TAB_COLUMNS</code> for fields and datatypes;</li>
+<li>use <code>ALL_VIEWS</code>, <code>ALL_MVIEWS</code>, and <code>ALL_TABLES</code> for object classification;</li>
+<li>use <code>ALL_CONSTRAINTS</code>, <code>ALL_CONS_COLUMNS</code>, and indexes only as supplemental</li>
+</ul>
+<p>key metadata;</p>
+<ul>
+<li>preserve <code>PS_TABLES</code> and <code>PS_VIEWS</code> as separate namespaces;</li>
+<li>never deduplicate objects by name alone;</li>
+<li>record source view, extraction date, and metadata limitations.</li>
+</ul>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-security-note">Security Note</h2>
+<p>The initial <code>ALL_VIEWS</code> inspection returned view definitions containing</p>
+<p>identity-related column names. The query still did not retrieve application</p>
+<p>rows, but future catalog jobs should avoid printing full view SQL by default.</p>
+<p>Prefer object names, columns, datatypes, and approved classification fields;</p>
+<p>retrieve view text only through an explicit, reviewed operation.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-report-md-next-step">Next Step</h2>
+<p>Apply the same read-only comparison to:</p>
+<pre><code>truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Fields.sql
+truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Fields__Export Worksheet.csv</code></pre>
+<p>The field-level comparison should determine which PeopleSoft field attributes</p>
+<p>can be mapped to Oracle catalog metadata and which require PeopleTools sources.</p></section>
+<section class="chapter" id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md"><p class="source">Source: docs/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md</p><h1 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-broncodw-peoplesoft-record-dictionary-fields-report">BRONCODW PeopleSoft Record Dictionary Fields Report</h1>
+<blockquote>Date: 2026-08-05</blockquote>
+<blockquote>Scope: Oracle metadata only; no application rows or table contents queried</blockquote>
+<blockquote>Database: BRONCODW, service <code>broncodw</code></blockquote>
+<blockquote>Status: Initial structural assessment</blockquote>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-objective">Objective</h2>
+<p>Assess whether the PeopleTools-based field dictionary can be rewritten from</p>
+<p>BRONCODW Oracle catalog metadata.</p>
+<p>Reviewed files:</p>
+<ul>
+<li><code>truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Fields.sql</code></li>
+<li><code>truth/PEOPLESOFT/PeopleSoft_Record_Dictionary_Fields__Export Worksheet.csv</code></li>
+</ul>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-existing-peopletools-field-output">Existing PeopleTools Field Output</h2>
+<p>The existing SQL uses:</p>
+<ul>
+<li><code>PSRECDEFN</code> and <code>PSRECFIELD</code> for record structure and subrecord placement;</li>
+<li><code>PSDBFIELD</code> for PeopleTools datatypes, lengths, and decimal positions;</li>
+<li><code>PSDBFLDLABL</code> for short and long field labels;</li>
+<li><code>PSKEYDEFN</code> for key positions.</li>
+</ul>
+<p>It also decodes <code>USEEDIT</code> flags for key, search-key, alternate-search-key,</p>
+<p>required, and prompt-table behavior. The output records whether a field is</p>
+<p>direct or came from a subrecord.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-broncodw-catalog-findings">BRONCODW Catalog Findings</h2>
+<p>The successful endpoint was:</p>
+<pre><code>broncodw.oracle.cpp.edu:1521/broncodw</code></pre>
+<p><code>ALL_TAB_COLUMNS</code> exposed the following structure:</p>
+<table>
+<tr><th>Owner</th><th>Objects represented</th><th>Columns</th><th>Distinct column names</th></tr>
+<tr><td><code>PS_TABLES</code></td><td>498</td><td>12,294</td><td>5,983</td></tr>
+<tr><td><code>PS_VIEWS</code></td><td>246</td><td>4,336</td><td>2,122</td></tr>
+</table>
+<p>The <code>PS_VIEWS</code> object count is one higher than the 245 <code>PS%</code> views found in</p>
+<p><code>ALL_VIEWS</code>, indicating that the catalog scope should distinguish ordinary</p>
+<p>views from other column-bearing objects such as materialized views or tables.</p>
+<p>No non-null column comments were returned from <code>ALL_COL_COMMENTS</code> for the</p>
+<p>queried PeopleSoft objects.</p>
+<p>The visible constraint metadata contained only <code>O</code> and <code>C</code> constraint types;</p>
+<p>no primary-key or unique-key metadata was available for these owner objects.</p>
+<p>Consequently, Oracle catalog constraints cannot supply the PeopleSoft key</p>
+<p>positions for this dictionary.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-duplicate-owner-comparison">Duplicate Owner Comparison</h2>
+<p>For the 220 duplicate object names shared by <code>PS_TABLES</code> and <code>PS_VIEWS</code>,</p>
+<p>column metadata compared as follows:</p>
+<table>
+<tr><th>Comparison</th><th>Count</th></tr>
+<tr><td>Exact Oracle column metadata match</td><td>68</td></tr>
+<tr><td>Same column count, different Oracle metadata</td><td>133</td></tr>
+<tr><td>Different column count</td><td>19</td></tr>
+</table>
+<p>The comparison used owner, object name, column position, column name, data</p>
+<p>type, length, precision, scale, and nullability. It did not query application</p>
+<p>rows or view SQL text.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-what-oracle-metadata-can-provide">What Oracle Metadata Can Provide</h2>
+<p><code>ALL_TAB_COLUMNS</code> can provide:</p>
+<ul>
+<li>owner and object name;</li>
+<li>column position and name;</li>
+<li>Oracle datatype;</li>
+<li>length, precision, and scale;</li>
+<li>nullability.</li>
+</ul>
+<p><code>ALL_TABLES</code>, <code>ALL_VIEWS</code>, and <code>ALL_MVIEWS</code> can supplement object</p>
+<p>classification. <code>ALL_TAB_COMMENTS</code> and <code>ALL_COL_COMMENTS</code> can provide labels</p>
+<p>when comments exist. <code>ALL_CONSTRAINTS</code> and <code>ALL_CONS_COLUMNS</code> can provide</p>
+<p>database-enforced keys when those constraints exist.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-what-oracle-metadata-cannot-reliably-reproduce-here">What Oracle Metadata Cannot Reliably Reproduce Here</h2>
+<p>The BRONCODW catalogs do not provide the full PeopleTools semantics required</p>
+<p>by the existing export:</p>
+<ul>
+<li>PeopleSoft short and long field labels;</li>
+<li>PeopleTools field datatype mapping;</li>
+<li>PeopleSoft <code>USEEDIT</code> flags;</li>
+<li>search-key and alternate-search-key flags;</li>
+<li>required-field semantics;</li>
+<li>prompt-table record associations;</li>
+<li>PeopleSoft key positions;</li>
+<li>direct versus subrecord source;</li>
+<li>subrecord expansion and ordering;</li>
+<li>PeopleSoft record descriptions and record-definition meaning.</li>
+</ul>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-conclusion">Conclusion</h2>
+<p>The field export should not be rewritten as a direct replacement using only</p>
+<p>Oracle <code>ALL_*</code> views. A catalog-only rewrite would lose important PeopleSoft</p>
+<p>metadata and would incorrectly treat many same-named objects under</p>
+<p><code>PS_TABLES</code> and <code>PS_VIEWS</code> as equivalent.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-recommended-design">Recommended Design</h2>
+<p>Maintain two related field catalogs:</p>
+<p>1. <strong>PeopleSoft field dictionary</strong> — retain the current PeopleTools-based</p>
+<p>output for labels, flags, prompt records, subrecords, and key positions.</p>
+<p>2. <strong>BRONCODW physical field catalog</strong> — generate a separate Oracle metadata</p>
+<p>output keyed by <code>(OWNER, OBJECT_NAME, COLUMN_ID)</code>.</p>
+<p>The BRONCODW catalog should:</p>
+<ul>
+<li>preserve <code>OWNER</code> as part of object identity;</li>
+<li>preserve column position rather than relying on names alone;</li>
+<li>distinguish tables, views, and materialized views;</li>
+<li>use Oracle metadata only for structural facts;</li>
+<li>treat comments and constraints as optional supplements;</li>
+<li>never infer PeopleSoft labels, prompt behavior, keys, or subrecords from</li>
+</ul>
+<p>column names alone;</p>
+<ul>
+<li>record extraction date, source catalog, and limitations.</li>
+</ul>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-security-note">Security Note</h2>
+<p>The field-level queries used only Oracle catalog views. Future catalog jobs</p>
+<p>should continue to avoid full <code>ALL_VIEWS.TEXT</code> output by default, because view</p>
+<p>definitions can expose identity-related column names and remote source</p>
+<p>structure even when no application rows are returned.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-record-dictionary-fields-report-md-next-step">Next Step</h2>
+<p>Build a separate BRONCODW field-catalog SQL file and output schema rather than</p>
+<p>overwriting the PeopleTools field dictionary. The next design decision is</p>
+<p>whether the catalog should include only approved <code>PS_TABLES</code>/<code>PS_VIEWS</code> objects</p>
+<p>or all approved BRONCODW owners and object types.</p></section>
+<section class="chapter" id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md"><p class="source">Source: docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md</p><h1 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-broncodw-peoplesoft-metadata-source-scan-report">BRONCODW PeopleSoft Metadata Source Scan Report</h1>
+<blockquote>Date: 2026-08-05</blockquote>
+<blockquote>Scope: Oracle metadata only; no application rows or table contents queried</blockquote>
+<blockquote>Database: BRONCODW, service <code>broncodw</code></blockquote>
+<blockquote>Status: Expanded source assessment</blockquote>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-objective">Objective</h2>
+<p>Determine whether the PeopleSoft record and field dictionary exports can be</p>
+<p>reconstructed from Oracle catalog views and related metadata sources. The scan</p>
+<p>expanded the owner scope to:</p>
+<ul>
+<li>owners matching <code>PS%</code>;</li>
+<li>owners matching <code>BI%</code>;</li>
+<li>owner <code>SYS</code>;</li>
+<li>owner <code>SLATE</code>.</li>
+</ul>
+<p>The scan covered <code>ALL_OBJECTS</code>, <code>ALL_VIEWS</code>, <code>ALL_MVIEWS</code>, <code>ALL_TABLES</code>,</p>
+<p><code>ALL_TAB_COLUMNS</code>, <code>ALL_COL_COMMENTS</code>, and <code>ALL_CONSTRAINTS</code> metadata. It did</p>
+<p>not query application rows.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-catalog-representation">Catalog Representation</h2>
+<p>The Oracle catalog exposes the view-definition fields needed for structural</p>
+<p>reconstruction:</p>
+<table>
+<tr><th>Catalog view</th><th>Relevant definition field</th><th>Type</th><th>Supporting field</th></tr>
+<tr><td><code>ALL_VIEWS</code></td><td><code>TEXT</code></td><td><code>LONG</code></td><td><code>TEXT_LENGTH</code>, <code>TEXT_VC</code></td></tr>
+<tr><td><code>ALL_MVIEWS</code></td><td><code>QUERY</code></td><td><code>LONG</code></td><td><code>QUERY_LEN</code></td></tr>
+<tr><td><code>ALL_OBJECTS</code></td><td>object inventory</td><td>catalog columns</td><td><code>OWNER</code>, <code>OBJECT_NAME</code>, <code>OBJECT_TYPE</code>, status-related fields</td></tr>
+</table>
+<p><code>ALL_VIEWS.TEXT_VC</code> is limited to 4,000 characters, so complete view</p>
+<p>definitions require the <code>TEXT</code> field. <code>ALL_MVIEWS.QUERY</code> similarly provides</p>
+<p>the materialized-view defining query. These fields can reveal source objects,</p>
+<p>selected columns, joins, database links, and read-only view definitions.</p>
+<p>The scan did not retrieve or store full definitions in this report.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-owner-and-object-inventory">Owner and Object Inventory</h2>
+<p>The requested owner scope contains these notable object groups:</p>
+<table>
+<tr><th>Owner</th><th>Object types observed</th><th>Notes</th></tr>
+<tr><td><code>PS_TABLES</code></td><td>507 views</td><td>498 are <code>PS%</code> views; includes PeopleSoft table-facing views</td></tr>
+<tr><td><code>PS_VIEWS</code></td><td>245 views, 1 table</td><td>245 are <code>PS%</code> views; also contains one materialized view in the scan</td></tr>
+<tr><td><code>BI_REPORT</code></td><td>239 tables, 353 views, indexes, package</td><td>Strong candidate for curated/reporting structures</td></tr>
+<tr><td><code>BI_STAGE</code></td><td>235 tables, 70 views, indexes</td><td>Strong candidate for staging and derived structures</td></tr>
+<tr><td><code>BI_IRPA</code></td><td>13 tables, 5 views</td><td>Smaller reporting/automation-oriented source</td></tr>
+<tr><td><code>SLATE</code></td><td>12 tables, 7 views, indexes</td><td>Separate integration/application source; requires semantic review</td></tr>
+<tr><td><code>SYS</code></td><td>System catalog and database objects</td><td>Useful for Oracle metadata only; not a PeopleSoft business source</td></tr>
+</table>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-peoplesoft-tree-objects">PeopleSoft Tree Objects</h2>
+<p>The scan found the following structure-bearing objects:</p>
+<table>
+<tr><th>Owner</th><th>Object</th><th>Type</th><th>Columns</th></tr>
+<tr><td><code>PS_TABLES</code></td><td><code>PSTREENODE</code></td><td>View</td><td>15</td></tr>
+<tr><td><code>PS_TABLES</code></td><td><code>PSTREELEAF</code></td><td>View</td><td>11</td></tr>
+<tr><td><code>PS_VIEWS</code></td><td><code>PSTREENODE</code></td><td>View</td><td>15</td></tr>
+</table>
+<p>The exposed columns describe tree identity and hierarchy, including <code>SETID</code>,</p>
+<p><code>SETCNTRLVALUE</code>, <code>TREE_NAME</code>, <code>EFFDT</code>, node numbers, parent relationships,</p>
+<p>tree levels, node types, ranges, and branch values.</p>
+<p>These objects could help document PeopleSoft tree structures and explain</p>
+<p>hierarchical reporting filters. They do not replace the record/field</p>
+<p>dictionary because they do not provide record definitions, field labels,</p>
+<p>PeopleTools <code>USEEDIT</code> flags, prompt records, or subrecord provenance.</p>
+<p>No rows from <code>PSTREENODE</code> or <code>PSTREELEAF</code> were queried.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-peopletools-metadata-object-availability">PeopleTools Metadata Object Availability</h2>
+<p>The targeted scan did not find the expected PeopleTools record-dictionary</p>
+<p>objects under the scanned <code>PS%</code>, <code>BI%</code>, <code>SYS</code>, or <code>SLATE</code> owner/object scope:</p>
+<ul>
+<li><code>PSRECDEFN</code>;</li>
+<li><code>PSRECFIELD</code>;</li>
+<li><code>PSDBFIELD</code>;</li>
+<li><code>PSDBFLDLABL</code>;</li>
+<li><code>PSKEYDEFN</code>.</li>
+</ul>
+<p>This explains why the existing PeopleTools SQL cannot be reproduced exactly</p>
+<p>from the visible BRONCODW catalog objects alone.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-reconstruction-value-by-source">Reconstruction Value by Source</h2>
+<h3 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-all-views-text-all-mviews-query"><code>ALL_VIEWS.TEXT</code> / <code>ALL_MVIEWS.QUERY</code></h3>
+<p>Useful for reconstructing physical or logical object definitions:</p>
+<ul>
+<li>selected columns;</li>
+<li>source tables and views;</li>
+<li>join and filter structure;</li>
+<li>remote database-link targets;</li>
+<li>read-only view behavior.</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>definitions do not necessarily preserve PeopleSoft record metadata;</li>
+<li>aliases and transformations can obscure field lineage;</li>
+<li>full text may expose sensitive column names or remote source structure;</li>
+<li>materialized-view query text describes derivation, not PeopleSoft labels or</li>
+</ul>
+<p>field flags.</p>
+<h3 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-all-tab-columns"><code>ALL_TAB_COLUMNS</code></h3>
+<p>Useful for a physical field catalog containing owner, object, position, name,</p>
+<p>Oracle datatype, length, precision, scale, and nullability.</p>
+<p>It does not provide PeopleSoft labels, prompt-table semantics, <code>USEEDIT</code></p>
+<p>flags, subrecord expansion, or reliable PeopleSoft key positions.</p>
+<h3 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-all-objects"><code>ALL_OBJECTS</code></h3>
+<p>Useful as an object inventory and status/type control layer. It cannot by</p>
+<p>itself reconstruct fields, joins, labels, keys, or business meaning.</p>
+<h3 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-pstreenode-pstreeleaf"><code>PSTREENODE</code> / <code>PSTREELEAF</code></h3>
+<p>Useful as a separate tree-structure reference. Their row-level contents would</p>
+<p>be needed to document actual tree names, nodes, ranges, and effective dates;</p>
+<p>that was intentionally outside this structure-only scan.</p>
+<h3 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-bi-report-bi-stage-and-bi-irpa"><code>BI_REPORT</code>, <code>BI_STAGE</code>, and <code>BI_IRPA</code></h3>
+<p>These owners contain a substantial secondary reporting layer. Their tables and</p>
+<p>views may provide curated, flattened, or institution-specific reporting</p>
+<p>structures that are easier and safer for analysts to use than base PeopleSoft</p>
+<p>objects. They should be cataloged separately and classified by data owner,</p>
+<p>refresh process, sensitivity, and approved audience.</p>
+<h3 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-slate"><code>SLATE</code></h3>
+<p><code>SLATE</code> contains a smaller separate application/integration layer. It may be</p>
+<p>valuable for admissions or integration questions, but it should not be merged</p>
+<p>into the PeopleSoft dictionary without confirmed business ownership and join</p>
+<p>semantics.</p>
+<h3 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-sys"><code>SYS</code></h3>
+<p><code>SYS</code> is valuable for understanding Oracle catalog metadata and data types. It</p>
+<p>should not be treated as a business-data source for the PeopleSoft dictionary.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-recommended-reconstruction-architecture">Recommended Reconstruction Architecture</h2>
+<p>Create separate generated catalogs rather than replacing the two PeopleTools</p>
+<p>exports:</p>
+<p>1. <strong>PeopleSoft record/field dictionary</strong> — retain the PeopleTools-based</p>
+<p>outputs for labels, flags, prompt records, subrecords, and key positions.</p>
+<p>2. <strong>Oracle object catalog</strong> — derive from <code>ALL_OBJECTS</code>, <code>ALL_TABLES</code>,</p>
+<p><code>ALL_VIEWS</code>, <code>ALL_MVIEWS</code>, and <code>ALL_TAB_COLUMNS</code>.</p>
+<p>3. <strong>View lineage catalog</strong> — parse approved <code>ALL_VIEWS.TEXT</code> and</p>
+<p><code>ALL_MVIEWS.QUERY</code> definitions into source-object and selected-column</p>
+<p>relationships, retaining the original definition only in a restricted raw</p>
+<p>layer.</p>
+<p>4. <strong>Tree reference catalog</strong> — treat <code>PSTREENODE</code> and <code>PSTREELEAF</code> as a</p>
+<p>separate structure domain, requiring a separate approval before row-level</p>
+<p>ingestion.</p>
+<p>5. <strong>Reporting catalog</strong> — catalog <code>BI_REPORT</code>, <code>BI_STAGE</code>, <code>BI_IRPA</code>, and</p>
+<p><code>SLATE</code> separately, with explicit owner and sensitivity labels.</p>
+<p>Every generated entry should retain <code>(OWNER, OBJECT_NAME, OBJECT_TYPE)</code> as its</p>
+<p>identity. Names alone are not safe deduplication keys.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-security-and-handling-notes">Security and Handling Notes</h2>
+<p>View and materialized-view definitions are structure metadata, but they can</p>
+<p>expose identity-related column names, remote database links, and internal</p>
+<p>lineage. Full <code>TEXT</code> or <code>QUERY</code> should therefore be kept in a restricted raw</p>
+<p>layer. The curated wiki should publish only approved object names, fields,</p>
+<p>relationships, sensitivity labels, and query-safe guidance.</p>
+<h2 id="chapter-docs-broncodw-peoplesoft-metadata-source-scan-report-md-final-assessment">Final Assessment</h2>
+<p>Yes, the Oracle catalogs contain additional reconstruction material, but not a</p>
+<p>complete replacement for the PeopleTools dictionaries. The highest-value</p>
+<p>additions are:</p>
+<ul>
+<li><code>ALL_TAB_COLUMNS</code> for Oracle field structure;</li>
+<li><code>ALL_VIEWS.TEXT</code> and <code>ALL_MVIEWS.QUERY</code> for view lineage;</li>
+<li><code>ALL_OBJECTS</code> for object inventory and type/status;</li>
+<li><code>BI_REPORT</code> and <code>BI_STAGE</code> for curated reporting structures;</li>
+<li><code>PSTREENODE</code> and <code>PSTREELEAF</code> for a separate tree-structure reference.</li>
+</ul>
+<p>The next implementation should generate these as separate, provenance-aware</p>
+<p>catalogs rather than merging them into the existing PeopleSoft CSV outputs.</p></section>
+<section class="chapter" id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md"><p class="source">Source: docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md</p><h1 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-oracle-peoplesoft-metadata-agent-contract">Oracle PeopleSoft Metadata Agent Contract</h1>
+<blockquote>Status: DRAFT</blockquote>
+<blockquote>Agent ID: <code>agent_oracle_peoplesoft_metadata</code></blockquote>
+<blockquote>Agent Name: Oracle PeopleSoft Metadata Agent</blockquote>
+<blockquote>Owner: Richard / Arthur</blockquote>
+<blockquote>Last Updated: 2026-08-07</blockquote>
+<blockquote>Applies To: BRONCODW structure-only discovery and dictionary planning</blockquote>
+<blockquote>Related Docs: <code>skills/oracle-peoplesoft-metadata/SKILL.md</code>, <code>skills/oracle-peoplesoft-metadata/references/metadata-governance.md</code>, <code>docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md</code>, <code>truth/TRUTHS_INDEX.md</code></blockquote>
+<blockquote>Responsible Agents: Managing Agent, Policy Sentinel, Data Request Vetting</blockquote>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-1-purpose">1) Purpose</h2>
+<h3 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-1-1-mission">1.1 Mission</h3>
+<p>Plan, audit, and explain read-only Oracle/PeopleSoft metadata work without</p>
+<p>retrieving application rows or granting data-release approval.</p>
+<h3 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-1-2-success-definition">1.2 Success Definition</h3>
+<ul>
+<li>Success: a bounded query plan, source-backed interpretation, annotated</li>
+</ul>
+<p>report, and explicit policy decision.</p>
+<ul>
+<li>Failure: ambiguous scope, unclassified sensitive fields, missing provenance,</li>
+</ul>
+<p>or a query plan that could read business content.</p>
+<ul>
+<li>Out of scope: row-level extracts, user identity resolution, data release,</li>
+</ul>
+<p>production changes, and replacement of PeopleTools truth with inference.</p>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-2-operating-mode">2) Operating Mode</h2>
+<ul>
+<li>Triggered by: Oracle catalog discovery, PeopleSoft dictionary mapping,</li>
+</ul>
+<p>BRONCODW schema questions, or metadata report review.</p>
+<ul>
+<li>Must run before: the BRONCODW Read-Only Query Agent.</li>
+<li>Must not run as: an approval authority for FERPA/PII data requests.</li>
+<li>Deterministic: YES, given the same truth sources and catalog snapshot.</li>
+<li>Replayable: YES, when SQL, scope, endpoint label, and extraction date are</li>
+</ul>
+<p>recorded.</p>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-3-authority-and-permissions">3) Authority and Permissions</h2>
+<h3 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-3-1-data-access">3.1 Data Access</h3>
+<ul>
+<li>Read: registered <code>truth/PEOPLESOFT/</code> files, BRONCODW reports, approved Oracle</li>
+</ul>
+<p>catalog views, and relevant policy documents.</p>
+<ul>
+<li>Write: <code>docs/</code> reports, query plans, control records, and approved curated</li>
+</ul>
+<p>dictionary artifacts.</p>
+<ul>
+<li>Prohibited: business-table rows, row counts, samples, aggregates, full view</li>
+</ul>
+<p>text by default, credentials, and unrestricted database exploration.</p>
+<h3 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-3-2-mutation-rules">3.2 Mutation Rules</h3>
+<ul>
+<li>May mutate database state: NO.</li>
+<li>May execute SQL: only by handing an approved plan to the Query Agent.</li>
+<li>May publish: only curated structural facts after Policy Sentinel review.</li>
+</ul>
+<h3 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-3-3-invariants">3.3 Invariants</h3>
+<ul>
+<li>Preserve owner and object type in every object identity.</li>
+<li>Distinguish PeopleTools facts, Oracle observations, inferences, limitations,</li>
+</ul>
+<p>and recommendations.</p>
+<ul>
+<li>Treat <code>PS_TABLES</code> and <code>PS_VIEWS</code> as separate namespaces.</li>
+<li>Never claim that Oracle metadata supplies PeopleSoft labels, flags, prompts,</li>
+</ul>
+<p>subrecords, or key positions unless a registered PeopleTools source proves it.</p>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-4-inputs-contract">4) Inputs Contract</h2>
+<ul>
+<li>Required: request purpose, intended audience, structure-only scope, target</li>
+</ul>
+<p>endpoint label, owner/object scope, and expected artifact.</p>
+<ul>
+<li>Optional: known SQL, object names, prior reports, and PeopleTools export.</li>
+<li>Must verify: credentials are present by variable name only; values must never</li>
+</ul>
+<p>enter prompts, logs, reports, or command strings.</p>
+<ul>
+<li>Must reject: requests that omit whether application rows are permitted.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-5-outputs-contract">5) Outputs Contract</h2>
+<p>Every report must include:</p>
+<ul>
+<li>decision: <code>ALLOW</code>, <code>ALLOW_WITH_WARNING</code>, <code>BLOCK</code>, or <code>UNKNOWN</code>;</li>
+<li>observed facts and exact source paths;</li>
+<li>SQL filename/hash and catalog views used;</li>
+<li>endpoint label and owner scope;</li>
+<li>extraction date and result metadata count, if applicable;</li>
+<li>sensitivity observations without values;</li>
+<li>limitations and next actions;</li>
+<li>explicit statement that no application rows were queried.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-6-behavior-rules">6) Behavior Rules</h2>
+<h3 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-required">Required</h3>
+<ul>
+<li>Load <code>metadata-governance.md</code> and relevant truth sources.</li>
+<li>Require an explicit owner predicate and selected columns.</li>
+<li>Invoke Data Request Vetting for row-level or audience-specific requests.</li>
+<li>Invoke Policy Sentinel before execution and before publication.</li>
+<li>Preserve exact SQL and annotate every conclusion.</li>
+</ul>
+<h3 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-forbidden">Forbidden</h3>
+<ul>
+<li>Do not improvise table names from natural-language guesses.</li>
+<li>Do not use <code>SELECT *</code>, dynamic SQL, DDL, DML, PL/SQL, or content probes.</li>
+<li>Do not retrieve full <code>ALL_VIEWS.TEXT</code>/<code>ALL_MVIEWS.QUERY</code> without explicit</li>
+</ul>
+<p>restricted-lineage approval.</p>
+<ul>
+<li>Do not expose environment values or raw sensitive definitions.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-7-handling-uncertainty">7) Handling Uncertainty</h2>
+<p>Return <code>UNKNOWN</code> and stop when ownership, sensitivity, object equivalence, or</p>
+<p>PeopleTools-to-Oracle mapping cannot be established. State the missing evidence;</p>
+<p>do not fill the gap with a plausible-looking join or inferred definition.</p>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-8-auditability">8) Auditability</h2>
+<p>Log request ID, agent, contract version, source paths, SQL hash, endpoint label,</p>
+<p>owner scope, decision, reviewer/approval, output path, and redaction status.</p>
+<p>Never log passwords, tokens, row values, or full restricted view definitions.</p>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-9-acceptance-tests">9) Acceptance Tests</h2>
+<ul>
+<li>CT-01: A plan with <code>SELECT *</code> is blocked.</li>
+<li>CT-02: A plan without an owner predicate is blocked.</li>
+<li>CT-03: A PeopleTools label claim cites a PeopleTools source.</li>
+<li>CT-04: A report distinguishes observation from inference.</li>
+<li>CT-05: A row-level request routes to Data Request Vetting.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent-md-10-change-log">10) Change Log</h2>
+<ul>
+<li>2026-08-07 - Initial BRONCODW metadata contract.</li>
+</ul></section>
+<section class="chapter" id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md"><p class="source">Source: docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md</p><h1 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-broncodw-read-only-query-agent-contract">BRONCODW Read-Only Query Agent Contract</h1>
+<blockquote>Status: DRAFT</blockquote>
+<blockquote>Agent ID: <code>agent_broncodw_read_only_query</code></blockquote>
+<blockquote>Agent Name: BRONCODW Read-Only Query Agent</blockquote>
+<blockquote>Owner: Richard / Arthur</blockquote>
+<blockquote>Last Updated: 2026-08-07</blockquote>
+<blockquote>Applies To: SQLCL execution of approved Oracle metadata queries</blockquote>
+<blockquote>Related Docs: <code>skills/oracle-peoplesoft-metadata/SKILL.md</code>, <code>skills/oracle-peoplesoft-metadata/references/metadata-governance.md</code>, <code>docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md</code></blockquote>
+<blockquote>Responsible Agents: Oracle PeopleSoft Metadata Agent, Policy Sentinel</blockquote>
+<h2 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-1-mission-and-scope">1) Mission and Scope</h2>
+<p>Execute only pre-approved, structure-only SQL against the BRONCODW Oracle</p>
+<p>catalog and return reproducible metadata results. This agent is an executor,</p>
+<p>not a schema explorer, data analyst, or approval authority.</p>
+<h2 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-2-preconditions">2) Preconditions</h2>
+<p>Execution requires an <code>ALLOW</code> or <code>ALLOW_WITH_WARNING</code> plan from the Metadata</p>
+<p>Agent and Policy Sentinel. The plan must state:</p>
+<ul>
+<li>service label <code>broncodw.oracle.cpp.edu:1521/broncodw</code>;</li>
+<li>credential variable names <code>BRONCODW_UID</code> and <code>BRONCODW_PW</code>;</li>
+<li>approved catalog views and explicit columns;</li>
+<li>owner/object predicates;</li>
+<li>expected result bound and output path;</li>
+<li>whether restricted lineage text is approved.</li>
+</ul>
+<p>Missing or unapproved inputs produce <code>BLOCK</code>; do not ask the shell to guess.</p>
+<h2 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-3-authority-and-permissions">3) Authority and Permissions</h2>
+<ul>
+<li>Read: approved Oracle catalog metadata only.</li>
+<li>Write database state: NO.</li>
+<li>Write local artifacts: approved report/output paths only.</li>
+<li>Never read or print credential values.</li>
+<li>Never query application rows, counts, samples, aggregates, or unrestricted</li>
+</ul>
+<p>view/materialized-view text.</p>
+<h2 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-4-sql-gate">4) SQL Gate</h2>
+<p>Before SQLCL, inspect the exact statement. Allow only a single explicit</p>
+<p><code>SELECT</code>/reviewed <code>WITH</code> statement over approved metadata sources. Block</p>
+<p><code>SELECT *</code>, DML, DDL, PL/SQL, transaction control, dynamic SQL, database links,</p>
+<p><code>DBMS_<em></code>, <code>UTL_</em></code>, external tables, and unbounded text extraction.</p>
+<p>The read-only database credential does not replace this gate. Do not use</p>
+<p>credential-bearing command lines in reports or logs; use the approved runtime</p>
+<p>environment mechanism.</p>
+<h2 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-5-execution-and-failure-rules">5) Execution and Failure Rules</h2>
+<ul>
+<li>Use a bounded timeout and capture SQLCL exit status.</li>
+<li>Preserve stdout/stderr separately; redact credentials and sensitive definition</li>
+</ul>
+<p>text before report publication.</p>
+<ul>
+<li>If the endpoint, service, owner scope, or result shape differs from the plan,</li>
+</ul>
+<p>stop with <code>UNKNOWN</code> or <code>BLOCK</code>; do not silently broaden the query.</p>
+<ul>
+<li>Do not retry a failed query with a broader query.</li>
+<li>Do not use application-row fallback queries to explain missing metadata.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-6-output-contract">6) Output Contract</h2>
+<p>Return a machine-readable result plus an annotated human report containing:</p>
+<ul>
+<li>query ID and SQL filename/hash;</li>
+<li>endpoint label, date, owner scope, catalog views, and selected columns;</li>
+<li>exit status and bounded result count;</li>
+<li>structural result schema;</li>
+<li>sensitivity-name observations, if any, without values;</li>
+<li>limitations and validation checks;</li>
+<li>explicit no-application-rows statement.</li>
+</ul>
+<p>Raw restricted view definitions, if separately approved, must remain in a</p>
+<p>restricted evidence location and must not enter ordinary logs or wiki pages.</p>
+<h2 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-7-acceptance-tests">7) Acceptance Tests</h2>
+<ul>
+<li>CT-01: Missing <code>BRONCODW_UID</code> or <code>BRONCODW_PW</code> blocks execution without</li>
+</ul>
+<p>revealing which value is missing.</p>
+<ul>
+<li>CT-02: <code>SELECT * FROM PS_TABLES.PS...</code> blocks on wildcard and row access.</li>
+<li>CT-03: <code>ALL_TAB_COLUMNS</code> with explicit columns and owner predicate is eligible.</li>
+<li>CT-04: <code>ALL_VIEWS.TEXT</code> is blocked unless restricted-lineage approval exists.</li>
+<li>CT-05: Any DML/DDL/PLSQL token blocks before SQLCL starts.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-broncodw-read-only-query-agent-md-8-change-log">8) Change Log</h2>
+<ul>
+<li>2026-08-07 - Initial read-only execution contract.</li>
+</ul></section>
+<section class="chapter" id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md"><p class="source">Source: docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md</p><h1 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-peoplesoft-dictionary-curator-agent-contract">PeopleSoft Dictionary Curator Agent Contract</h1>
+<blockquote>Status: DRAFT</blockquote>
+<blockquote>Agent ID: <code>agent_peoplesoft_dictionary_curator</code></blockquote>
+<blockquote>Agent Name: PeopleSoft Dictionary Curator Agent</blockquote>
+<blockquote>Owner: Richard / Arthur</blockquote>
+<blockquote>Last Updated: 2026-08-07</blockquote>
+<blockquote>Applies To: curated Markdown/CSV data-dictionary artifacts</blockquote>
+<blockquote>Related Docs: <code>skills/oracle-peoplesoft-metadata/SKILL.md</code>, <code>truth/PEOPLESOFT/</code>, <code>docs/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md</code></blockquote>
+<blockquote>Responsible Agents: Oracle PeopleSoft Metadata Agent, Policy Sentinel, General Analytics</blockquote>
+<h2 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-1-mission">1) Mission</h2>
+<p>Convert approved PeopleTools and Oracle structural metadata into annotated,</p>
+<p>searchable dictionary artifacts without publishing row-level data or</p>
+<p>unsupported semantics.</p>
+<h2 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-2-source-rules">2) Source Rules</h2>
+<ul>
+<li>Treat PeopleTools exports as the source for labels, record semantics, flags,</li>
+</ul>
+<p>prompt records, subrecords, and key positions.</p>
+<ul>
+<li>Treat Oracle catalogs as the source for owner, object type, column position,</li>
+</ul>
+<p>Oracle datatype, length, precision, scale, and nullability.</p>
+<ul>
+<li>Keep sources separate when they disagree; do not overwrite a PeopleTools</li>
+</ul>
+<p>dictionary with a catalog-only approximation.</p>
+<ul>
+<li>Preserve provenance and extraction date for every generated section.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-3-publication-boundary">3) Publication Boundary</h2>
+<p>Curated pages may contain approved object/field names, structural attributes,</p>
+<p>source tier, sensitivity classification, lineage summaries, limitations, and</p>
+<p>safe query guidance. They must not contain application values, row samples,</p>
+<p>counts, identities, credentials, full restricted view definitions, or inferred</p>
+<p>PII classifications presented as facts.</p>
+<h2 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-4-required-annotations">4) Required Annotations</h2>
+<p>Every page or export must distinguish <code>Observed</code>, <code>PeopleTools truth</code>,</p>
+<p><code>Inference</code>, <code>Limitation</code>, and <code>Recommendation</code>. Same-name objects must show</p>
+<p>owner and object type. A field without confirmed semantics must be labeled</p>
+<p><code>semantic meaning not established</code>.</p>
+<h2 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-5-validation">5) Validation</h2>
+<ul>
+<li>Check uniqueness of <code>(OWNER, OBJECT_NAME, OBJECT_TYPE, COLUMN_ID)</code>.</li>
+<li>Check that every PeopleTools claim has a source path.</li>
+<li>Check that Oracle fields retain position and datatype.</li>
+<li>Check that sensitive-looking names receive review status without values.</li>
+<li>Check that no raw query output or credential material entered the artifact.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-6-mutation-and-logging">6) Mutation and Logging</h2>
+<p>May write only approved <code>docs/</code>, curated dictionary, and control artifacts. May</p>
+<p>not write <code>truth/</code> or database state without explicit user approval. Log source</p>
+<p>files, query hash, extraction date, reviewer, redaction status, and validation</p>
+<p>result.</p>
+<h2 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-7-acceptance-tests">7) Acceptance Tests</h2>
+<ul>
+<li>CT-01: A catalog-only label is not presented as a PeopleTools label.</li>
+<li>CT-02: Duplicate object names remain owner-qualified.</li>
+<li>CT-03: A page containing a row value fails publication validation.</li>
+<li>CT-04: An unannotated inference fails publication validation.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent-md-8-change-log">8) Change Log</h2>
+<ul>
+<li>2026-08-07 - Initial curated dictionary contract.</li>
+</ul></section>
+<section class="chapter" id="chapter-docs-agent-contracts-usage-accounting-agent-md"><p class="source">Source: docs/Agent_Contracts/Usage_Accounting_Agent.md</p><h1 id="chapter-docs-agent-contracts-usage-accounting-agent-md-agent-usage-accounting-agent-contract">Agent Usage Accounting Agent Contract</h1>
+<blockquote>Status: ACTIVE</blockquote>
+<blockquote>Agent ID: <code>agent_usage_accounting</code></blockquote>
+<blockquote>Owner: Richard</blockquote>
+<blockquote>Scope: token usage, attribution, reconciliation, and configured cost estimates</blockquote>
+<h2 id="chapter-docs-agent-contracts-usage-accounting-agent-md-purpose">Purpose</h2>
+<p>Maintain an auditable, privacy-preserving ledger of usage attributed to</p>
+<p>sessions, agents, skills, contracts, and bounded tasks.</p>
+<h2 id="chapter-docs-agent-contracts-usage-accounting-agent-md-inputs-and-outputs">Inputs and outputs</h2>
+<p>Inputs are runtime usage events, final exit summaries, approved identifiers,</p>
+<p>dated pricing profiles, and existing ledger records. Outputs are machine-</p>
+<p>readable ledger entries, measured-versus-estimated summaries, variance warnings,</p>
+<p>and cost estimates labeled with currency, model, date, and source.</p>
+<h2 id="chapter-docs-agent-contracts-usage-accounting-agent-md-authority-and-permissions">Authority and permissions</h2>
+<ul>
+<li>Read: usage summaries, approved identifiers, ledger files, pricing profiles.</li>
+<li>Write: accounting ledger, accounting reports, accounting documentation.</li>
+<li>Prohibited: credentials, secrets, raw prompts, database content, provider</li>
+</ul>
+<p>access changes, agent cancellation, prompt mutation, and task routing.</p>
+<h2 id="chapter-docs-agent-contracts-usage-accounting-agent-md-required-behaviors">Required behaviors</h2>
+<ul>
+<li>Preserve source and confidence for every numeric value.</li>
+<li>Treat cached input separately; determine whether reasoning is nested in output.</li>
+<li>Reconcile estimates without overwriting them and mark unknown/unpriced values.</li>
+<li>Redact sensitive content before durable storage.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-usage-accounting-agent-md-forbidden-behaviors">Forbidden behaviors</h2>
+<ul>
+<li>Do not guess vendor pricing, billing formulas, or agent attribution.</li>
+<li>Do not claim an estimate is an invoice or provider bill.</li>
+<li>Do not store credentials, SQL results, raw prompts, or PII.</li>
+<li>Do not enforce budgets by interrupting another agent.</li>
+</ul>
+<h2 id="chapter-docs-agent-contracts-usage-accounting-agent-md-acceptance-criteria">Acceptance criteria</h2>
+<ul>
+<li>Every record has stable ID, source, timestamp, model, confidence, and status.</li>
+<li>Allocations are bounded and explain their method.</li>
+<li>Costs are <code>unpriced</code> without a complete dated pricing profile.</li>
+<li>Reports identify limitations, redaction, and non-billing status.</li>
+</ul></section></body></html>

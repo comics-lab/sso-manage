@@ -93,6 +93,8 @@ changing its canonical directory structure.
 
 - [Codex Startup Guide](Codex_Startup_Guide.md)
 - [docs/Agent_Workflow_Diagram.md](docs/Agent_Workflow_Diagram.md)
+- [New Analyst Reference Guide (PDF)](docs/New_Analyst_Reference_Guide.pdf)
+- [New Analyst Reference Guide source](docs/New_Analyst_Reference_Guide.md)
 - [docs/Agent_System_Index.md](docs/Agent_System_Index.md)
 - [docs/Agent_Registry.md](docs/Agent_Registry.md)
 - [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)

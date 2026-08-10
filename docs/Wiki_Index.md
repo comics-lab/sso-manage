@@ -27,6 +27,7 @@ Use it to:
 - [Agent Registry](Agent_Registry.md)
 - [Director Routing Matrix](Director_Routing_Matrix.md)
 - [Agent Workflow Diagram](Agent_Workflow_Diagram.md)
+- [New Analyst Reference Guide](New_Analyst_Reference_Guide.md)
 - [Windows and WSL Developer Setup](Windows_WSL_Developer_Setup.md)
 - [Topic-Based Agent Dialog Logging](docs_agents_topic_based_logging.md)
 
@@ -65,6 +66,7 @@ Use it to:
 - [Windows and WSL Developer Setup](Windows_WSL_Developer_Setup.md)
 - [CurriculumBuilder Comparison](CurriculumBuilder_Agent_Setup_Comparison.md)
 - [Token Efficiency](token-efficiency.md)
+- [New Analyst Reference Guide](New_Analyst_Reference_Guide.md)
 - [Manage Team Projects Runbook](Manage_Runbook.md)
 - [Operations: Domain Platform Component Map](operations/domain_platform_component_map.md)
 - [Operations: Monitor Action Provider Matrix](operations/monitor_action_provider_matrix.md)
