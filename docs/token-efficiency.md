@@ -244,6 +244,15 @@ Codex gets the biggest efficiency gains from tight task boundaries and file-back
 5. Validate the smallest useful artifact first, then expand only if needed.
 6. Treat the repository docs as the source of truth, not the conversation transcript.
 
+## Usage Accounting
+
+The `Agent Usage Accounting Agent` records authoritative runtime or exit-summary
+values and maintains clearly labeled estimates between summaries. Use it to
+explain input, cached input, output, reasoning, and total dimensions—not to
+inspect prompts or database content. Cached input is separate and is not
+automatically added to the active total. Configure a dated pricing profile
+before requesting monetary estimates; otherwise report tokens as `unpriced`.
+
 ### Practical Note
 
 Codex does not rely on a special prompt-caching workflow in this repo. The main token savings come from narrower scope, reusable files, and avoiding duplicate reads rather than from any hidden cache behavior.

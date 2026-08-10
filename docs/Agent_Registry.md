@@ -26,6 +26,7 @@ Define which agents exist in this repo, what they do, when to use them, and whic
 | AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | Transcript retention, archive eligibility, compression, archive index maintenance | Preserve full transcript truth and manage cold storage | Archive decisions, manifests, archive index updates | None | Owns transcript archive policy operations |
 | AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | Project inventory parsing, onboarding rendering, inventory-driven scaffolding | Turn inventory tables into README/wiki output or scaffold files | Rendered onboarding content, scaffold summaries | None | Owns the inventory-to-output boundary |
 | Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | BRONCODW metadata planning, PeopleSoft dictionary comparison, owner/object safety review | Plan and audit structure-only Oracle work | Annotated query plans, policy decisions, metadata reports | `oracle-peoplesoft-metadata` | Must precede BRONCODW query execution |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | Token usage, cache accounting, session reconciliation, configured cost estimates | Observe and reconcile usage without controlling work | Usage ledger entries, reconciliation summaries, budget warnings | `agent-usage-accounting` | No secrets, raw prompts, database content, or execution control |
 
 ## Specialist Agents
 
@@ -80,6 +81,7 @@ are supporting lanes under the canonical Manage structure:
 | Oracle PeopleSoft Metadata | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` |
 | BRONCODW Read-Only Query | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` |
 | PeopleSoft Dictionary Curator | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` |
+| Agent Usage Accounting | `docs/Agent_Contracts/Usage_Accounting_Agent.md` |
 
 ## Gaps and TODOs
 

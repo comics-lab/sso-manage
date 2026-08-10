@@ -34,6 +34,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
 | AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/Agent_Contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
 | Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` | Plans and audits structure-only BRONCODW Oracle/PeopleSoft metadata work |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/Agent_Contracts/Usage_Accounting_Agent.md` | Reconciles measured and estimated token usage without controlling execution |
 
 ## Specialist Agents
 
@@ -47,6 +48,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/Agent_Contracts/Policy_Sentinel_Agent.md` | Checks high-impact work against rules, truth sources, and safety boundaries |
 | BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` | Executes only approved SQLCL metadata queries |
 | PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` | Publishes annotated PeopleTools/Oracle structural dictionaries |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/Agent_Contracts/Usage_Accounting_Agent.md` | Maintains privacy-preserving usage ledgers and cost estimates |
 
 ## Routing Flow
 

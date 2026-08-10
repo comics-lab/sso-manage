@@ -20,6 +20,7 @@ Use it to:
 - [Agent Governance Audit](Agent_Governance_Audit.md)
 - [CurriculumBuilder vs Manage Agent Setup](CurriculumBuilder_Agent_Setup_Comparison.md)
 - [Token Efficiency](token-efficiency.md)
+- [Agent Usage Accounting Governance](Agent_Usage_Accounting_Governance.md)
 - [Manage Team Projects Runbook](Manage_Runbook.md)
 - [Startup How-To Guide](Startup_How_To_Guide.md)
 - [Agent System Index](Agent_System_Index.md)
@@ -56,6 +57,7 @@ Use it to:
 - [Dashboard Analytics Agent Contract](Agent_Contracts/Dashboard_Analytics_Agent.md)
 - [General Analytics Agent Contract](Agent_Contracts/General_Analytics_Agent.md)
 - [Director Agent Contract](Agent_Contracts/Director_Agent.md)
+- [Usage Accounting Agent Contract](Agent_Contracts/Usage_Accounting_Agent.md)
 
 ## Reference And Operations Pages
 
