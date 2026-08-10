@@ -96,6 +96,9 @@ Expected result:
 
 ### 5. Enable Detail Or Verbatim Logging
 
+Every startup begins in basic/standard logging. The requests below change only
+the current session and must not modify `config/local.yaml`.
+
 ```text
 enable detail logging, so that the topic session uses expanded context and captures the user prompts and final responses verbatim.
 ```

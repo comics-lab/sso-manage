@@ -13,12 +13,12 @@ proof_of_truth_dir: "truth"         # Relative to project_base.
 
 dialog_dir: "logs"                  # Where to create daily dialog logs.
 
-logging_mode: "standard"            # Standard is the default; requested detail/extended mode is session-only unless timed.
+logging_mode: "standard"            # Startup always resets to basic/standard; session modes never edit this file.
 error_logging_escalation: true       # Any unresolved error escalates to extended logging until resolved.
 startup_permission_prompt: true      # Ask for session-scoped /tmp and repo-tree read/write access at startup.
 startup_permission_scope: "session" # Do not persist permission assumptions across sessions.
 
-verbatim_logging:                 # Compatibility key for merged detail/verbatim mode.
+verbatim_logging:                 # Compatibility default only; topic logging never changes config.
   enabled: false
   purpose: "only when explicitly requested"
   scope: "none_by_default"

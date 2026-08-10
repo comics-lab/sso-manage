@@ -10,6 +10,12 @@ Agents must use this document together with `AGENTS-master.md` and
 `config/local.yaml`. Historical topic logs may refer to older policy wording;
 they are records, not overrides.
 
+Startup invariant: every new session begins in basic/standard logging mode.
+Creating, reading, or appending a topic log never edits `config/local.yaml` and
+never persists a temporary logging mode. Detail/verbatim and extended modes are
+runtime session instructions only unless Richard explicitly declares a longer
+timeframe.
+
 ## Logging framework
 
 Logging is topic-based and append-only. The durable subject record lives under:
@@ -86,7 +92,7 @@ logging_mode: "standard"
 
 Record concise summaries of the prompt, outcome, artifacts, changes,
 validation, decisions, and open questions. Do not record the prompt or response
-verbatim unless verbatim fidelity is explicitly enabled.
+verbatim unless merged detail/verbatim mode is explicitly enabled.
 
 ### Detail or verbatim (merged session mode)
 

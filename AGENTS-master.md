@@ -103,6 +103,9 @@ Do not transfer secrets, credentials, `.git/`, or user-local IDE settings.
 - Basic/standard logging is the default. If detail or extended logging is
   requested without a declared timeframe, it applies to the current session
   only.
+- Every startup or initialization begins in basic/standard logging mode.
+  Creating, appending, or reading a topic log must never modify
+  `config/local.yaml` or persist a temporary logging mode.
 - Any error—including missing files, failed validation, blocked actions,
   inability to complete a task, or unresolved ambiguity—escalates logging to
   extended mode until the condition is resolved. Notify Richard when extended
