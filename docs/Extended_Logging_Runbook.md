@@ -1,104 +1,199 @@
-# Detail and Extended Logging Runbook
+# Agent Logging Standard and Runbook
 
-## Default mode
+## Purpose and authority
 
-The repository default is standard logging:
+This is the single active definition for SSO-MANAGE agent logging. It combines
+the topic-based logging standard with the basic, standard, merged
+detail/verbatim, and extended operating rules.
 
-- `config/local.yaml` sets `logging_mode: "standard"`.
-- Topic logs retain concise prompt/outcome summaries, artifacts, decisions, and
-  validation.
-- Hidden reasoning, secrets, raw credentials, and raw tool output are never
-  logged by default.
+Agents must use this document together with `AGENTS-master.md` and
+`config/local.yaml`. Historical topic logs may refer to older policy wording;
+they are records, not overrides.
 
-If a logging timeframe is not declared, any requested detail or extended mode
-applies to the current session only.
+## Logging framework
 
-## Automatic error escalation
+Logging is topic-based and append-only. The durable subject record lives under:
 
-Any error or unresolved inability to complete work automatically changes the
-current session to extended logging. Examples include missing files, failed
-validation, blocked actions, tool failures, permission problems, and unresolved
-ambiguity.
+```text
+docs/agents/chats/
+```
 
-When escalation occurs:
+Use one descriptive lowercase topic file per continuing subject, for example:
 
-1. Notify Richard immediately that extended logging has started and identify
-   the condition without exposing secrets.
-2. Record progress summaries, affected artifacts, attempted remedies, and
-   validation results using normal redaction rules.
-3. Continue extended logging until the condition is resolved.
-4. Notify Richard when it is resolved; if it is not resolved by session end,
-   say so explicitly and preserve the open condition in the handoff/log.
+```text
+docs/agents/chats/oracle_constraint_review.md
+```
 
-This escalation does not authorize hidden-reasoning capture, secret logging,
-raw credentials, unrestricted database output, or destructive action.
+Create a topic file when a new investigation or concern begins. Append to the
+existing file when the work continues the same subject. Before appending, read
+the existing topic file so prior decisions, constraints, and open questions are
+preserved.
 
-## Permission boundary
+The daily operational log remains separate:
 
-Startup permission requests are separate from logging mode. Ask for explicit,
-session-scoped read/write permission to `/tmp` and the current repository tree
-when those scopes are needed. Repository instructions can require the request
-but cannot grant host or sandbox access. VS Code Workspace Trust does not
-replace the active Codex/tool approval boundary.
+```text
+logs/Dialog_YYYY-MM-DD.md
+```
 
-## Enter detail logging
+The daily log is a concise session index. The topic log is the durable record
+of a subject across sessions. Neither log may contain hidden reasoning,
+credentials, secrets, unrestricted PII, or raw unrestricted database output.
 
-Use an explicit request such as:
+## Required topic entry
 
-> Enable detail logging for topic `<topic>` for this session only. Create the
-> secondary detail log at `docs/agents/chats/<topic>__detail_YYYY-MM-DD.md`.
+Each topic file has one title and one current runtime-identity block near the
+top. Every appended session should include:
 
-Detail mode means:
+```markdown
+## Session — YYYY-MM-DD HH:MM America/Los_Angeles — Short summary
 
-- capture the user prompt verbatim;
-- capture the final agent response verbatim;
-- record expanded artifacts, decisions, validation, and open questions;
-- link the detail file from the standard topic log;
-- redact secrets, credentials, tokens, PII, and connection strings;
-- do not capture hidden reasoning or unrestricted tool output.
+### User Prompt
+Concise summary unless merged detail/verbatim logging is enabled.
 
-Detail mode ends automatically at the end of that session unless an explicit
-timeframe was declared. It does not rewrite earlier standard log entries.
+### Agent Response
+Concise outcome summary unless merged detail/verbatim logging is enabled.
 
-## Enter extended logging
+### Artifacts / References
+- Relative paths to relevant files
+- Reports, decisions, and external references
 
-Use an explicit request such as:
+### Code Changes
+- Files changed and why, or `None`
+
+### Validation
+- Checks run and results
+
+### Notes
+- Decisions, trade-offs, and unresolved questions
+
+---
+**Agent**: <agent name / tool>
+```
+
+Use the project timezone and 24-hour timestamps. Corrections are additive;
+do not rewrite earlier entries.
+
+## Modes
+
+### Basic and standard
+
+Basic and standard mean the same default operating mode. `standard` is the
+configuration name:
+
+```yaml
+logging_mode: "standard"
+```
+
+Record concise summaries of the prompt, outcome, artifacts, changes,
+validation, decisions, and open questions. Do not record the prompt or response
+verbatim unless verbatim fidelity is explicitly enabled.
+
+### Detail or verbatim (merged session mode)
+
+“Detail logging” and “verbatim logging” are equivalent invocation phrases for
+the same explicit, session-scoped mode. Either phrase requests expanded context
+and exact prompt/final-response capture. If no timeframe is stated, the mode
+ends when the current session ends.
+
+Either invocation is valid:
+
+> Enable detail logging for topic `<topic>` for this session only.
+
+> Enable verbatim logging for topic `<topic>` for this session only.
+
+Create a secondary file:
+
+```text
+docs/agents/chats/<topic>__detail_YYYY-MM-DD.md
+```
+
+This merged mode includes expanded artifacts, decisions, validation, and open
+questions. It captures the user prompt and final response verbatim. It does not
+capture hidden reasoning, unrestricted tool transcripts, secrets, or raw
+credentials. Link the secondary file from the standard topic entry.
+
+### Extended
+
+Extended logging includes everything in merged detail/verbatim mode plus timestamped
+intermediate progress summaries, tool/command purposes, concise results, and
+checkpoint validation.
+
+Invocation:
 
 > Enable extended logging for topic `<topic>` for this session only, including
-> intermediate progress updates and summarized tool actions, with normal
-> redaction rules.
+> intermediate progress summaries and summarized tool actions.
 
-Extended mode includes all detail-mode fields plus:
+Use:
 
-- timestamped intermediate progress summaries;
-- commands/tools used and their purpose;
-- concise results and validation outcomes;
-- decisions made between checkpoints.
+```text
+docs/agents/chats/<topic>__extended_YYYY-MM-DD.md
+```
 
-Extended mode still excludes hidden reasoning, secret values, raw credentials,
-raw database results, and unrestricted tool transcripts. If raw tool output is
-needed, request that artifact separately and require redaction before storage.
+Extended logging is automatically enabled whenever an error or unresolved
+inability to complete work occurs. Examples include missing files, failed
+validation, blocked actions, tool failures, permission problems, or unresolved
+ambiguity.
 
-## File and link rules
+When automatic escalation occurs:
 
-- Use `docs/agents/chats/` for session detail files.
-- Name files `<topic>__detail_YYYY-MM-DD.md` or
-  `<topic>__extended_YYYY-MM-DD.md`.
-- Keep the standard topic log as the index and add a link to the session file.
-- Use append-only corrections; do not rewrite historical entries.
-- Use the project timezone and 24-hour timestamps.
+1. Notify Richard immediately and identify the condition without exposing
+   secrets.
+2. Record affected artifacts, attempted remedies, progress, and validation.
+3. Continue extended logging until the condition is resolved.
+4. Notify Richard when it is resolved; preserve an open condition in the
+   handoff if it remains unresolved at session end.
 
-## Exit checklist
+The configuration default is off:
 
-1. Confirm the session log contains the requested fidelity and no prohibited
-   content.
-2. Add the detail/extended log link to the standard topic log.
-3. Record artifacts, validation, decisions, and unresolved questions.
-4. Mark the session mode as closed; return to standard logging.
-5. Apply normal archive eligibility rules later; do not archive current work.
+```yaml
+verbatim_logging:  # compatibility key for the merged detail/verbatim mode
+  enabled: false
+```
+
+The legacy configuration key remains for compatibility. An explicit request
+using either “detail logging” or “verbatim logging” enables the same merged
+session mode. That mode never authorizes hidden reasoning, unrestricted tool
+output, secrets, credentials, or raw unrestricted database results.
+
+## Mode precedence
+
+Apply rules in this order:
+
+1. Topic-based, append-only logging is always the framework.
+2. Basic/standard applies unless another mode is requested.
+3. Explicit detail/verbatim or extended requests override standard for their declared
+   timeframe.
+4. An unresolved error automatically escalates the current session to extended.
+5. At session close, temporary modes end and standard logging resumes unless a
+   longer timeframe was explicitly declared.
+
+## Redaction and safety
+
+Never log:
+
+- passwords, tokens, API keys, cookies, or connection strings;
+- hidden model reasoning;
+- unrestricted tool transcripts;
+- raw unrestricted database output;
+- PII or Level 1 identity data unless explicitly approved, minimized, and
+  redacted according to the applicable contract.
+
+Use `[REDACTED]` for secret values and note that redaction occurred. Logging
+mode does not expand filesystem, network, database, GitHub, or destructive-action
+permissions.
 
 ## Compatibility
 
-These instructions apply equally to Codex CLI, VS Code, and code-insiders. The
-logging mode is a session instruction, not permission to expose hidden model
-reasoning or secrets.
+These rules apply equally to Codex CLI, VS Code, code-insiders, browser agents,
+and other approved agents. No logger process is invoked automatically; the
+active agent applies the standard when creating or updating the appropriate
+daily and topic records.
+
+## Exit checklist
+
+1. Confirm the appropriate daily/topic log contains the requested fidelity.
+2. Link any secondary detail or extended file from the standard topic entry.
+3. Record artifacts, validation, decisions, and unresolved questions.
+4. Confirm prohibited content was not recorded.
+5. Close temporary detail/verbatim/extended mode and return to standard.
+6. Apply archive eligibility rules later; do not archive current work.

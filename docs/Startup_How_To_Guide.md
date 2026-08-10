@@ -94,16 +94,22 @@ Expected result:
 - `docs/Agent_System_Index.md` is created as the quick map.
 - `README.md` and `AGENTS.md` point to the index, registry, and routing matrix.
 
-### 5. Enable Verbatim Logging
+### 5. Enable Detail Or Verbatim Logging
 
 ```text
-enable verbatim logging, so that all of the user prompts and final responses are logged for training purposes.
+enable detail logging, so that the topic session uses expanded context and captures the user prompts and final responses verbatim.
+```
+
+The equivalent invocation is:
+
+```text
+enable verbatim logging for this topic, so that the user prompts and final responses are captured verbatim.
 ```
 
 Expected result:
 
-- `config/local.yaml` enables `verbatim_logging`.
-- `docs/docs_agents_topic_based_logging.md` requires verbatim user prompts and final responses.
+- `config/local.yaml` retains the compatibility `verbatim_logging` key.
+- `docs/Extended_Logging_Runbook.md` is the single active logging definition.
 - `docs/agents/chats/_topic_template.md` uses `Final Agent Response`.
 - Secrets, hidden reasoning, tool output, and intermediate updates remain outside default log scope.
 
@@ -115,7 +121,7 @@ very good.
 
 Expected result:
 
-- The acknowledgement is appended to `docs/agents/chats/verbatim_logging.md` under the new verbatim policy.
+- The acknowledgement is appended to the relevant topic log under the merged detail/verbatim policy.
 
 ### 7. Return To Standard Logging
 
@@ -127,8 +133,8 @@ Expected result:
 
 - `config/local.yaml` sets `logging_mode: "standard"`.
 - `verbatim_logging.enabled` is set to `false`.
-- `docs/docs_agents_topic_based_logging.md` describes summary-based topic logging by default.
-- Detail or verbatim logging becomes opt-in by explicit request.
+- `docs/Extended_Logging_Runbook.md` describes summary-based topic logging by default.
+- Merged detail/verbatim logging becomes opt-in by either phrase.
 - Existing logs are preserved append-only.
 
 ### 8. Request This Startup Guide
@@ -163,7 +169,7 @@ Expected result:
 | [docs/Agent_Contracts/Basic_Agent.md](Agent_Contracts/Basic_Agent.md) | Basic Agent contract |
 | [docs/Agent_Contracts/Managing_Agent.md](Agent_Contracts/Managing_Agent.md) | Managing Agent contract |
 | [docs/Agent_Contracts/Programming_Agent.md](Agent_Contracts/Programming_Agent.md) | Programming Agent contract |
-| [docs/docs_agents_topic_based_logging.md](docs_agents_topic_based_logging.md) | Logging policy |
+| [docs/Extended_Logging_Runbook.md](Extended_Logging_Runbook.md) | Single active logging policy and runbook |
 | [docs/agents/chats/verbatim_logging.md](agents/chats/verbatim_logging.md) | Logging policy change record |
 | [docs/agents/chats/agent_setup.md](agents/chats/agent_setup.md) | Initial setup topic record |
 
@@ -200,7 +206,7 @@ Start every future session by loading:
 4. `docs/Director_Routing_Matrix.md`
 5. The selected agent persona and contract
 
-Then append a concise summary of the user prompt, final outcome, changed artifacts, and validation to the relevant topic log under `docs/agents/chats/`. Use detail or verbatim logging only when Richard explicitly requests it.
+Then append a concise summary of the user prompt, final outcome, changed artifacts, and validation to the relevant topic log under `docs/agents/chats/`. Use merged detail/verbatim logging only when Richard explicitly requests either phrase.
 
 ## New Normal For Handoff And Resume Docs
 

@@ -25,7 +25,7 @@ Use this guide when you need a single entry point that explains:
 7. Relevant agent contracts under [`docs/Agent_Contracts/`](docs/Agent_Contracts)
 8. Relevant persona and skill files under [`skills/agents/`](skills/agents)
 9. [`docs/Startup_How_To_Guide.md`](docs/Startup_How_To_Guide.md)
-10. [`docs/docs_agents_topic_based_logging.md`](docs/docs_agents_topic_based_logging.md)
+10. [`docs/Extended_Logging_Runbook.md`](docs/Extended_Logging_Runbook.md)
 11. [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
 12. [`docs/token-efficiency.md`](docs/token-efficiency.md)
 13. Working handoff and resume files under [`docs/handoff/`](docs/handoff)
@@ -137,7 +137,7 @@ The rule is simple: write enough detail to prevent drift, but not so much that t
 - [`docs/Arthur_Integration_How_To.md`](docs/Arthur_Integration_How_To.md)
 - [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
 - [`docs/token-efficiency.md`](docs/token-efficiency.md)
-- [`docs/docs_agents_topic_based_logging.md`](docs/docs_agents_topic_based_logging.md)
+- [`docs/Extended_Logging_Runbook.md`](docs/Extended_Logging_Runbook.md)
 
 ## Operating Summary
 

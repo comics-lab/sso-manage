@@ -30,7 +30,7 @@ Use it to:
 - [Agent Workflow Diagram](../Agent_Workflow_Diagram.md)
 - [New Analyst Reference Guide](../reference/New_Analyst_Reference_Guide.md)
 - [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
-- [Topic-Based Agent Dialog Logging](../docs_agents_topic_based_logging.md)
+- [Agent Logging Standard and Runbook](../Extended_Logging_Runbook.md)
 
 ## Core Operational Docs
 
@@ -39,7 +39,7 @@ Use it to:
 - [Manage Handoff 2026-04-29](../handoff/HANDOFF_2026-04-29.md)
 - [Manage Resume 2026-04-29](../handoff/RESUME_2026-04-29.md)
 - [Repo Mirror Migration](../agents/chats/repo_mirror_migration.md)
-- [Verbatim Logging](../agents/chats/verbatim_logging.md)
+- [Historical Logging Policy Change](../agents/chats/verbatim_logging.md)
 - [Agent Setup](../agents/chats/agent_setup.md)
 - [Policy Sentinel Log](../agents/chats/policy_sentinel_log.md)
 
@@ -67,7 +67,7 @@ Use it to:
 - [BRONCODW Record Dictionary Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md)
 - [BRONCODW Record Dictionary Fields Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md)
 - [BRONCODW Metadata Source Scan](../BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md)
-- [Documentation Agents Logging Standard](../docs_agents_topic_based_logging.md)
+- [Agent Logging Standard and Runbook](../Extended_Logging_Runbook.md)
 - [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
 - [Token Efficiency](../token-efficiency.md)
 - [New Analyst Reference Guide](../reference/New_Analyst_Reference_Guide.md)

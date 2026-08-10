@@ -13,7 +13,8 @@ archive/
 ├── README.md
 ├── transcripts/YYYY/MM/DD.tar.gz
 ├── handoffs/YYYY/<handoff-file>
-└── logs/YYYY/<closed-log-file-or-archive>
+├── logs/YYYY/<closed-log-file-or-archive>
+└── docs_agents_topic_based_logging.md
 ```
 
 Transcript archives must follow [`docs/Transcript_Archive_Policy.md`](../docs/Transcript_Archive_Policy.md)
@@ -32,4 +33,9 @@ verified.
 - Review eligibility at least monthly with the governance audit and archive
   policy.
 
-No historical files have been moved by creating this directory.
+No handoffs, logs, or transcripts were moved as part of this logging-policy
+cleanup.
+
+The retired topic-logging definition is preserved at
+`archive/docs_agents_topic_based_logging.md`; the active definition is
+`docs/Extended_Logging_Runbook.md`.

@@ -18,7 +18,7 @@ error_logging_escalation: true       # Any unresolved error escalates to extende
 startup_permission_prompt: true      # Ask for session-scoped /tmp and repo-tree read/write access at startup.
 startup_permission_scope: "session" # Do not persist permission assumptions across sessions.
 
-verbatim_logging:
+verbatim_logging:                 # Compatibility key for merged detail/verbatim mode.
   enabled: false
   purpose: "only when explicitly requested"
   scope: "none_by_default"
