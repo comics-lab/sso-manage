@@ -59,17 +59,18 @@ the repository-management shell scripts.
 
 Builds `docs/New_Analyst_Reference_Guide.pdf` from the curated source list in
 the script. It creates a cover, linked table of contents, subject index, source
-labels, page breaks, and page numbers. It uses only the Python standard library
-and a local Google Chrome/Chromium installation; no network access or database
-connection is required.
+labels, page breaks, a Pandoc-generated table of contents, and a subject index.
+It requires Pandoc and XeLaTeX; no network access or database connection is
+required.
 
 ```bash
 python3 scripts/build_new_analyst_reference_guide.py \
   --output docs/New_Analyst_Reference_Guide.pdf
 ```
 
-Use `--keep-html` when reviewing the intermediate HTML. The repository Markdown
-files remain authoritative; regenerate the PDF after substantive source changes.
+Use `--keep-manuscript` when reviewing the combined Markdown input. The
+repository Markdown files remain authoritative; regenerate the PDF after
+substantive source changes.
 
 ## Agent and Project Bootstrap
 
