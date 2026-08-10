@@ -13,7 +13,10 @@ proof_of_truth_dir: "truth"         # Relative to project_base.
 
 dialog_dir: "logs"                  # Where to create daily dialog logs.
 
-logging_mode: "standard"            # Standard topic logs by default; detail logs only when requested.
+logging_mode: "standard"            # Standard is the default; requested detail/extended mode is session-only unless timed.
+error_logging_escalation: true       # Any unresolved error escalates to extended logging until resolved.
+startup_permission_prompt: true      # Ask for session-scoped /tmp and repo-tree read/write access at startup.
+startup_permission_scope: "session" # Do not persist permission assumptions across sessions.
 
 verbatim_logging:
   enabled: false

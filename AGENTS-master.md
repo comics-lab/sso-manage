@@ -100,6 +100,36 @@ Do not transfer secrets, credentials, `.git/`, or user-local IDE settings.
 - Daily operational log: `logs/Dialog_YYYY-MM-DD.md`
 - Topic logs: `docs/agents/chats/`
 - Log policy: append-only; corrections are additive entries
+- Basic/standard logging is the default. If detail or extended logging is
+  requested without a declared timeframe, it applies to the current session
+  only.
+- Any error—including missing files, failed validation, blocked actions,
+  inability to complete a task, or unresolved ambiguity—escalates logging to
+  extended mode until the condition is resolved. Notify Richard when extended
+  mode starts and again when the condition is resolved; record both notices in
+  the applicable log.
+- Run `docs/Agent_Governance_Audit.md` at least once per month.
+- Re-run it immediately when any file under `docs/Agent_Contracts/`,
+  `skills/agents/`, or `skills/*/` changes, or when a referenced path, routing
+  rule, truth source, archive rule, or logging policy changes.
+- The audit must verify reference existence, semantic fit, and directory
+  placement; missing or misclassified references are validation failures.
+
+### Startup Permission Check
+
+At startup or initialization, ask Richard for explicit, session-scoped
+read/write permission to:
+
+1. `/tmp`, when temporary working directories or generated validation artifacts
+   may be needed; and
+2. the full file tree rooted at the current repository checkout.
+
+The request must name the resolved repository path and state that permission is
+for the current session unless Richard specifies another timeframe. A
+repository instruction may require this question, but it cannot grant host,
+sandbox, IDE, or operating-system permissions. `/tmp` permission is separate
+from repository permission. Do not treat VS Code Workspace Trust as proof that
+Codex has either permission; honor the active host/tool approval boundary.
 
 ---
 

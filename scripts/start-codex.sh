@@ -24,7 +24,7 @@ If Codex opens interactively, load the following in order:
 5. docs/RESUME.md
 6. docs/Template_Discipline.md
 7. docs/Agent_System_Index.md
-8. docs/Wiki_Index.md
+8. docs/wiki/Wiki_Index.md
 9. docs/Startup_How_To_Guide.md
 EOF
 

@@ -16,9 +16,13 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | `docs/Agent_Registry.md` | Canonical list of available agents, where they live, what they do, and which skills/contracts they use |
 | `docs/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
 | `docs/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
+| `docs/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
+| `archive/README.md` | Cold-storage boundary and rules for historical transcripts, handoffs, and logs |
 | `docs/Project_Bootstrap_Guide.md` | Guide for spawning new project scaffolds from the Manage master library |
 | `docs/token-efficiency.md` | Guidance for reducing token use by externalizing state, scripting repeated work, and narrowing the working set |
 | `docs/Manage_Runbook.md` | Print-ready operations manual for Manage and team project workflows |
+| `docs/wiki/Wiki_Index.md` | Canonical index of pages intended for the GitHub wiki |
+| `docs/wiki/_Sidebar.md` | Canonical sidebar source rendered by the wiki synchronization script |
 
 ## Primary Agents
 

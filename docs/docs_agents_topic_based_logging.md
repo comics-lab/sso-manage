@@ -163,6 +163,32 @@ Example:
 
 Standard logging is enabled for this project.
 
+### Default and Session Scope
+
+Basic/standard logging is the default. If detail or extended logging is
+requested without an explicit timeframe, it applies to the current session
+only. The mode ends at session close unless Richard declares a longer period.
+
+### Error Escalation Rule
+
+Any error or unresolved inability to complete work—including missing files,
+failed validation, blocked actions, tool failures, permission problems, or
+unresolved ambiguity—automatically escalates the current session to **extended
+logging** until the condition is resolved.
+
+The agent must:
+
+1. Notify Richard immediately that extended logging has started and identify the
+   error condition without exposing secrets.
+2. Record timestamped progress summaries, affected artifacts, attempted
+   remedies, and validation results under normal redaction rules.
+3. Notify Richard when the condition is resolved, or state clearly if it remains
+   unresolved when the session ends.
+4. Record both notifications in the applicable standard/detail log.
+
+Error escalation does not authorize hidden-reasoning capture, secret logging,
+raw credentials, unrestricted database output, or destructive action.
+
 ### Scope
 
 Every logged session should capture:

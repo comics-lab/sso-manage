@@ -348,7 +348,7 @@ Check:
 - `docs/Agent_System_Index.md`
 - `docs/Agent_Registry.md`
 - `docs/Director_Routing_Matrix.md`
-- `docs/Wiki_Index.md`
+- `docs/wiki/Wiki_Index.md`
 - `docs/Startup_How_To_Guide.md`
 
 ### Core workflows

@@ -109,6 +109,10 @@ project_name="${project_name:-${REPO##*/}}"
 project_role="${project_role:-Shared project documentation and workflows}"
 agent_name="${agent_name:-Manage/Arthur}"
 
+export WIKI_PROJECT_NAME="$project_name"
+export WIKI_PROJECT_ROLE="$project_role"
+export WIKI_AGENT_NAME="$agent_name"
+
 WIKI_REMOTE="https://x-access-token:${TOKEN}@github.com/${REPO}.wiki.git"
 PUBLIC_WIKI_URL="https://github.com/${REPO}/wiki"
 
@@ -187,7 +191,9 @@ should_exclude_repo_path() {
 collect_docs_mode() {
   [[ -d docs ]] || return 0
   while IFS= read -r -d '' src; do
-    append_manifest "${src#./}"
+    local rel="${src#./}"
+    [[ "$rel" == "docs/wiki/_Sidebar.md" ]] && continue
+    append_manifest "$rel"
   done < <(find ./docs -type f -name '*.md' -print0 | sort -z)
 
   if [[ -f Codex_Startup_Guide.md ]]; then
@@ -277,12 +283,12 @@ copy_home_page() {
   fi
 }
 
-# Build the wiki sidebar with a human-readable header pulled from config/local.yaml,
-# followed by a curated navigation tree that mirrors the top-level wiki structure.
+# Build the wiki sidebar. For Manage, docs/wiki/_Sidebar.md is the canonical
+# source; other repositories retain the generic manifest-based sidebar.
 build_sidebar() {
   local sidebar="$1"
 
-  if [[ "$project_name" != "Manage" ]]; then
+  if [[ ! -f docs/wiki/_Sidebar.md && "$project_name" != "Manage" && "$project_name" != "SSO-MANAGE" ]]; then
     {
       printf '# %s\n' "$project_name"
       printf '## %s\n' "$project_role"
@@ -298,96 +304,28 @@ build_sidebar() {
     return 0
   fi
 
-  cat > "$sidebar" <<SIDEBAR
-# ${project_name}
-## ${project_role}
-aka ${agent_name}
+  if [[ ! -f docs/wiki/_Sidebar.md ]]; then
+    echo "Canonical sidebar missing: docs/wiki/_Sidebar.md"
+    exit 1
+  fi
 
-- [Home](Home)
-- [Codex Startup Guide](Codex_Startup_Guide)
-- [Wiki Index](docs-Wiki_Index)
-  - [Top-Level Wiki Pages](docs-Wiki_Index#top-level-wiki-pages)
-  - [Core Operational Docs](docs-Wiki_Index#core-operational-docs)
-  - [Contracts](docs-Wiki_Index#contracts)
-  - [Reference And Operations Pages](docs-Wiki_Index#reference-and-operations-pages)
-  - [Orphan Audit](docs-Wiki_Index#orphan-audit)
-- [Manage and Arthur Integration How-To](docs-Arthur_Integration_How_To)
-  - [What Arthur / Manage Is Good For](docs-Arthur_Integration_How_To#what-arthur--manage-is-good-for)
-  - [What Arthur / Manage Is Not Good For](docs-Arthur_Integration_How_To#what-arthur--manage-is-not-good-for)
-  - [Quick Fit Check](docs-Arthur_Integration_How_To#quick-fit-check)
-  - [Would CurriculumBuilder Benefit From Manage?](docs-Arthur_Integration_How_To#would-curriculumbuilder-benefit-from-manage)
-  - [Would sso1-basic-agent-template-master-active Benefit From Manage?](docs-Arthur_Integration_How_To#would-sso1-basic-agent-template-master-active-benefit-from-manage)
-  - [How A Team Should Integrate Arthur / Manage](docs-Arthur_Integration_How_To#how-a-team-should-integrate-arthur--manage)
-  - [How Different Roles Would Use It](docs-Arthur_Integration_How_To#how-different-roles-would-use-it)
-  - [Practical Adoption Path](docs-Arthur_Integration_How_To#practical-adoption-path)
-- [CurriculumBuilder vs Manage Agent Setup](docs-CurriculumBuilder_Agent_Setup_Comparison)
-  - [Executive Summary](docs-CurriculumBuilder_Agent_Setup_Comparison#1-executive-summary)
-  - [Top-Level Structural Difference](docs-CurriculumBuilder_Agent_Setup_Comparison#2-top-level-structural-difference)
-  - [Agent Model Comparison](docs-CurriculumBuilder_Agent_Setup_Comparison#3-agent-model-comparison)
-  - [Skill System Comparison](docs-CurriculumBuilder_Agent_Setup_Comparison#4-skill-system-comparison)
-  - [Contract Model Comparison](docs-CurriculumBuilder_Agent_Setup_Comparison#5-contract-model-comparison)
-  - [Logging And Continuity Comparison](docs-CurriculumBuilder_Agent_Setup_Comparison#6-logging-and-continuity-comparison)
-  - [Routing And Governance Comparison](docs-CurriculumBuilder_Agent_Setup_Comparison#7-routing-and-governance-comparison)
-  - [Documentation Shape Comparison](docs-CurriculumBuilder_Agent_Setup_Comparison#8-documentation-shape-comparison)
-  - [File Organization Comparison](docs-CurriculumBuilder_Agent_Setup_Comparison#9-file-organization-comparison)
-  - [Practical Differences For The Operator](docs-CurriculumBuilder_Agent_Setup_Comparison#10-practical-differences-for-the-operator)
-  - [Future Template Design](docs-CurriculumBuilder_Agent_Setup_Comparison#11-what-this-means-for-future-template-design)
-- [Token Efficiency](docs-token-efficiency)
-  - [Short Answer](docs-token-efficiency#short-answer)
-  - [Practical Guidance](docs-token-efficiency#practical-guidance)
-  - [Low-Token Operating Model For Manage](docs-token-efficiency#low-token-operating-model-for-manage)
-  - [Project-Specific Rule](docs-token-efficiency#project-specific-rule)
-  - [Codex-Specific Addendum](docs-token-efficiency#codex-specific-addendum)
-- [Manage Team Projects Runbook](docs-Manage_Runbook)
-  - [Purpose](docs-Manage_Runbook#1-purpose)
-  - [What Manage Is](docs-Manage_Runbook#2-what-manage-is)
-  - [What Manage Is Not](docs-Manage_Runbook#3-what-manage-is-not)
-  - [Operating Principles](docs-Manage_Runbook#4-operating-principles)
-  - [Roles and Responsibilities](docs-Manage_Runbook#5-roles-and-responsibilities)
-  - [Startup Procedure](docs-Manage_Runbook#6-startup-procedure)
-  - [Handoff and Resume Procedure](docs-Manage_Runbook#7-handoff-and-resume-procedure)
-  - [Agent System Overview](docs-Manage_Runbook#8-agent-system-overview)
-  - [Skills and Contracts](docs-Manage_Runbook#9-skills-and-contracts)
-  - [Documentation System](docs-Manage_Runbook#10-documentation-system)
-  - [Wiki Sync Workflow](docs-Manage_Runbook#11-wiki-sync-workflow)
-  - [Repo Comparison and Migration Workflow](docs-Manage_Runbook#12-repo-comparison-and-migration-workflow)
-  - [Logging and Audit Rules](docs-Manage_Runbook#13-logging-and-audit-rules)
-  - [Common Operational Tasks](docs-Manage_Runbook#14-common-operational-tasks)
-  - [Troubleshooting](docs-Manage_Runbook#15-troubleshooting)
-  - [Quick Reference](docs-Manage_Runbook#16-quick-reference)
-  - [Revision History](docs-Manage_Runbook#17-revision-history)
-- [Startup How-To Guide](docs-Startup_How_To_Guide)
-  - [Prompt Sequence](docs-Startup_How_To_Guide#prompt-sequence)
-  - [Files To Check After Startup](docs-Startup_How_To_Guide#files-to-check-after-startup)
-  - [New Normal For Handoff And Resume Docs](docs-Startup_How_To_Guide#new-normal-for-handoff-and-resume-docs)
-- [Core Entry Points](docs-Agent_System_Index)
-  - [Agent System Index](docs-Agent_System_Index)
-  - [Agent Registry](docs-Agent_Registry)
-  - [Director Routing Matrix](docs-Director_Routing_Matrix)
-  - [Agent Workflow Diagram](docs-Agent_Workflow_Diagram)
-- [Token Efficiency](docs-token-efficiency)
-- [Manage Team Projects Runbook](docs-Manage_Runbook)
-- [Current Operating Notes](Home#current-operating-notes)
-- [Key Docs](Home#key-docs)
-- [Log Analysis](docs-log-analysis-prd-01-user-ip-summary)
-  - [User IP Summary](docs-log-analysis-prd-01-user-ip-summary)
-  - [Bot Review](docs-log-analysis-prd-01-bot-review)
-  - [Day By Day Summary](docs-log-analysis-prd-01-day-by-day-summary)
-- [Log Analysis PRD-02](docs-log-analysis-prd-02-user-ip-summary)
-  - [User IP Summary](docs-log-analysis-prd-02-user-ip-summary)
-  - [Bot Review](docs-log-analysis-prd-02-bot-review)
-  - [Day By Day Summary](docs-log-analysis-prd-02-day-by-day-summary)
-- [PRD Load Balancer Comparison](docs-log-analysis-compare-prd-load-balancer-comparison)
-- [Suspicious Activity Report](docs-log-analysis-security-suspicious-activity-report)
-- [Log Analysis DEV](docs-log-analysis-dev-01-user-ip-summary)
-  - [User IP Summary](docs-log-analysis-dev-01-user-ip-summary)
-  - [Bot Review](docs-log-analysis-dev-01-bot-review)
-  - [Day By Day Summary](docs-log-analysis-dev-01-day-by-day-summary)
-- [Log Analysis TST](docs-log-analysis-tst-01-user-ip-summary)
-  - [User IP Summary](docs-log-analysis-tst-01-user-ip-summary)
-  - [Bot Review](docs-log-analysis-tst-01-bot-review)
-  - [Day By Day Summary](docs-log-analysis-tst-01-day-by-day-summary)
-SIDEBAR
+  python3 - "$sidebar" <<'PY'
+from pathlib import Path
+import os
+import sys
+
+source = Path("docs/wiki/_Sidebar.md")
+target = Path(sys.argv[1])
+text = source.read_text(encoding="utf-8")
+replacements = {
+    "{{PROJECT_NAME}}": os.environ["WIKI_PROJECT_NAME"],
+    "{{PROJECT_ROLE}}": os.environ["WIKI_PROJECT_ROLE"],
+    "{{AGENT_NAME}}": os.environ["WIKI_AGENT_NAME"],
+}
+for old, new in replacements.items():
+    text = text.replace(old, new)
+target.write_text(text, encoding="utf-8")
+PY
 }
 
 rewrite_markdown_links() {

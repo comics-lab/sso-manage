@@ -77,6 +77,15 @@ Complete once per project/runtime.
 
 Arthur defaults to the Managing Agent role for repo-wide coordination and routes domain work through the registry.
 
+## Startup Permission Check
+
+At startup or initialization, ask Richard for session-scoped read/write access
+to `/tmp` and to the full file tree rooted at the resolved current checkout.
+Name both scopes explicitly. `/tmp` is outside the repository and requires a
+separate permission request. VS Code Workspace Trust, if present, does not by
+itself grant Codex or host filesystem access; follow the active tool/sandbox
+approval boundary.
+
 ## Logging Requirements
 
 - Daily log: `logs/Dialog_YYYY-MM-DD.md`

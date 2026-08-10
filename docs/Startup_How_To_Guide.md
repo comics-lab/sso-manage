@@ -18,6 +18,20 @@ Expected workspace:
 <path-to-your-SSO-MANAGE-checkout>
 ```
 
+## Startup Permission Check
+
+Before reading or writing project material, ask Richard to authorize the
+following for the current session:
+
+- read/write access to `/tmp`, when temporary files or validation workspaces are
+  required; and
+- read/write access to the full resolved SSO-MANAGE checkout tree.
+
+These are separate scopes. A repository policy can require the question but
+cannot grant host or sandbox permissions. A VS Code Workspace Trust decision
+is not proof that Codex has filesystem access; the active tool or host approval
+boundary still controls the operation.
+
 The original starter pack source was:
 
 ```text

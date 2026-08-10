@@ -43,7 +43,7 @@ Make sure the repo has the expected control files and startup docs:
 - `docs/RESUME.md`
 - `docs/Template_Discipline.md`
 - `docs/Agent_System_Index.md`
-- `docs/Wiki_Index.md`
+- `docs/wiki/Wiki_Index.md`
 - `docs/Startup_How_To_Guide.md`
 
 For a new project, the fastest path is usually:

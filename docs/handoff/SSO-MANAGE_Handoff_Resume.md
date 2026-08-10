@@ -15,7 +15,7 @@
   - `.github/workflows/sync-wiki.yml`
   - `.github/workflows/backup.yml`
 - The wiki sync workflow failure caused by a missing sidebar source was fixed
-- The wiki sync script now falls back to a generated sidebar when `docs/wiki/_Sidebar.md` is absent
+- SSO-MANAGE now treats `docs/wiki/` as the canonical wiki source directory, including the authoritative `docs/wiki/_Sidebar.md`
 - `Manage` also has the backup workflow aligned with the template pattern
 
 ## Most Recent Decisions
@@ -23,14 +23,14 @@
 - Use `--separate-git-dir` so `.git` metadata stays out of the server-side file tree
 - Treat `config/local.yaml` as the source for wiki identity values
 - Keep the wiki sync workflow and backup workflow as required template pieces
-- Use a generated fallback sidebar when a repo does not yet have a dedicated wiki sidebar source
+- Use the canonical sidebar in SSO-MANAGE; template repositories may use the generated fallback until they adopt `docs/wiki/_Sidebar.md`
 
 ## Recently Completed Work
 
 1. Created and pushed initial commits for `assigntime` and `common`
 2. Added the wiki sync template files to both repos
 3. Copied the backup workflow pattern into both repos
-4. Patched the wiki sync script so missing `docs/wiki/_Sidebar.md` no longer aborts the workflow
+4. Patched the wiki sync script so SSO-MANAGE reads and renders `docs/wiki/_Sidebar.md`; non-canonical template repositories retain the generated fallback
 5. Copied the current `Manage` backup workflow into the testing repos
 
 ## Next Actions
@@ -58,7 +58,6 @@ From a new terminal session:
 ## Notes for the Next Session
 
 - Preserve the `assigntime` and `common` template structure
-- Do not reintroduce a hard dependency on `docs/wiki/_Sidebar.md`
+- Do not remove the canonical `docs/wiki/_Sidebar.md` from SSO-MANAGE; if the template fallback is changed, preserve the canonical-source behavior here
 - Keep `.git` metadata out of the server-side content trees
 - If any further workflow changes are needed, update the Manage template first and then mirror the testing repos
-

@@ -53,7 +53,8 @@ the repository-management shell scripts.
 | [`scan_backup.sh`](scan_backup.sh) | Verify and dispatch each remote S3 backup workflow | Dispatches remote workflows; does not edit, commit, push, or wait |
 | [`scan_push.sh`](scan_push.sh) | Commit and push `config/local.yaml` in local repos | Stages, commits, and pushes directly to `main` |
 | [`scan_verify.sh`](scan_verify.sh) | Show the latest wiki-sync workflow result | Read-only GitHub status query |
-| [`build_new_analyst_reference_guide.py`](build_new_analyst_reference_guide.py) | Build the curated analyst reference PDF from selected Markdown | Writes only the requested local HTML/PDF output |
+| [`build_new_analyst_reference_guide.py`](build_new_analyst_reference_guide.py) | Build the curated analyst reference PDF from selected Markdown | Writes only the requested local manuscript/PDF output |
+| [`verify_agent_governance.py`](verify_agent_governance.py) | Check referenced governance files for existence and basic semantic fit | Read-only validation |
 
 ### `build_new_analyst_reference_guide.py`
 

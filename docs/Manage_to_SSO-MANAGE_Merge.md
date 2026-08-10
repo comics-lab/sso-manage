@@ -82,5 +82,6 @@ Destination additions were merged rather than discarded:
 - Review generated PDFs and binary artifacts before relying on them as current.
 - Review historical handoff/resume files as historical records; use `docs/HANDOFF.md`
   and `docs/RESUME.md` for current SSO-MANAGE continuation.
-- Review `docs/wiki/_Sidebar.md` against the generated sidebar after the first
-  wiki synchronization.
+- Treat `docs/wiki/` as the canonical wiki source directory. The sync script renders
+  `docs/wiki/_Sidebar.md` into the GitHub wiki `_Sidebar.md`; review the rendered
+  result against that source after synchronization.

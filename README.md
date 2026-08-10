@@ -98,7 +98,7 @@ changing its canonical directory structure.
 - [docs/Agent_System_Index.md](docs/Agent_System_Index.md)
 - [docs/Agent_Registry.md](docs/Agent_Registry.md)
 - [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
-- [docs/Wiki_Index.md](docs/Wiki_Index.md)
+- [docs/wiki/Wiki_Index.md](docs/wiki/Wiki_Index.md)
 - [docs/CurriculumBuilder_Agent_Setup_Comparison.md](docs/CurriculumBuilder_Agent_Setup_Comparison.md)
 - [docs/Arthur_Integration_How_To.md](docs/Arthur_Integration_How_To.md)
 - [docs/token-efficiency.md](docs/token-efficiency.md)
@@ -119,4 +119,4 @@ If you want to change the right-hand wiki menu, update the `docs/` set that the 
 
 ## Wiki Index
 
-- [docs/Wiki_Index.md](docs/Wiki_Index.md)
+- [docs/wiki/Wiki_Index.md](docs/wiki/Wiki_Index.md)

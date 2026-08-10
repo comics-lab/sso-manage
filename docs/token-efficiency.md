@@ -4,7 +4,7 @@ This page is surfaced from:
 
 - `README.md`
 - `docs/Agent_System_Index.md`
-- `docs/Wiki_Index.md`
+- `docs/wiki/Wiki_Index.md`
 - the Manage wiki sidebar
 
 ## Short Answer
