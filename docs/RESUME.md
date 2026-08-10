@@ -1,6 +1,6 @@
 # SSO-MANAGE Resume
 
-> Current checkpoint: [`RESUME_2026-08-05.md`](RESUME_2026-08-05.md)
+> Current checkpoint: [`RESUME_2026-08-07.md`](RESUME_2026-08-07.md)
 
 Use the dated resume as the authoritative continuation record. This file is a
 stable pointer for tools and users that expect `docs/RESUME.md`.

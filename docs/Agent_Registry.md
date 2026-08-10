@@ -25,6 +25,7 @@ Define which agents exist in this repo, what they do, when to use them, and whic
 | Programming Agent | `skills/agents/AGENTS-Programming.md` | Saved Python, shell, or PowerShell scripts; local automation utilities | Write and maintain practical scripts used by Arthur or Richard | Scripts, usage notes, validation commands | `app-coding` | Use before Application Coding for standalone tooling scripts |
 | AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | Transcript retention, archive eligibility, compression, archive index maintenance | Preserve full transcript truth and manage cold storage | Archive decisions, manifests, archive index updates | None | Owns transcript archive policy operations |
 | AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | Project inventory parsing, onboarding rendering, inventory-driven scaffolding | Turn inventory tables into README/wiki output or scaffold files | Rendered onboarding content, scaffold summaries | None | Owns the inventory-to-output boundary |
+| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | BRONCODW metadata planning, PeopleSoft dictionary comparison, owner/object safety review | Plan and audit structure-only Oracle work | Annotated query plans, policy decisions, metadata reports | `oracle-peoplesoft-metadata` | Must precede BRONCODW query execution |
 
 ## Specialist Agents
 
@@ -36,6 +37,8 @@ Define which agents exist in this repo, what they do, when to use them, and whic
 | Web Platform | `skills/agents/AGENTS-Web-Platform.md` | Web/API/platform access work | Maintain web platform, API, index, and access workflows | Implementation notes, platform docs | `web-platform` | Use for web or API surfaces |
 | Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | Scheduler, alerting, provider automation | Define operational monitors and actions | Provider matrices, automation plans | `monitor-action` | Explicit approval required before destructive actions |
 | Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | High-impact work, risk checks, quality gates | Evaluate artifacts against rules and truth sources | Gate decision and remediation notes | `policy-sentinel` | Use at plan/risk/quality checkpoints |
+| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | Approved SQLCL metadata execution | Execute exact approved catalog-only SQL | Bounded structural results and execution report | `oracle-peoplesoft-metadata` | No independent query design or scope expansion |
+| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | Curated PeopleTools/Oracle dictionary publication | Produce annotated structural dictionaries | Markdown/CSV dictionary and provenance record | `oracle-peoplesoft-metadata` | No row-level values or unsupported semantics |
 
 ## Retained Operational Agents and Support Artifacts
 
@@ -74,6 +77,9 @@ are supporting lanes under the canonical Manage structure:
 | Web Platform | `docs/Agent_Contracts/Web_Platform_Agent.md` |
 | Monitor and Action | `docs/Agent_Contracts/Monitor_Action_Agent.md` |
 | Policy Sentinel | `docs/Agent_Contracts/Policy_Sentinel_Agent.md` |
+| Oracle PeopleSoft Metadata | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` |
+| BRONCODW Read-Only Query | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` |
+| PeopleSoft Dictionary Curator | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` |
 
 ## Gaps and TODOs
 

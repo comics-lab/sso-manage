@@ -1,0 +1,6 @@
+interface:
+  display_name: "Oracle PeopleSoft Metadata"
+  short_description: "Read-only Oracle PeopleSoft metadata query planning"
+  default_prompt: "Use $oracle-peoplesoft-metadata to plan a read-only, provenance-aware Oracle PeopleSoft metadata task."
+policy:
+  allow_implicit_invocation: false

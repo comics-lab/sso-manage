@@ -33,6 +33,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | Writes and maintains saved Python, shell, PowerShell, and local automation scripts |
 | AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
 | AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/Agent_Contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
+| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` | Plans and audits structure-only BRONCODW Oracle/PeopleSoft metadata work |
 
 ## Specialist Agents
 
@@ -44,6 +45,8 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/Agent_Contracts/Web_Platform_Agent.md` | Handles web/API/platform/index/access work |
 | Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/Agent_Contracts/Monitor_Action_Agent.md` | Defines monitors, provider actions, operational automation, and rollback paths |
 | Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/Agent_Contracts/Policy_Sentinel_Agent.md` | Checks high-impact work against rules, truth sources, and safety boundaries |
+| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` | Executes only approved SQLCL metadata queries |
+| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` | Publishes annotated PeopleTools/Oracle structural dictionaries |
 
 ## Routing Flow
 
