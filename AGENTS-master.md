@@ -45,9 +45,13 @@ Complete once per project/runtime.
 
 1. `AGENTS.md` (entrypoint and repo overrides)
 2. `AGENTS-master.md` (this file; shared policy baseline)
-3. `docs/agents/system/registry/Agent_System_Index.md`, `docs/agents/system/registry/Agent_Registry.md`, and `docs/agents/system/registry/Director_Routing_Matrix.md` (operating map)
+3. a) `docs/agents/system/registry/Agent_System_Index.md`, 
+   b) `docs/agents/system/registry/Agent_Registry.md`, and 
+   c) `docs/agents/system/registry/Director_Routing_Matrix.md` (operating map)
 4. `truth/TRUTHS_INDEX.md` and the relevant files under `truth/` (authoritative facts, if present)
-5. The selected persona under `skills/agents/`, matching contract under `docs/agents/contracts/`, and required `skills/*/SKILL.md`
+5. The selected persona under `skills/agents/`, 
+   matching contract under `docs/agents/contracts/`, 
+   and required `skills/*/SKILL.md`
 6. Relevant `templates/` (output and governance patterns)
 7. Current handoff/resume files and recent `logs/` (operational context, not higher authority than policy or truth)
 
