@@ -28,6 +28,6 @@ Analyze VB.NET WebForms applications and produce accurate structural, operationa
 
 ## Related Files
 
-- `docs/Agent_Contracts/Thelma_Agent.md`
-- `docs/Agent_Registry.md`
-- `docs/Director_Routing_Matrix.md`
+- `docs/agents/contracts/Thelma_Agent.md`
+- `docs/agents/system/registry/Agent_Registry.md`
+- `docs/agents/system/registry/Director_Routing_Matrix.md`

@@ -27,6 +27,6 @@ Own application repo orchestration for the codebases Richard and the developers 
 
 ## Related Files
 
-- `docs/Agent_Contracts/Controller_Agent.md`
-- `docs/Agent_Registry.md`
-- `docs/Director_Routing_Matrix.md`
+- `docs/agents/contracts/Controller_Agent.md`
+- `docs/agents/system/registry/Agent_Registry.md`
+- `docs/agents/system/registry/Director_Routing_Matrix.md`

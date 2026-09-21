@@ -23,10 +23,10 @@ Turn inventory tables into onboarding output, scaffold summaries, or project-lib
 
 ## Related Files
 
-- `docs/Agent_Contracts/AGENT-ARCHIVE.md`
-- `docs/Agent_Contracts/AGENT-INVENTORY.md`
-- `docs/Agent_Registry.md`
-- `docs/Director_Routing_Matrix.md`
+- `docs/agents/contracts/AGENT-ARCHIVE.md`
+- `docs/agents/contracts/AGENT-INVENTORY.md`
+- `docs/agents/system/registry/Agent_Registry.md`
+- `docs/agents/system/registry/Director_Routing_Matrix.md`
 
 The inventory source remains authoritative. Validate required columns, preserve
 repo-to-purpose-to-owner mappings, and keep dry-run output free of writes.

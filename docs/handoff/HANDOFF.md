@@ -12,7 +12,7 @@ stable pointer for tools and users that expect `docs/handoff/HANDOFF.md`.
 - Wiki: enabled and syncing successfully
 - Home source: `README.md`
 - Main discipline page: `docs/Template_Discipline.md`
-- Agent comparison checkpoint: `docs/Agent_Diff_Report.md`
+- Agent comparison checkpoint: `docs/agents/system/governance/Agent_Diff_Report.md`
 - Wiki sync workflow: `.github/workflows/sync-wiki.yml`
 - Wiki sync script: `.github/scripts/sync-to-wiki.sh`
 - Local config: `config/local.yaml`
@@ -27,7 +27,7 @@ stable pointer for tools and users that expect `docs/handoff/HANDOFF.md`.
 
 1. Start a fresh terminal in `~/Projects/SSO-MANAGE`.
 2. Read `AGENTS.md`, `AGENTS-master.md`, `docs/handoff/HANDOFF.md`, and `docs/Template_Discipline.md`.
-3. Review `docs/Agent_Diff_Report.md` if you need the agent-family comparison checkpoint.
+3. Review `docs/agents/system/governance/Agent_Diff_Report.md` if you need the agent-family comparison checkpoint.
 4. Use the repo root as the working directory for any new Codex session.
 5. Keep the raw / curated / control split visible in future docs.
 6. If needed, use `gh auth token` and export `WIKI_PUSH_TOKEN` before running wiki sync.

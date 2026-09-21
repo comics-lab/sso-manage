@@ -6,7 +6,7 @@
 > Owner: Richard
 > Last Updated: 2026-04-28
 > Applies To: Manage starter-pack setup and basic operating profile maintenance
-> Related Docs: AGENTS.md, AGENTS-master.md, docs/Agent_Registry.md, docs/Director_Routing_Matrix.md, skills/agents/AGENTS-Basic.md
+> Related Docs: AGENTS.md, AGENTS-master.md, docs/agents/system/registry/Agent_Registry.md, docs/agents/system/registry/Director_Routing_Matrix.md, skills/agents/AGENTS-Basic.md
 
 ---
 
@@ -44,7 +44,7 @@ The project needs a repeatable baseline before specialist agents can operate con
 
 ### 3.1 Data Access
 - Read: `AGENTS.md`, `AGENTS-master.md`, `config/`, `docs/`, `templates/`, `skills/`, `truth/TRUTHS_INDEX.md`
-- Write: `AGENTS.md`, `config/local.yaml`, `docs/Agent_Registry.md`, `docs/Director_Routing_Matrix.md`, `docs/agents/chats/`, `logs/`
+- Write: `AGENTS.md`, `config/local.yaml`, `docs/agents/system/registry/Agent_Registry.md`, `docs/agents/system/registry/Director_Routing_Matrix.md`, `docs/agents/chats/`, `logs/`
 - Prohibited: overwriting truth source content unless Richard explicitly requests it
 
 ### 3.2 Mutation Rules
@@ -113,7 +113,7 @@ The project needs a repeatable baseline before specialist agents can operate con
 
 ### 8.1 Contract Tests
 - CT-01: `AGENTS.md` has no unresolved runtime identity placeholders.
-- CT-02: `docs/Agent_Registry.md` includes Basic and Managing agents.
+- CT-02: `docs/agents/system/registry/Agent_Registry.md` includes Basic and Managing agents.
 - CT-03: every include path in `AGENTS.md` exists or is documented as optional.
 
 ---

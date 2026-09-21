@@ -70,10 +70,10 @@ Complete once per project/runtime.
 - Ariel Agent: `skills/agents/AGENTS-Ariel.md`
 - AGENT-ARCHIVE: `skills/agents/AGENT-ARCHIVE.md`
 - AGENT-INVENTORY: `skills/agents/AGENT-INVENTORY.md`
-- Agent System Index: `docs/Agent_System_Index.md`
-- Registry: `docs/Agent_Registry.md`
-- Routing Matrix: `docs/Director_Routing_Matrix.md`
-- Contracts: `docs/Agent_Contracts/Basic_Agent.md`, `docs/Agent_Contracts/Managing_Agent.md`, `docs/Agent_Contracts/Programming_Agent.md`, `docs/Agent_Contracts/Thelma_Agent.md`, `docs/Agent_Contracts/Ariel_Agent.md`, `docs/Agent_Contracts/AGENT-ARCHIVE.md`, `docs/Agent_Contracts/AGENT-INVENTORY.md`
+- Agent System Index: `docs/agents/system/registry/Agent_System_Index.md`
+- Registry: `docs/agents/system/registry/Agent_Registry.md`
+- Routing Matrix: `docs/agents/system/registry/Director_Routing_Matrix.md`
+- Contracts: `docs/agents/contracts/Basic_Agent.md`, `docs/agents/contracts/Managing_Agent.md`, `docs/agents/contracts/Programming_Agent.md`, `docs/agents/contracts/Thelma_Agent.md`, `docs/agents/contracts/Ariel_Agent.md`, `docs/agents/contracts/AGENT-ARCHIVE.md`, `docs/agents/contracts/AGENT-INVENTORY.md`
 
 Arthur defaults to the Managing Agent role for repo-wide coordination and routes domain work through the registry.
 

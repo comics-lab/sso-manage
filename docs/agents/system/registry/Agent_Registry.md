@@ -7,9 +7,9 @@ Define which agents exist in this repo, what they do, when to use them, and whic
 ## How to Use
 
 - Start with `AGENTS.md`, then load this registry for agent selection.
-- Use `docs/Agent_System_Index.md` as the quick location/purpose map.
-- Use `docs/Director_Routing_Matrix.md` for deterministic keyword routing.
-- When adding an agent, add a contract under `docs/Agent_Contracts/` and a persona file under `skills/agents/`.
+- Use `docs/agents/system/registry/Agent_System_Index.md` as the quick location/purpose map.
+- Use `docs/agents/system/registry/Director_Routing_Matrix.md` for deterministic keyword routing.
+- When adding an agent, add a contract under `docs/agents/contracts/` and a persona file under `skills/agents/`.
 - If a skill is required, ensure the skill exists under `skills/<skill-name>/SKILL.md`.
 
 ## Primary Agents
@@ -48,8 +48,8 @@ are supporting lanes under the canonical Manage structure:
 
 | Capability | Primary files | Scope |
 | --- | --- | --- |
-| Transcript archive | `skills/agents/AGENT-ARCHIVE.md`, `docs/Agent_Contracts/AGENT-ARCHIVE.md`, `docs/Transcript_Archive_Policy.md` | Preserve raw transcript truth, archive closed material, and maintain manifests |
-| Project inventory | `skills/agents/AGENT-INVENTORY.md`, `docs/Agent_Contracts/AGENT-INVENTORY.md`, `scripts/project_inventory.py` | Parse inventory sources and render onboarding/scaffold output |
+| Transcript archive | `skills/agents/AGENT-ARCHIVE.md`, `docs/agents/contracts/AGENT-ARCHIVE.md`, `docs/Transcript_Archive_Policy.md` | Preserve raw transcript truth, archive closed material, and maintain manifests |
+| Project inventory | `skills/agents/AGENT-INVENTORY.md`, `docs/agents/contracts/AGENT-INVENTORY.md`, `scripts/project_inventory.py` | Parse inventory sources and render onboarding/scaffold output |
 | Workflow propagation | `scripts/propagate_backup_workflow.py`, `tests/test_propagate_backup_workflow.py` | Plan and test organization-wide backup workflow propagation |
 
 ## Project Bootstrap
@@ -63,25 +63,25 @@ are supporting lanes under the canonical Manage structure:
 
 | Agent | Contract |
 | --- | --- |
-| Managing Agent (Arthur) | `docs/Agent_Contracts/Managing_Agent.md` |
-| Controller Agent (Ziggy) | `docs/Agent_Contracts/Controller_Agent.md` |
-| Thelma Agent | `docs/Agent_Contracts/Thelma_Agent.md` |
-| Ariel Agent | `docs/Agent_Contracts/Ariel_Agent.md` |
-| Basic Agent | `docs/Agent_Contracts/Basic_Agent.md` |
-| Bootstrap Agent | `docs/Agent_Contracts/Bootstrap_Agent.md` |
-| Programming Agent | `docs/Agent_Contracts/Programming_Agent.md` |
-| AGENT-ARCHIVE | `docs/Agent_Contracts/AGENT-ARCHIVE.md` |
-| AGENT-INVENTORY | `docs/Agent_Contracts/AGENT-INVENTORY.md` |
-| Application Coding | `docs/Agent_Contracts/App_Coding_Agent.md` |
-| Application Documentation | `docs/Agent_Contracts/App_Documentation_Agent.md` |
-| Library Ingest | `docs/Agent_Contracts/Library_Ingest_Agent.md` |
-| Web Platform | `docs/Agent_Contracts/Web_Platform_Agent.md` |
-| Monitor and Action | `docs/Agent_Contracts/Monitor_Action_Agent.md` |
-| Policy Sentinel | `docs/Agent_Contracts/Policy_Sentinel_Agent.md` |
-| Oracle PeopleSoft Metadata | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` |
-| BRONCODW Read-Only Query | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` |
-| PeopleSoft Dictionary Curator | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` |
-| Agent Usage Accounting | `docs/Agent_Contracts/Usage_Accounting_Agent.md` |
+| Managing Agent (Arthur) | `docs/agents/contracts/Managing_Agent.md` |
+| Controller Agent (Ziggy) | `docs/agents/contracts/Controller_Agent.md` |
+| Thelma Agent | `docs/agents/contracts/Thelma_Agent.md` |
+| Ariel Agent | `docs/agents/contracts/Ariel_Agent.md` |
+| Basic Agent | `docs/agents/contracts/Basic_Agent.md` |
+| Bootstrap Agent | `docs/agents/contracts/Bootstrap_Agent.md` |
+| Programming Agent | `docs/agents/contracts/Programming_Agent.md` |
+| AGENT-ARCHIVE | `docs/agents/contracts/AGENT-ARCHIVE.md` |
+| AGENT-INVENTORY | `docs/agents/contracts/AGENT-INVENTORY.md` |
+| Application Coding | `docs/agents/contracts/App_Coding_Agent.md` |
+| Application Documentation | `docs/agents/contracts/App_Documentation_Agent.md` |
+| Library Ingest | `docs/agents/contracts/Library_Ingest_Agent.md` |
+| Web Platform | `docs/agents/contracts/Web_Platform_Agent.md` |
+| Monitor and Action | `docs/agents/contracts/Monitor_Action_Agent.md` |
+| Policy Sentinel | `docs/agents/contracts/Policy_Sentinel_Agent.md` |
+| Oracle PeopleSoft Metadata | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` |
+| BRONCODW Read-Only Query | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` |
+| PeopleSoft Dictionary Curator | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` |
+| Agent Usage Accounting | `docs/agents/contracts/Usage_Accounting_Agent.md` |
 
 ## Gaps and TODOs
 

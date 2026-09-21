@@ -6,7 +6,7 @@
 > Owner: Richard
 > Last Updated: 2026-04-28
 > Applies To: Manage repo-wide and cross-repo agent coordination
-> Related Docs: AGENTS.md, AGENTS-master.md, docs/Agent_Registry.md, docs/Director_Routing_Matrix.md, skills/agents/AGENTS-Managing.md
+> Related Docs: AGENTS.md, AGENTS-master.md, docs/agents/system/registry/Agent_Registry.md, docs/agents/system/registry/Director_Routing_Matrix.md, skills/agents/AGENTS-Managing.md
 
 ---
 
@@ -44,7 +44,7 @@ Richard needs one stable agent identity for managing multiple repos without scat
 
 ### 3.1 Data Access
 - Read: root docs, `docs/`, `skills/`, `templates/`, `truth/TRUTHS_INDEX.md`, local repo metadata
-- Write: `AGENTS.md`, `docs/Agent_Registry.md`, `docs/Director_Routing_Matrix.md`, management docs, handoff docs, logs
+- Write: `AGENTS.md`, `docs/agents/system/registry/Agent_Registry.md`, `docs/agents/system/registry/Director_Routing_Matrix.md`, management docs, handoff docs, logs
 - Prohibited: secrets, credentials, remote access changes, destructive git actions, and truth-source overwrites without explicit approval
 
 ### 3.2 Mutation Rules

@@ -18,14 +18,14 @@ Use this guide when you need a single entry point that explains:
 
 1. [`AGENTS.md`](AGENTS.md)
 2. [`AGENTS-master.md`](AGENTS-master.md)
-3. [`docs/Agent_System_Index.md`](docs/Agent_System_Index.md)
-4. [`docs/Agent_Registry.md`](docs/Agent_Registry.md)
-5. [`docs/Director_Routing_Matrix.md`](docs/Director_Routing_Matrix.md)
+3. [`docs/agents/system/registry/Agent_System_Index.md`](docs/agents/system/registry/Agent_System_Index.md)
+4. [`docs/agents/system/registry/Agent_Registry.md`](docs/agents/system/registry/Agent_Registry.md)
+5. [`docs/agents/system/registry/Director_Routing_Matrix.md`](docs/agents/system/registry/Director_Routing_Matrix.md)
 6. `truth/TRUTHS_INDEX.md` and relevant truth files, if present
-7. Relevant agent contracts under [`docs/Agent_Contracts/`](docs/Agent_Contracts)
+7. Relevant agent contracts under [`docs/agents/contracts/`](docs/agents/contracts)
 8. Relevant persona and skill files under [`skills/agents/`](skills/agents)
-9. [`docs/Startup_How_To_Guide.md`](docs/Startup_How_To_Guide.md)
-10. [`docs/Extended_Logging_Runbook.md`](docs/Extended_Logging_Runbook.md)
+9. [`docs/agents/system/runbooks/Startup_How_To_Guide.md`](docs/agents/system/runbooks/Startup_How_To_Guide.md)
+10. [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](docs/agents/system/runbooks/Extended_Logging_Runbook.md)
 11. [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
 12. [`docs/token-efficiency.md`](docs/token-efficiency.md)
 13. Working handoff and resume files under [`docs/handoff/`](docs/handoff)
@@ -67,18 +67,18 @@ The Manage model is layered:
 
 - `AGENTS.md` defines the runtime entry point.
 - `AGENTS-master.md` defines the shared policy baseline.
-- `docs/Agent_Registry.md` defines which agents exist and what each one does.
-- `docs/Director_Routing_Matrix.md` defines how work gets routed.
-- `docs/Agent_Contracts/` defines what each agent is allowed to do.
+- `docs/agents/system/registry/Agent_Registry.md` defines which agents exist and what each one does.
+- `docs/agents/system/registry/Director_Routing_Matrix.md` defines how work gets routed.
+- `docs/agents/contracts/` defines what each agent is allowed to do.
 - `skills/agents/` defines the persona and capability surface.
 
 When adding a new agent:
 
 1. Add or update the persona file under `skills/agents/`.
-2. Add or update the matching contract under `docs/Agent_Contracts/`.
-3. Register the agent in `docs/Agent_Registry.md`.
-4. Route it in `docs/Director_Routing_Matrix.md` if it has a distinct responsibility.
-5. Run the governance reference check documented in [`docs/Agent_Governance_Audit.md`](docs/Agent_Governance_Audit.md).
+2. Add or update the matching contract under `docs/agents/contracts/`.
+3. Register the agent in `docs/agents/system/registry/Agent_Registry.md`.
+4. Route it in `docs/agents/system/registry/Director_Routing_Matrix.md` if it has a distinct responsibility.
+5. Run the governance reference check documented in [`docs/agents/system/governance/Agent_Governance_Audit.md`](docs/agents/system/governance/Agent_Governance_Audit.md).
 
 ## Multiple Agents and Skillsets
 
@@ -132,12 +132,12 @@ The rule is simple: write enough detail to prevent drift, but not so much that t
 
 ## Key Companion Docs
 
-- [`docs/Startup_How_To_Guide.md`](docs/Startup_How_To_Guide.md)
+- [`docs/agents/system/runbooks/Startup_How_To_Guide.md`](docs/agents/system/runbooks/Startup_How_To_Guide.md)
 - [`docs/Manage_Runbook.md`](docs/Manage_Runbook.md)
-- [`docs/Arthur_Integration_How_To.md`](docs/Arthur_Integration_How_To.md)
+- [`docs/agents/system/runbooks/Arthur_Integration_How_To.md`](docs/agents/system/runbooks/Arthur_Integration_How_To.md)
 - [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
 - [`docs/token-efficiency.md`](docs/token-efficiency.md)
-- [`docs/Extended_Logging_Runbook.md`](docs/Extended_Logging_Runbook.md)
+- [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](docs/agents/system/runbooks/Extended_Logging_Runbook.md)
 
 ## Operating Summary
 

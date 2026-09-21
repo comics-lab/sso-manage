@@ -45,9 +45,9 @@ Complete once per project/runtime.
 
 1. `AGENTS.md` (entrypoint and repo overrides)
 2. `AGENTS-master.md` (this file; shared policy baseline)
-3. `docs/Agent_System_Index.md`, `docs/Agent_Registry.md`, and `docs/Director_Routing_Matrix.md` (operating map)
+3. `docs/agents/system/registry/Agent_System_Index.md`, `docs/agents/system/registry/Agent_Registry.md`, and `docs/agents/system/registry/Director_Routing_Matrix.md` (operating map)
 4. `truth/TRUTHS_INDEX.md` and the relevant files under `truth/` (authoritative facts, if present)
-5. The selected persona under `skills/agents/`, matching contract under `docs/Agent_Contracts/`, and required `skills/*/SKILL.md`
+5. The selected persona under `skills/agents/`, matching contract under `docs/agents/contracts/`, and required `skills/*/SKILL.md`
 6. Relevant `templates/` (output and governance patterns)
 7. Current handoff/resume files and recent `logs/` (operational context, not higher authority than policy or truth)
 
@@ -111,8 +111,8 @@ Do not transfer secrets, credentials, `.git/`, or user-local IDE settings.
   extended mode until the condition is resolved. Notify Richard when extended
   mode starts and again when the condition is resolved; record both notices in
   the applicable log.
-- Run `docs/Agent_Governance_Audit.md` at least once per month.
-- Re-run it immediately when any file under `docs/Agent_Contracts/`,
+- Run `docs/agents/system/governance/Agent_Governance_Audit.md` at least once per month.
+- Re-run it immediately when any file under `docs/agents/contracts/`,
   `skills/agents/`, or `skills/*/` changes, or when a referenced path, routing
   rule, truth source, archive rule, or logging policy changes.
 - The audit must verify reference existence, semantic fit, and directory

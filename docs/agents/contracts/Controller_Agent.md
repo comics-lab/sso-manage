@@ -6,7 +6,7 @@
 > Owner: Richard
 > Last Updated: 2026-05-11
 > Applies To: Repo orchestration, environment staging, and deployment coordination
-> Related Docs: AGENTS.md, AGENTS-master.md, docs/Agent_Registry.md, docs/Director_Routing_Matrix.md, skills/agents/AGENTS-Controller.md
+> Related Docs: AGENTS.md, AGENTS-master.md, docs/agents/system/registry/Agent_Registry.md, docs/agents/system/registry/Director_Routing_Matrix.md, skills/agents/AGENTS-Controller.md
 
 ---
 

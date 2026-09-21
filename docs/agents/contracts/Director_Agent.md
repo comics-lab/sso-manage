@@ -6,7 +6,7 @@
 > Owner: Richard
 > Last Updated: 2026-04-28
 > Applies To: Manage (all tasks)
-> Related Docs: AGENTS.md, docs/Agent_Registry.md, docs/Director_Routing_Matrix.md
+> Related Docs: AGENTS.md, docs/agents/system/registry/Agent_Registry.md, docs/agents/system/registry/Director_Routing_Matrix.md
 
 ---
 
@@ -50,7 +50,7 @@ Users should not have to memorize which agent or skill to invoke. The Director p
 
 ### 3.1 Data Access
 - Read: AGENTS.md, docs/, truth/
-- Write: logs/, docs/Agent_Registry.md (when updating)
+- Write: logs/, docs/agents/system/registry/Agent_Registry.md (when updating)
 - Prohibited: truth/ (do not overwrite)
 
 ### 3.2 Mutation Rules

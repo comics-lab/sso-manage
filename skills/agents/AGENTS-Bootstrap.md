@@ -30,6 +30,6 @@ Install, audit, and safely update the minimum Manage-compatible agent operating 
 ## Related Files
 
 - `scripts/bootstrap_agent.py`
-- `docs/Agent_Contracts/Bootstrap_Agent.md`
-- `docs/Agent_Governance_Audit.md`
+- `docs/agents/contracts/Bootstrap_Agent.md`
+- `docs/agents/system/governance/Agent_Governance_Audit.md`
 - `templates/AGENTS-child.md`

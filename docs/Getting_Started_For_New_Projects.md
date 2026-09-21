@@ -12,14 +12,14 @@ Start here:
 
 1. Read `AGENTS.md`.
 2. Read `AGENTS-master.md`.
-3. Read `docs/Startup_How_To_Guide.md`.
+3. Read `docs/agents/system/runbooks/Startup_How_To_Guide.md`.
 4. Read `docs/Template_Discipline.md`.
 5. Use `scripts/start-codex.sh` when you want the repo startup order.
 6. Use `config/local.yaml` to establish local identity and workspace settings.
 7. Use the repo indexes to route work instead of storing decisions in chat:
-   - `docs/Agent_System_Index.md` tells you which control file or agent owns the task.
-   - `docs/Agent_Registry.md` tells you which agent is responsible.
-   - `docs/Director_Routing_Matrix.md` gives you the routing rule when the choice is ambiguous.
+   - `docs/agents/system/registry/Agent_System_Index.md` tells you which control file or agent owns the task.
+   - `docs/agents/system/registry/Agent_Registry.md` tells you which agent is responsible.
+   - `docs/agents/system/registry/Director_Routing_Matrix.md` gives you the routing rule when the choice is ambiguous.
 
 ## What SSO-MANAGE Is Doing for You
 
@@ -42,9 +42,9 @@ Make sure the repo has the expected control files and startup docs:
 - `docs/handoff/HANDOFF.md`
 - `docs/handoff/RESUME.md`
 - `docs/Template_Discipline.md`
-- `docs/Agent_System_Index.md`
+- `docs/agents/system/registry/Agent_System_Index.md`
 - `docs/wiki/Wiki_Index.md`
-- `docs/Startup_How_To_Guide.md`
+- `docs/agents/system/runbooks/Startup_How_To_Guide.md`
 
 For a new project, the fastest path is usually:
 
@@ -128,9 +128,9 @@ Use the agent system to route work by looking up the task in the registry and ro
 “Use the system agent” in this repo means:
 
 - identify the intent
-- check `docs/Agent_System_Index.md`
-- check `docs/Agent_Registry.md`
-- use `docs/Director_Routing_Matrix.md` to choose the owner
+- check `docs/agents/system/registry/Agent_System_Index.md`
+- check `docs/agents/system/registry/Agent_Registry.md`
+- use `docs/agents/system/registry/Director_Routing_Matrix.md` to choose the owner
 - load the agent persona and contract that match the task
 - record the durable decision in the right doc instead of in chat
 

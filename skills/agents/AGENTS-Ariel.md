@@ -29,6 +29,6 @@ Analyze web application structures and produce accurate operational documentatio
 
 ## Related Files
 
-- `docs/Agent_Contracts/Ariel_Agent.md`
-- `docs/Agent_Registry.md`
-- `docs/Director_Routing_Matrix.md`
+- `docs/agents/contracts/Ariel_Agent.md`
+- `docs/agents/system/registry/Agent_Registry.md`
+- `docs/agents/system/registry/Director_Routing_Matrix.md`

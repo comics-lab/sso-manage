@@ -345,11 +345,11 @@ Check:
 - `AGENTS.md`
 - `AGENTS-master.md`
 - `config/local.yaml`
-- `docs/Agent_System_Index.md`
-- `docs/Agent_Registry.md`
-- `docs/Director_Routing_Matrix.md`
+- `docs/agents/system/registry/Agent_System_Index.md`
+- `docs/agents/system/registry/Agent_Registry.md`
+- `docs/agents/system/registry/Director_Routing_Matrix.md`
 - `docs/wiki/Wiki_Index.md`
-- `docs/Startup_How_To_Guide.md`
+- `docs/agents/system/runbooks/Startup_How_To_Guide.md`
 
 ### Core workflows
 - startup

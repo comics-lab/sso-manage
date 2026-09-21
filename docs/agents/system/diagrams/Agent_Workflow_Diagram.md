@@ -21,16 +21,16 @@ flowchart TD
     START --> TRIAGE
 
     MASTER --> MAP[Operating map]
-    MAP --> INDEX[docs/Agent_System_Index.md<br/>system overview]
-    MAP --> REG[docs/Agent_Registry.md<br/>available agents and capabilities]
-    MAP --> ROUTE[docs/Director_Routing_Matrix.md<br/>keywords, precedence, ambiguity rules]
+    MAP --> INDEX[docs/agents/system/registry/Agent_System_Index.md<br/>system overview]
+    MAP --> REG[docs/agents/system/registry/Agent_Registry.md<br/>available agents and capabilities]
+    MAP --> ROUTE[docs/agents/system/registry/Director_Routing_Matrix.md<br/>keywords, precedence, ambiguity rules]
     INDEX --> TRIAGE
     REG --> TRIAGE
     ROUTE --> TRIAGE
 
     TRIAGE --> SELECT[Select primary agent/workflow<br/>apply routing and ambiguity rules]
     SELECT --> PERSONA[Load selected persona<br/>skills/agents/]
-    SELECT --> CONTRACT[Load matching contract<br/>docs/Agent_Contracts/]
+    SELECT --> CONTRACT[Load matching contract<br/>docs/agents/contracts/]
     SELECT --> SKILL[Load required skill, if any<br/>skills/*/SKILL.md]
 
     MASTER --> TRUTH[Load relevant truth<br/>truth/TRUTHS_INDEX.md + truth/]

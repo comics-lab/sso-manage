@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_SOURCES = [
     ROOT / "AGENTS-master.md",
     ROOT / "AGENTS.md",
-    ROOT / "docs/Agent_System_Index.md",
-    ROOT / "docs/Agent_Registry.md",
-    ROOT / "docs/Director_Routing_Matrix.md",
+    ROOT / "docs/agents/system/registry/Agent_System_Index.md",
+    ROOT / "docs/agents/system/registry/Agent_Registry.md",
+    ROOT / "docs/agents/system/registry/Director_Routing_Matrix.md",
 ]
 
 EXTERNAL_REFERENCE_DOCUMENTS = {
@@ -109,7 +109,7 @@ def semantic_issues(path: str, text: str) -> list[str]:
             issues.append("skill is missing name frontmatter")
         if not re.search(r"^description:\s*\S+", text, flags=re.MULTILINE):
             issues.append("skill is missing description frontmatter")
-    if path.startswith("docs/Agent_Contracts/") and not any(term in lower for term in ("purpose", "mission", "scope")):
+    if path.startswith("docs/agents/contracts/") and not any(term in lower for term in ("purpose", "mission", "scope")):
         issues.append("contract lacks purpose/mission/scope language")
     if path.startswith("skills/agents/") and not any(term in lower for term in ("purpose", "trigger", "workflow", "use this persona", "operating posture")):
         issues.append("persona lacks purpose/trigger/workflow or operating-posture language")

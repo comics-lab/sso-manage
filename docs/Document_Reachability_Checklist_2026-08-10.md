@@ -15,7 +15,7 @@ Excluded from this pass, as requested:
 - `archive/`
 
 The scan covered 195 in-scope files. Using `README.md`, `AGENTS.md`,
-`AGENTS-master.md`, `docs/wiki/Wiki_Index.md`, `docs/Agent_System_Index.md`,
+`AGENTS-master.md`, `docs/wiki/Wiki_Index.md`, `docs/agents/system/registry/Agent_System_Index.md`,
 `truth/TRUTHS_INDEX.md`, and `skills/README.md` where present as roots, the
 current reference scan found 195 referenced candidates and no files with no
 incoming reference. “No incoming reference” does not mean “safe to delete”;
@@ -48,7 +48,7 @@ These are the only clear candidates found for one of the excluded directories:
 
 | File | Candidate disposition | Reason / required check |
 | --- | --- | --- |
-| `docs/Agent_Contracts/AgentContract_Template.md` | `[ ] MOVE` to `templates/` | It is a reusable contract template, not an active contract. Update all links and the registry/template documentation if moved. |
+| `docs/agents/contracts/AgentContract_Template.md` | `[ ] MOVE` to `templates/` | It is a reusable contract template, not an active contract. Update all links and the registry/template documentation if moved. |
 | `docs/Transcript_Archive_Manifest_Template.md` | `[ ] MOVE` to `templates/` | It is a reusable archive-manifest template. Update `docs/Transcript_Archive_Policy.md` and any links before moving. |
 
 No in-scope file was identified as an obvious candidate for `SQL/`,

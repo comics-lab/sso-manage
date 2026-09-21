@@ -23,9 +23,9 @@ Preserve transcript truth, manage archive eligibility, and support compression o
 
 ## Related Files
 
-- `docs/Agent_Contracts/AGENT-ARCHIVE.md`
-- `docs/Agent_Registry.md`
-- `docs/Director_Routing_Matrix.md`
+- `docs/agents/contracts/AGENT-ARCHIVE.md`
+- `docs/agents/system/registry/Agent_Registry.md`
+- `docs/agents/system/registry/Director_Routing_Matrix.md`
 
 Archive decisions must be policy-driven, lossless, traceable, and verified before
 cleanup. Active transcript directories remain outside the archive lane.

@@ -60,12 +60,12 @@ Manage already contains the major human governance surfaces:
 | `AGENTS.md` | Runtime entrypoint and repo-specific overrides |
 | `AGENTS-master.md` | Shared operating profile, source-of-truth load order, safety rules, and routing guidance |
 | `skills/agents/` | Human-readable agent personas |
-| `docs/Agent_Contracts/` | Human-readable agent contracts |
+| `docs/agents/contracts/` | Human-readable agent contracts |
 | `skills/*/SKILL.md` | Task-specific procedures |
-| `docs/Agent_System_Index.md` | Agent, contract, skill, and routing map |
-| `docs/Agent_Registry.md` | Routing lookup and dependency registry |
-| `docs/Director_Routing_Matrix.md` | Intent/keyword routing rules |
-| `docs/Startup_How_To_Guide.md` | Startup order and validation guidance |
+| `docs/agents/system/registry/Agent_System_Index.md` | Agent, contract, skill, and routing map |
+| `docs/agents/system/registry/Agent_Registry.md` | Routing lookup and dependency registry |
+| `docs/agents/system/registry/Director_Routing_Matrix.md` | Intent/keyword routing rules |
+| `docs/agents/system/runbooks/Startup_How_To_Guide.md` | Startup order and validation guidance |
 | `scripts/` | Bootstrap, inventory, comparison, and local automation tooling |
 | `truth/` | Truth-source boundary and external-source records |
 | `logs/` and `docs/agents/chats/` | Append-only operational and topic history |
@@ -88,11 +88,11 @@ The root files should not become large registries. Their job should remain loadi
 
 ### 4.2 Existing Markdown Contracts
 
-The current files under `docs/Agent_Contracts/` should remain the compatibility and human-explanation location during migration. The recommended target is paired artifacts, not replacement-by-deletion:
+The current files under `docs/agents/contracts/` should remain the compatibility and human-explanation location during migration. The recommended target is paired artifacts, not replacement-by-deletion:
 
 ```text
-docs/Agent_Contracts/Basic_Agent.yaml
-docs/Agent_Contracts/Basic_Agent.md
+docs/agents/contracts/Basic_Agent.yaml
+docs/agents/contracts/Basic_Agent.md
 ```
 
 The YAML companion would hold structured fields such as:
@@ -140,7 +140,7 @@ The skill files should remain procedural. They should not become another copy of
 
 ### 4.5 Registry And Routing
 
-`docs/Agent_System_Index.md`, `docs/Agent_Registry.md`, and `docs/Director_Routing_Matrix.md` would gain generated or validated references to:
+`docs/agents/system/registry/Agent_System_Index.md`, `docs/agents/system/registry/Agent_Registry.md`, and `docs/agents/system/registry/Director_Routing_Matrix.md` would gain generated or validated references to:
 
 - Agent manifest IDs.
 - Persona paths.
@@ -185,7 +185,7 @@ The tools would validate YAML schema, duplicate IDs, broken references, missing 
 Create a read-only inventory of:
 
 - Every persona in `skills/agents/`.
-- Every contract in `docs/Agent_Contracts/`.
+- Every contract in `docs/agents/contracts/`.
 - Every skill in `skills/`.
 - Every routing and registry reference.
 - Every `#include` and direct contract path.

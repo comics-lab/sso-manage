@@ -12,7 +12,7 @@ stable pointer for tools and users that expect `docs/handoff/RESUME.md`.
 3. `docs/handoff/HANDOFF.md`
 4. `docs/Template_Discipline.md`
 5. `docs/wiki/Wiki_Index.md`
-6. `docs/Agent_System_Index.md`
+6. `docs/agents/system/registry/Agent_System_Index.md`
 
 ## Resume Goal
 
@@ -23,4 +23,4 @@ Continue shaping SSO-MANAGE as the template-discipline workspace for the SSO rep
 - The wiki sync is already working.
 - The repo should stay lean and template-first.
 - Future content should separate raw source, curated wiki pages, and control files.
-- The agent-family comparison checkpoint lives in `docs/Agent_Diff_Report.md`.
+- The agent-family comparison checkpoint lives in `docs/agents/system/governance/Agent_Diff_Report.md`.

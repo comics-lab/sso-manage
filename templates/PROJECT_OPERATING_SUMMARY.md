@@ -116,16 +116,16 @@ Output: <format + assumptions + validation>
 
 ## Agent Contracts
 
-- Director Agent: `docs/Agent_Contracts/Director_Agent.md`
-- Data Requests Agent: `docs/Agent_Contracts/Data_Requests_Agent.md`
-- App Coding Agent: `docs/Agent_Contracts/App_Coding_Agent.md`
-- App Documentation Agent: `docs/Agent_Contracts/App_Documentation_Agent.md`
-- Library Ingest Agent: `docs/Agent_Contracts/Library_Ingest_Agent.md`
-- Web Platform Agent: `docs/Agent_Contracts/Web_Platform_Agent.md`
-- Monitor Action Agent: `docs/Agent_Contracts/Monitor_Action_Agent.md`
-- Policy Sentinel Agent: `docs/Agent_Contracts/Policy_Sentinel_Agent.md`
-- Dashboard Analytics Agent: `docs/Agent_Contracts/Dashboard_Analytics_Agent.md`
-- General Analytics Agent: `docs/Agent_Contracts/General_Analytics_Agent.md`
+- Director Agent: `docs/agents/contracts/Director_Agent.md`
+- Data Requests Agent: `docs/agents/contracts/Data_Requests_Agent.md`
+- App Coding Agent: `docs/agents/contracts/App_Coding_Agent.md`
+- App Documentation Agent: `docs/agents/contracts/App_Documentation_Agent.md`
+- Library Ingest Agent: `docs/agents/contracts/Library_Ingest_Agent.md`
+- Web Platform Agent: `docs/agents/contracts/Web_Platform_Agent.md`
+- Monitor Action Agent: `docs/agents/contracts/Monitor_Action_Agent.md`
+- Policy Sentinel Agent: `docs/agents/contracts/Policy_Sentinel_Agent.md`
+- Dashboard Analytics Agent: `docs/agents/contracts/Dashboard_Analytics_Agent.md`
+- General Analytics Agent: `docs/agents/contracts/General_Analytics_Agent.md`
 
 ---
 

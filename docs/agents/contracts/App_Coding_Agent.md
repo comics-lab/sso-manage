@@ -6,7 +6,7 @@
 > Owner: Richard
 > Last Updated: 2026-04-29
 > Applies To: application code changes, debugging, automation, and reviews
-> Related Docs: AGENTS.md, docs/Agent_Registry.md, docs/Director_Routing_Matrix.md, skills/agents/AGENTS-App-Coding.md, skills/app-coding/SKILL.md
+> Related Docs: AGENTS.md, docs/agents/system/registry/Agent_Registry.md, docs/agents/system/registry/Director_Routing_Matrix.md, skills/agents/AGENTS-App-Coding.md, skills/app-coding/SKILL.md
 
 ---
 

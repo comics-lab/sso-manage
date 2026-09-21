@@ -142,13 +142,13 @@ changing its canonical directory structure.
 ## Core Entry Points
 
 - [Codex Startup Guide](Codex_Startup_Guide.md)
-- [Agent Governance Audit](docs/Agent_Governance_Audit.md)
+- [Agent Governance Audit](docs/agents/system/governance/Agent_Governance_Audit.md)
 - [AGENTS.md](AGENTS.md)
 - [AGENTS-master.md](AGENTS-master.md)
-- [docs/Agent_System_Index.md](docs/Agent_System_Index.md)
-- [docs/Agent_Registry.md](docs/Agent_Registry.md)
-- [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
-- [docs/Startup_How_To_Guide.md](docs/Startup_How_To_Guide.md)
+- [docs/agents/system/registry/Agent_System_Index.md](docs/agents/system/registry/Agent_System_Index.md)
+- [docs/agents/system/registry/Agent_Registry.md](docs/agents/system/registry/Agent_Registry.md)
+- [docs/agents/system/registry/Director_Routing_Matrix.md](docs/agents/system/registry/Director_Routing_Matrix.md)
+- [docs/agents/system/runbooks/Startup_How_To_Guide.md](docs/agents/system/runbooks/Startup_How_To_Guide.md)
 - [docs/Project_Bootstrap_Guide.md](docs/Project_Bootstrap_Guide.md)
 - [docs/handoff/HANDOFF_2026-04-29.md](docs/handoff/HANDOFF_2026-04-29.md)
 - [docs/handoff/RESUME_2026-04-29.md](docs/handoff/RESUME_2026-04-29.md)
@@ -169,17 +169,17 @@ changing its canonical directory structure.
 ## Key Docs
 
 - [Codex Startup Guide](Codex_Startup_Guide.md)
-- [docs/Agent_Workflow_Diagram.md](docs/Agent_Workflow_Diagram.md)
+- [docs/agents/system/diagrams/Agent_Workflow_Diagram.md](docs/agents/system/diagrams/Agent_Workflow_Diagram.md)
 - [New Analyst Reference Guide (PDF)](docs/reference/New_Analyst_Reference_Guide.pdf)
 - [New Analyst Reference Guide source](docs/reference/New_Analyst_Reference_Guide.md)
-- [docs/Agent_System_Index.md](docs/Agent_System_Index.md)
-- [docs/Agent_Registry.md](docs/Agent_Registry.md)
-- [docs/Director_Routing_Matrix.md](docs/Director_Routing_Matrix.md)
+- [docs/agents/system/registry/Agent_System_Index.md](docs/agents/system/registry/Agent_System_Index.md)
+- [docs/agents/system/registry/Agent_Registry.md](docs/agents/system/registry/Agent_Registry.md)
+- [docs/agents/system/registry/Director_Routing_Matrix.md](docs/agents/system/registry/Director_Routing_Matrix.md)
 - [docs/wiki/Wiki_Index.md](docs/wiki/Wiki_Index.md)
-- [docs/Arthur_Integration_How_To.md](docs/Arthur_Integration_How_To.md)
+- [docs/agents/system/runbooks/Arthur_Integration_How_To.md](docs/agents/system/runbooks/Arthur_Integration_How_To.md)
 - [docs/token-efficiency.md](docs/token-efficiency.md)
 - [docs/Manage_Runbook.md](docs/Manage_Runbook.md)
-- [docs/Startup_How_To_Guide.md](docs/Startup_How_To_Guide.md)
+- [docs/agents/system/runbooks/Startup_How_To_Guide.md](docs/agents/system/runbooks/Startup_How_To_Guide.md)
 - [docs/handoff/HANDOFF_2026-04-29.md](docs/handoff/HANDOFF_2026-04-29.md)
 - [docs/handoff/RESUME_2026-04-29.md](docs/handoff/RESUME_2026-04-29.md)
 
@@ -202,7 +202,7 @@ If you want to change the right-hand wiki menu, update the `docs/` set that the 
 
 # Agent Workflow Diagram {#chapter-docs-agent-workflow-diagram}
 
-_Source: `docs/Agent_Workflow_Diagram.md`_
+_Source: `docs/agents/system/diagrams/Agent_Workflow_Diagram.md`_
 
 # Agent Workflow Diagram
 
@@ -218,8 +218,8 @@ flowchart LR
     U[User Request] --> D[Managing Agent / Arthur]
 
     D --> E[AGENTS.md]
-    E --> R[docs/Agent_Registry.md]
-    D --> M[docs/Director_Routing_Matrix.md]
+    E --> R[docs/agents/system/registry/Agent_Registry.md]
+    D --> M[docs/agents/system/registry/Director_Routing_Matrix.md]
     R --> P[Selected persona]
     R --> C[Matching contract]
     R --> S[Required skill, if any]
@@ -314,10 +314,10 @@ flowchart LR
 ## Reading Notes
 
 - `AGENTS.md` is the entrypoint.
-- `docs/Agent_Registry.md` defines the available agent types.
-- `docs/Director_Routing_Matrix.md` decides which agent owns a request.
-- Every agent shown here is registered in `docs/Agent_Registry.md`.
-- Routing keywords are defined in `docs/Director_Routing_Matrix.md`.
+- `docs/agents/system/registry/Agent_Registry.md` defines the available agent types.
+- `docs/agents/system/registry/Director_Routing_Matrix.md` decides which agent owns a request.
+- Every agent shown here is registered in `docs/agents/system/registry/Agent_Registry.md`.
+- Routing keywords are defined in `docs/agents/system/registry/Director_Routing_Matrix.md`.
 - The selected persona, matching contract, and required skill are loaded before
   work begins.
 - Policy Sentinel is a gate for high-impact, sensitive, publication, or other
@@ -333,7 +333,7 @@ flowchart LR
 
 # Agent System Index {#chapter-docs-agent-system-index}
 
-_Source: `docs/Agent_System_Index.md`_
+_Source: `docs/agents/system/registry/Agent_System_Index.md`_
 
 # Agent System Index
 
@@ -348,12 +348,12 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | `AGENTS.md` | Runtime entrypoint and local operating profile for this repo |
 | `AGENTS-master.md` | Master policy profile inherited from the starter pack |
 | `config/local.yaml` | Local identity and path settings; records Richard as user and Arthur as managing agent |
-| `docs/Startup_How_To_Guide.md` | Replayable prompt sequence and validation checklist for this startup setup |
-| `docs/Agent_Workflow_Diagram.md` | Mermaid workflow showing how agents, skills, contracts, and guardrails interact |
-| `docs/Agent_Registry.md` | Canonical list of available agents, where they live, what they do, and which skills/contracts they use |
-| `docs/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
-| `docs/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
-| `docs/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
+| `docs/agents/system/runbooks/Startup_How_To_Guide.md` | Replayable prompt sequence and validation checklist for this startup setup |
+| `docs/agents/system/diagrams/Agent_Workflow_Diagram.md` | Mermaid workflow showing how agents, skills, contracts, and guardrails interact |
+| `docs/agents/system/registry/Agent_Registry.md` | Canonical list of available agents, where they live, what they do, and which skills/contracts they use |
+| `docs/agents/system/registry/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
+| `docs/agents/system/governance/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
+| `docs/agents/system/runbooks/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
 | `archive/README.md` | Cold-storage boundary and rules for historical transcripts, handoffs, and logs |
 | `docs/Project_Bootstrap_Guide.md` | Guide for spawning new project scaffolds from the Manage master library |
 | `docs/token-efficiency.md` | Guidance for reducing token use by externalizing state, scripting repeated work, and narrowing the working set |
@@ -369,39 +369,39 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 
 | Agent | Persona File | Contract | Purpose |
 | --- | --- | --- | --- |
-| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/Agent_Contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, governance, handoff, and cross-repo standards |
-| Controller Agent (Ziggy) | `skills/agents/AGENTS-Controller.md` | `docs/Agent_Contracts/Controller_Agent.md` | Coordinates repo orchestration, environment staging, and deployment state across `sso3-*` repos |
-| Thelma Agent | `skills/agents/AGENTS-Thelma.md` | `docs/Agent_Contracts/Thelma_Agent.md` | Analyzes VB.NET WebForms apps and produces operational documentation, inventories, and mappings |
-| Ariel Agent | `skills/agents/AGENTS-Ariel.md` | `docs/Agent_Contracts/Ariel_Agent.md` | Analyzes web apps and produces operational documentation, inventories, Mermaid diagrams, and drawing.io notes |
-| Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/Agent_Contracts/Basic_Agent.md` | Maintains starter-pack setup, runtime identity, local config, logs, and baseline validation |
-| Bootstrap Agent | `skills/agents/AGENTS-Bootstrap.md` | `docs/Agent_Contracts/Bootstrap_Agent.md` | Audits and installs the minimum agent operating layer in an explicitly approved project |
-| Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | Writes and maintains saved Python, shell, PowerShell, and local automation scripts |
-| AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
-| AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/Agent_Contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
-| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` | Plans and audits structure-only BRONCODW Oracle/PeopleSoft metadata work |
-| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/Agent_Contracts/Usage_Accounting_Agent.md` | Reconciles measured and estimated token usage without controlling execution |
+| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/agents/contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, governance, handoff, and cross-repo standards |
+| Controller Agent (Ziggy) | `skills/agents/AGENTS-Controller.md` | `docs/agents/contracts/Controller_Agent.md` | Coordinates repo orchestration, environment staging, and deployment state across `sso3-*` repos |
+| Thelma Agent | `skills/agents/AGENTS-Thelma.md` | `docs/agents/contracts/Thelma_Agent.md` | Analyzes VB.NET WebForms apps and produces operational documentation, inventories, and mappings |
+| Ariel Agent | `skills/agents/AGENTS-Ariel.md` | `docs/agents/contracts/Ariel_Agent.md` | Analyzes web apps and produces operational documentation, inventories, Mermaid diagrams, and drawing.io notes |
+| Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/agents/contracts/Basic_Agent.md` | Maintains starter-pack setup, runtime identity, local config, logs, and baseline validation |
+| Bootstrap Agent | `skills/agents/AGENTS-Bootstrap.md` | `docs/agents/contracts/Bootstrap_Agent.md` | Audits and installs the minimum agent operating layer in an explicitly approved project |
+| Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/agents/contracts/Programming_Agent.md` | Writes and maintains saved Python, shell, PowerShell, and local automation scripts |
+| AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/agents/contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
+| AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/agents/contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
+| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` | Plans and audits structure-only BRONCODW Oracle/PeopleSoft metadata work |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | Reconciles measured and estimated token usage without controlling execution |
 
 ## Specialist Agents
 
 | Agent | Persona File | Contract | Purpose |
 | --- | --- | --- | --- |
-| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/Agent_Contracts/App_Coding_Agent.md` | Implements, debugs, and reviews application code |
-| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/Agent_Contracts/App_Documentation_Agent.md` | Creates and synchronizes runbook-first engineering documentation |
-| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/Agent_Contracts/Library_Ingest_Agent.md` | Supports library discovery, ingestion, indexing, and source inventories |
-| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/Agent_Contracts/Web_Platform_Agent.md` | Handles web/API/platform/index/access work |
-| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/Agent_Contracts/Monitor_Action_Agent.md` | Defines monitors, provider actions, operational automation, and rollback paths |
-| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/Agent_Contracts/Policy_Sentinel_Agent.md` | Checks high-impact work against rules, truth sources, and safety boundaries |
-| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` | Executes only approved SQLCL metadata queries |
-| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` | Publishes annotated PeopleTools/Oracle structural dictionaries |
-| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/Agent_Contracts/Usage_Accounting_Agent.md` | Maintains privacy-preserving usage ledgers and cost estimates |
+| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/agents/contracts/App_Coding_Agent.md` | Implements, debugs, and reviews application code |
+| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/agents/contracts/App_Documentation_Agent.md` | Creates and synchronizes runbook-first engineering documentation |
+| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/agents/contracts/Library_Ingest_Agent.md` | Supports library discovery, ingestion, indexing, and source inventories |
+| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/agents/contracts/Web_Platform_Agent.md` | Handles web/API/platform/index/access work |
+| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/agents/contracts/Monitor_Action_Agent.md` | Defines monitors, provider actions, operational automation, and rollback paths |
+| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/agents/contracts/Policy_Sentinel_Agent.md` | Checks high-impact work against rules, truth sources, and safety boundaries |
+| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` | Executes only approved SQLCL metadata queries |
+| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` | Publishes annotated PeopleTools/Oracle structural dictionaries |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | Maintains privacy-preserving usage ledgers and cost estimates |
 
 ## Routing Flow
 
 1. Load `AGENTS.md`.
-2. Check `docs/Agent_Registry.md` for available agents and locations.
-3. Use `docs/Director_Routing_Matrix.md` to select the owner for the request.
+2. Check `docs/agents/system/registry/Agent_Registry.md` for available agents and locations.
+3. Use `docs/agents/system/registry/Director_Routing_Matrix.md` to select the owner for the request.
 4. Load the selected persona file under `skills/agents/`.
-5. Load the matching contract under `docs/Agent_Contracts/`.
+5. Load the matching contract under `docs/agents/contracts/`.
 6. Load any required skill under `skills/<skill-name>/SKILL.md`.
 7. Record durable decisions in `logs/` and topic notes in `docs/agents/chats/`.
 
@@ -425,7 +425,7 @@ Arthur may update local operating docs and approved scripts in this repo. Richar
 
 # Agent Registry {#chapter-docs-agent-registry}
 
-_Source: `docs/Agent_Registry.md`_
+_Source: `docs/agents/system/registry/Agent_Registry.md`_
 
 # Agent Registry
 
@@ -436,9 +436,9 @@ Define which agents exist in this repo, what they do, when to use them, and whic
 ## How to Use
 
 - Start with `AGENTS.md`, then load this registry for agent selection.
-- Use `docs/Agent_System_Index.md` as the quick location/purpose map.
-- Use `docs/Director_Routing_Matrix.md` for deterministic keyword routing.
-- When adding an agent, add a contract under `docs/Agent_Contracts/` and a persona file under `skills/agents/`.
+- Use `docs/agents/system/registry/Agent_System_Index.md` as the quick location/purpose map.
+- Use `docs/agents/system/registry/Director_Routing_Matrix.md` for deterministic keyword routing.
+- When adding an agent, add a contract under `docs/agents/contracts/` and a persona file under `skills/agents/`.
 - If a skill is required, ensure the skill exists under `skills/<skill-name>/SKILL.md`.
 
 ## Primary Agents
@@ -477,8 +477,8 @@ are supporting lanes under the canonical Manage structure:
 
 | Capability | Primary files | Scope |
 | --- | --- | --- |
-| Transcript archive | `skills/agents/AGENT-ARCHIVE.md`, `docs/Agent_Contracts/AGENT-ARCHIVE.md`, `docs/Transcript_Archive_Policy.md` | Preserve raw transcript truth, archive closed material, and maintain manifests |
-| Project inventory | `skills/agents/AGENT-INVENTORY.md`, `docs/Agent_Contracts/AGENT-INVENTORY.md`, `scripts/project_inventory.py` | Parse inventory sources and render onboarding/scaffold output |
+| Transcript archive | `skills/agents/AGENT-ARCHIVE.md`, `docs/agents/contracts/AGENT-ARCHIVE.md`, `docs/Transcript_Archive_Policy.md` | Preserve raw transcript truth, archive closed material, and maintain manifests |
+| Project inventory | `skills/agents/AGENT-INVENTORY.md`, `docs/agents/contracts/AGENT-INVENTORY.md`, `scripts/project_inventory.py` | Parse inventory sources and render onboarding/scaffold output |
 | Workflow propagation | `scripts/propagate_backup_workflow.py`, `tests/test_propagate_backup_workflow.py` | Plan and test organization-wide backup workflow propagation |
 
 ## Project Bootstrap
@@ -492,25 +492,25 @@ are supporting lanes under the canonical Manage structure:
 
 | Agent | Contract |
 | --- | --- |
-| Managing Agent (Arthur) | `docs/Agent_Contracts/Managing_Agent.md` |
-| Controller Agent (Ziggy) | `docs/Agent_Contracts/Controller_Agent.md` |
-| Thelma Agent | `docs/Agent_Contracts/Thelma_Agent.md` |
-| Ariel Agent | `docs/Agent_Contracts/Ariel_Agent.md` |
-| Basic Agent | `docs/Agent_Contracts/Basic_Agent.md` |
-| Bootstrap Agent | `docs/Agent_Contracts/Bootstrap_Agent.md` |
-| Programming Agent | `docs/Agent_Contracts/Programming_Agent.md` |
-| AGENT-ARCHIVE | `docs/Agent_Contracts/AGENT-ARCHIVE.md` |
-| AGENT-INVENTORY | `docs/Agent_Contracts/AGENT-INVENTORY.md` |
-| Application Coding | `docs/Agent_Contracts/App_Coding_Agent.md` |
-| Application Documentation | `docs/Agent_Contracts/App_Documentation_Agent.md` |
-| Library Ingest | `docs/Agent_Contracts/Library_Ingest_Agent.md` |
-| Web Platform | `docs/Agent_Contracts/Web_Platform_Agent.md` |
-| Monitor and Action | `docs/Agent_Contracts/Monitor_Action_Agent.md` |
-| Policy Sentinel | `docs/Agent_Contracts/Policy_Sentinel_Agent.md` |
-| Oracle PeopleSoft Metadata | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` |
-| BRONCODW Read-Only Query | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` |
-| PeopleSoft Dictionary Curator | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` |
-| Agent Usage Accounting | `docs/Agent_Contracts/Usage_Accounting_Agent.md` |
+| Managing Agent (Arthur) | `docs/agents/contracts/Managing_Agent.md` |
+| Controller Agent (Ziggy) | `docs/agents/contracts/Controller_Agent.md` |
+| Thelma Agent | `docs/agents/contracts/Thelma_Agent.md` |
+| Ariel Agent | `docs/agents/contracts/Ariel_Agent.md` |
+| Basic Agent | `docs/agents/contracts/Basic_Agent.md` |
+| Bootstrap Agent | `docs/agents/contracts/Bootstrap_Agent.md` |
+| Programming Agent | `docs/agents/contracts/Programming_Agent.md` |
+| AGENT-ARCHIVE | `docs/agents/contracts/AGENT-ARCHIVE.md` |
+| AGENT-INVENTORY | `docs/agents/contracts/AGENT-INVENTORY.md` |
+| Application Coding | `docs/agents/contracts/App_Coding_Agent.md` |
+| Application Documentation | `docs/agents/contracts/App_Documentation_Agent.md` |
+| Library Ingest | `docs/agents/contracts/Library_Ingest_Agent.md` |
+| Web Platform | `docs/agents/contracts/Web_Platform_Agent.md` |
+| Monitor and Action | `docs/agents/contracts/Monitor_Action_Agent.md` |
+| Policy Sentinel | `docs/agents/contracts/Policy_Sentinel_Agent.md` |
+| Oracle PeopleSoft Metadata | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` |
+| BRONCODW Read-Only Query | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` |
+| PeopleSoft Dictionary Curator | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` |
+| Agent Usage Accounting | `docs/agents/contracts/Usage_Accounting_Agent.md` |
 
 ## Gaps and TODOs
 
@@ -524,7 +524,7 @@ are supporting lanes under the canonical Manage structure:
 
 # Director Routing Matrix {#chapter-docs-director-routing-matrix}
 
-_Source: `docs/Director_Routing_Matrix.md`_
+_Source: `docs/agents/system/registry/Director_Routing_Matrix.md`_
 
 # Director Routing Matrix
 
@@ -583,7 +583,7 @@ Provide deterministic routing rules from user intent to agents, workflows, and r
 
 # Agent Governance Audit {#chapter-docs-agent-governance-audit}
 
-_Source: `docs/Agent_Governance_Audit.md`_
+_Source: `docs/agents/system/governance/Agent_Governance_Audit.md`_
 
 # Agent Governance Audit
 
@@ -597,7 +597,7 @@ The core Manage operating path is now explicit:
 
 1. `AGENTS.md`
 2. `AGENTS-master.md`
-3. `docs/Agent_System_Index.md`, `docs/Agent_Registry.md`, and `docs/Director_Routing_Matrix.md`
+3. `docs/agents/system/registry/Agent_System_Index.md`, `docs/agents/system/registry/Agent_Registry.md`, and `docs/agents/system/registry/Director_Routing_Matrix.md`
 4. `truth/TRUTHS_INDEX.md` and relevant truth files, when present
 5. The selected persona, matching contract, and required skill
 6. Relevant templates
@@ -608,7 +608,7 @@ The active managing identity is Arthur. Ziggy remains the Controller Agent. The 
 ## Audit Cadence and Triggers
 
 Run this audit at least once per calendar month. Run it sooner whenever any
-file under `docs/Agent_Contracts/`, `skills/agents/`, or `skills/*/` changes,
+file under `docs/agents/contracts/`, `skills/agents/`, or `skills/*/` changes,
 or whenever a referenced path, routing rule, truth source, archive rule, or
 logging policy changes.
 
@@ -618,7 +618,7 @@ The audit verifies three separate properties:
 2. **Semantic fit:** the file is what its path claims—for example, an index is
    an index, a contract is a contract, and a skill has valid frontmatter.
 3. **Placement:** the file is stored in the correct operating layer (`truth/`,
-   `skills/`, `docs/Agent_Contracts/`, `templates/`, `logs/`, or archive).
+   `skills/`, `docs/agents/contracts/`, `templates/`, `logs/`, or archive).
 
 Run the repeatable check from the repository root:
 
@@ -662,7 +662,7 @@ or misclassified reference.
 | Guardrails | Active persona files consistently prohibit secret logging and unapproved destructive/remote changes, but this was not stated as a cross-agent invariant. | Master profile now states the shared invariant; each contract still controls its domain. |
 | Reference integrity | The load chain beginning with `AGENTS-master.md` was checked for existence, semantic fit, and placement. | Passed on 2026-08-10 using `scripts/verify_agent_governance.py`; run monthly and on contract/skill changes. |
 | Archive boundary | The archive policy defined `archive/transcripts/` but the repository had no archive entrypoint. | Added `archive/README.md`; no historical handoffs, logs, or transcripts were moved. |
-| Logging modes | Topic logging and mode definitions were distributed across two active documents, with ambiguous detail/verbatim wording. | Consolidated the single active definition in `docs/Extended_Logging_Runbook.md`; moved the former definition to `archive/docs_agents_topic_based_logging.md`. |
+| Logging modes | Topic logging and mode definitions were distributed across two active documents, with ambiguous detail/verbatim wording. | Consolidated the single active definition in `docs/agents/system/runbooks/Extended_Logging_Runbook.md`; moved the former definition to `archive/docs_agents_topic_based_logging.md`. |
 | Error escalation | Logging policy did not explicitly require extended logging and user notification for every unresolved error. | Added automatic escalation, start notification, resolution notification, and redacted progress logging to the master profile, logging policy, configuration, and runbook. |
 | Startup permissions | Permission assumptions were not explicitly separated from repository policy or IDE trust. | Added a startup check requiring session-scoped requests for `/tmp` and the resolved repository tree; documented that VS Code Workspace Trust cannot grant Codex or host permissions. |
 
@@ -670,34 +670,34 @@ or misclassified reference.
 
 | Agent | Persona | Contract | Skill |
 | --- | --- | --- | --- |
-| Basic | `skills/agents/AGENTS-Basic.md` | `docs/Agent_Contracts/Basic_Agent.md` | none |
-| Managing / Arthur | `skills/agents/AGENTS-Managing.md` | `docs/Agent_Contracts/Managing_Agent.md` | none |
-| Controller / Ziggy | `skills/agents/AGENTS-Controller.md` | `docs/Agent_Contracts/Controller_Agent.md` | none |
-| Programming | `skills/agents/AGENTS-Programming.md` | `docs/Agent_Contracts/Programming_Agent.md` | `skills/app-coding/SKILL.md` |
-| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/Agent_Contracts/App_Coding_Agent.md` | `skills/app-coding/SKILL.md` |
-| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/Agent_Contracts/App_Documentation_Agent.md` | `skills/app-documentation/SKILL.md` |
-| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/Agent_Contracts/Library_Ingest_Agent.md` | `skills/library-ingest/SKILL.md` |
-| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/Agent_Contracts/Web_Platform_Agent.md` | `skills/web-platform/SKILL.md` |
-| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/Agent_Contracts/Monitor_Action_Agent.md` | `skills/monitor-action/SKILL.md` |
-| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/Agent_Contracts/Policy_Sentinel_Agent.md` | `skills/policy-sentinel/SKILL.md` |
-| Thelma | `skills/agents/AGENTS-Thelma.md` | `docs/Agent_Contracts/Thelma_Agent.md` | none |
-| Ariel | `skills/agents/AGENTS-Ariel.md` | `docs/Agent_Contracts/Ariel_Agent.md` | none |
-| Archive | `skills/agents/AGENT-ARCHIVE.md` | `docs/Agent_Contracts/AGENT-ARCHIVE.md` | none |
-| Inventory | `skills/agents/AGENT-INVENTORY.md` | `docs/Agent_Contracts/AGENT-INVENTORY.md` | none |
-| Bootstrap | `skills/agents/AGENTS-Bootstrap.md` | `docs/Agent_Contracts/Bootstrap_Agent.md` | none |
-| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
-| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
-| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
-| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/Agent_Contracts/Usage_Accounting_Agent.md` | `skills/agent-usage-accounting/SKILL.md` |
+| Basic | `skills/agents/AGENTS-Basic.md` | `docs/agents/contracts/Basic_Agent.md` | none |
+| Managing / Arthur | `skills/agents/AGENTS-Managing.md` | `docs/agents/contracts/Managing_Agent.md` | none |
+| Controller / Ziggy | `skills/agents/AGENTS-Controller.md` | `docs/agents/contracts/Controller_Agent.md` | none |
+| Programming | `skills/agents/AGENTS-Programming.md` | `docs/agents/contracts/Programming_Agent.md` | `skills/app-coding/SKILL.md` |
+| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/agents/contracts/App_Coding_Agent.md` | `skills/app-coding/SKILL.md` |
+| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/agents/contracts/App_Documentation_Agent.md` | `skills/app-documentation/SKILL.md` |
+| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/agents/contracts/Library_Ingest_Agent.md` | `skills/library-ingest/SKILL.md` |
+| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/agents/contracts/Web_Platform_Agent.md` | `skills/web-platform/SKILL.md` |
+| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/agents/contracts/Monitor_Action_Agent.md` | `skills/monitor-action/SKILL.md` |
+| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/agents/contracts/Policy_Sentinel_Agent.md` | `skills/policy-sentinel/SKILL.md` |
+| Thelma | `skills/agents/AGENTS-Thelma.md` | `docs/agents/contracts/Thelma_Agent.md` | none |
+| Ariel | `skills/agents/AGENTS-Ariel.md` | `docs/agents/contracts/Ariel_Agent.md` | none |
+| Archive | `skills/agents/AGENT-ARCHIVE.md` | `docs/agents/contracts/AGENT-ARCHIVE.md` | none |
+| Inventory | `skills/agents/AGENT-INVENTORY.md` | `docs/agents/contracts/AGENT-INVENTORY.md` | none |
+| Bootstrap | `skills/agents/AGENTS-Bootstrap.md` | `docs/agents/contracts/Bootstrap_Agent.md` | none |
+| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
+| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
+| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | `skills/agent-usage-accounting/SKILL.md` |
 
 ## Legacy Artifacts
 
 The following contracts are present but are not in the active registry because their matching personas and/or skills are absent:
 
-- `docs/Agent_Contracts/Dashboard_Analytics_Agent.md`
-- `docs/Agent_Contracts/Data_Request_Vetting_Agent.md`
-- `docs/Agent_Contracts/Data_Requests_Agent.md`
-- `docs/Agent_Contracts/General_Analytics_Agent.md`
+- `docs/agents/contracts/Dashboard_Analytics_Agent.md`
+- `docs/agents/contracts/Data_Request_Vetting_Agent.md`
+- `docs/agents/contracts/Data_Requests_Agent.md`
+- `docs/agents/contracts/General_Analytics_Agent.md`
 
 Their references are retained for historical context. Before activating one, create the matching persona and skill, register the agent, add routing rules, and validate every referenced truth path.
 
@@ -710,10 +710,10 @@ Run from the repository root:
 ```bash
 test -f AGENTS.md
 test -f AGENTS-master.md
-test -f docs/Agent_Registry.md
-test -f docs/Director_Routing_Matrix.md
-test -f docs/Agent_Governance_Audit.md
-test -f docs/Extended_Logging_Runbook.md
+test -f docs/agents/system/registry/Agent_Registry.md
+test -f docs/agents/system/registry/Director_Routing_Matrix.md
+test -f docs/agents/system/governance/Agent_Governance_Audit.md
+test -f docs/agents/system/runbooks/Extended_Logging_Runbook.md
 test -f archive/README.md
 test -f scripts/verify_agent_governance.py
 ```
@@ -721,7 +721,7 @@ test -f scripts/verify_agent_governance.py
 Check active registry paths:
 
 ```bash
-awk -F'`' '/\| `skills\/agents|\| `docs\/Agent_Contracts/ {print $2}' docs/Agent_Registry.md | while read -r path; do test -e "$path" || printf 'MISSING: %s\n' "$path"; done
+awk -F'`' '/\| `skills\/agents|\| `docs\/Agent_Contracts/ {print $2}' docs/agents/system/registry/Agent_Registry.md | while read -r path; do test -e "$path" || printf 'MISSING: %s\n' "$path"; done
 
 python3 scripts/verify_agent_governance.py
 ```
@@ -729,7 +729,7 @@ python3 scripts/verify_agent_governance.py
 Check for stale model references in active runtime/policy files:
 
 ```bash
-rg -n 'GPT-5 Codex runtime|Last (Synced|Verified): 2026-04|timestamp: 2026-04' AGENTS.md AGENTS-master.md docs/Agent_Registry.md docs/Director_Routing_Matrix.md skills/agents docs/Agent_Contracts
+rg -n 'GPT-5 Codex runtime|Last (Synced|Verified): 2026-04|timestamp: 2026-04' AGENTS.md AGENTS-master.md docs/agents/system/registry/Agent_Registry.md docs/agents/system/registry/Director_Routing_Matrix.md skills/agents docs/agents/contracts
 ```
 
 The final command should return no matches. Historical logs and dated handoffs are excluded intentionally; they are append-only records.
@@ -739,7 +739,7 @@ The final command should return no matches. Historical logs and dated handoffs a
 
 # Agent Usage Accounting Governance {#chapter-docs-agent-usage-accounting-governance}
 
-_Source: `docs/Agent_Usage_Accounting_Governance.md`_
+_Source: `docs/agents/system/governance/Agent_Usage_Accounting_Governance.md`_
 
 # Agent Usage Accounting Governance
 
@@ -797,7 +797,7 @@ _Source: `docs/token-efficiency.md`_
 This page is surfaced from:
 
 - `README.md`
-- `docs/Agent_System_Index.md`
+- `docs/agents/system/registry/Agent_System_Index.md`
 - `docs/wiki/Wiki_Index.md`
 - the Manage wiki sidebar
 
@@ -1680,7 +1680,7 @@ catalogs rather than merging them into the existing PeopleSoft CSV outputs.
 
 # Oracle PeopleSoft Metadata Agent {#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent}
 
-_Source: `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md`_
+_Source: `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md`_
 
 # Oracle PeopleSoft Metadata Agent Contract
 
@@ -1814,7 +1814,7 @@ Never log passwords, tokens, row values, or full restricted view definitions.
 
 # BRONCODW Read Only Query Agent {#chapter-docs-agent-contracts-broncodw-read-only-query-agent}
 
-_Source: `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md`_
+_Source: `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md`_
 
 # BRONCODW Read-Only Query Agent Contract
 
@@ -1824,7 +1824,7 @@ _Source: `docs/Agent_Contracts/BRONCODW_Read_Only_Query_Agent.md`_
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: SQLCL execution of approved Oracle metadata queries
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/Agent_Contracts/Oracle_PeopleSoft_Metadata_Agent.md`
+> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md`
 > Responsible Agents: Oracle PeopleSoft Metadata Agent, Policy Sentinel
 
 ## 1) Mission and Scope
@@ -1910,7 +1910,7 @@ restricted evidence location and must not enter ordinary logs or wiki pages.
 
 # PeopleSoft Dictionary Curator Agent {#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent}
 
-_Source: `docs/Agent_Contracts/PeopleSoft_Dictionary_Curator_Agent.md`_
+_Source: `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md`_
 
 # PeopleSoft Dictionary Curator Agent Contract
 
@@ -1985,7 +1985,7 @@ result.
 
 # Usage Accounting Agent {#chapter-docs-agent-contracts-usage-accounting-agent}
 
-_Source: `docs/Agent_Contracts/Usage_Accounting_Agent.md`_
+_Source: `docs/agents/contracts/Usage_Accounting_Agent.md`_
 
 # Agent Usage Accounting Agent Contract
 
@@ -2041,17 +2041,17 @@ and cost estimates labeled with currency, model, date, and source.
 
 This index points to the chapter containing each topic. The repository source paths shown in the entries remain authoritative.
 
-- **Agent Registry** — [Agent Registry](#chapter-docs-agent-registry) (`docs/Agent_Registry.md`)
+- **Agent Registry** — [Agent Registry](#chapter-docs-agent-registry) (`docs/agents/system/registry/Agent_Registry.md`)
 - **ALL_TAB_COLUMNS** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
 - **BRONCODW** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **cached input** — [Agent Usage Accounting Governance](#chapter-docs-agent-usage-accounting-governance) (`docs/Agent_Usage_Accounting_Governance.md`)
+- **cached input** — [Agent Usage Accounting Governance](#chapter-docs-agent-usage-accounting-governance) (`docs/agents/system/governance/Agent_Usage_Accounting_Governance.md`)
 - **field dictionary** — [BRONCODW PeopleSoft Record Dictionary Fields Report](#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-fields-report) (`docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`)
 - **handoff** — [README](#chapter-readme) (`README.md`)
 - **Oracle metadata** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
 - **PeopleSoft dictionary** — [BRONCODW PeopleSoft Record Dictionary Report](#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-report) (`docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`)
 - **PeopleTools** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **Policy Sentinel** — [Director Routing Matrix](#chapter-docs-director-routing-matrix) (`docs/Director_Routing_Matrix.md`)
+- **Policy Sentinel** — [Director Routing Matrix](#chapter-docs-director-routing-matrix) (`docs/agents/system/registry/Director_Routing_Matrix.md`)
 - **read-only** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **routing** — [Director Routing Matrix](#chapter-docs-director-routing-matrix) (`docs/Director_Routing_Matrix.md`)
+- **routing** — [Director Routing Matrix](#chapter-docs-director-routing-matrix) (`docs/agents/system/registry/Director_Routing_Matrix.md`)
 - **source-of-truth** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **token accounting** — [Agent Usage Accounting Governance](#chapter-docs-agent-usage-accounting-governance) (`docs/Agent_Usage_Accounting_Governance.md`)
+- **token accounting** — [Agent Usage Accounting Governance](#chapter-docs-agent-usage-accounting-governance) (`docs/agents/system/governance/Agent_Usage_Accounting_Governance.md`)

@@ -83,7 +83,7 @@ Define when tests must be updated or expanded.
 ## 9) Agent Contract Validation
 
 - Verify routing matches `Director_Agent` contract
-- Validate persona outputs against `docs/Agent_Contracts/`
+- Validate persona outputs against `docs/agents/contracts/`
 - Ensure audit logging per contracts
 - Test truth reference resolution
 - Validate AGENTS.md load order is followed

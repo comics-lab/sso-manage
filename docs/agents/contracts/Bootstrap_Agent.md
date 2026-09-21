@@ -6,7 +6,7 @@
 > Owner: Richard
 > Last Updated: 2026-07-20
 > Applies To: Explicitly approved installation, verification, and update of Manage-compatible project operating files
-> Related Docs: AGENTS.md, AGENTS-master.md, docs/Agent_Registry.md, docs/Director_Routing_Matrix.md, skills/agents/AGENTS-Bootstrap.md, scripts/bootstrap_agent.py
+> Related Docs: AGENTS.md, AGENTS-master.md, docs/agents/system/registry/Agent_Registry.md, docs/agents/system/registry/Director_Routing_Matrix.md, skills/agents/AGENTS-Bootstrap.md, scripts/bootstrap_agent.py
 
 ## 1) Purpose
 

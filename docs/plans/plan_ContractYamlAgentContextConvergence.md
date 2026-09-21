@@ -3,7 +3,7 @@
 **Status:** PROPOSED  
 **Classification:** Governance-Sensitive / Structural  
 **Owner:** System Architecture  
-**Scope:** `AGENTS.md`, `AGENTS-master.md`, `agents/`, `docs/Agent_Contracts/`, contract tooling, skills, and canonical developer documentation
+**Scope:** `AGENTS.md`, `AGENTS-master.md`, `agents/`, `docs/agents/contracts/`, contract tooling, skills, and canonical developer documentation
 
 ## Problem Summary
 
@@ -59,7 +59,7 @@ This is not a cosmetic documentation conversion. A careless conversion could cau
 - `AGENTS.md` is the runtime repository entrypoint.
 - `AGENTS-master.md` defines the global load order and operating rules.
 - `agents/*.md` define specialized agents and include domain contracts.
-- `docs/Agent_Contracts/*.md` contains the current behavioral and governance contracts.
+- `docs/agents/contracts/*.md` contains the current behavioral and governance contracts.
 - `skills/` contains task-specific instructions that reference contracts directly.
 - `server/tests/utils/contractComplianceScanner.js` and related scripts enforce selected contract rules.
 - `server/tests/contractCompliance.test.js` compares compliance findings against a checked-in baseline.
@@ -121,7 +121,7 @@ contracts/<id>.yaml       normative machine-readable rules
 contracts/<id>.md         optional human explanation, examples, and rationale
 ```
 
-The existing `docs/Agent_Contracts/` directory may remain as the compatibility location during migration, but its YAML and Markdown files should use stable contract IDs. After convergence, the directory can either remain the canonical contract family location or be renamed only through a separate approved migration. No new parallel `agent_contracts/` directory should be introduced without a demonstrated tooling need.
+The existing `docs/agents/contracts/` directory may remain as the compatibility location during migration, but its YAML and Markdown files should use stable contract IDs. After convergence, the directory can either remain the canonical contract family location or be renamed only through a separate approved migration. No new parallel `agent_contracts/` directory should be introduced without a demonstrated tooling need.
 
 ### Authority Boundaries
 
@@ -185,7 +185,7 @@ Introduce a validated YAML contract layer and agent-specific context bundles whi
 
 ### Phase 1 — Inventory and authority map
 
-Create a contract inventory and classify every file in `docs/Agent_Contracts/`.
+Create a contract inventory and classify every file in `docs/agents/contracts/`.
 
 The inventory must record:
 
@@ -369,7 +369,7 @@ The migration should reduce, not expand, document categories:
 | --- | --- |
 | User workflows | `docs/USER_GUIDE.md` |
 | Algorithms, architecture, data flow, glossary | `docs/TECHNICAL_GUIDE.md` and `docs/ARCHITECTURE.md` |
-| Normative machine-checkable agent rules | Existing `docs/Agent_Contracts/` contract family, YAML-first where appropriate |
+| Normative machine-checkable agent rules | Existing `docs/agents/contracts/` contract family, YAML-first where appropriate |
 | Human explanation of a contract | Optional companion Markdown in the same contract family |
 | Agent routing and dependencies | `agents/*.yaml` |
 | Agent human profile | `agents/*.md` |
@@ -467,7 +467,7 @@ Do not fold contracts into the user guide or technical manual. Do consolidate ex
 
 ## Form F — Cleanup / Audit Checklist
 
-- [ ] Search for remaining `#include docs/Agent_Contracts/*.md` machine-loading paths.
+- [ ] Search for remaining `#include docs/agents/contracts/*.md` machine-loading paths.
 - [ ] Search for direct references to retired contract filenames.
 - [ ] Search for duplicate contract IDs and rule IDs.
 - [ ] Search for YAML fields not covered by the contract schema.

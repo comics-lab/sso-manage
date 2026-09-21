@@ -91,7 +91,7 @@ do we have a markdown that describes the location and purpose of each agent, the
 
 Expected result:
 
-- `docs/Agent_System_Index.md` is created as the quick map.
+- `docs/agents/system/registry/Agent_System_Index.md` is created as the quick map.
 - `README.md` and `AGENTS.md` point to the index, registry, and routing matrix.
 
 ### 5. Enable Detail Or Verbatim Logging
@@ -112,7 +112,7 @@ enable verbatim logging for this topic, so that the user prompts and final respo
 Expected result:
 
 - `config/local.yaml` retains the compatibility `verbatim_logging` key.
-- `docs/Extended_Logging_Runbook.md` is the single active logging definition.
+- `docs/agents/system/runbooks/Extended_Logging_Runbook.md` is the single active logging definition.
 - `docs/agents/chats/_topic_template.md` uses `Final Agent Response`.
 - Secrets, hidden reasoning, tool output, and intermediate updates remain outside default log scope.
 
@@ -136,7 +136,7 @@ Expected result:
 
 - `config/local.yaml` sets `logging_mode: "standard"`.
 - `verbatim_logging.enabled` is set to `false`.
-- `docs/Extended_Logging_Runbook.md` describes summary-based topic logging by default.
+- `docs/agents/system/runbooks/Extended_Logging_Runbook.md` describes summary-based topic logging by default.
 - Merged detail/verbatim logging becomes opt-in by either phrase.
 - Existing logs are preserved append-only.
 
@@ -154,7 +154,7 @@ a "startup - how to - guide"
 
 Expected result:
 
-- This file, `docs/Startup_How_To_Guide.md`, documents the startup prompt sequence and expected artifacts.
+- This file, `docs/agents/system/runbooks/Startup_How_To_Guide.md`, documents the startup prompt sequence and expected artifacts.
 
 ## Files To Check After Startup
 
@@ -163,16 +163,16 @@ Expected result:
 | [AGENTS.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/AGENTS.md) | Runtime entrypoint and active local operating profile |
 | [AGENTS-master.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/AGENTS-master.md) | Master operating profile inherited from the starter pack |
 | [config/local.yaml](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/config/local.yaml) | Local identity, paths, and standard logging settings |
-| [docs/Agent_System_Index.md](Agent_System_Index.md) | Quick map of agents, contracts, registry, and routing matrix |
-| [docs/Agent_Registry.md](Agent_Registry.md) | Canonical list of agents, purposes, skills, and contracts |
-| [docs/Director_Routing_Matrix.md](Director_Routing_Matrix.md) | Intent/keyword routing rules |
+| [docs/agents/system/registry/Agent_System_Index.md](Agent_System_Index.md) | Quick map of agents, contracts, registry, and routing matrix |
+| [docs/agents/system/registry/Agent_Registry.md](Agent_Registry.md) | Canonical list of agents, purposes, skills, and contracts |
+| [docs/agents/system/registry/Director_Routing_Matrix.md](Director_Routing_Matrix.md) | Intent/keyword routing rules |
 | [skills/agents/AGENTS-Basic.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Basic.md) | Basic Agent persona |
 | [skills/agents/AGENTS-Managing.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Managing.md) | Managing Agent persona for Arthur |
 | [skills/agents/AGENTS-Programming.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Programming.md) | Programming Agent persona for reusable scripts |
-| [docs/Agent_Contracts/Basic_Agent.md](Agent_Contracts/Basic_Agent.md) | Basic Agent contract |
-| [docs/Agent_Contracts/Managing_Agent.md](Agent_Contracts/Managing_Agent.md) | Managing Agent contract |
-| [docs/Agent_Contracts/Programming_Agent.md](Agent_Contracts/Programming_Agent.md) | Programming Agent contract |
-| [docs/Extended_Logging_Runbook.md](Extended_Logging_Runbook.md) | Single active logging policy and runbook |
+| [docs/agents/contracts/Basic_Agent.md](Agent_Contracts/Basic_Agent.md) | Basic Agent contract |
+| [docs/agents/contracts/Managing_Agent.md](Agent_Contracts/Managing_Agent.md) | Managing Agent contract |
+| [docs/agents/contracts/Programming_Agent.md](Agent_Contracts/Programming_Agent.md) | Programming Agent contract |
+| [docs/agents/system/runbooks/Extended_Logging_Runbook.md](Extended_Logging_Runbook.md) | Single active logging policy and runbook |
 | [docs/agents/chats/verbatim_logging.md](agents/chats/verbatim_logging.md) | Logging policy change record |
 | [docs/agents/chats/agent_setup.md](agents/chats/agent_setup.md) | Initial setup topic record |
 
@@ -182,15 +182,15 @@ Check the important files exist:
 
 ```bash
 test -f AGENTS.md
-test -f docs/Agent_System_Index.md
-test -f docs/Agent_Registry.md
-test -f docs/Director_Routing_Matrix.md
+test -f docs/agents/system/registry/Agent_System_Index.md
+test -f docs/agents/system/registry/Agent_Registry.md
+test -f docs/agents/system/registry/Director_Routing_Matrix.md
 test -f skills/agents/AGENTS-Basic.md
 test -f skills/agents/AGENTS-Managing.md
 test -f skills/agents/AGENTS-Programming.md
-test -f docs/Agent_Contracts/Basic_Agent.md
-test -f docs/Agent_Contracts/Managing_Agent.md
-test -f docs/Agent_Contracts/Programming_Agent.md
+test -f docs/agents/contracts/Basic_Agent.md
+test -f docs/agents/contracts/Managing_Agent.md
+test -f docs/agents/contracts/Programming_Agent.md
 ```
 
 Check the active routing and standard logging references:
@@ -204,9 +204,9 @@ rg -n "Arthur|Programming Agent|Agent_System_Index|logging_mode|verbatim_logging
 Start every future session by loading:
 
 1. `AGENTS.md`
-2. `docs/Agent_System_Index.md`
-3. `docs/Agent_Registry.md`
-4. `docs/Director_Routing_Matrix.md`
+2. `docs/agents/system/registry/Agent_System_Index.md`
+3. `docs/agents/system/registry/Agent_Registry.md`
+4. `docs/agents/system/registry/Director_Routing_Matrix.md`
 5. The selected agent persona and contract
 
 Then append a concise summary of the user prompt, final outcome, changed artifacts, and validation to the relevant topic log under `docs/agents/chats/`. Use merged detail/verbatim logging only when Richard explicitly requests either phrase.

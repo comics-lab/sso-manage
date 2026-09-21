@@ -23,8 +23,8 @@ Turn inventory tables into onboarding output, scaffold summaries, or project-lib
 
 ## Related Files
 
-- `docs/Agent_Registry.md`
-- `docs/Director_Routing_Matrix.md`
+- `docs/agents/system/registry/Agent_Registry.md`
+- `docs/agents/system/registry/Director_Routing_Matrix.md`
 
 ## Operational Contract Extensions
 
