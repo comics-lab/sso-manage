@@ -8,6 +8,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 
 | File | Purpose |
 | --- | --- |
+| `docs/agents/system/Agent_System_Overview.md` | Reader-friendly summary of the agent hierarchy, personas, contracts, skills, capabilities, and limits |
 | `AGENTS.md` | Runtime entrypoint and local operating profile for this repo |
 | `AGENTS-master.md` | Master policy profile inherited from the starter pack |
 | `config/local.yaml` | Local identity and path settings; records Richard as user and Arthur as managing agent |

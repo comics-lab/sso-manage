@@ -11,3 +11,7 @@ it is distinct from runtime personas and contracts.
 The canonical runtime files remain `AGENTS.md` and `AGENTS-master.md`.
 Personas remain in `skills/agents/`, and contracts remain in
 `docs/agents/contracts/`.
+
+Start with [`Agent_System_Overview.md`](Agent_System_Overview.md) for a
+reader-friendly summary of the available agents, personas, contracts, skills,
+capabilities, and safety limits.
