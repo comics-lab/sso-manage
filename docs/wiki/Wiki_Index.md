@@ -15,22 +15,24 @@ Use it to:
 
 - [Home](Home)
 - [Codex Startup Guide](../../Codex_Startup_Guide.md)
+- [Repository Documentation TOC](../Repository_Documentation_TOC.md)
 - [Manage Wiki Index](Wiki_Index.md)
-- [Manage and Arthur Integration How-To](../Arthur_Integration_How_To.md)
-- [Agent Governance Audit](../Agent_Governance_Audit.md)
-- [Detail and Extended Logging Runbook](../Extended_Logging_Runbook.md)
+- [Agent System Overview](../agents/system/Agent_System_Overview.md)
+- [Manage and Arthur Integration How-To](../agents/system/runbooks/Arthur_Integration_How_To.md)
+- [Agent Governance Audit](../agents/system/governance/Agent_Governance_Audit.md)
+- [Detail and Extended Logging Runbook](../agents/system/runbooks/Extended_Logging_Runbook.md)
 - [Document Reachability Checklist](../Document_Reachability_Checklist_2026-08-10.md)
 - [Token Efficiency](../token-efficiency.md)
-- [Agent Usage Accounting Governance](../Agent_Usage_Accounting_Governance.md)
+- [Agent Usage Accounting Governance](../agents/system/governance/Agent_Usage_Accounting_Governance.md)
 - [Manage Team Projects Runbook](../Manage_Runbook.md)
-- [Startup How-To Guide](../Startup_How_To_Guide.md)
-- [Agent System Index](../Agent_System_Index.md)
-- [Agent Registry](../Agent_Registry.md)
-- [Director Routing Matrix](../Director_Routing_Matrix.md)
-- [Agent Workflow Diagram](../Agent_Workflow_Diagram.md)
+- [Startup How-To Guide](../agents/system/runbooks/Startup_How_To_Guide.md)
+- [Agent System Index](../agents/system/registry/Agent_System_Index.md)
+- [Agent Registry](../agents/system/registry/Agent_Registry.md)
+- [Director Routing Matrix](../agents/system/registry/Director_Routing_Matrix.md)
+- [Agent Workflow Diagram](../agents/system/diagrams/Agent_Workflow_Diagram.md)
 - [New Analyst Reference Guide](../reference/New_Analyst_Reference_Guide.md)
 - [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
-- [Agent Logging Standard and Runbook](../Extended_Logging_Runbook.md)
+- [Agent Logging Standard and Runbook](../agents/system/runbooks/Extended_Logging_Runbook.md)
 
 ## Core Operational Docs
 
@@ -38,28 +40,24 @@ Use it to:
 - [Manage Resume 2026-04-28](../handoff/RESUME_2026-04-28.md)
 - [Manage Handoff 2026-04-29](../handoff/HANDOFF_2026-04-29.md)
 - [Manage Resume 2026-04-29](../handoff/RESUME_2026-04-29.md)
-- [Repo Mirror Migration](../agents/chats/repo_mirror_migration.md)
-- [Historical Logging Policy Change](../agents/chats/verbatim_logging.md)
-- [Agent Setup](../agents/chats/agent_setup.md)
-- [Policy Sentinel Log](../agents/chats/policy_sentinel_log.md)
 
 ## Contracts
 
-- [Basic Agent Contract](../Agent_Contracts/Basic_Agent.md)
-- [Managing Agent Contract](../Agent_Contracts/Managing_Agent.md)
-- [Programming Agent Contract](../Agent_Contracts/Programming_Agent.md)
-- [App Coding Agent Contract](../Agent_Contracts/App_Coding_Agent.md)
-- [App Documentation Agent Contract](../Agent_Contracts/App_Documentation_Agent.md)
-- [Library Ingest Agent Contract](../Agent_Contracts/Library_Ingest_Agent.md)
-- [Web Platform Agent Contract](../Agent_Contracts/Web_Platform_Agent.md)
-- [Monitor Action Agent Contract](../Agent_Contracts/Monitor_Action_Agent.md)
-- [Policy Sentinel Agent Contract](../Agent_Contracts/Policy_Sentinel_Agent.md)
-- [Data Requests Agent Contract](../Agent_Contracts/Data_Requests_Agent.md)
-- [Data Request Vetting Agent Contract](../Agent_Contracts/Data_Request_Vetting_Agent.md)
-- [Dashboard Analytics Agent Contract](../Agent_Contracts/Dashboard_Analytics_Agent.md)
-- [General Analytics Agent Contract](../Agent_Contracts/General_Analytics_Agent.md)
-- [Director Agent Contract](../Agent_Contracts/Director_Agent.md)
-- [Usage Accounting Agent Contract](../Agent_Contracts/Usage_Accounting_Agent.md)
+- [Basic Agent Contract](../agents/contracts/Basic_Agent.md)
+- [Managing Agent Contract](../agents/contracts/Managing_Agent.md)
+- [Programming Agent Contract](../agents/contracts/Programming_Agent.md)
+- [App Coding Agent Contract](../agents/contracts/App_Coding_Agent.md)
+- [App Documentation Agent Contract](../agents/contracts/App_Documentation_Agent.md)
+- [Library Ingest Agent Contract](../agents/contracts/Library_Ingest_Agent.md)
+- [Web Platform Agent Contract](../agents/contracts/Web_Platform_Agent.md)
+- [Monitor Action Agent Contract](../agents/contracts/Monitor_Action_Agent.md)
+- [Policy Sentinel Agent Contract](../agents/contracts/Policy_Sentinel_Agent.md)
+- [Data Requests Agent Contract](../agents/contracts/Data_Requests_Agent.md)
+- [Data Request Vetting Agent Contract](../agents/contracts/Data_Request_Vetting_Agent.md)
+- [Dashboard Analytics Agent Contract](../agents/contracts/Dashboard_Analytics_Agent.md)
+- [General Analytics Agent Contract](../agents/contracts/General_Analytics_Agent.md)
+- [Director Agent Contract](../agents/contracts/Director_Agent.md)
+- [Usage Accounting Agent Contract](../agents/contracts/Usage_Accounting_Agent.md)
 
 ## Reference And Operations Pages
 
@@ -67,7 +65,7 @@ Use it to:
 - [BRONCODW Record Dictionary Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md)
 - [BRONCODW Record Dictionary Fields Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md)
 - [BRONCODW Metadata Source Scan](../BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md)
-- [Agent Logging Standard and Runbook](../Extended_Logging_Runbook.md)
+- [Agent Logging Standard and Runbook](../agents/system/runbooks/Extended_Logging_Runbook.md)
 - [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
 - [Token Efficiency](../token-efficiency.md)
 - [New Analyst Reference Guide](../reference/New_Analyst_Reference_Guide.md)
@@ -140,7 +138,72 @@ Scan result for wiki-eligible markdown pages in this repo:
 - [Project Inventory Template](../Project_Inventory_Template.md)
 - [Project Inventory Script Contract](../Project_Inventory_Script_Contract.md)
 - [Manage to SSO-MANAGE Merge Record](../Manage_to_SSO-MANAGE_Merge.md)
-- [Agent Diff Report](../Agent_Diff_Report.md)
+- [Agent Diff Report](../agents/system/governance/Agent_Diff_Report.md)
 - [Session Summary 2026-08-05](../handoff/SUMMARY_2026-08-05.md)
 - [Handoff 2026-08-05](../handoff/HANDOFF_2026-08-05.md)
 - [Resume 2026-08-05](../handoff/RESUME_2026-08-05.md)
+
+## Complete Published Page Inventory
+
+The `docs` synchronization mode publishes the following additional Markdown
+pages. They are listed here so that a published page is not silently
+unreachable from the wiki index.
+
+### General, reference, and project documents
+
+- [Repository Documentation TOC](../Repository_Documentation_TOC.md)
+- [Project Bootstrap Guide](../Project_Bootstrap_Guide.md)
+- [Template Discipline](../Template_Discipline.md)
+- [Repository Construction](../repo-construction.md)
+- [New Analyst Reference Guide Manuscript](../reference/New_Analyst_Reference_Guide.manuscript.md)
+
+### Agent collection entrypoints
+
+- [Agents Documentation](../agents/README.md)
+- [Agent Contracts Index](../agents/contracts/README.md)
+- [Agent System Documentation](../agents/system/README.md)
+- [Agent System Overview](../agents/system/Agent_System_Overview.md)
+
+### Additional agent contracts
+
+- [Archive Agent Contract](../agents/contracts/AGENT-ARCHIVE.md)
+- [Inventory Agent Contract](../agents/contracts/AGENT-INVENTORY.md)
+- [Agent Contract Template](../agents/contracts/AgentContract_Template.md)
+- [Ariel Agent Contract](../agents/contracts/Ariel_Agent.md)
+- [BRONCODW Read-Only Query Agent Contract](../agents/contracts/BRONCODW_Read_Only_Query_Agent.md)
+- [Bootstrap Agent Contract](../agents/contracts/Bootstrap_Agent.md)
+- [Controller Agent Contract](../agents/contracts/Controller_Agent.md)
+- [Oracle PeopleSoft Metadata Agent Contract](../agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md)
+- [PeopleSoft Dictionary Curator Agent Contract](../agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md)
+- [Thelma Agent Contract](../agents/contracts/Thelma_Agent.md)
+
+### Additional agent-system governance and procedures
+
+- [Agent Documentation Reorganization](../agents/system/governance/Agent_Documentation_Reorganization_2026-09-21.md)
+- [Agent System Registry](../agents/system/registry/Agent_Registry.md)
+- [Arthur Integration How-To](../agents/system/runbooks/Arthur_Integration_How_To.md)
+
+### Additional handoffs and transfers
+
+- [Handoff 2026-07-27](../handoff/HANDOFF_2026-07-27.md)
+- [Handoff 2026-08-07](../handoff/HANDOFF_2026-08-07.md)
+- [FTES Taught Handoff 2026-08-28](../handoff/HANDOFF_FTES_TAUGHT_2026-08-28.md)
+- [Resume 2026-07-27](../handoff/RESUME_2026-07-27.md)
+- [Resume 2026-08-07](../handoff/RESUME_2026-08-07.md)
+- [Resume 2026-08-14](../handoff/RESUME_2026-08-14.md)
+- [SSO-MANAGE Handoff and Resume](../handoff/SSO-MANAGE_Handoff_Resume.md)
+- [SSO-MANAGE Resume Quickstart](../handoff/SSO-MANAGE_Resume_Quickstart.md)
+- [FTES Taught Transfer](../handoff/TRANSFER_FTES_TAUGHT_2026-08-28.md)
+
+### Active plans
+
+- [Contract YAML Agent Context Convergence Plan](../plans/plan_ContractYamlAgentContextConvergence.md)
+- [Manage Update Proposal](../plans/proposal_update_manage.md)
+
+## Publication boundary
+
+The sync script intentionally excludes `docs/agents/chats/` from wiki
+publication because those files are conversation/topic records rather than
+curated wiki pages. They remain available in the repository and are listed in
+the repository documentation TOC as historical or operational material where
+appropriate.

@@ -336,6 +336,7 @@ rewrite_markdown_links() {
   python3 - "$file" "$current_rel" "$REPO" "$repo_root" "$MANIFEST" <<'PY'
 from pathlib import Path, PurePosixPath
 import re
+import posixpath
 import sys
 
 file_path = Path(sys.argv[1])
@@ -387,8 +388,21 @@ def resolve_target(target: str) -> str:
     while candidate.startswith("./"):
         candidate = candidate[2:]
 
+    # Normalize repository-relative links before looking them up in the
+    # manifest. This is required for links such as ../Manage_Runbook.md from
+    # a document under docs/wiki/. Without normalization, valid source links
+    # survive into the wiki as filesystem-relative paths and resolve to missing
+    # or new-page targets.
+    was_absolute = candidate.startswith("/")
+    if was_absolute:
+        candidate = candidate.lstrip("/")
+    elif candidate.startswith("docs/"):
+        candidate = posixpath.normpath(candidate)
+    else:
+        candidate = posixpath.normpath(posixpath.join(current_dir, candidate))
+
     candidate_path = Path(candidate)
-    if candidate_path.is_absolute():
+    if was_absolute:
         try:
             rel_path = candidate_path.resolve().relative_to(repo_root)
         except Exception:
@@ -413,18 +427,8 @@ def resolve_target(target: str) -> str:
             if external_path:
                 return f"https://github.com/csu-co-pomona/{external_repo}/blob/main/{external_path}{anchor}"
 
-    if candidate.startswith("docs/"):
-        candidate = candidate[5:]
-
     if candidate.endswith(".md"):
-        if candidate.startswith("/"):
-            resolved = candidate.lstrip("/")
-        elif current_dir:
-            resolved = str((PurePosixPath(current_dir) / candidate).as_posix())
-        else:
-            resolved = candidate
-
-        resolved = str(PurePosixPath(resolved))
+        resolved = candidate
         if resolved in slug_for:
             return f"https://github.com/{repo}/wiki/{slug_for[resolved]}{anchor}"
 
