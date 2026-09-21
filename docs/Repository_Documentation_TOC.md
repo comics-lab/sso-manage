@@ -226,6 +226,9 @@ These areas are part of the broader documentation system even though they are
 not all under `docs/`:
 
 - [`../truth/TRUTHS_INDEX.md`](../truth/TRUTHS_INDEX.md) — truth-source index.
+- [`../truth/EXTERNAL/manifest.md`](../truth/EXTERNAL/manifest.md) — external and local candidate manifest.
+- [`../truth/EXTERNAL/peoplesoft_truth_candidates.md`](../truth/EXTERNAL/peoplesoft_truth_candidates.md)
+  — PeopleSoft truth-domain candidate register.
 - [`../templates/`](../templates/) — reusable project, handoff, testing, and
   governance templates.
 - [`../scripts/README.md`](../scripts/README.md) — script collection guide.
@@ -261,4 +264,3 @@ Validation command:
 ```bash
 python3 scripts/verify_agent_governance.py
 ```
-

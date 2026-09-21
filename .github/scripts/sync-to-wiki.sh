@@ -199,6 +199,13 @@ collect_docs_mode() {
   if [[ -f Codex_Startup_Guide.md ]]; then
     append_manifest "Codex_Startup_Guide.md"
   fi
+
+  # This is a bounded, non-row-level planning register. Publish it explicitly
+  # so the PeopleSoft truth-candidate inventory remains discoverable without
+  # publishing the broader truth/ tree.
+  if [[ -f truth/EXTERNAL/peoplesoft_truth_candidates.md ]]; then
+    append_manifest "truth/EXTERNAL/peoplesoft_truth_candidates.md"
+  fi
 }
 
 collect_repo_mode() {

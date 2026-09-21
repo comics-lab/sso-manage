@@ -65,6 +65,7 @@ Use it to:
 - [BRONCODW Record Dictionary Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md)
 - [BRONCODW Record Dictionary Fields Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md)
 - [BRONCODW Metadata Source Scan](../BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md)
+- [PeopleSoft Truth Candidates](../../truth/EXTERNAL/peoplesoft_truth_candidates.md)
 - [Agent Logging Standard and Runbook](../agents/system/runbooks/Extended_Logging_Runbook.md)
 - [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
 - [Token Efficiency](../token-efficiency.md)

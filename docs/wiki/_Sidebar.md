@@ -12,6 +12,7 @@ aka {{AGENT_NAME}}
   - [Reference And Operations Pages](docs-wiki-Wiki_Index#reference-and-operations-pages)
   - [Orphan Audit](docs-wiki-Wiki_Index#orphan-audit)
 - [Agent System Overview](docs-agents-system-Agent_System_Overview)
+- [PeopleSoft Truth Candidates](truth-EXTERNAL-peoplesoft_truth_candidates)
 - [Manage and Arthur Integration How-To](docs-agents-system-runbooks-Arthur_Integration_How_To)
   - [What Arthur / Manage Is Good For](docs-agents-system-runbooks-Arthur_Integration_How_To#what-arthur--manage-is-good-for)
   - [What Arthur / Manage Is Not Good For](docs-agents-system-runbooks-Arthur_Integration_How_To#what-arthur--manage-is-not-good-for)
