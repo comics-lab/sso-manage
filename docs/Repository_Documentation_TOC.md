@@ -65,7 +65,6 @@ Choose the branch that matches the work:
 - Analyst/reference material: [`reference/`](reference/)
 - Handoffs and continuation: [`handoff/`](handoff/)
 - Web/wiki publication: [`wiki/`](wiki/)
-- Log analysis: [`log-analysis/`](log-analysis/)
 - Runbooks: [`runbooks/`](runbooks/)
 - Repository construction and efficiency: [`repo-construction.md`](repo-construction.md)
   and [`token-efficiency.md`](token-efficiency.md)
@@ -104,6 +103,7 @@ not override `AGENTS.md`, `AGENTS-master.md`, truth sources, or current policy.
 - [`repo-construction.md`](repo-construction.md)
 - [`token-efficiency.md`](token-efficiency.md)
 - [`Document_Reachability_Checklist_2026-08-10.md`](Document_Reachability_Checklist_2026-08-10.md)
+- [`Repository_File_Inventory_and_Link_Audit_2026-09-23.md`](Repository_File_Inventory_and_Link_Audit_2026-09-23.md)
 
 ## Agent system documentation
 
@@ -193,21 +193,6 @@ Additional dated and project-specific records:
 - [`reference/Windows_WSL_Developer_Setup.md`](reference/Windows_WSL_Developer_Setup.md)
   — Windows/WSL setup reference.
 - Generated PDF: `reference/New_Analyst_Reference_Guide.pdf`.
-
-## Log-analysis reports
-
-The [`log-analysis/`](log-analysis/) tree contains reports grouped by
-environment or purpose:
-
-- `compare/` — comparison reports.
-- `dev-01/` — development environment reports.
-- `prd-01/` — production environment reports.
-- `prd-02/` — second production environment reports.
-- `security/` — suspicious-activity and security reports.
-- `tst-01/` — test environment reports.
-
-Each environment collection may contain bot-review, day-by-day, and user-IP
-summaries. These are analytical outputs, not operating policy.
 
 ## Runbooks and wiki material
 
