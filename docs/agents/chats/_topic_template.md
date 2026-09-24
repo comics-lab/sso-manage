@@ -8,6 +8,9 @@
 ## Agent Runtime Identity (Current)
 - agent_type: <browser|ide|terminal>
 - host: <ChatGPT|Gemini|Codex|Copilot|Other>
+- runtime: <codex-cli|vscode|other>
+- session_id: <stable session identifier>
+- task_id: <bounded task identifier>
 - environment: <browser name/version OR IDE name/version OR shell name>
 - os: <os name/version>
 - workspace: <repo path or project name>
@@ -15,6 +18,14 @@
 - model: <if disclosed by host>
 - timestamp: <YYYY-MM-DD HH:MM America/Los_Angeles>
 - method: <auto|manual>
+
+## Invocation Metadata
+- primary_agent: <stable registry agent ID>
+- supporting_agents: <comma-separated stable IDs, or none>
+- skills_loaded: <stable skill names, or none>
+- contracts_applied: <contract IDs, or none>
+- attribution_source: <runtime|exit-summary|manual|estimate>
+- attribution_confidence: <high|medium|low|unknown>
 
 ## Session — <YYYY-MM-DD HH:MM America/Los_Angeles> — <Short Summary>
 

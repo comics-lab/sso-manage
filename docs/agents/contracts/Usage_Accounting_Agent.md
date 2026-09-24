@@ -12,7 +12,7 @@ sessions, agents, skills, contracts, and bounded tasks.
 
 ## Inputs and outputs
 
-Inputs are runtime usage events, final exit summaries, approved identifiers,
+Inputs are runtime usage events from CLI or IDE hosts, final exit summaries, approved identifiers,
 dated pricing profiles, and existing ledger records. Outputs are machine-
 readable ledger entries, measured-versus-estimated summaries, variance warnings,
 and cost estimates labeled with currency, model, date, and source.
@@ -40,7 +40,7 @@ and cost estimates labeled with currency, model, date, and source.
 
 ## Acceptance criteria
 
-- Every record has stable ID, source, timestamp, model, confidence, and status.
+- Every record has stable ID, runtime/host, source, timestamp, model, confidence, and status.
 - Allocations are bounded and explain their method.
 - Costs are `unpriced` without a complete dated pricing profile.
 - Reports identify limitations, redaction, and non-billing status.

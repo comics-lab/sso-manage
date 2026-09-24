@@ -39,8 +39,9 @@ measured.
 
 ## Required record fields
 
-Record `record_id`, timestamp, session/task identifiers, agent, skill, contract,
-model label, source (`runtime`, `exit-summary`, or `estimate`), input tokens,
+Record `record_id`, timestamp, session/task identifiers, runtime (`codex-cli`,
+`vscode`, or `other`), host, agent, skill, contract, model label, source
+(`runtime`, `exit-summary`, `manual`, or `estimate`), input tokens,
 cached input tokens, output tokens, reasoning tokens, total tokens, pricing
 profile or `unpriced`, allocation method, confidence, reconciliation status, and
 redaction statement.

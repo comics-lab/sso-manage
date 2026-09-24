@@ -68,6 +68,22 @@ not ordinary documentation.
 | [`scan_verify.sh`](scan_verify.sh) | Show the latest wiki-sync workflow result | Read-only GitHub status query |
 | [`build_new_analyst_reference_guide.py`](build_new_analyst_reference_guide.py) | Build the curated analyst reference PDF from selected Markdown | Writes only the requested local manuscript/PDF output |
 | [`verify_agent_governance.py`](verify_agent_governance.py) | Check referenced governance files for existence and basic semantic fit | Read-only validation |
+| [`record_agent_event.py`](record_agent_event.py) | Append a redaction-safe agent lifecycle event to the JSONL ledger | Appends only to the specified local ledger |
+| [`validate_agent_ledger.py`](validate_agent_ledger.py) | Validate event or usage JSONL records | Read-only validation |
+
+### Agent invocation and usage records
+
+The portable invocation procedure is documented in
+[`docs/agents/system/runbooks/Agent_Invocation_and_Accounting_Runbook.md`](../docs/agents/system/runbooks/Agent_Invocation_and_Accounting_Runbook.md).
+It supports both Codex CLI and the VS Code extension by recording the runtime,
+host, stable agent/skill/contract identifiers, evidence source, and confidence.
+The scripts are intentionally run with `python3`; executable permissions are
+not required.
+
+```bash
+python3 scripts/record_agent_event.py --help
+python3 scripts/validate_agent_ledger.py --help
+```
 
 ### `build_new_analyst_reference_guide.py`
 
