@@ -22,6 +22,19 @@ when that layout is not present. The two repository names
 `ap_curriculumbuilder` and `github-workflows` are intentionally excluded by
 the repository-management shell scripts.
 
+## Environment and workstation scripts
+
+Workstation-level helpers are consolidated under
+[`scripts/environment_scripts/`](environment_scripts/). Read its README before
+using those files, especially [`manage.sh`](environment_scripts/manage.sh),
+which must be sourced to export environment variables into the current shell.
+
+The tracked `manage.sh` is sanitized and uses `XXXXX` placeholders. Credentials
+must be supplied through a private, untracked mechanism and must never be
+committed or printed. The directory also contains connection-scan reports and
+spreadsheets that may contain sensitive values; treat them as data artifacts,
+not ordinary documentation.
+
 ## Common Prerequisites
 
 - Python 3.10+ for the Python scripts.
