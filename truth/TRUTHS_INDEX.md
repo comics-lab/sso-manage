@@ -26,6 +26,7 @@ This index is the canonical inventory of truth files for the coding starter pack
 | PS-REF-003 | `truth/Campus Solutions Developer GPT/Proof_of_Truth_Summaries.md` | Parseability summary | TBD | 2026-08-05 PST | Quarterly | Draft | Notes on source files and proof-of-truth handling |
 | PS-REF-004 | `truth/Campus Solutions Developer GPT/QuickStart_datasets.md` | Operating guide | TBD | 2026-08-05 PST | Quarterly | Draft | Dataset use and source-selection guidance |
 | PS-REF-005 | `truth/Campus Solutions Developer GPT/QuickStart_sql.md` | Operating guide | TBD | 2026-08-05 PST | Quarterly | Draft | SQL orientation and query-construction guidance |
+| PS-OPS-001 | `truth/PEOPLESOFT/PS_VIEWS_and_PS_TABLES_Source_Policy.md` | Owner-provided operational policy | Richard | 2026-09-28 PDT | On change | Active | Authoritative freshness, locality, refresh-cadence, performance, and source-selection rules for `PS_VIEWS` and `PS_TABLES` |
 | PS-STD-001 | `truth/CPP/SQL and Data Standards - Summary.md` | Local standard | TBD | 2026-08-05 PST | Quarterly | Draft | SQL and data standards summary |
 | PS-STD-002 | `truth/CPP/Pomona PeopleSoft Development Standards - Summary.md` | Local standard | TBD | 2026-08-05 PST | Quarterly | Draft | PeopleSoft development standards summary |
 | PS-GOV-001 | `truth/CPP/Data_Request_Vetting/README.md` | Governance scaffold | TBD | 2026-08-05 PST | Monthly | Draft | FERPA/PII/data-request vetting placeholder; URLs and policy sources remain to be verified |

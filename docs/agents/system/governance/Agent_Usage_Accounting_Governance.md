@@ -38,6 +38,8 @@ Accounting reports contain aggregates and approved identifiers only, state that
 accounting is not necessarily provider billing, and include a redaction statement.
 
 - Established: skill, governance reference, contract, persona, and routing docs.
-- Pending: choose ledger format/path, configure approved pricing profiles, and
-  determine whether runtime machine-readable usage events are available.
-- Pending: validate a sample exit summary without recording surrounding content.
+- Established: JSONL event ledger, Codex hook adapter, lifecycle-completeness
+  validation, explicit governance/decision declarations, and aggregate
+  Markdown/JSON reports.
+- Pending: configure approved pricing profiles and validate a sample runtime or
+  exit-summary usage record without recording surrounding content.

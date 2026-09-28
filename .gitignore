@@ -1,4 +1,13 @@
-.codex
+.codex/*
+!.codex/hooks.json
+!.codex/memories/
+.codex/memories/*
+!.codex/memories/extensions/
+.codex/memories/extensions/*
+!.codex/memories/extensions/ad_hoc/
+.codex/memories/extensions/ad_hoc/*
+!.codex/memories/extensions/ad_hoc/notes/
+!.codex/memories/extensions/ad_hoc/notes/*.md
 .venv/
 __pycache__/
 *.py[cod]

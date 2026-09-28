@@ -55,6 +55,20 @@ For columns, retain `COLUMN_ID`/position and use:
 metadata. Same-name objects must remain separate until a documented comparison
 proves a narrower relationship.
 
+### Operational source selection
+
+Apply the authoritative local policy in
+[`truth/PEOPLESOFT/PS_VIEWS_and_PS_TABLES_Source_Policy.md`](../../../truth/PEOPLESOFT/PS_VIEWS_and_PS_TABLES_Source_Policy.md):
+
+- use `PS_VIEWS` when the latest available transactional data is required;
+- prefer local `PS_TABLES` when its daily refresh currency is sufficient and
+  responsiveness is the priority;
+- account for the remote Chancellor's Office database link used by `PS_VIEWS`;
+- do not assume a scheduled `PS_TABLES` refresh succeeded when freshness is
+  material; and
+- document owner choice and freshness/performance rationale rather than
+  treating same-named objects as interchangeable.
+
 ## 4. SQL preflight rules
 
 Allow only a single, read-only statement per execution unless SQLCL behavior

@@ -45,15 +45,22 @@ Complete once per project/runtime.
 
 1. `AGENTS.md` (entrypoint and repo overrides)
 2. `AGENTS-master.md` (this file; shared policy baseline)
-3. a) `docs/agents/system/registry/Agent_System_Index.md`, 
-   b) `docs/agents/system/registry/Agent_Registry.md`, and 
+3. a) `docs/agents/system/registry/Agent_System_Index.md`,
+   b) `docs/agents/system/registry/Agent_Registry.md`, and
    c) `docs/agents/system/registry/Director_Routing_Matrix.md` (operating map)
 4. `truth/TRUTHS_INDEX.md` and the relevant files under `truth/` (authoritative facts, if present)
-5. The selected persona under `skills/agents/`, 
-   matching contract under `docs/agents/contracts/`, 
+5. Relevant repository-local memory extensions under
+   `.codex/memories/extensions/ad_hoc/notes/` (portable advisory context only)
+6. The selected persona under `skills/agents/`,
+   matching contract under `docs/agents/contracts/`,
    and required `skills/*/SKILL.md`
-6. Relevant `templates/` (output and governance patterns)
-7. Current handoff/resume files and recent `logs/` (operational context, not higher authority than policy or truth)
+7. Relevant `templates/` (output and governance patterns)
+8. Current handoff/resume files and recent `logs/` (operational context, not higher authority than policy or truth)
+
+Repository-local memory extensions support continuity when SSO-MANAGE is the
+first repository loaded for cross-repository coordination. They are advisory,
+must cite their repository authority when one exists, and never override
+policy, contracts, or indexed truth.
 
 `scripts/` is executable tooling, not a truth layer. Read only the scripts relevant to the requested work and inspect their current behavior before relying on them.
 

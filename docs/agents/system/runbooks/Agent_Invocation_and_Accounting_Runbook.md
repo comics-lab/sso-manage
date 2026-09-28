@@ -27,6 +27,23 @@ The host is evidence about where the work occurred, not a different governance
 system. CLI wrappers may add more events; VS Code sessions may depend on explicit
 agent-side event records and a user-provided exit summary.
 
+## Automated Codex lifecycle capture
+
+The repository-local [`.codex/hooks.json`](../../../../.codex/hooks.json) sends
+allowlisted lifecycle metadata to `scripts/capture_codex_hook_event.py`. It
+records session start/end, turn start/stop, subagent start, and tool completion.
+The adapter deliberately discards prompts, assistant messages, tool inputs,
+tool responses, and transcript contents.
+
+On first use, review and trust the project hooks with `/hooks`. Hook changes
+produce a new trust hash and require another review. Start a new Codex session
+after enabling or changing hooks.
+
+Automatic lifecycle events do not prove that a registry persona, skill, or
+contract governed a decision. Each tracked task must therefore add one
+`governance_declared` event. Use `applied`, `not_required`, `bypassed`, or
+`unknown`; do not infer missing attribution.
+
 ## Event ledger
 
 Append events to:
@@ -53,9 +70,50 @@ python3 scripts/record_agent_event.py \
 ```
 
 Required lifecycle events are `session_started`, `task_started`, `agent_routed`,
-`agent_loaded`, `skill_loaded`, `contract_applied`, `validation_completed`,
-`task_completed`, and `session_closed`. Add tool and error events when useful;
-do not copy unrestricted tool output into the ledger.
+`agent_loaded`, `skill_loaded`, `contract_applied`, `governance_declared`,
+`validation_completed`, `task_completed`, and `session_closed`. Skills may be
+explicitly `not_required` when the routing matrix requires none. Add decision,
+tool, and error events when useful; do not copy unrestricted tool output into
+the ledger.
+
+Example applied-governance declaration:
+
+```bash
+python3 scripts/record_agent_event.py \
+  --event-type governance_declared \
+  --session-id SESSION_ID \
+  --task-id TURN_ID \
+  --runtime vscode \
+  --host "Codex IDE extension" \
+  --governance-status applied \
+  --expected-agent agent_usage_accounting \
+  --actual-agent agent_usage_accounting \
+  --expected-skill agent-usage-accounting \
+  --actual-skill agent-usage-accounting \
+  --expected-contract Usage_Accounting_Agent \
+  --actual-contract Usage_Accounting_Agent \
+  --basis docs/agents/system/registry/Director_Routing_Matrix.md \
+  --source manual \
+  --confidence high
+```
+
+Record only material observable decisions. A decision event is an outcome and
+source reference, not hidden reasoning:
+
+```bash
+python3 scripts/record_agent_event.py \
+  --event-type decision_recorded \
+  --session-id SESSION_ID \
+  --task-id TURN_ID \
+  --runtime vscode \
+  --host "Codex IDE extension" \
+  --decision-id DEC-SESSION-SHORT \
+  --decision-type implementation \
+  --governance-status applied \
+  --basis docs/agents/system/runbooks/Agent_Invocation_and_Accounting_Runbook.md \
+  --source manual \
+  --confidence high
+```
 
 ## Usage ledger
 
@@ -95,7 +153,30 @@ python3 scripts/validate_agent_ledger.py --kind usage logs/usage/usage.jsonl
 ```
 
 The validator checks JSON shape, required fields, stable identifiers, and
-portable enum values. It does not inspect or infer sensitive content.
+portable enum values. For schema-v2 tasks it also checks lifecycle completeness
+and expected-versus-actual declarations. Use `--no-lifecycle` only for
+structural diagnosis of an incomplete ledger. It does not inspect or infer
+sensitive content.
+
+## Reports
+
+Generate the current Markdown and JSON reports with:
+
+```bash
+python3 scripts/report_agent_usage.py
+```
+
+Outputs are written to:
+
+```text
+logs/agent_events/reports/agent-usage-latest.md
+logs/agent_events/reports/agent-usage-latest.json
+```
+
+The `SessionEnd` hook generates the same reports automatically. Reports expose
+aggregates, identifiers, lifecycle gaps, governance status, and decision counts.
+They do not contain prompt, response, tool, SQL, credential, PII, or hidden
+reasoning content.
 
 ## Session closeout
 
@@ -105,4 +186,3 @@ portable enum values. It does not inspect or infer sensitive content.
 4. Reconcile estimates without overwriting source values.
 5. Validate the JSONL ledger.
 6. Confirm that temporary detail/extended logging has ended.
-

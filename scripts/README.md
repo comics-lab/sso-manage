@@ -69,7 +69,9 @@ not ordinary documentation.
 | [`build_new_analyst_reference_guide.py`](build_new_analyst_reference_guide.py) | Build the curated analyst reference PDF from selected Markdown | Writes only the requested local manuscript/PDF output |
 | [`verify_agent_governance.py`](verify_agent_governance.py) | Check referenced governance files for existence and basic semantic fit | Read-only validation |
 | [`record_agent_event.py`](record_agent_event.py) | Append a redaction-safe agent lifecycle event to the JSONL ledger | Appends only to the specified local ledger |
+| [`capture_codex_hook_event.py`](capture_codex_hook_event.py) | Convert allowlisted Codex lifecycle hook metadata into agent events | Appends metadata; generates reports at session end |
 | [`validate_agent_ledger.py`](validate_agent_ledger.py) | Validate event or usage JSONL records | Read-only validation |
+| [`report_agent_usage.py`](report_agent_usage.py) | Aggregate lifecycle, governance, decision, and available usage metadata | Writes Markdown and JSON reports under the requested output directory |
 
 ### Agent invocation and usage records
 
@@ -83,7 +85,14 @@ not required.
 ```bash
 python3 scripts/record_agent_event.py --help
 python3 scripts/validate_agent_ledger.py --help
+python3 scripts/report_agent_usage.py --help
 ```
+
+Repository-local Codex automation is configured in `.codex/hooks.json`. Review
+and trust it with `/hooks`, then begin a new session. Hooks capture only
+allowlisted identifiers and lifecycle metadata; they do not store prompt,
+response, tool-input, tool-output, transcript, credential, SQL, PII, or hidden
+reasoning content.
 
 ### `build_new_analyst_reference_guide.py`
 
