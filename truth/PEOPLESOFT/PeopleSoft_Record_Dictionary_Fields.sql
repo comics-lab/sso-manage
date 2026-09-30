@@ -1,4 +1,4 @@
-"WITH
+WITH
 /* Identify which fieldnames represent subrecords (from parent PSRECFIELD). */
 subrec_names AS (
   SELECT DISTINCT f.fieldname AS subrecname
@@ -122,4 +122,5 @@ LEFT JOIN pskeydefn k
   ON k.recname   = a.recname
  AND k.indexid   = '_'
  AND k.fieldname = a.fieldname
-ORDER BY a.recname, a.order1, a.order2"
+ORDER BY a.recname, a.order1, a.order2
+;

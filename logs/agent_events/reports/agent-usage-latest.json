@@ -1,22 +1,24 @@
 {
   "agent_counts": {
     "agent_basic": 2,
-    "agent_controller": 5,
+    "agent_controller": 6,
     "agent_managing": 6,
-    "agent_oracle_peoplesoft_metadata": 12
+    "agent_oracle_peoplesoft_metadata": 12,
+    "agent_programming": 12
   },
-  "complete_v2_task_count": 9,
+  "complete_v2_task_count": 13,
   "contract_counts": {
     "Basic_Agent": 1,
-    "Controller_Agent": 4,
+    "Controller_Agent": 5,
     "Managing_Agent": 5,
-    "Oracle_PeopleSoft_Metadata_Agent": 6
+    "Oracle_PeopleSoft_Metadata_Agent": 6,
+    "Programming_Agent": 12
   },
   "decision_governance_counts": {
-    "applied": 11
+    "applied": 14
   },
   "decision_type_counts": {
-    "implementation": 8,
+    "implementation": 11,
     "policy": 2,
     "routing": 1
   },
@@ -24,33 +26,34 @@
     "agent_loaded": 9,
     "agent_routed": 9,
     "contract_applied": 9,
-    "decision_recorded": 11,
+    "decision_recorded": 14,
     "error_escalated": 1,
     "error_resolved": 1,
-    "governance_declared": 10,
-    "session_closed": 2,
-    "session_started": 2,
+    "governance_declared": 13,
+    "session_closed": 7,
+    "session_started": 3,
     "skill_loaded": 12,
-    "task_completed": 9,
-    "task_started": 12,
-    "tool_completed": 100,
-    "validation_completed": 12
+    "task_completed": 17,
+    "task_started": 16,
+    "tool_completed": 139,
+    "validation_completed": 15
   },
   "event_ledger": "logs/agent_events/agent-events.jsonl",
-  "generated_at": "2026-09-28T23:02:43.230655+00:00",
+  "generated_at": "2026-09-29T21:28:38.270642+00:00",
   "governance_status_counts": {
-    "applied": 10,
+    "applied": 13,
     "missing": 1
   },
-  "record_count": 199,
+  "record_count": 265,
   "redaction": "Aggregates and identifiers only; no prompts, tool content, SQL, PII, credentials, or hidden reasoning.",
   "session_count": 2,
   "skill_counts": {
     "AGENTS-Managing": 2,
+    "not_required": 12,
     "oracle-peoplesoft-metadata": 6,
     "policy-sentinel": 6
   },
-  "task_count": 11,
+  "task_count": 14,
   "tasks": [
     {
       "actual_agent": "agent_managing",
@@ -211,16 +214,65 @@
         "Controller_Agent"
       ],
       "actual_skills": [],
-      "complete": false,
+      "complete": true,
       "decision_count": 1,
-      "event_count": 14,
+      "event_count": 31,
       "governance_status": "applied",
-      "missing_lifecycle_events": [
-        "task_completed"
-      ],
+      "missing_lifecycle_events": [],
       "schema_version": 2,
       "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
       "task_id": "01a0ea3d-0d76-7bd3-a3bd-6667e36a8ea5"
+    },
+    {
+      "actual_agent": "agent_programming",
+      "actual_contracts": [
+        "Programming_Agent"
+      ],
+      "actual_skills": [
+        "not_required"
+      ],
+      "complete": true,
+      "decision_count": 2,
+      "event_count": 24,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a0ee8e-72c9-7e41-afec-5220b5571334"
+    },
+    {
+      "actual_agent": "agent_programming",
+      "actual_contracts": [
+        "Programming_Agent"
+      ],
+      "actual_skills": [
+        "not_required"
+      ],
+      "complete": true,
+      "decision_count": 1,
+      "event_count": 11,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a0eeae-24ea-7921-a0e2-fe9315b547e7"
+    },
+    {
+      "actual_agent": "agent_programming",
+      "actual_contracts": [
+        "Programming_Agent"
+      ],
+      "actual_skills": [
+        "not_required"
+      ],
+      "complete": true,
+      "decision_count": 0,
+      "event_count": 8,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a0eebf-70ae-7231-9796-8c338656323d"
     },
     {
       "actual_agent": null,
@@ -240,5 +292,5 @@
     "available": false,
     "record_count": 0
   },
-  "v2_task_count": 10
+  "v2_task_count": 13
 }

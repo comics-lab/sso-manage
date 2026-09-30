@@ -8,6 +8,44 @@
    source CTEs.  Effective-dated joins remain in the final query because
    their effective dates depend on the term row being joined.
 
+   TERM / YEAR SEMANTICS
+   ---------------------
+   These rules apply to the semester-era population beginning with STRM 2187.
+   A four-character STRM has the form xyyz.  The value reconstructed as
+   x || '0' || yy is the calendar year of that term, not always the ending
+   year of its reporting year.  The final character z is the semester code:
+
+     z = 5  Summer  (normal SESSION_CODE OU)
+     z = 7  Fall    (normal SESSION_CODE 1)
+     z = 1  Winter  (normal SESSION_CODE OW)
+     z = 3  Spring  (normal SESSION_CODE 1)
+
+   ACAD_YEAR is the authoritative reporting-year end.  YEAR_START is
+   ACAD_YEAR - 1 and YEAR_END is ACAD_YEAR.  Thus Fall STRM 2187 has
+   ACAD_YEAR 2019 and label 2018-2019; Spring STRM 2193 has the same label.
+   The term's own calendar year is ACAD_YEAR - 1 for suffix 5/7 and ACAD_YEAR
+   for suffix 1/3.  The trailing four characters of DESCR and DESCRSHORT are
+   exposed as validation aids for that term calendar year.
+
+   A true Academic Year consists of Fall, optional Winter, and Spring.  A
+   College Year consists of Summer, Fall, optional Winter, and Spring.  Thus
+   Summer receives a College-Year label but no true Academic-Year label.
+   Winter is optional: the term sequence must come from PS_TERM_TBL rather
+   than assuming that every reconstructed year contains a Winter STRM.
+
+   PS_TERM_TBL remains authoritative for ACAD_CAREER and source ACAD_YEAR.
+   Labels are constructed from the source ACAD_YEAR.  If ACAD_YEAR is ever
+   unavailable, an STRM fallback must treat suffix 5/7 as the start-year term
+   and suffix 1/3 as the end-year term.  params.year_basis chooses which label is
+   exposed as REPORTING_YEAR_LABEL; it does not itself remove term rows.
+
+   TERM_SESSION_CODE is descriptive, not a universal join constant.  Actual
+   class-level SESSION_CODE values remain part of detailed class, enrollment,
+   attribute, and combined-section keys because a STRM can contain additional
+   sessions.  Term metadata joins use STRM together with ACAD_CAREER; joining
+   on STRM alone can attach UGRD metadata to another career.  This distinction
+   is critical when grouping or calculating FTES by year.
+
    CURRENT SOURCE SUBSTITUTIONS
    -----------------------------
    Local PS_TABLES replacements currently in use:
@@ -176,29 +214,95 @@ params AS (
     SELECT '2187' AS first_term,
            MAX(t.STRM) KEEP (
                DENSE_RANK LAST ORDER BY t.TERM_BEGIN_DT
-           ) AS end_term
+           ) AS end_term,
+           'CY' AS year_basis
+           -- 'CY' AS year_basis -- Choose one:
+           -- AY for true Academic Year (Fall/Winter/Spring), or
+           -- CY for College Year (Summer/Fall/Winter/Spring).
       FROM PS_TABLES.PS_TERM_TBL t
      WHERE t.INSTITUTION = 'POCMP'
        AND t.ACAD_CAREER = 'UGRD'
+       AND t.DESCR NOT LIKE '%Term%'
        AND t.TERM_BEGIN_DT <= ADD_MONTHS(SYSDATE, 24)
 ),
 
 -- ============================================================================
-/* TERM_BASE: the filtered academic-term/calendar population.  The STRM range
-   is bounded at both ends so future terms beyond params.end_term cannot enter
-   the query. */
+/* TERM_BASE: the filtered POCMP undergraduate term population.  This block
+   intentionally matches CTE3 term_data except for CTE3's CURRENT_TERM fields.
+   TERM_SESSION_CODE describes the normal session associated with each term
+   suffix; it is not a class-level join key because a STRM can contain other
+   SESSION_CODE values.
+
+   A true Academic Year contains Fall, optional Winter, and Spring.  A College
+   Year also contains the preceding Summer.  Both labels use ACAD_YEAR as the
+   ending year; STRM 2187 and 2193, for example, both label as 2018-2019. */
 
 term_base AS (
     SELECT t.INSTITUTION,
            t.ACAD_CAREER,
            t.STRM,
            t.ACAD_YEAR,
+           t.DESCR,
+           t.DESCRSHORT,
+           t.TERM_BEGIN_DT,
+           t.TERM_END_DT,
            t.SSR_TRMAC_LAST_DT,
-           t.TERM_BEGIN_DT
+           SUBSTR(t.STRM, 4, 1) AS TERM_SUFFIX,
+           CASE SUBSTR(t.STRM, 4, 1)
+               WHEN '5' THEN 'SUMMER'
+               WHEN '7' THEN 'FALL'
+               WHEN '1' THEN 'WINTER'
+               WHEN '3' THEN 'SPRING'
+               ELSE 'UNKNOWN'
+           END AS TERM_SEASON,
+           CASE SUBSTR(t.STRM, 4, 1)
+               WHEN '5' THEN 'OU'
+               WHEN '7' THEN '1'
+               WHEN '1' THEN 'OW'
+               WHEN '3' THEN '1'
+           END AS TERM_SESSION_CODE,
+           CASE
+               WHEN SUBSTR(t.STRM, 4, 1) IN ('5', '7')
+               THEN TO_NUMBER(t.ACAD_YEAR) - 1
+               WHEN SUBSTR(t.STRM, 4, 1) IN ('1', '3')
+               THEN TO_NUMBER(t.ACAD_YEAR)
+           END AS TERM_CALENDAR_YEAR,
+           SUBSTR(TRIM(t.DESCR), -4) AS DESCR_YEAR_TEXT,
+           SUBSTR(TRIM(t.DESCRSHORT), -4) AS DESCRSHORT_YEAR_TEXT,
+           TO_NUMBER(t.ACAD_YEAR) - 1 AS YEAR_START,
+           TO_NUMBER(t.ACAD_YEAR) AS YEAR_END,
+           CASE
+               WHEN SUBSTR(t.STRM, 4, 1) IN ('7', '1', '3') THEN
+                   TO_CHAR(TO_NUMBER(t.ACAD_YEAR) - 1, 'FM0000') || '-' ||
+                   TO_CHAR(TO_NUMBER(t.ACAD_YEAR), 'FM0000')
+           END AS ACADEMIC_YEAR_LABEL,
+           CASE
+               WHEN SUBSTR(t.STRM, 4, 1) IN ('7', '1', '3') THEN 'Y'
+               ELSE 'N'
+           END AS ACADEMIC_YEAR_MEMBER,
+           TO_CHAR(TO_NUMBER(t.ACAD_YEAR) - 1, 'FM0000') || '-' ||
+           TO_CHAR(TO_NUMBER(t.ACAD_YEAR), 'FM0000') AS COLLEGE_YEAR_LABEL,
+           CASE
+               WHEN SUBSTR(t.STRM, 4, 1) IN ('5', '7', '1', '3') THEN 'Y'
+               ELSE 'N'
+           END AS COLLEGE_YEAR_MEMBER,
+           CASE
+               WHEN p.year_basis = 'AY'
+                AND SUBSTR(t.STRM, 4, 1) IN ('7', '1', '3')
+               THEN TO_CHAR(TO_NUMBER(t.ACAD_YEAR) - 1, 'FM0000') || '-' ||
+                    TO_CHAR(TO_NUMBER(t.ACAD_YEAR), 'FM0000')
+               WHEN p.year_basis = 'CY'
+                AND SUBSTR(t.STRM, 4, 1) IN ('5', '7', '1', '3')
+               THEN TO_CHAR(TO_NUMBER(t.ACAD_YEAR) - 1, 'FM0000') || '-' ||
+                    TO_CHAR(TO_NUMBER(t.ACAD_YEAR), 'FM0000')
+           END AS REPORTING_YEAR_LABEL,
+           p.year_basis AS YEAR_BASIS
      FROM PS_TABLES.PS_TERM_TBL t
      CROSS JOIN params p
      WHERE t.STRM BETWEEN p.first_term AND p.end_term
        AND t.INSTITUTION = 'POCMP'
+       AND t.ACAD_CAREER = 'UGRD'
+       AND t.DESCR NOT LIKE '%Term%'
 ),
 -- ============================================================================
 /* CLASS_BASE: valid, primary class sections for the reporting population. 
@@ -327,17 +431,20 @@ combined_class_base AS (
 ),
 -- ============================================================================
 /* STUDENT_ENROLLMENT_BASE: eligible enrollment rows and unit measures. 
+  NOTE: by ignoring SESSION_CODE like 'OU' you are ignoring all SUMMER TERMS
+  this makes the Calculation AY and not CY based...
  - - - - 2,309,517 rows
 */
    
 student_enrollment_base AS (
-    SELECT se.STRM,
-           se.CLASS_NBR,
-           se.EMPLID,
-           se.ACAD_CAREER,
-           se.SESSION_CODE,
-           se.UNT_TAKEN,
-           se.UNT_PRGRSS
+    SELECT *
+--           se.STRM,
+--           se.CLASS_NBR,
+--           se.EMPLID,
+--           se.ACAD_CAREER,
+--           se.SESSION_CODE,
+--           se.UNT_TAKEN,
+--           se.UNT_PRGRSS
       FROM PS_TABLES.PS_STDNT_ENRL se
      CROSS JOIN params p
      WHERE se.STRM BETWEEN p.first_term AND p.end_term
@@ -468,9 +575,7 @@ acad_plan_keyset AS (
            p.EFFDT,
            p.EFFSEQ
       FROM acad_prog_current p
-)
-select count(*) from acad_plan_keyset;
-,
+),
 -- ============================================================================
 /* ACAD_PLAN_SOURCE_KEYS: removes TERM_STRM because PS_ACAD_PLAN has no term
    key; this limits the source lookup to distinct program keys. */
