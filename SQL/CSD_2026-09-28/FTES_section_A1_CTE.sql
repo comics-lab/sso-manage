@@ -211,7 +211,7 @@ WITH
    -- the full data dump is 84731 rows and took well over 20 minutes to complete.
    
 params AS (
-    SELECT '2187' AS first_term,
+    SELECT '2267' AS first_term,
            MAX(t.STRM) KEEP (
                DENSE_RANK LAST ORDER BY t.TERM_BEGIN_DT
            ) AS end_term,
@@ -1147,7 +1147,16 @@ select fte.*
  order by 
       strm, acad_year, acad_career, rpt_acad_group,
       rpt_acad_org, rpt_subject, rpt_class_nbr
+
+
 ;
+/*
+select fte.*
+  from fte_query fte
+ where 1=0
+;
+desc result last_query_id();
+*/
 -- ============================================================================
 -- ############################################################################
 -- ============================================================================

@@ -96,7 +96,7 @@ WITH
            MAX(t.STRM) KEEP (
              DENSE_RANK LAST ORDER BY t.TERM_BEGIN_DT
            ) AS end_term,
-           'AY' AS year_basis
+           'CY' AS year_basis
            -- 'CY' AS year_basis -- Choose one:
            -- AY for true Academic Year (Fall/Winter/Spring), or
            -- CY for College Year (Summer/Fall/Winter/Spring).
@@ -1018,6 +1018,7 @@ WITH
 -- Final row-count validation block.
 -- Returns a single numeric result without creating or changing warehouse state.
 -- ----------------------------------------------------------------------------
+
 
   SELECT DISTINCT
         md.*

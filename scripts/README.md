@@ -72,6 +72,7 @@ not ordinary documentation.
 | [`capture_codex_hook_event.py`](capture_codex_hook_event.py) | Convert allowlisted Codex lifecycle hook metadata into agent events | Appends metadata; generates reports at session end |
 | [`validate_agent_ledger.py`](validate_agent_ledger.py) | Validate event or usage JSONL records | Read-only validation |
 | [`report_agent_usage.py`](report_agent_usage.py) | Aggregate lifecycle, governance, decision, and available usage metadata | Writes Markdown and JSON reports under the requested output directory |
+| [`describe_oracle_query.py`](describe_oracle_query.py) | Ask Oracle to parse a saved `SELECT`/`WITH` query and report its result-column metadata without executing or fetching rows | Supports `python-oracledb` or SQLcl's JDBC jar; defaults to `BRONCODW_UID`/`BRONCODW_PW` |
 
 ### Agent invocation and usage records
 
@@ -86,6 +87,7 @@ not required.
 python3 scripts/record_agent_event.py --help
 python3 scripts/validate_agent_ledger.py --help
 python3 scripts/report_agent_usage.py --help
+python3 scripts/describe_oracle_query.py --help
 ```
 
 Repository-local Codex automation is configured in `.codex/hooks.json`. Review
