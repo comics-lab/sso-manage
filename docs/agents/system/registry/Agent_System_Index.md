@@ -19,6 +19,8 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | `docs/agents/system/governance/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
 | `docs/agents/system/runbooks/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
 | `docs/agents/system/runbooks/Agent_Invocation_and_Accounting_Runbook.md` | Portable CLI/VS Code event attribution and usage-record procedure |
+| `docs/agents/system/runbooks/GitHub_MCP_Server_Runbook.md` | Least-privilege GitHub MCP installation, verification, troubleshooting, and proposed governance improvements |
+| `docs/agents/system/runbooks/MCP_Server_Opportunity_Assessment.md` | Codex-first assessment of useful MCP servers across active agents, skills, contracts, guardrails, and token-efficiency goals |
 | `docs/agents/system/schemas/` | JSON schemas for append-only agent events and usage records |
 | `archive/README.md` | Cold-storage boundary and rules for historical transcripts, handoffs, and logs |
 | `docs/Project_Bootstrap_Guide.md` | Guide for spawning new project scaffolds from the Manage master library |
