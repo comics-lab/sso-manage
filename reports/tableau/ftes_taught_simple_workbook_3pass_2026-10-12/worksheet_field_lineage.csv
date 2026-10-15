@@ -1,0 +1,998 @@
+Worksheet,Data_Source_ID,Origin_Table,Technical_Field_ID,Field_Display_Name,Actual_Physical_Field,Tableau_Field_Type,Field_Length_Limit,Calculated_Formula_Expression
+Changelog Sheet,federated.0dmtrkd1hry7h116fakc207hefcj,[Sheet1],Author,Author,Author,string,N/A,None (Physical Database Column)
+Changelog Sheet,federated.0dmtrkd1hry7h116fakc207hefcj,Calculated Field Layer / Parameter,Calculation_4450963834285199360,(i),Calculation_4450963834285199360,string,N/A,"""(i)"""
+Changelog Sheet,federated.0dmtrkd1hry7h116fakc207hefcj,[Sheet1],Date,Date,Date,datetime,N/A,None (Physical Database Column)
+Changelog Sheet,federated.0dmtrkd1hry7h116fakc207hefcj,[Sheet1],Purpose,Purpose,Purpose,string,N/A,None (Physical Database Column)
+Dictionary Terms,federated.0vs1sv30j7xaxg1dcju6u0exmm09,Calculated Field Layer / Parameter,Calculation_3403595432206938112,Info,Calculation_3403595432206938112,string,N/A,' '
+Dictionary Terms,federated.0vs1sv30j7xaxg1dcju6u0exmm09,[Data Dictionary],Definition,Definition,Definition,string,N/A,None (Physical Database Column)
+Dictionary Terms,federated.0vs1sv30j7xaxg1dcju6u0exmm09,[Data Dictionary],Label or Phrase,Label or Phrase,Label or Phrase,string,N/A,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],COLLEGE,College,COLLEGE,string,30,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1034983494765662208,TERM GOAL,Calculation_1034983494765662208,real,N/A,[FTES_GOAL]
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1126462863943970837,FTES Variance,Calculation_1126462863943970837,real,N/A,"IFNULL(((SUM([Calculation_44473113642921985])-[Calculation_911415994024955905])/[Calculation_911415994024955905]),0)
+
+
+
+//OLD WRONG HAD TO REVERSE THE SUBTRACTION
+//IFNULL((([Term Goal]-SUM([FTES Taught Actual]))/[Term Goal]),0)
+
+
+
+//([Term Goal]-SUM([FTES Taught Actual]))/[Term Goal]
+
+
+
+
+//OLD WORKING BASED ON PARAMETER
+//(SUM([FTES Goals])-SUM([FTES Taught Actual]))/SUM([FTES Goals])"
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1325184250405986304,Term  ,Calculation_1325184250405986304,string,N/A,"[Term Ldesc (copy)_1837187187307384833]
+
+//[Strm  ]
+
+//CASE ISNULL([TERM_LDESC])
+//WHEN ISNULL([TERM_LDESC]) THEN [Updated Term Ldesc]
+
+//ELSE
+
+//REPLACE([TERM_LDESC],'Term','Semester')
+//END"
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_44473113642921985,FTES Taught Actual,Calculation_44473113642921985,real,N/A,"//IFNULL([FTES_TAUGHT],0)
+IFNULL([FTES_ACTUALS],0)"
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356,Term.,Calculation_638666746989625356,string,N/A,"[TERM LDESC (copy)_1837187187307429890]
+
+//[Term Sdesc]
+
+
+//CASE ISNULL([TERM_SDESC])
+//WHEN ISNULL([TERM_SDESC]) THEN [Updated Term Sdesc]
+
+//ELSE
+
+//[TERM_SDESC]
+//END"
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_911415994024955905,Term Goal,Calculation_911415994024955905,real,N/A,"IFNULL(SUM([Calculation_1034983494765662208]),0)"
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],DEPARTMENT,Department,DEPARTMENT,string,30,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],FTES_ACTUALS,Ftes Actuals,FTES_ACTUALS,real,N/A,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],FTES_GOAL,FTES_GOAL,FTES_GOAL,131,N/A,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],SEATS_FILLED,Seats Filled,SEATS_FILLED,real,N/A,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],SEATS_OFFERED,Seats Offered,SEATS_OFFERED,real,N/A,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],SECTION_COUNT,Section Count,SECTION_COUNT,real,N/A,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],STRM,Strm,STRM,string,4,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],SUBJECT,Subject,SUBJECT,string,8,None (Physical Database Column)
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,TERM LDESC (copy)_1837187187307429890,TERM SDESC,TERM LDESC (copy)_1837187187307429890,string,N/A,"IF [STRM]='2187' THEN 'F 2018'
+ELSEIF [STRM]='2193' THEN 'SP 2019'
+ELSEIF [STRM]='2195' THEN 'SU 2019'
+ELSEIF [STRM]='2197' THEN 'F 2019'
+ELSEIF [STRM]='2201' THEN 'W 2020'
+ELSEIF [STRM]='2203' THEN 'SP 2020'
+ELSEIF [STRM]='2205' THEN 'SU 2020'
+ELSEIF [STRM]='2207' THEN 'F 2020'
+ELSEIF [STRM]='2211' THEN 'W 2021'
+ELSEIF [STRM]='2213' THEN 'SP 2021'
+ELSEIF [STRM]='2215' THEN 'SU 2021'
+ELSEIF [STRM]='2217' THEN 'F 2021'
+ELSEIF [STRM]='2221' THEN 'W 2022'
+ELSEIF [STRM]='2223' THEN 'SP 2022'
+ELSEIF [STRM]='2225' THEN 'SU 2022'
+ELSEIF [STRM]='2227' THEN 'F 2022'
+ELSEIF [STRM]='2231' THEN 'W 2023'
+ELSEIF [STRM]='2233' THEN 'SP 2023'
+ELSEIF [STRM]='2235' THEN 'SU 2023'
+ELSEIF [STRM]='2237' THEN 'F 2023'
+ELSEIF [STRM]='2241' THEN 'W 2024'
+ELSEIF [STRM]='2243' THEN 'SP 2024'
+ELSEIF [STRM]='2245' THEN 'SU 2024'
+ELSEIF [STRM]='2247' THEN 'F 2024'
+ELSEIF [STRM]='2251' THEN 'W 2025'
+ELSEIF [STRM]='2253' THEN 'SP 2025'
+ELSEIF [STRM]='2255' THEN 'SU 2025'
+ELSEIF [STRM]='2257' THEN 'F 2025'
+ELSEIF [STRM]='2261' THEN 'W 2026'
+ELSEIF [STRM]='2263' THEN 'SP 2026'
+ELSEIF [STRM]='2265' THEN 'SU 2026'
+ELSEIF [STRM]='2267' THEN 'F 2026'
+ELSEIF [STRM]='2271' THEN 'W 2027'
+ELSEIF [STRM]='2273' THEN 'SP 2027'
+ELSEIF [STRM]='2275' THEN 'SU 2027'
+ELSEIF [STRM]='2277' THEN 'F 2027'
+ELSEIF [STRM]='2281' THEN 'W 2028'
+ELSEIF [STRM]='2283' THEN 'SP 2028'
+ELSEIF [STRM]='2285' THEN 'SU 2028'
+ELSEIF [STRM]='2287' THEN 'F 2028'
+ELSEIF [STRM]='2291' THEN 'W 2029'
+ELSEIF [STRM]='2293' THEN 'SP 2029'
+ELSEIF [STRM]='2295' THEN 'SU 2029'
+ELSEIF [STRM]='2297' THEN 'F 2029'
+
+END"
+FTES,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Ldesc (copy)_1837187187307384833,TERM LDESC,Term Ldesc (copy)_1837187187307384833,string,N/A,"IF [STRM]='2187' THEN 'Fall Semester 2018'
+ELSEIF [STRM]='2193' THEN 'Spring Semester 2019'
+ELSEIF [STRM]='2195' THEN 'Summer Semester 2019'
+ELSEIF [STRM]='2197' THEN 'Fall Semester 2019'
+ELSEIF [STRM]='2201' THEN 'Winter Intersession 2020'
+ELSEIF [STRM]='2203' THEN 'Spring Semester 2020'
+ELSEIF [STRM]='2205' THEN 'Summer Semester 2020'
+ELSEIF [STRM]='2207' THEN 'Fall Semester 2020'
+ELSEIF [STRM]='2211' THEN 'Winter Intersession 2021'
+ELSEIF [STRM]='2213' THEN 'Spring Semester 2021'
+ELSEIF [STRM]='2215' THEN 'Summer Semester 2021'
+ELSEIF [STRM]='2217' THEN 'Fall Semester 2021'
+ELSEIF [STRM]='2221' THEN 'Winter Intersession 2022'
+ELSEIF [STRM]='2223' THEN 'Spring Semester 2022'
+ELSEIF [STRM]='2225' THEN 'Summer Semester 2022'
+ELSEIF [STRM]='2227' THEN 'Fall Semester 2022'
+ELSEIF [STRM]='2231' THEN 'Winter Intersession 2023'
+ELSEIF [STRM]='2233' THEN 'Spring Semester 2023'
+ELSEIF [STRM]='2235' THEN 'Summer Semester 2023'
+ELSEIF [STRM]='2237' THEN 'Fall Semester 2023'
+ELSEIF [STRM]='2241' THEN 'Winter Intersession 2024'
+ELSEIF [STRM]='2243' THEN 'Spring Semester 2024'
+ELSEIF [STRM]='2245' THEN 'Summer Semester 2024'
+ELSEIF [STRM]='2247' THEN 'Fall Semester 2024'
+ELSEIF [STRM]='2251' THEN 'Winter Intersession 2025'
+ELSEIF [STRM]='2253' THEN 'Spring Semester 2025'
+ELSEIF [STRM]='2255' THEN 'Summer Semester 2025'
+ELSEIF [STRM]='2257' THEN 'Fall Semester 2025'
+ELSEIF [STRM]='2261' THEN 'Winter Intersession 2026'
+ELSEIF [STRM]='2263' THEN 'Spring Semester 2026'
+ELSEIF [STRM]='2265' THEN 'Summer Semester 2026'
+ELSEIF [STRM]='2267' THEN 'Fall Semester 2026'
+ELSEIF [STRM]='2271' THEN 'Winter Intersession 2027'
+ELSEIF [STRM]='2273' THEN 'Spring Semester 2027'
+ELSEIF [STRM]='2275' THEN 'Summer Semester 2027'
+ELSEIF [STRM]='2277' THEN 'Fall Semester 2027'
+ELSEIF [STRM]='2281' THEN 'Winter Intersession 2028'
+ELSEIF [STRM]='2283' THEN 'Spring Semester 2028'
+ELSEIF [STRM]='2285' THEN 'Summer Semester 2028'
+ELSEIF [STRM]='2287' THEN 'Fall Semester 2028'
+ELSEIF [STRM]='2291' THEN 'Winter Intersession 2029'
+ELSEIF [STRM]='2293' THEN 'Spring Semester 2029'
+ELSEIF [STRM]='2295' THEN 'Summer Semester 2029'
+ELSEIF [STRM]='2297' THEN 'Fall Semester 2029'
+END"
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],COLLEGE,College,COLLEGE,string,30,None (Physical Database Column)
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1325184250405986304,Term  ,Calculation_1325184250405986304,string,N/A,"[Term Ldesc (copy)_1837187187307384833]
+
+//[Strm  ]
+
+//CASE ISNULL([TERM_LDESC])
+//WHEN ISNULL([TERM_LDESC]) THEN [Updated Term Ldesc]
+
+//ELSE
+
+//REPLACE([TERM_LDESC],'Term','Semester')
+//END"
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_44473113642921985,FTES Taught Actual,Calculation_44473113642921985,real,N/A,"//IFNULL([FTES_TAUGHT],0)
+IFNULL([FTES_ACTUALS],0)"
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356,Term.,Calculation_638666746989625356,string,N/A,"[TERM LDESC (copy)_1837187187307429890]
+
+//[Term Sdesc]
+
+
+//CASE ISNULL([TERM_SDESC])
+//WHEN ISNULL([TERM_SDESC]) THEN [Updated Term Sdesc]
+
+//ELSE
+
+//[TERM_SDESC]
+//END"
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],DEPARTMENT,Department,DEPARTMENT,string,30,None (Physical Database Column)
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],FTES_ACTUALS,Ftes Actuals,FTES_ACTUALS,real,N/A,None (Physical Database Column)
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],STRM,Strm,STRM,string,4,None (Physical Database Column)
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],SUBJECT,Subject,SUBJECT,string,8,None (Physical Database Column)
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,TERM LDESC (copy)_1837187187307429890,TERM SDESC,TERM LDESC (copy)_1837187187307429890,string,N/A,"IF [STRM]='2187' THEN 'F 2018'
+ELSEIF [STRM]='2193' THEN 'SP 2019'
+ELSEIF [STRM]='2195' THEN 'SU 2019'
+ELSEIF [STRM]='2197' THEN 'F 2019'
+ELSEIF [STRM]='2201' THEN 'W 2020'
+ELSEIF [STRM]='2203' THEN 'SP 2020'
+ELSEIF [STRM]='2205' THEN 'SU 2020'
+ELSEIF [STRM]='2207' THEN 'F 2020'
+ELSEIF [STRM]='2211' THEN 'W 2021'
+ELSEIF [STRM]='2213' THEN 'SP 2021'
+ELSEIF [STRM]='2215' THEN 'SU 2021'
+ELSEIF [STRM]='2217' THEN 'F 2021'
+ELSEIF [STRM]='2221' THEN 'W 2022'
+ELSEIF [STRM]='2223' THEN 'SP 2022'
+ELSEIF [STRM]='2225' THEN 'SU 2022'
+ELSEIF [STRM]='2227' THEN 'F 2022'
+ELSEIF [STRM]='2231' THEN 'W 2023'
+ELSEIF [STRM]='2233' THEN 'SP 2023'
+ELSEIF [STRM]='2235' THEN 'SU 2023'
+ELSEIF [STRM]='2237' THEN 'F 2023'
+ELSEIF [STRM]='2241' THEN 'W 2024'
+ELSEIF [STRM]='2243' THEN 'SP 2024'
+ELSEIF [STRM]='2245' THEN 'SU 2024'
+ELSEIF [STRM]='2247' THEN 'F 2024'
+ELSEIF [STRM]='2251' THEN 'W 2025'
+ELSEIF [STRM]='2253' THEN 'SP 2025'
+ELSEIF [STRM]='2255' THEN 'SU 2025'
+ELSEIF [STRM]='2257' THEN 'F 2025'
+ELSEIF [STRM]='2261' THEN 'W 2026'
+ELSEIF [STRM]='2263' THEN 'SP 2026'
+ELSEIF [STRM]='2265' THEN 'SU 2026'
+ELSEIF [STRM]='2267' THEN 'F 2026'
+ELSEIF [STRM]='2271' THEN 'W 2027'
+ELSEIF [STRM]='2273' THEN 'SP 2027'
+ELSEIF [STRM]='2275' THEN 'SU 2027'
+ELSEIF [STRM]='2277' THEN 'F 2027'
+ELSEIF [STRM]='2281' THEN 'W 2028'
+ELSEIF [STRM]='2283' THEN 'SP 2028'
+ELSEIF [STRM]='2285' THEN 'SU 2028'
+ELSEIF [STRM]='2287' THEN 'F 2028'
+ELSEIF [STRM]='2291' THEN 'W 2029'
+ELSEIF [STRM]='2293' THEN 'SP 2029'
+ELSEIF [STRM]='2295' THEN 'SU 2029'
+ELSEIF [STRM]='2297' THEN 'F 2029'
+
+END"
+FTES Taught by College - viz % Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Ldesc (copy)_1837187187307384833,TERM LDESC,Term Ldesc (copy)_1837187187307384833,string,N/A,"IF [STRM]='2187' THEN 'Fall Semester 2018'
+ELSEIF [STRM]='2193' THEN 'Spring Semester 2019'
+ELSEIF [STRM]='2195' THEN 'Summer Semester 2019'
+ELSEIF [STRM]='2197' THEN 'Fall Semester 2019'
+ELSEIF [STRM]='2201' THEN 'Winter Intersession 2020'
+ELSEIF [STRM]='2203' THEN 'Spring Semester 2020'
+ELSEIF [STRM]='2205' THEN 'Summer Semester 2020'
+ELSEIF [STRM]='2207' THEN 'Fall Semester 2020'
+ELSEIF [STRM]='2211' THEN 'Winter Intersession 2021'
+ELSEIF [STRM]='2213' THEN 'Spring Semester 2021'
+ELSEIF [STRM]='2215' THEN 'Summer Semester 2021'
+ELSEIF [STRM]='2217' THEN 'Fall Semester 2021'
+ELSEIF [STRM]='2221' THEN 'Winter Intersession 2022'
+ELSEIF [STRM]='2223' THEN 'Spring Semester 2022'
+ELSEIF [STRM]='2225' THEN 'Summer Semester 2022'
+ELSEIF [STRM]='2227' THEN 'Fall Semester 2022'
+ELSEIF [STRM]='2231' THEN 'Winter Intersession 2023'
+ELSEIF [STRM]='2233' THEN 'Spring Semester 2023'
+ELSEIF [STRM]='2235' THEN 'Summer Semester 2023'
+ELSEIF [STRM]='2237' THEN 'Fall Semester 2023'
+ELSEIF [STRM]='2241' THEN 'Winter Intersession 2024'
+ELSEIF [STRM]='2243' THEN 'Spring Semester 2024'
+ELSEIF [STRM]='2245' THEN 'Summer Semester 2024'
+ELSEIF [STRM]='2247' THEN 'Fall Semester 2024'
+ELSEIF [STRM]='2251' THEN 'Winter Intersession 2025'
+ELSEIF [STRM]='2253' THEN 'Spring Semester 2025'
+ELSEIF [STRM]='2255' THEN 'Summer Semester 2025'
+ELSEIF [STRM]='2257' THEN 'Fall Semester 2025'
+ELSEIF [STRM]='2261' THEN 'Winter Intersession 2026'
+ELSEIF [STRM]='2263' THEN 'Spring Semester 2026'
+ELSEIF [STRM]='2265' THEN 'Summer Semester 2026'
+ELSEIF [STRM]='2267' THEN 'Fall Semester 2026'
+ELSEIF [STRM]='2271' THEN 'Winter Intersession 2027'
+ELSEIF [STRM]='2273' THEN 'Spring Semester 2027'
+ELSEIF [STRM]='2275' THEN 'Summer Semester 2027'
+ELSEIF [STRM]='2277' THEN 'Fall Semester 2027'
+ELSEIF [STRM]='2281' THEN 'Winter Intersession 2028'
+ELSEIF [STRM]='2283' THEN 'Spring Semester 2028'
+ELSEIF [STRM]='2285' THEN 'Summer Semester 2028'
+ELSEIF [STRM]='2287' THEN 'Fall Semester 2028'
+ELSEIF [STRM]='2291' THEN 'Winter Intersession 2029'
+ELSEIF [STRM]='2293' THEN 'Spring Semester 2029'
+ELSEIF [STRM]='2295' THEN 'Summer Semester 2029'
+ELSEIF [STRM]='2297' THEN 'Fall Semester 2029'
+END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],COLLEGE,College,COLLEGE,string,30,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[CURRENT TERM],CURRENT_TERM,CURRENT_TERM,CURRENT_TERM,129,4,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,CY (copy)_1837187187307356160,CY.,CY (copy)_1837187187307356160,string,N/A,"IF [Calculation_638666746989625356 - Split 1]='F' OR [Calculation_638666746989625356 - Split 1]='SU' THEN
+STR([Calculation_638666746989625356 - Split 2])+'-'+RIGHT(STR(INT(INT([Calculation_638666746989625356 - Split 2])+1)),2)
+
+ELSE
+STR(INT(INT([Calculation_638666746989625356 - Split 2])-1))+'-'+RIGHT(STR([Calculation_638666746989625356 - Split 2]),2)
+END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,CY. (Class TBL) (copy) (copy) (copy)_1787366113903452188,CY. (Prev Term),CY. (Class TBL) (copy) (copy) (copy)_1787366113903452188,string,N/A,"IF [Term. - Split 1 (copy) (copy) (copy) (copy)_1787366113902735382]='F' OR [Term. - Split 1 (copy) (copy) (copy) (copy)_1787366113902735382]='SU' THEN
+STR([Term. - Split 2 (copy) (copy) (copy) (copy)_1787366113903104025] )+'-'+RIGHT(STR(INT(INT([Term. - Split 2 (copy) (copy) (copy) (copy)_1787366113903104025])+1)),2)
+
+ELSE
+STR(INT(INT([Term. - Split 2 (copy) (copy) (copy) (copy)_1787366113903104025])-1))+'-'+RIGHT(STR([Term. - Split 2 (copy) (copy) (copy) (copy)_1787366113903104025]),2)
+END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,CY. (Class TBL) (copy)_1787366113903435802,CY. (Current Term),CY. (Class TBL) (copy)_1787366113903435802,string,N/A,"IF [Term. - Split 1 (copy) (copy)_1787366113902604307]='F' OR [Term. - Split 1 (copy) (copy)_1787366113902604307]='SU' THEN
+STR([Term. - Split 2 (copy) (copy)_1787366113903087639] )+'-'+RIGHT(STR(INT(INT([Term. - Split 2 (copy) (copy)_1787366113903087639])+1)),2)
+
+ELSE
+STR(INT(INT([Term. - Split 2 (copy) (copy)_1787366113903087639])-1))+'-'+RIGHT(STR([Term. - Split 2 (copy) (copy)_1787366113903087639]),2)
+END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,CY. (copy) (copy)_1787366113900556306,CY. (Class TBL),CY. (copy) (copy)_1787366113900556306,string,N/A,"IF [Term. - Split 1 (copy)_1787366113899147280]='F' OR [Term. - Split 1 (copy)_1787366113899147280]='SU' THEN
+STR([Term. - Split 2 (copy)_1787366113899147281] )+'-'+RIGHT(STR(INT(INT([Term. - Split 2 (copy)_1787366113899147281])+1)),2)
+
+ELSE
+STR(INT(INT([Term. - Split 2 (copy)_1787366113899147281])-1))+'-'+RIGHT(STR([Term. - Split 2 (copy)_1787366113899147281]),2)
+END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1862238452375928832,Term Buttons Current,Calculation_1862238452375928832,string,N/A,"IF [STRM (PS_TERM_TBL)] = [CURRENT_TERM] THEN ""Current Term""
+ELSEIF  [STRM (PS_TERM_TBL)] = [NEXT_TERM] THEN ""Next Term""
+END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_44473113642921985,FTES Taught Actual,Calculation_44473113642921985,real,N/A,"//IFNULL([FTES_TAUGHT],0)
+IFNULL([FTES_ACTUALS],0)"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746980720647,Current FTES Taught,Calculation_638666746980720647,real,N/A,SUM([Calculation_44473113642921985])/2
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356 - Split 1,Term. - Split 1,Calculation_638666746989625356 - Split 1,string,N/A,"TRIM( SPLIT( [Calculation_638666746989625356], "" "", 1 ) )"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356 - Split 2,Term. - Split 2,Calculation_638666746989625356 - Split 2,string,N/A,"TRIM( SPLIT( [Calculation_638666746989625356], "" "", 2 ) )"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356,Term.,Calculation_638666746989625356,string,N/A,"[TERM LDESC (copy)_1837187187307429890]
+
+//[Term Sdesc]
+
+
+//CASE ISNULL([TERM_SDESC])
+//WHEN ISNULL([TERM_SDESC]) THEN [Updated Term Sdesc]
+
+//ELSE
+
+//[TERM_SDESC]
+//END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],DEPARTMENT,Department,DEPARTMENT,string,30,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[CURRENT TERM],DESCRSHORT (CURRENT TERM),DESCRSHORT (CURRENT TERM),DESCRSHORT,129,10,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[PREVIOUS TERM],DESCRSHORT (PREVIOUS TERM),DESCRSHORT (PREVIOUS TERM),DESCRSHORT,129,10,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[PS_TERM_TBL],DESCRSHORT,Descrshort,DESCRSHORT,string,10,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],FTES_ACTUALS,Ftes Actuals,FTES_ACTUALS,real,N/A,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[NEXT TERM],NEXT_TERM,NEXT_TERM,NEXT_TERM,129,4,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[PS_TERM_TBL],STRM (PS_TERM_TBL),Strm (Ps Term Tbl),STRM,string,4,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],STRM,Strm,STRM,string,4,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],SUBJECT,Subject,SUBJECT,string,8,None (Physical Database Column)
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,TERM LDESC (copy)_1837187187307429890,TERM SDESC,TERM LDESC (copy)_1837187187307429890,string,N/A,"IF [STRM]='2187' THEN 'F 2018'
+ELSEIF [STRM]='2193' THEN 'SP 2019'
+ELSEIF [STRM]='2195' THEN 'SU 2019'
+ELSEIF [STRM]='2197' THEN 'F 2019'
+ELSEIF [STRM]='2201' THEN 'W 2020'
+ELSEIF [STRM]='2203' THEN 'SP 2020'
+ELSEIF [STRM]='2205' THEN 'SU 2020'
+ELSEIF [STRM]='2207' THEN 'F 2020'
+ELSEIF [STRM]='2211' THEN 'W 2021'
+ELSEIF [STRM]='2213' THEN 'SP 2021'
+ELSEIF [STRM]='2215' THEN 'SU 2021'
+ELSEIF [STRM]='2217' THEN 'F 2021'
+ELSEIF [STRM]='2221' THEN 'W 2022'
+ELSEIF [STRM]='2223' THEN 'SP 2022'
+ELSEIF [STRM]='2225' THEN 'SU 2022'
+ELSEIF [STRM]='2227' THEN 'F 2022'
+ELSEIF [STRM]='2231' THEN 'W 2023'
+ELSEIF [STRM]='2233' THEN 'SP 2023'
+ELSEIF [STRM]='2235' THEN 'SU 2023'
+ELSEIF [STRM]='2237' THEN 'F 2023'
+ELSEIF [STRM]='2241' THEN 'W 2024'
+ELSEIF [STRM]='2243' THEN 'SP 2024'
+ELSEIF [STRM]='2245' THEN 'SU 2024'
+ELSEIF [STRM]='2247' THEN 'F 2024'
+ELSEIF [STRM]='2251' THEN 'W 2025'
+ELSEIF [STRM]='2253' THEN 'SP 2025'
+ELSEIF [STRM]='2255' THEN 'SU 2025'
+ELSEIF [STRM]='2257' THEN 'F 2025'
+ELSEIF [STRM]='2261' THEN 'W 2026'
+ELSEIF [STRM]='2263' THEN 'SP 2026'
+ELSEIF [STRM]='2265' THEN 'SU 2026'
+ELSEIF [STRM]='2267' THEN 'F 2026'
+ELSEIF [STRM]='2271' THEN 'W 2027'
+ELSEIF [STRM]='2273' THEN 'SP 2027'
+ELSEIF [STRM]='2275' THEN 'SU 2027'
+ELSEIF [STRM]='2277' THEN 'F 2027'
+ELSEIF [STRM]='2281' THEN 'W 2028'
+ELSEIF [STRM]='2283' THEN 'SP 2028'
+ELSEIF [STRM]='2285' THEN 'SU 2028'
+ELSEIF [STRM]='2287' THEN 'F 2028'
+ELSEIF [STRM]='2291' THEN 'W 2029'
+ELSEIF [STRM]='2293' THEN 'SP 2029'
+ELSEIF [STRM]='2295' THEN 'SU 2029'
+ELSEIF [STRM]='2297' THEN 'F 2029'
+
+END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Buttons (copy)_1862238453020487682,CY Buttons,Term Buttons (copy)_1862238453020487682,string,N/A,"IF [CY. (Class TBL) (copy)_1787366113903435802] = [CY. (copy) (copy)_1787366113900556306] THEN ""Current CY""
+else [CY. (Class TBL) (copy) (copy) (copy)_1787366113903452188]
+END"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Buttons (group) (copy)_1862238453020545027,CY Buttons (group),Term Buttons (group) (copy)_1862238453020545027,string,N/A,None
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term. - Split 1 (copy) (copy) (copy) (copy)_1787366113902735382,Term. - Split 1 (Prev Term),Term. - Split 1 (copy) (copy) (copy) (copy)_1787366113902735382,string,N/A,"TRIM( SPLIT( [DESCRSHORT (PREVIOUS TERM)], "" "", 1 ) )"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term. - Split 1 (copy) (copy)_1787366113902604307,Term. - Split 1 (Current Term),Term. - Split 1 (copy) (copy)_1787366113902604307,string,N/A,"TRIM( SPLIT( [DESCRSHORT (CURRENT TERM)], "" "", 1 ) )"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term. - Split 1 (copy)_1787366113899147280,Term. - Split 1 (Class Table Main),Term. - Split 1 (copy)_1787366113899147280,string,N/A,"TRIM( SPLIT( [DESCRSHORT (CURRENT TERM)], "" "", 1 ) )"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term. - Split 2 (copy) (copy) (copy) (copy)_1787366113903104025,Term. - Split 2 (Prev Term),Term. - Split 2 (copy) (copy) (copy) (copy)_1787366113903104025,string,N/A,"TRIM( SPLIT( [DESCRSHORT (PREVIOUS TERM)], "" "", 2 ) )"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term. - Split 2 (copy) (copy)_1787366113903087639,Term. - Split 2 (Current Term),Term. - Split 2 (copy) (copy)_1787366113903087639,string,N/A,"TRIM( SPLIT( [DESCRSHORT (CURRENT TERM)], "" "", 2 ) )"
+FTES Taught by College CY - viz Complete,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term. - Split 2 (copy)_1787366113899147281,Term. - Split 2 (Class Table Main),Term. - Split 2 (copy)_1787366113899147281,string,N/A,"TRIM( SPLIT( [DESCRSHORT], "" "", 2 ) )"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],ACAD_GROUP,ACAD_GROUP,ACAD_GROUP,129,5,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],ACAD_ORG,ACAD_ORG,ACAD_ORG,129,10,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],COLLEGE,College,COLLEGE,string,30,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,CY (copy)_1837187187307356160,CY.,CY (copy)_1837187187307356160,string,N/A,"IF [Calculation_638666746989625356 - Split 1]='F' OR [Calculation_638666746989625356 - Split 1]='SU' THEN
+STR([Calculation_638666746989625356 - Split 2])+'-'+RIGHT(STR(INT(INT([Calculation_638666746989625356 - Split 2])+1)),2)
+
+ELSE
+STR(INT(INT([Calculation_638666746989625356 - Split 2])-1))+'-'+RIGHT(STR([Calculation_638666746989625356 - Split 2]),2)
+END"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,CY FTES Goal Calculation (copy)_1599622314306072578,CY FTES Goal,CY FTES Goal Calculation (copy)_1599622314306072578,real,N/A,"IFNULL([Calculation_1250311851550687250], 0)"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1250311851550687250,CY FTES Goal Calculation,Calculation_1250311851550687250,real,N/A,"IFNULL(AVG([POM_REG_TGHT_FTES (Custom SQL Query1)]), AVG([POM_REG_TGHT_FTES]))"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1415537682759614467,FTES CY Goal,Calculation_1415537682759614467,real,N/A,"IF [CY (copy)_1837187187307356160] > '2024-25' 
+THEN 
+{ FIXED [CY (copy)_1837187187307356160], [ACAD_ORG], [SUBJECT]: [Calculation_2074189125814472713] } / 3 
+         ELSEIF 
+        ([CY (copy)_1837187187307356160] = '2019-20' AND [SUBJECT] = 'IGE')
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [COLLEGE], [ACAD_ORG], [DEPARTMENT], [SUBJECT]: SUM([FTES_GOAL]) }/ 6
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] = '2020-21' AND [SUBJECT] = 'IGE')
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [COLLEGE], [ACAD_ORG], [DEPARTMENT], [SUBJECT]: SUM([FTES_GOAL]) }/ 6
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] = '2021-22' AND [SUBJECT] = 'IGE')
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [COLLEGE], [ACAD_ORG], [DEPARTMENT], [SUBJECT]: SUM([FTES_GOAL]) }/ 6
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] <= '2023-24' AND [CY (copy)_1837187187307356160] >= '2019-20' AND [SUBJECT] IN ('EWS'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [ACAD_GROUP],[SUBJECT]: ([CY FTES Goal Calculation (copy)_1599622314306072578]) }/ 3
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] <= '2023-24' AND [CY (copy)_1837187187307356160] > '2019-20' AND [SUBJECT] IN ('ECS','SOC'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [SUBJECT]: ([CY FTES Goal Calculation (copy)_1599622314306072578]) }/ 3
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] < '2019-20' AND [SUBJECT] IN ('ECS','SOC'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [ACAD_ORG], [SUBJECT]: ([CY FTES Goal Calculation (copy)_1599622314306072578]) }/ 2
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] = '2019-20' AND [SUBJECT] IN ('SOC'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [ACAD_ORG], [SUBJECT]: (SUM([FTES_GOAL])) }/ 6
+         ELSEIF 
+        ([CY (copy)_1837187187307356160] >='2024-25' AND [SUBJECT] IN ('ECS'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [ACAD_ORG], [SUBJECT]: ([CY FTES Goal Calculation (copy)_1599622314306072578]) }/ 2
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] <= '2023-24' AND [CY (copy)_1837187187307356160] > '2019-20' AND [SUBJECT] IN ('GBA'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [ACAD_ORG], [SUBJECT]: ([CY FTES Goal Calculation (copy)_1599622314306072578]) }/ 3
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] = '2019-20' AND [SUBJECT] IN ('GBA'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [COLLEGE], [DEPARTMENT], [ACAD_ORG], [SUBJECT]: AVG([FTES_GOAL]) }/ 2
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] < '2019-20' AND [SUBJECT] IN ('GBA'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [COLLEGE], [DEPARTMENT], [ACAD_ORG], [SUBJECT]: ([CY FTES Goal Calculation (copy)_1599622314306072578]) }/ 2
+         ELSEIF 
+        ([CY (copy)_1837187187307356160] = '2018-19' AND NOT [SUBJECT] IN ('EWS'))
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [ACAD_ORG], [SUBJECT]: SUM([FTES_GOAL]) }/ 4
+        ELSEIF 
+        ([CY (copy)_1837187187307356160] <= '2019-20' AND [SUBJECT] = 'EWS')
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [DEPARTMENT], [ACAD_ORG], [SUBJECT]: [CY FTES Goal Calculation (copy)_1599622314306072578] } /2
+         ELSEIF 
+        ([CY (copy)_1837187187307356160] < '2019-20' AND [SUBJECT] = 'EWS')
+            THEN
+            {fixed  [CY (copy)_1837187187307356160], [ACAD_ORG], [SUBJECT]: [CY FTES Goal Calculation (copy)_1599622314306072578] } /3
+
+ 
+ELSE
+    {fixed  [CY (copy)_1837187187307356160], [ACAD_ORG], [SUBJECT]: ([CY FTES Goal Calculation (copy)_1599622314306072578]) }/ 3
+END"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_2074189125814472713,CY FTES Goals,Calculation_2074189125814472713,real,N/A,[CY FTES Goal Calculation (copy)_1599622314306072578]
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_44473113642921985,FTES Taught Actual,Calculation_44473113642921985,real,N/A,"//IFNULL([FTES_TAUGHT],0)
+IFNULL([FTES_ACTUALS],0)"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746980720647,Current FTES Taught,Calculation_638666746980720647,real,N/A,SUM([Calculation_44473113642921985])/2
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746981998602,FTES Variance CY,Calculation_638666746981998602,real,N/A,"IFNULL(([Calculation_638666746980720647]-sum([Calculation_1415537682759614467]))/ sum([Calculation_1415537682759614467]),0)"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356 - Split 1,Term. - Split 1,Calculation_638666746989625356 - Split 1,string,N/A,"TRIM( SPLIT( [Calculation_638666746989625356], "" "", 1 ) )"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356 - Split 2,Term. - Split 2,Calculation_638666746989625356 - Split 2,string,N/A,"TRIM( SPLIT( [Calculation_638666746989625356], "" "", 2 ) )"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356,Term.,Calculation_638666746989625356,string,N/A,"[TERM LDESC (copy)_1837187187307429890]
+
+//[Term Sdesc]
+
+
+//CASE ISNULL([TERM_SDESC])
+//WHEN ISNULL([TERM_SDESC]) THEN [Updated Term Sdesc]
+
+//ELSE
+
+//[TERM_SDESC]
+//END"
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Current FTES Actuals (copy)_1599622314379309068,Current CY FTES Actuals,Current FTES Actuals (copy)_1599622314379309068,real,N/A,SUM([Calculation_44473113642921985])/2
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],DEPARTMENT,Department,DEPARTMENT,string,30,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],FTES_ACTUALS,Ftes Actuals,FTES_ACTUALS,real,N/A,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],FTES_GOAL,FTES_GOAL,FTES_GOAL,131,N/A,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT CY],POM_REG_TGHT_FTES (Custom SQL Query1),POM_REG_TGHT_FTES (Custom SQL Query1),POM_REG_TGHT_FTES,131,N/A,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES TAUGHT CY],POM_REG_TGHT_FTES,FTES CY Goals,POM_REG_TGHT_FTES,real,N/A,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],STRM,Strm,STRM,string,4,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],SUBJECT,Subject,SUBJECT,string,8,None (Physical Database Column)
+FTES Taught by College Year and Term,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,TERM LDESC (copy)_1837187187307429890,TERM SDESC,TERM LDESC (copy)_1837187187307429890,string,N/A,"IF [STRM]='2187' THEN 'F 2018'
+ELSEIF [STRM]='2193' THEN 'SP 2019'
+ELSEIF [STRM]='2195' THEN 'SU 2019'
+ELSEIF [STRM]='2197' THEN 'F 2019'
+ELSEIF [STRM]='2201' THEN 'W 2020'
+ELSEIF [STRM]='2203' THEN 'SP 2020'
+ELSEIF [STRM]='2205' THEN 'SU 2020'
+ELSEIF [STRM]='2207' THEN 'F 2020'
+ELSEIF [STRM]='2211' THEN 'W 2021'
+ELSEIF [STRM]='2213' THEN 'SP 2021'
+ELSEIF [STRM]='2215' THEN 'SU 2021'
+ELSEIF [STRM]='2217' THEN 'F 2021'
+ELSEIF [STRM]='2221' THEN 'W 2022'
+ELSEIF [STRM]='2223' THEN 'SP 2022'
+ELSEIF [STRM]='2225' THEN 'SU 2022'
+ELSEIF [STRM]='2227' THEN 'F 2022'
+ELSEIF [STRM]='2231' THEN 'W 2023'
+ELSEIF [STRM]='2233' THEN 'SP 2023'
+ELSEIF [STRM]='2235' THEN 'SU 2023'
+ELSEIF [STRM]='2237' THEN 'F 2023'
+ELSEIF [STRM]='2241' THEN 'W 2024'
+ELSEIF [STRM]='2243' THEN 'SP 2024'
+ELSEIF [STRM]='2245' THEN 'SU 2024'
+ELSEIF [STRM]='2247' THEN 'F 2024'
+ELSEIF [STRM]='2251' THEN 'W 2025'
+ELSEIF [STRM]='2253' THEN 'SP 2025'
+ELSEIF [STRM]='2255' THEN 'SU 2025'
+ELSEIF [STRM]='2257' THEN 'F 2025'
+ELSEIF [STRM]='2261' THEN 'W 2026'
+ELSEIF [STRM]='2263' THEN 'SP 2026'
+ELSEIF [STRM]='2265' THEN 'SU 2026'
+ELSEIF [STRM]='2267' THEN 'F 2026'
+ELSEIF [STRM]='2271' THEN 'W 2027'
+ELSEIF [STRM]='2273' THEN 'SP 2027'
+ELSEIF [STRM]='2275' THEN 'SU 2027'
+ELSEIF [STRM]='2277' THEN 'F 2027'
+ELSEIF [STRM]='2281' THEN 'W 2028'
+ELSEIF [STRM]='2283' THEN 'SP 2028'
+ELSEIF [STRM]='2285' THEN 'SU 2028'
+ELSEIF [STRM]='2287' THEN 'F 2028'
+ELSEIF [STRM]='2291' THEN 'W 2029'
+ELSEIF [STRM]='2293' THEN 'SP 2029'
+ELSEIF [STRM]='2295' THEN 'SU 2029'
+ELSEIF [STRM]='2297' THEN 'F 2029'
+
+END"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],COLLEGE,College,COLLEGE,string,30,None (Physical Database Column)
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,CY (copy)_1837187187307356160,CY.,CY (copy)_1837187187307356160,string,N/A,"IF [Calculation_638666746989625356 - Split 1]='F' OR [Calculation_638666746989625356 - Split 1]='SU' THEN
+STR([Calculation_638666746989625356 - Split 2])+'-'+RIGHT(STR(INT(INT([Calculation_638666746989625356 - Split 2])+1)),2)
+
+ELSE
+STR(INT(INT([Calculation_638666746989625356 - Split 2])-1))+'-'+RIGHT(STR([Calculation_638666746989625356 - Split 2]),2)
+END"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1034983494765662208,TERM GOAL,Calculation_1034983494765662208,real,N/A,[FTES_GOAL]
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1126462863943970837,FTES Variance,Calculation_1126462863943970837,real,N/A,"IFNULL(((SUM([Calculation_44473113642921985])-[Calculation_911415994024955905])/[Calculation_911415994024955905]),0)
+
+
+
+//OLD WRONG HAD TO REVERSE THE SUBTRACTION
+//IFNULL((([Term Goal]-SUM([FTES Taught Actual]))/[Term Goal]),0)
+
+
+
+//([Term Goal]-SUM([FTES Taught Actual]))/[Term Goal]
+
+
+
+
+//OLD WORKING BASED ON PARAMETER
+//(SUM([FTES Goals])-SUM([FTES Taught Actual]))/SUM([FTES Goals])"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1325184250405986304,Term  ,Calculation_1325184250405986304,string,N/A,"[Term Ldesc (copy)_1837187187307384833]
+
+//[Strm  ]
+
+//CASE ISNULL([TERM_LDESC])
+//WHEN ISNULL([TERM_LDESC]) THEN [Updated Term Ldesc]
+
+//ELSE
+
+//REPLACE([TERM_LDESC],'Term','Semester')
+//END"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_44473113642921985,FTES Taught Actual,Calculation_44473113642921985,real,N/A,"//IFNULL([FTES_TAUGHT],0)
+IFNULL([FTES_ACTUALS],0)"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356 - Split 1,Term. - Split 1,Calculation_638666746989625356 - Split 1,string,N/A,"TRIM( SPLIT( [Calculation_638666746989625356], "" "", 1 ) )"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356 - Split 2,Term. - Split 2,Calculation_638666746989625356 - Split 2,string,N/A,"TRIM( SPLIT( [Calculation_638666746989625356], "" "", 2 ) )"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356,Term.,Calculation_638666746989625356,string,N/A,"[TERM LDESC (copy)_1837187187307429890]
+
+//[Term Sdesc]
+
+
+//CASE ISNULL([TERM_SDESC])
+//WHEN ISNULL([TERM_SDESC]) THEN [Updated Term Sdesc]
+
+//ELSE
+
+//[TERM_SDESC]
+//END"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_911415994024955905,Term Goal,Calculation_911415994024955905,real,N/A,"IFNULL(SUM([Calculation_1034983494765662208]),0)"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],DEPARTMENT,Department,DEPARTMENT,string,30,None (Physical Database Column)
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],FTES_ACTUALS,Ftes Actuals,FTES_ACTUALS,real,N/A,None (Physical Database Column)
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],FTES_GOAL,FTES_GOAL,FTES_GOAL,131,N/A,None (Physical Database Column)
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],STRM,Strm,STRM,string,4,None (Physical Database Column)
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],SUBJECT,Subject,SUBJECT,string,8,None (Physical Database Column)
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,TERM LDESC (copy)_1837187187307429890,TERM SDESC,TERM LDESC (copy)_1837187187307429890,string,N/A,"IF [STRM]='2187' THEN 'F 2018'
+ELSEIF [STRM]='2193' THEN 'SP 2019'
+ELSEIF [STRM]='2195' THEN 'SU 2019'
+ELSEIF [STRM]='2197' THEN 'F 2019'
+ELSEIF [STRM]='2201' THEN 'W 2020'
+ELSEIF [STRM]='2203' THEN 'SP 2020'
+ELSEIF [STRM]='2205' THEN 'SU 2020'
+ELSEIF [STRM]='2207' THEN 'F 2020'
+ELSEIF [STRM]='2211' THEN 'W 2021'
+ELSEIF [STRM]='2213' THEN 'SP 2021'
+ELSEIF [STRM]='2215' THEN 'SU 2021'
+ELSEIF [STRM]='2217' THEN 'F 2021'
+ELSEIF [STRM]='2221' THEN 'W 2022'
+ELSEIF [STRM]='2223' THEN 'SP 2022'
+ELSEIF [STRM]='2225' THEN 'SU 2022'
+ELSEIF [STRM]='2227' THEN 'F 2022'
+ELSEIF [STRM]='2231' THEN 'W 2023'
+ELSEIF [STRM]='2233' THEN 'SP 2023'
+ELSEIF [STRM]='2235' THEN 'SU 2023'
+ELSEIF [STRM]='2237' THEN 'F 2023'
+ELSEIF [STRM]='2241' THEN 'W 2024'
+ELSEIF [STRM]='2243' THEN 'SP 2024'
+ELSEIF [STRM]='2245' THEN 'SU 2024'
+ELSEIF [STRM]='2247' THEN 'F 2024'
+ELSEIF [STRM]='2251' THEN 'W 2025'
+ELSEIF [STRM]='2253' THEN 'SP 2025'
+ELSEIF [STRM]='2255' THEN 'SU 2025'
+ELSEIF [STRM]='2257' THEN 'F 2025'
+ELSEIF [STRM]='2261' THEN 'W 2026'
+ELSEIF [STRM]='2263' THEN 'SP 2026'
+ELSEIF [STRM]='2265' THEN 'SU 2026'
+ELSEIF [STRM]='2267' THEN 'F 2026'
+ELSEIF [STRM]='2271' THEN 'W 2027'
+ELSEIF [STRM]='2273' THEN 'SP 2027'
+ELSEIF [STRM]='2275' THEN 'SU 2027'
+ELSEIF [STRM]='2277' THEN 'F 2027'
+ELSEIF [STRM]='2281' THEN 'W 2028'
+ELSEIF [STRM]='2283' THEN 'SP 2028'
+ELSEIF [STRM]='2285' THEN 'SU 2028'
+ELSEIF [STRM]='2287' THEN 'F 2028'
+ELSEIF [STRM]='2291' THEN 'W 2029'
+ELSEIF [STRM]='2293' THEN 'SP 2029'
+ELSEIF [STRM]='2295' THEN 'SU 2029'
+ELSEIF [STRM]='2297' THEN 'F 2029'
+
+END"
+FTES Taught for College Year,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Ldesc (copy)_1837187187307384833,TERM LDESC,Term Ldesc (copy)_1837187187307384833,string,N/A,"IF [STRM]='2187' THEN 'Fall Semester 2018'
+ELSEIF [STRM]='2193' THEN 'Spring Semester 2019'
+ELSEIF [STRM]='2195' THEN 'Summer Semester 2019'
+ELSEIF [STRM]='2197' THEN 'Fall Semester 2019'
+ELSEIF [STRM]='2201' THEN 'Winter Intersession 2020'
+ELSEIF [STRM]='2203' THEN 'Spring Semester 2020'
+ELSEIF [STRM]='2205' THEN 'Summer Semester 2020'
+ELSEIF [STRM]='2207' THEN 'Fall Semester 2020'
+ELSEIF [STRM]='2211' THEN 'Winter Intersession 2021'
+ELSEIF [STRM]='2213' THEN 'Spring Semester 2021'
+ELSEIF [STRM]='2215' THEN 'Summer Semester 2021'
+ELSEIF [STRM]='2217' THEN 'Fall Semester 2021'
+ELSEIF [STRM]='2221' THEN 'Winter Intersession 2022'
+ELSEIF [STRM]='2223' THEN 'Spring Semester 2022'
+ELSEIF [STRM]='2225' THEN 'Summer Semester 2022'
+ELSEIF [STRM]='2227' THEN 'Fall Semester 2022'
+ELSEIF [STRM]='2231' THEN 'Winter Intersession 2023'
+ELSEIF [STRM]='2233' THEN 'Spring Semester 2023'
+ELSEIF [STRM]='2235' THEN 'Summer Semester 2023'
+ELSEIF [STRM]='2237' THEN 'Fall Semester 2023'
+ELSEIF [STRM]='2241' THEN 'Winter Intersession 2024'
+ELSEIF [STRM]='2243' THEN 'Spring Semester 2024'
+ELSEIF [STRM]='2245' THEN 'Summer Semester 2024'
+ELSEIF [STRM]='2247' THEN 'Fall Semester 2024'
+ELSEIF [STRM]='2251' THEN 'Winter Intersession 2025'
+ELSEIF [STRM]='2253' THEN 'Spring Semester 2025'
+ELSEIF [STRM]='2255' THEN 'Summer Semester 2025'
+ELSEIF [STRM]='2257' THEN 'Fall Semester 2025'
+ELSEIF [STRM]='2261' THEN 'Winter Intersession 2026'
+ELSEIF [STRM]='2263' THEN 'Spring Semester 2026'
+ELSEIF [STRM]='2265' THEN 'Summer Semester 2026'
+ELSEIF [STRM]='2267' THEN 'Fall Semester 2026'
+ELSEIF [STRM]='2271' THEN 'Winter Intersession 2027'
+ELSEIF [STRM]='2273' THEN 'Spring Semester 2027'
+ELSEIF [STRM]='2275' THEN 'Summer Semester 2027'
+ELSEIF [STRM]='2277' THEN 'Fall Semester 2027'
+ELSEIF [STRM]='2281' THEN 'Winter Intersession 2028'
+ELSEIF [STRM]='2283' THEN 'Spring Semester 2028'
+ELSEIF [STRM]='2285' THEN 'Summer Semester 2028'
+ELSEIF [STRM]='2287' THEN 'Fall Semester 2028'
+ELSEIF [STRM]='2291' THEN 'Winter Intersession 2029'
+ELSEIF [STRM]='2293' THEN 'Spring Semester 2029'
+ELSEIF [STRM]='2295' THEN 'Summer Semester 2029'
+ELSEIF [STRM]='2297' THEN 'Fall Semester 2029'
+END"
+Parameter Buttons [DO NOT DOWNLOAD],federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,CY (copy)_1837187187307356160,CY.,CY (copy)_1837187187307356160,string,N/A,"IF [Calculation_638666746989625356 - Split 1]='F' OR [Calculation_638666746989625356 - Split 1]='SU' THEN
+STR([Calculation_638666746989625356 - Split 2])+'-'+RIGHT(STR(INT(INT([Calculation_638666746989625356 - Split 2])+1)),2)
+
+ELSE
+STR(INT(INT([Calculation_638666746989625356 - Split 2])-1))+'-'+RIGHT(STR([Calculation_638666746989625356 - Split 2]),2)
+END"
+Parameter Buttons [DO NOT DOWNLOAD],federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1862238452383461377,1,Calculation_1862238452383461377,integer,N/A,1
+Parameter Buttons [DO NOT DOWNLOAD],federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356 - Split 1,Term. - Split 1,Calculation_638666746989625356 - Split 1,string,N/A,"TRIM( SPLIT( [Calculation_638666746989625356], "" "", 1 ) )"
+Parameter Buttons [DO NOT DOWNLOAD],federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356 - Split 2,Term. - Split 2,Calculation_638666746989625356 - Split 2,string,N/A,"TRIM( SPLIT( [Calculation_638666746989625356], "" "", 2 ) )"
+Parameter Buttons [DO NOT DOWNLOAD],federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356,Term.,Calculation_638666746989625356,string,N/A,"[TERM LDESC (copy)_1837187187307429890]
+
+//[Term Sdesc]
+
+
+//CASE ISNULL([TERM_SDESC])
+//WHEN ISNULL([TERM_SDESC]) THEN [Updated Term Sdesc]
+
+//ELSE
+
+//[TERM_SDESC]
+//END"
+Parameter Buttons [DO NOT DOWNLOAD],federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],STRM,Strm,STRM,string,4,None (Physical Database Column)
+Parameter Buttons [DO NOT DOWNLOAD],federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,TERM LDESC (copy)_1837187187307429890,TERM SDESC,TERM LDESC (copy)_1837187187307429890,string,N/A,"IF [STRM]='2187' THEN 'F 2018'
+ELSEIF [STRM]='2193' THEN 'SP 2019'
+ELSEIF [STRM]='2195' THEN 'SU 2019'
+ELSEIF [STRM]='2197' THEN 'F 2019'
+ELSEIF [STRM]='2201' THEN 'W 2020'
+ELSEIF [STRM]='2203' THEN 'SP 2020'
+ELSEIF [STRM]='2205' THEN 'SU 2020'
+ELSEIF [STRM]='2207' THEN 'F 2020'
+ELSEIF [STRM]='2211' THEN 'W 2021'
+ELSEIF [STRM]='2213' THEN 'SP 2021'
+ELSEIF [STRM]='2215' THEN 'SU 2021'
+ELSEIF [STRM]='2217' THEN 'F 2021'
+ELSEIF [STRM]='2221' THEN 'W 2022'
+ELSEIF [STRM]='2223' THEN 'SP 2022'
+ELSEIF [STRM]='2225' THEN 'SU 2022'
+ELSEIF [STRM]='2227' THEN 'F 2022'
+ELSEIF [STRM]='2231' THEN 'W 2023'
+ELSEIF [STRM]='2233' THEN 'SP 2023'
+ELSEIF [STRM]='2235' THEN 'SU 2023'
+ELSEIF [STRM]='2237' THEN 'F 2023'
+ELSEIF [STRM]='2241' THEN 'W 2024'
+ELSEIF [STRM]='2243' THEN 'SP 2024'
+ELSEIF [STRM]='2245' THEN 'SU 2024'
+ELSEIF [STRM]='2247' THEN 'F 2024'
+ELSEIF [STRM]='2251' THEN 'W 2025'
+ELSEIF [STRM]='2253' THEN 'SP 2025'
+ELSEIF [STRM]='2255' THEN 'SU 2025'
+ELSEIF [STRM]='2257' THEN 'F 2025'
+ELSEIF [STRM]='2261' THEN 'W 2026'
+ELSEIF [STRM]='2263' THEN 'SP 2026'
+ELSEIF [STRM]='2265' THEN 'SU 2026'
+ELSEIF [STRM]='2267' THEN 'F 2026'
+ELSEIF [STRM]='2271' THEN 'W 2027'
+ELSEIF [STRM]='2273' THEN 'SP 2027'
+ELSEIF [STRM]='2275' THEN 'SU 2027'
+ELSEIF [STRM]='2277' THEN 'F 2027'
+ELSEIF [STRM]='2281' THEN 'W 2028'
+ELSEIF [STRM]='2283' THEN 'SP 2028'
+ELSEIF [STRM]='2285' THEN 'SU 2028'
+ELSEIF [STRM]='2287' THEN 'F 2028'
+ELSEIF [STRM]='2291' THEN 'W 2029'
+ELSEIF [STRM]='2293' THEN 'SP 2029'
+ELSEIF [STRM]='2295' THEN 'SU 2029'
+ELSEIF [STRM]='2297' THEN 'F 2029'
+
+END"
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[CURRENT TERM],CURRENT_TERM,CURRENT_TERM,CURRENT_TERM,129,4,None (Physical Database Column)
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1325184250405986304,Term  ,Calculation_1325184250405986304,string,N/A,"[Term Ldesc (copy)_1837187187307384833]
+
+//[Strm  ]
+
+//CASE ISNULL([TERM_LDESC])
+//WHEN ISNULL([TERM_LDESC]) THEN [Updated Term Ldesc]
+
+//ELSE
+
+//REPLACE([TERM_LDESC],'Term','Semester')
+//END"
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1862238452383461377,1,Calculation_1862238452383461377,integer,N/A,1
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[NEXT TERM],NEXT_TERM,NEXT_TERM,NEXT_TERM,129,4,None (Physical Database Column)
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,PRIOR_TERM (copy)_730709049126649864,PRIOR_TERM (Remove Null),PRIOR_TERM (copy)_730709049126649864,string,N/A,[PRIOR_TERM]
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[PREVIOUS TERM],PRIOR_TERM,Previous Terms,PRIOR_TERM,string,4,None (Physical Database Column)
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[PS_TERM_TBL],STRM (PS_TERM_TBL),Strm (Ps Term Tbl),STRM,string,4,None (Physical Database Column)
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],STRM,Strm,STRM,string,4,None (Physical Database Column)
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,TERM LDESC (copy)_1837187187307429890,TERM SDESC,TERM LDESC (copy)_1837187187307429890,string,N/A,"IF [STRM]='2187' THEN 'F 2018'
+ELSEIF [STRM]='2193' THEN 'SP 2019'
+ELSEIF [STRM]='2195' THEN 'SU 2019'
+ELSEIF [STRM]='2197' THEN 'F 2019'
+ELSEIF [STRM]='2201' THEN 'W 2020'
+ELSEIF [STRM]='2203' THEN 'SP 2020'
+ELSEIF [STRM]='2205' THEN 'SU 2020'
+ELSEIF [STRM]='2207' THEN 'F 2020'
+ELSEIF [STRM]='2211' THEN 'W 2021'
+ELSEIF [STRM]='2213' THEN 'SP 2021'
+ELSEIF [STRM]='2215' THEN 'SU 2021'
+ELSEIF [STRM]='2217' THEN 'F 2021'
+ELSEIF [STRM]='2221' THEN 'W 2022'
+ELSEIF [STRM]='2223' THEN 'SP 2022'
+ELSEIF [STRM]='2225' THEN 'SU 2022'
+ELSEIF [STRM]='2227' THEN 'F 2022'
+ELSEIF [STRM]='2231' THEN 'W 2023'
+ELSEIF [STRM]='2233' THEN 'SP 2023'
+ELSEIF [STRM]='2235' THEN 'SU 2023'
+ELSEIF [STRM]='2237' THEN 'F 2023'
+ELSEIF [STRM]='2241' THEN 'W 2024'
+ELSEIF [STRM]='2243' THEN 'SP 2024'
+ELSEIF [STRM]='2245' THEN 'SU 2024'
+ELSEIF [STRM]='2247' THEN 'F 2024'
+ELSEIF [STRM]='2251' THEN 'W 2025'
+ELSEIF [STRM]='2253' THEN 'SP 2025'
+ELSEIF [STRM]='2255' THEN 'SU 2025'
+ELSEIF [STRM]='2257' THEN 'F 2025'
+ELSEIF [STRM]='2261' THEN 'W 2026'
+ELSEIF [STRM]='2263' THEN 'SP 2026'
+ELSEIF [STRM]='2265' THEN 'SU 2026'
+ELSEIF [STRM]='2267' THEN 'F 2026'
+ELSEIF [STRM]='2271' THEN 'W 2027'
+ELSEIF [STRM]='2273' THEN 'SP 2027'
+ELSEIF [STRM]='2275' THEN 'SU 2027'
+ELSEIF [STRM]='2277' THEN 'F 2027'
+ELSEIF [STRM]='2281' THEN 'W 2028'
+ELSEIF [STRM]='2283' THEN 'SP 2028'
+ELSEIF [STRM]='2285' THEN 'SU 2028'
+ELSEIF [STRM]='2287' THEN 'F 2028'
+ELSEIF [STRM]='2291' THEN 'W 2029'
+ELSEIF [STRM]='2293' THEN 'SP 2029'
+ELSEIF [STRM]='2295' THEN 'SU 2029'
+ELSEIF [STRM]='2297' THEN 'F 2029'
+
+END"
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Buttons (copy)_730709048489459714,Previous Term Button,Term Buttons (copy)_730709048489459714,string,N/A,"IF [STRM (PS_TERM_TBL)] = [PRIOR_TERM] THEN ""Previous Terms""
+END"
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Buttons (copy)_730709049120251909,Term Buttons Previous,Term Buttons (copy)_730709049120251909,string,N/A,"IF [STRM (PS_TERM_TBL)] = [CURRENT_TERM] THEN ""Current Term""
+ELSEIF  [STRM (PS_TERM_TBL)] = [NEXT_TERM] THEN ""Next Term""
+ELSEIF [STRM (PS_TERM_TBL)] = [PRIOR_TERM] THEN ""Previous Terms""
+END"
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Buttons Current (copy)_730709049143791625,Term Buttons Current (all),Term Buttons Current (copy)_730709049143791625,string,N/A,"IF [STRM (PS_TERM_TBL)] = [CURRENT_TERM] THEN ""Current Term""
+ELSEIF  [STRM (PS_TERM_TBL)] = [NEXT_TERM] THEN ""Next Term""
+ELSEIF [STRM (PS_TERM_TBL)] = [PRIOR_TERM] THEN ""Previous Term""
+END"
+Prev Term Button (2),federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Ldesc (copy)_1837187187307384833,TERM LDESC,Term Ldesc (copy)_1837187187307384833,string,N/A,"IF [STRM]='2187' THEN 'Fall Semester 2018'
+ELSEIF [STRM]='2193' THEN 'Spring Semester 2019'
+ELSEIF [STRM]='2195' THEN 'Summer Semester 2019'
+ELSEIF [STRM]='2197' THEN 'Fall Semester 2019'
+ELSEIF [STRM]='2201' THEN 'Winter Intersession 2020'
+ELSEIF [STRM]='2203' THEN 'Spring Semester 2020'
+ELSEIF [STRM]='2205' THEN 'Summer Semester 2020'
+ELSEIF [STRM]='2207' THEN 'Fall Semester 2020'
+ELSEIF [STRM]='2211' THEN 'Winter Intersession 2021'
+ELSEIF [STRM]='2213' THEN 'Spring Semester 2021'
+ELSEIF [STRM]='2215' THEN 'Summer Semester 2021'
+ELSEIF [STRM]='2217' THEN 'Fall Semester 2021'
+ELSEIF [STRM]='2221' THEN 'Winter Intersession 2022'
+ELSEIF [STRM]='2223' THEN 'Spring Semester 2022'
+ELSEIF [STRM]='2225' THEN 'Summer Semester 2022'
+ELSEIF [STRM]='2227' THEN 'Fall Semester 2022'
+ELSEIF [STRM]='2231' THEN 'Winter Intersession 2023'
+ELSEIF [STRM]='2233' THEN 'Spring Semester 2023'
+ELSEIF [STRM]='2235' THEN 'Summer Semester 2023'
+ELSEIF [STRM]='2237' THEN 'Fall Semester 2023'
+ELSEIF [STRM]='2241' THEN 'Winter Intersession 2024'
+ELSEIF [STRM]='2243' THEN 'Spring Semester 2024'
+ELSEIF [STRM]='2245' THEN 'Summer Semester 2024'
+ELSEIF [STRM]='2247' THEN 'Fall Semester 2024'
+ELSEIF [STRM]='2251' THEN 'Winter Intersession 2025'
+ELSEIF [STRM]='2253' THEN 'Spring Semester 2025'
+ELSEIF [STRM]='2255' THEN 'Summer Semester 2025'
+ELSEIF [STRM]='2257' THEN 'Fall Semester 2025'
+ELSEIF [STRM]='2261' THEN 'Winter Intersession 2026'
+ELSEIF [STRM]='2263' THEN 'Spring Semester 2026'
+ELSEIF [STRM]='2265' THEN 'Summer Semester 2026'
+ELSEIF [STRM]='2267' THEN 'Fall Semester 2026'
+ELSEIF [STRM]='2271' THEN 'Winter Intersession 2027'
+ELSEIF [STRM]='2273' THEN 'Spring Semester 2027'
+ELSEIF [STRM]='2275' THEN 'Summer Semester 2027'
+ELSEIF [STRM]='2277' THEN 'Fall Semester 2027'
+ELSEIF [STRM]='2281' THEN 'Winter Intersession 2028'
+ELSEIF [STRM]='2283' THEN 'Spring Semester 2028'
+ELSEIF [STRM]='2285' THEN 'Summer Semester 2028'
+ELSEIF [STRM]='2287' THEN 'Fall Semester 2028'
+ELSEIF [STRM]='2291' THEN 'Winter Intersession 2029'
+ELSEIF [STRM]='2293' THEN 'Spring Semester 2029'
+ELSEIF [STRM]='2295' THEN 'Summer Semester 2029'
+ELSEIF [STRM]='2297' THEN 'Fall Semester 2029'
+END"
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[CURRENT TERM],CURRENT_TERM,CURRENT_TERM,CURRENT_TERM,129,4,None (Physical Database Column)
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1325184250405986304,Term  ,Calculation_1325184250405986304,string,N/A,"[Term Ldesc (copy)_1837187187307384833]
+
+//[Strm  ]
+
+//CASE ISNULL([TERM_LDESC])
+//WHEN ISNULL([TERM_LDESC]) THEN [Updated Term Ldesc]
+
+//ELSE
+
+//REPLACE([TERM_LDESC],'Term','Semester')
+//END"
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_1862238452375928832,Term Buttons Current,Calculation_1862238452375928832,string,N/A,"IF [STRM (PS_TERM_TBL)] = [CURRENT_TERM] THEN ""Current Term""
+ELSEIF  [STRM (PS_TERM_TBL)] = [NEXT_TERM] THEN ""Next Term""
+END"
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Calculation_638666746989625356,Term.,Calculation_638666746989625356,string,N/A,"[TERM LDESC (copy)_1837187187307429890]
+
+//[Term Sdesc]
+
+
+//CASE ISNULL([TERM_SDESC])
+//WHEN ISNULL([TERM_SDESC]) THEN [Updated Term Sdesc]
+
+//ELSE
+
+//[TERM_SDESC]
+//END"
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[NEXT TERM],NEXT_TERM,NEXT_TERM,NEXT_TERM,129,4,None (Physical Database Column)
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,PRIOR_TERM (copy)_730709049126649864,PRIOR_TERM (Remove Null),PRIOR_TERM (copy)_730709049126649864,string,N/A,[PRIOR_TERM]
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[PREVIOUS TERM],PRIOR_TERM,Previous Terms,PRIOR_TERM,string,4,None (Physical Database Column)
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[PS_TERM_TBL],STRM (PS_TERM_TBL),Strm (Ps Term Tbl),STRM,string,4,None (Physical Database Column)
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),[FTES_TAUGHT_SQL],STRM,Strm,STRM,string,4,None (Physical Database Column)
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,TERM LDESC (copy)_1837187187307429890,TERM SDESC,TERM LDESC (copy)_1837187187307429890,string,N/A,"IF [STRM]='2187' THEN 'F 2018'
+ELSEIF [STRM]='2193' THEN 'SP 2019'
+ELSEIF [STRM]='2195' THEN 'SU 2019'
+ELSEIF [STRM]='2197' THEN 'F 2019'
+ELSEIF [STRM]='2201' THEN 'W 2020'
+ELSEIF [STRM]='2203' THEN 'SP 2020'
+ELSEIF [STRM]='2205' THEN 'SU 2020'
+ELSEIF [STRM]='2207' THEN 'F 2020'
+ELSEIF [STRM]='2211' THEN 'W 2021'
+ELSEIF [STRM]='2213' THEN 'SP 2021'
+ELSEIF [STRM]='2215' THEN 'SU 2021'
+ELSEIF [STRM]='2217' THEN 'F 2021'
+ELSEIF [STRM]='2221' THEN 'W 2022'
+ELSEIF [STRM]='2223' THEN 'SP 2022'
+ELSEIF [STRM]='2225' THEN 'SU 2022'
+ELSEIF [STRM]='2227' THEN 'F 2022'
+ELSEIF [STRM]='2231' THEN 'W 2023'
+ELSEIF [STRM]='2233' THEN 'SP 2023'
+ELSEIF [STRM]='2235' THEN 'SU 2023'
+ELSEIF [STRM]='2237' THEN 'F 2023'
+ELSEIF [STRM]='2241' THEN 'W 2024'
+ELSEIF [STRM]='2243' THEN 'SP 2024'
+ELSEIF [STRM]='2245' THEN 'SU 2024'
+ELSEIF [STRM]='2247' THEN 'F 2024'
+ELSEIF [STRM]='2251' THEN 'W 2025'
+ELSEIF [STRM]='2253' THEN 'SP 2025'
+ELSEIF [STRM]='2255' THEN 'SU 2025'
+ELSEIF [STRM]='2257' THEN 'F 2025'
+ELSEIF [STRM]='2261' THEN 'W 2026'
+ELSEIF [STRM]='2263' THEN 'SP 2026'
+ELSEIF [STRM]='2265' THEN 'SU 2026'
+ELSEIF [STRM]='2267' THEN 'F 2026'
+ELSEIF [STRM]='2271' THEN 'W 2027'
+ELSEIF [STRM]='2273' THEN 'SP 2027'
+ELSEIF [STRM]='2275' THEN 'SU 2027'
+ELSEIF [STRM]='2277' THEN 'F 2027'
+ELSEIF [STRM]='2281' THEN 'W 2028'
+ELSEIF [STRM]='2283' THEN 'SP 2028'
+ELSEIF [STRM]='2285' THEN 'SU 2028'
+ELSEIF [STRM]='2287' THEN 'F 2028'
+ELSEIF [STRM]='2291' THEN 'W 2029'
+ELSEIF [STRM]='2293' THEN 'SP 2029'
+ELSEIF [STRM]='2295' THEN 'SU 2029'
+ELSEIF [STRM]='2297' THEN 'F 2029'
+
+END"
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Buttons (copy)_730709049120251909,Term Buttons Previous,Term Buttons (copy)_730709049120251909,string,N/A,"IF [STRM (PS_TERM_TBL)] = [CURRENT_TERM] THEN ""Current Term""
+ELSEIF  [STRM (PS_TERM_TBL)] = [NEXT_TERM] THEN ""Next Term""
+ELSEIF [STRM (PS_TERM_TBL)] = [PRIOR_TERM] THEN ""Previous Terms""
+END"
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Buttons (group),Term Buttons (group),Term Buttons (group),string,N/A,None
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Buttons Current (copy)_730709049143791625,Term Buttons Current (all),Term Buttons Current (copy)_730709049143791625,string,N/A,"IF [STRM (PS_TERM_TBL)] = [CURRENT_TERM] THEN ""Current Term""
+ELSEIF  [STRM (PS_TERM_TBL)] = [NEXT_TERM] THEN ""Next Term""
+ELSEIF [STRM (PS_TERM_TBL)] = [PRIOR_TERM] THEN ""Previous Term""
+END"
+Previous Term Parameter,federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),Calculated Field Layer / Parameter,Term Ldesc (copy)_1837187187307384833,TERM LDESC,Term Ldesc (copy)_1837187187307384833,string,N/A,"IF [STRM]='2187' THEN 'Fall Semester 2018'
+ELSEIF [STRM]='2193' THEN 'Spring Semester 2019'
+ELSEIF [STRM]='2195' THEN 'Summer Semester 2019'
+ELSEIF [STRM]='2197' THEN 'Fall Semester 2019'
+ELSEIF [STRM]='2201' THEN 'Winter Intersession 2020'
+ELSEIF [STRM]='2203' THEN 'Spring Semester 2020'
+ELSEIF [STRM]='2205' THEN 'Summer Semester 2020'
+ELSEIF [STRM]='2207' THEN 'Fall Semester 2020'
+ELSEIF [STRM]='2211' THEN 'Winter Intersession 2021'
+ELSEIF [STRM]='2213' THEN 'Spring Semester 2021'
+ELSEIF [STRM]='2215' THEN 'Summer Semester 2021'
+ELSEIF [STRM]='2217' THEN 'Fall Semester 2021'
+ELSEIF [STRM]='2221' THEN 'Winter Intersession 2022'
+ELSEIF [STRM]='2223' THEN 'Spring Semester 2022'
+ELSEIF [STRM]='2225' THEN 'Summer Semester 2022'
+ELSEIF [STRM]='2227' THEN 'Fall Semester 2022'
+ELSEIF [STRM]='2231' THEN 'Winter Intersession 2023'
+ELSEIF [STRM]='2233' THEN 'Spring Semester 2023'
+ELSEIF [STRM]='2235' THEN 'Summer Semester 2023'
+ELSEIF [STRM]='2237' THEN 'Fall Semester 2023'
+ELSEIF [STRM]='2241' THEN 'Winter Intersession 2024'
+ELSEIF [STRM]='2243' THEN 'Spring Semester 2024'
+ELSEIF [STRM]='2245' THEN 'Summer Semester 2024'
+ELSEIF [STRM]='2247' THEN 'Fall Semester 2024'
+ELSEIF [STRM]='2251' THEN 'Winter Intersession 2025'
+ELSEIF [STRM]='2253' THEN 'Spring Semester 2025'
+ELSEIF [STRM]='2255' THEN 'Summer Semester 2025'
+ELSEIF [STRM]='2257' THEN 'Fall Semester 2025'
+ELSEIF [STRM]='2261' THEN 'Winter Intersession 2026'
+ELSEIF [STRM]='2263' THEN 'Spring Semester 2026'
+ELSEIF [STRM]='2265' THEN 'Summer Semester 2026'
+ELSEIF [STRM]='2267' THEN 'Fall Semester 2026'
+ELSEIF [STRM]='2271' THEN 'Winter Intersession 2027'
+ELSEIF [STRM]='2273' THEN 'Spring Semester 2027'
+ELSEIF [STRM]='2275' THEN 'Summer Semester 2027'
+ELSEIF [STRM]='2277' THEN 'Fall Semester 2027'
+ELSEIF [STRM]='2281' THEN 'Winter Intersession 2028'
+ELSEIF [STRM]='2283' THEN 'Spring Semester 2028'
+ELSEIF [STRM]='2285' THEN 'Summer Semester 2028'
+ELSEIF [STRM]='2287' THEN 'Fall Semester 2028'
+ELSEIF [STRM]='2291' THEN 'Winter Intersession 2029'
+ELSEIF [STRM]='2293' THEN 'Spring Semester 2029'
+ELSEIF [STRM]='2295' THEN 'Summer Semester 2029'
+ELSEIF [STRM]='2297' THEN 'Fall Semester 2029'
+END"

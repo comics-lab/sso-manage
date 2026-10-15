@@ -1,0 +1,13 @@
+Workbook_Query,Candidate_SQL,Lexically_Equivalent,Token_Sequence_Similarity,Token_Vocabulary_Jaccard,Source_Table_Jaccard,Finding
+FTES_TAUGHT_SQL,FTES_CY_CTE_101.sql,No,0.2542,0.4838,0.7857,CTE is related to the inner actuals section but is not the complete workbook query
+FTES_TAUGHT_SQL,FTES_section_A1.sql,No,0.6394,0.7316,0.7857,ANSI inner actuals section and likely direct source lineage for the CTE rewrite
+FTES_TAUGHT_SQL,FTES_A-master.sql,No,0.9414,0.9615,1.0000,Strong master ancestor with the same 14 source table names
+FTES_TAUGHT_SQL,ftes_taught-master.sql,No,0.8210,0.8923,0.9333,Expanded master that also introduces the College Year goal source
+FTES_TAUGHT_SQL,FTES_TAUGHT_SQL.sql,No,0.9887,0.9829,1.0000,Closest saved SQL copy; minor expression and formatting differences remain
+FTES_TAUGHT_SQL,FTES TAUGHT CY (logical layer version).sql,No,0.1638,0.2634,0.2667,Different query purpose and grain
+FTES_TAUGHT CY,FTES_CY_CTE_101.sql,No,0.0654,0.1700,0.1429,Different source set output and purpose
+FTES_TAUGHT CY,FTES_section_A1.sql,No,0.0744,0.2159,0.1429,Different source set output and purpose
+FTES_TAUGHT CY,FTES_A-master.sql,No,0.1662,0.2670,0.2667,Different source set output and purpose
+FTES_TAUGHT CY,ftes_taught-master.sql,No,0.3499,0.2959,0.3333,Master includes related College Year logic but is not the same statement
+FTES_TAUGHT CY,FTES_TAUGHT_SQL.sql,No,0.1677,0.2678,0.2667,Different source set output and purpose
+FTES_TAUGHT CY,FTES TAUGHT CY (logical layer version).sql,Yes,1.0000,1.0000,1.0000,Same SQL tokens after Tableau operator normalization and ignoring the final semicolon

@@ -1,0 +1,5 @@
+Data_Source_ID,Data_Source_Caption,Connection_Type,Tables_Discovered
+Parameters,Parameters,Internal/Parameters,N/A (Parameter Layer)
+federated.0dmtrkd1hry7h116fakc207hefcj,Changelog FTES Taught,federated,"Sheet1 [table], Sheet1 [table]"
+federated.0vs1sv30j7xaxg1dcju6u0exmm09,Data Dictionary (Data Dictionary FTES Taught),federated,"Data Dictionary [table], Data Dictionary [table]"
+federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4),FTES TAUGHT SQL,federated,"FTES_TAUGHT_SQL [text], FTES_TAUGHT CY [text], PS_TERM_TBL [table], CURRENT TERM [text], NEXT TERM [text], PREVIOUS TERM [text], FTES TAUGHT CY [text], FTES_TAUGHT_VWS (BI_REPORT.FTES_TAUGHT_VWS)_2869D8B9F643499EA31A4FEF124411DA [table], PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5 [table], _9A68C3C522444BA1BAFB0C756B7E4DDA [table], FTES_TAUGHT_SQL [text], FTES_TAUGHT CY [text], FTES_TAUGHT_VWS (BI_REPORT.FTES_TAUGHT_VWS)_2869D8B9F643499EA31A4FEF124411DA [table], PS_TERM_TBL [table], CURRENT TERM [text], NEXT TERM [text], PREVIOUS TERM [text], PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5 [table], FTES TAUGHT CY [text], _9A68C3C522444BA1BAFB0C756B7E4DDA [table]"

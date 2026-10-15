@@ -92,7 +92,7 @@
 
 WITH
   params AS (
-    SELECT '2267' AS first_term,
+    SELECT '2187' AS first_term,
            MAX(t.STRM) KEEP (
              DENSE_RANK LAST ORDER BY t.TERM_BEGIN_DT
            ) AS end_term,
@@ -245,6 +245,7 @@ WITH
        AND SUBSTR(C.CATALOG_NBR, 1, 1) <> ' '
   ),
 
+-- 202152/111255
 -- ============================================================================
 -- BLOCK 02: CLASS ASSOC
 -- Adds associated-class academic units from PS_CLASS_ASSOC.
@@ -380,6 +381,7 @@ WITH
     SELECT ACAD_ORG,
          DESCR AS DEPARTMENT,
          DESCRSHORT
+         -- investigate using descrformal instead of descrshort
       FROM PS_TABLES.PS_ACAD_ORG_TBL A
      WHERE EFFDT = (
            SELECT MAX(A1.EFFDT)

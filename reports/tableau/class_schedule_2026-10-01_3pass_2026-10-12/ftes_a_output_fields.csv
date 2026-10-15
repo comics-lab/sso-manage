@@ -1,0 +1,23 @@
+Output_Position,Output_Field,Tableau_Local_Field,Tableau_Data_Type,Oracle_Remote_Type_Code,Width,Precision,Scale,Contains_Null,Tableau_Ordinal,Used_In_Workbook,Worksheet_Count,Worksheets
+1,STRM,STRM (Custom SQL Query) #4,string,129,4,,,true,302,No,0,
+2,ACAD_GROUP,ACAD_GROUP (Custom SQL Query) #2,string,129,5,,,true,303,No,0,
+3,COLLEGE,COLLEGE (Custom SQL Query) #1,string,129,30,,,true,304,No,0,
+4,ACAD_ORG,ACAD_ORG (Custom SQL Query) #2,string,129,10,,,true,305,No,0,
+5,DEPARTMENT,DEPARTMENT (Custom SQL Query) #1,string,129,30,,,true,306,Yes,1,Acad Org Ct (BDW)
+6,SUBJECT,SUBJECT (Custom SQL Query) #1,string,129,8,,,true,307,No,0,
+7,CATALOG_NBR,CATALOG_NBR (Custom SQL Query),string,129,10,,,true,308,No,0,
+8,DESCR,DESCR (Custom SQL Query) #2,string,129,30,,,true,309,No,0,
+9,CLASS_NBR,CLASS_NBR (Custom SQL Query),real,131,,38,0,true,310,No,0,
+10,CATALOG_NUMBER,CATALOG_NUMBER,string,129,4,,,true,311,No,0,
+11,CATALOG_SUF,CATALOG_SUF,string,129,1,,,true,312,No,0,
+12,SESSION_CODE,SESSION_CODE (Custom SQL Query) #3,string,129,3,,,true,313,No,0,
+13,COMBINED_SECTION,COMBINED_SECTION (Custom SQL Query),string,129,1,,,true,314,No,0,
+14,CLASS_SECTION,CLASS_SECTION (Custom SQL Query) #2,string,129,4,,,true,315,No,0,
+15,SECTION_COUNT,SECTION_COUNT,real,131,,,-127,true,316,Yes,1,Acad Org Ct (BDW)
+16,FTES_ACTUALS,FTES_ACTUALS,real,131,,,-127,true,317,Yes,1,Class_Schedule_Detail (BroncoDW)
+17,FTES_GOAL,FTES_GOAL,real,131,,,-127,true,318,No,0,
+18,FTES_VARIANCE,FTES_VARIANCE,string,129,8,,,true,319,No,0,
+19,SEATS_OFFERED,SEATS_OFFERED,real,131,,,-127,true,320,No,0,
+20,SEATS_FILLED,SEATS_FILLED,real,131,,,-127,true,321,No,0,
+21,ACAD_YEAR,ACAD_YEAR (Custom SQL Query),string,129,4,,,true,322,No,0,
+22,ACAD_CAREER,ACAD_CAREER (Custom SQL Query),string,129,4,,,true,323,No,0,
