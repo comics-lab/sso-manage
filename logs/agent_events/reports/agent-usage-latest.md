@@ -1,14 +1,14 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-10-21T15:52:31.957333+00:00
+> Generated: 2026-11-03T17:43:29.642488+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 1311
-- Sessions: 4
-- Tasks: 115
-- Schema-v2 tasks: 114
+- Event records: 1980
+- Sessions: 7
+- Tasks: 228
+- Schema-v2 tasks: 227
 - Complete schema-v2 tasks: 18
 
 ## Event Counts
@@ -18,28 +18,28 @@
 | agent_loaded | 10 |
 | agent_routed | 10 |
 | contract_applied | 10 |
-| decision_recorded | 74 |
+| decision_recorded | 119 |
 | error_escalated | 2 |
 | error_resolved | 1 |
-| governance_declared | 88 |
-| session_closed | 23 |
-| session_started | 20 |
+| governance_declared | 141 |
+| session_closed | 29 |
+| session_started | 26 |
 | skill_loaded | 13 |
-| task_completed | 100 |
-| task_started | 104 |
-| tool_completed | 836 |
-| validation_completed | 20 |
+| task_completed | 155 |
+| task_started | 167 |
+| tool_completed | 1266 |
+| validation_completed | 31 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 19 |
+| Arthur | 27 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
 | agent_documentation | 1 |
-| agent_managing | 47 |
+| agent_managing | 109 |
 | agent_oracle_peoplesoft_metadata | 22 |
 | agent_programming | 34 |
 
@@ -48,9 +48,10 @@
 | Value | Count |
 | --- | ---: |
 | AGENTS-Managing | 2 |
+| SQL_Cookbook | 56 |
 | app-documentation | 2 |
-| not_required | 59 |
-| openai-docs | 7 |
+| not_required | 67 |
+| openai-docs | 9 |
 | openai-docs+plugin-management | 1 |
 | oracle-peoplesoft-metadata | 16 |
 | plugin-management | 4 |
@@ -63,7 +64,7 @@
 | App_Documentation_Agent | 2 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 64 |
+| Managing_Agent | 133 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
 
@@ -71,24 +72,25 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 87 |
-| missing | 27 |
-| not_required | 1 |
+| applied | 137 |
+| missing | 87 |
+| not_required | 4 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 59 |
-| other | 5 |
-| policy | 8 |
+| implementation | 98 |
+| other | 9 |
+| policy | 10 |
 | routing | 2 |
 
 ## Decision Governance
 
 | Value | Count |
 | --- | ---: |
-| applied | 74 |
+| applied | 113 |
+| not_required | 4 |
 
 ## Task Coverage
 
@@ -184,6 +186,65 @@
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a15cec-9868-7142-8c0a-dd7aa56255fd | missing | 0 | no | governance_declared, validation_completed |
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a15cef-b3e7-7440-9686-0ee2afc02a10 | missing | 0 | no | governance_declared, validation_completed |
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a15cf5-86c2-7f71-a196-ba95c1e4d4a8 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a15f2a-5708-7741-a352-76ab02dd07d3 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a15fa4-f71f-72a3-87fd-c18e79335e42 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a15fa6-e22a-71c2-9102-e4b74a2c6df2 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a16055-cb55-7aa0-93d3-e2f715e9d5f1 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1605d-954a-7161-9d6b-17c972ed2ce1 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a16092-d805-75f2-84c6-b7f78c55fb94 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a16097-189b-7ed0-8c94-7d7794907d3c | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a160a4-0eee-7a22-8403-fa20b9b4a8c3 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18d87-d19a-7d41-8256-f5a19307ce9c | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18d8a-3587-7111-9079-e112ce3268f4 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18d8a-f5c5-7572-a9f7-1f32e91b26aa | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18d8f-90ee-71d0-a030-ae7b45b15ef8 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18d94-2efe-71d0-a1fe-4f817a14a96d | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18d96-245e-7311-bc4e-52f38785e4eb | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18d99-2844-7da0-bd63-60efc5135e61 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18da6-a0ba-7700-942f-62541e00415f | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18dac-a8f7-70d2-93cb-0451072dfbfc | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18dc0-fa57-7452-97f7-d8a253e4e503 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18dc3-ac0b-7c30-87bf-17005a967bd0 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18dd2-9279-7e80-af53-189fbadbebd1 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18dd5-5cd4-74d3-9b38-0e25ce65a32f | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18dd7-cb18-7312-9368-cdde6fdc903a | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18dd9-0ca6-7b63-be0a-210e8396c213 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ddd-03f9-7f03-99eb-dbe073657e0a | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18de0-fd75-7771-9b23-eb9c3e9b1bcb | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ded-7a79-7611-8469-6dfe755fb8cb | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18dee-6f1a-7aa3-861b-2a4d1903b3cc | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18df2-1726-7a02-af48-4c9f0e64a125 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18df5-e4ac-7e21-8043-be4b8e9231be | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18df8-5d41-7bc1-b830-05c7fc51cea0 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e03-3ab9-72e2-965f-015a26b73a18 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e25-a1a4-7d01-bd99-d1cf0b05bcfb | missing | 0 | no | governance_declared, task_completed, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e26-52f1-7ed3-9444-9f0952d44af5 | missing | 0 | no | governance_declared, task_completed, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e26-6bfb-7121-8934-a9d1c8b5e350 | missing | 0 | no | governance_declared, task_completed, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e26-f614-7742-95da-1c1732dacf43 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e2a-306f-7711-8d08-fc8c74152ba7 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e35-dac2-7112-a51d-2d611dcc0416 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e3e-ab69-75a3-9b76-95f567373622 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e40-886f-74a3-972b-e85d747c9c2d | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e47-42c9-75a0-b774-b63ebe76045b | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e5c-7c1b-7682-88a1-95270a439288 | missing | 0 | no | governance_declared, task_completed, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e97-a69f-74a2-a82b-003f2029b8c6 | missing | 0 | no | governance_declared, task_completed, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e9c-b9fa-7963-b2d3-e751a4efc431 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18e9e-9a68-7862-a048-b4c4c5ec032b | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18eaa-b802-7ee1-b8f4-c4b85b8cdb28 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18eb4-ca2e-7091-881d-9e9ae1451d66 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ec7-63f8-7362-80ed-2d50afd72d6c | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ece-3b8f-7d50-8c6d-31336db248d7 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ed4-537a-7611-ace2-e839bfbb8a8e | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18edb-8d51-76c2-86aa-b373fb21efa9 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ee3-b639-7b10-8a40-be09e72471d8 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ee5-c752-7a72-80db-0ec06586c5c3 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18eee-7140-7520-824c-0112eb978eca | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ef1-2dff-7ab0-a094-50595eb7cd0b | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a18ef6-befe-7f50-b26c-012d404e89de | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a23b-ccc4-7bc3-b50e-0e61560d0dbf | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a240-211b-7f62-9179-b0dd41ec0159 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a241-b2b2-7e81-95b3-efb6bb2c0c91 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a27f-9be5-7012-bc88-dd5efca8a0c6 | missing | 0 | no | governance_declared, validation_completed |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261019-codex | 01a15650-d1a5-7232-a6c2-288c6111d643 | applied | 1 | no | task_completed, task_started, validation_completed |
@@ -209,6 +270,60 @@
 | session-20261020-codex | 01a15cec-9868-7142-8c0a-dd7aa56255fd | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261020-codex | 01a15cef-b3e7-7440-9686-0ee2afc02a10 | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261020-codex | 01a15cf5-86c2-7f71-a196-ba95c1e4d4a8 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261021-codex | 01a15f2a-5708-7741-a352-76ab02dd07d3 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261021-codex | 01a15fa4-f71f-72a3-87fd-c18e79335e42 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261021-codex | 01a15fa6-e22a-71c2-9102-e4b74a2c6df2 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261021-codex | 01a16055-cb55-7aa0-93d3-e2f715e9d5f1 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261021-codex | 01a1605d-954a-7161-9d6b-17c972ed2ce1 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261021-codex | 01a16092-d805-75f2-84c6-b7f78c55fb94 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261021-codex | 01a16097-189b-7ed0-8c94-7d7794907d3c | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261021-codex | 01a160a4-0eee-7a22-8403-fa20b9b4a8c3 | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18d87-d19a-7d41-8256-f5a19307ce9c | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18d8a-3587-7111-9079-e112ce3268f4 | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18d8a-f5c5-7572-a9f7-1f32e91b26aa | applied | 1 | no | task_completed, task_started |
+| session-20261030-codex | 01a18d8f-90ee-71d0-a030-ae7b45b15ef8 | applied | 1 | no | task_completed, task_started |
+| session-20261030-codex | 01a18d94-2efe-71d0-a1fe-4f817a14a96d | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18d96-245e-7311-bc4e-52f38785e4eb | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18d99-2844-7da0-bd63-60efc5135e61 | applied | 1 | no | task_completed, task_started |
+| session-20261030-codex | 01a18da6-a0ba-7700-942f-62541e00415f | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18dac-a8f7-70d2-93cb-0451072dfbfc | missing | 1 | no | governance_declared, task_completed, task_started |
+| session-20261030-codex | 01a18dc0-fa57-7452-97f7-d8a253e4e503 | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18dc3-ac0b-7c30-87bf-17005a967bd0 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18dd2-9279-7e80-af53-189fbadbebd1 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18dd5-5cd4-74d3-9b38-0e25ce65a32f | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18dd7-cb18-7312-9368-cdde6fdc903a | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18dd9-0ca6-7b63-be0a-210e8396c213 | applied | 1 | no | task_completed, task_started |
+| session-20261030-codex | 01a18ddd-03f9-7f03-99eb-dbe073657e0a | applied | 1 | no | task_completed, task_started |
+| session-20261030-codex | 01a18de0-fd75-7771-9b23-eb9c3e9b1bcb | applied | 3 | no | task_started |
+| session-20261030-codex | 01a18ded-7a79-7611-8469-6dfe755fb8cb | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18dee-6f1a-7aa3-861b-2a4d1903b3cc | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18df2-1726-7a02-af48-4c9f0e64a125 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18df5-e4ac-7e21-8043-be4b8e9231be | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18df8-5d41-7bc1-b830-05c7fc51cea0 | applied | 1 | no | task_completed, task_started |
+| session-20261030-codex | 01a18e03-3ab9-72e2-965f-015a26b73a18 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18e26-f614-7742-95da-1c1732dacf43 | not_required | 0 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18e2a-306f-7711-8d08-fc8c74152ba7 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18e35-dac2-7112-a51d-2d611dcc0416 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18e3e-ab69-75a3-9b76-95f567373622 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18e40-886f-74a3-972b-e85d747c9c2d | applied | 2 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18e47-42c9-75a0-b774-b63ebe76045b | applied | 1 | no | task_completed, task_started |
+| session-20261030-codex | 01a18e9c-b9fa-7963-b2d3-e751a4efc431 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18e9e-9a68-7862-a048-b4c4c5ec032b | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18eaa-b802-7ee1-b8f4-c4b85b8cdb28 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18eb4-ca2e-7091-881d-9e9ae1451d66 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18ec7-63f8-7362-80ed-2d50afd72d6c | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18ece-3b8f-7d50-8c6d-31336db248d7 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18ed4-537a-7611-ace2-e839bfbb8a8e | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18edb-8d51-76c2-86aa-b373fb21efa9 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18ee3-b639-7b10-8a40-be09e72471d8 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18ee5-c752-7a72-80db-0ec06586c5c3 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18eee-7140-7520-824c-0112eb978eca | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261030-codex | 01a18ef1-2dff-7ab0-a094-50595eb7cd0b | applied | 1 | no | task_completed, task_started |
+| session-20261030-codex | 01a18ef6-befe-7f50-b26c-012d404e89de | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a23b-ccc4-7bc3-b50e-0e61560d0dbf | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a240-211b-7f62-9179-b0dd41ec0159 | not_required | 0 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a241-b2b2-7e81-95b3-efb6bb2c0c91 | not_required | 0 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a27f-9be5-7012-bc88-dd5efca8a0c6 | applied | 1 | no | task_completed, task_started, validation_completed |
 
 ## Usage
 

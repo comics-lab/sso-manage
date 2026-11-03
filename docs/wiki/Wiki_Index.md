@@ -15,6 +15,7 @@ Use it to:
 
 - [Home](Home)
 - [Codex Startup Guide](../../Codex_Startup_Guide.md)
+- [Brain Transplant of Your Personal AI Entity](<../Brain Transplant of your personal AI entity.md>)
 - [Repository Documentation TOC](../Repository_Documentation_TOC.md)
 - [Manage Wiki Index](Wiki_Index.md)
 - [Agent System Overview](../agents/system/Agent_System_Overview.md)

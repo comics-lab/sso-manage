@@ -4,6 +4,7 @@ aka {{AGENT_NAME}}
 
 - [Home](Home)
 - [Codex Startup Guide](Codex_Startup_Guide)
+- [Brain Transplant of Your Personal AI Entity](docs-Brain-Transplant-of-your-personal-AI-entity)
 - [Repository Documentation TOC](docs-Repository_Documentation_TOC)
 - [Wiki Index](docs-wiki-Wiki_Index)
   - [Top-Level Wiki Pages](docs-wiki-Wiki_Index#top-level-wiki-pages)

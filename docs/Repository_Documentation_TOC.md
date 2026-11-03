@@ -92,6 +92,8 @@ not override `AGENTS.md`, `AGENTS-master.md`, truth sources, or current policy.
 
 ### General `docs/` guides
 
+- [`Brain Transplant of your personal AI entity.md`](<Brain Transplant of your personal AI entity.md>)
+  — migration runbook for repository identity and user-scoped Codex state.
 - [`SSO_Manage_Overview.md`](SSO_Manage_Overview.md)
 - [`Manage_Runbook.md`](Manage_Runbook.md)
 - [`Manage_to_SSO-MANAGE_Merge.md`](Manage_to_SSO-MANAGE_Merge.md)
