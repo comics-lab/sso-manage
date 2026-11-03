@@ -126,6 +126,8 @@ collections:
   — cross-repository differences.
 - [`agents/system/governance/Agent_Documentation_Reorganization_2026-09-21.md`](agents/system/governance/Agent_Documentation_Reorganization_2026-09-21.md)
   — documentation placement changes.
+- [`agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md`](agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)
+  — migration to the portable `.agents/skills/` repository-skill layout.
 - [`agents/system/governance/Agent_Usage_Accounting_Governance.md`](agents/system/governance/Agent_Usage_Accounting_Governance.md)
   — usage-accounting governance.
 - [`agents/system/runbooks/Startup_How_To_Guide.md`](agents/system/runbooks/Startup_How_To_Guide.md)
@@ -140,7 +142,7 @@ The complete persona-to-contract mapping is maintained in
 - Personas: [`../skills/agents/`](../skills/agents/)
 - Contracts: [`agents/contracts/`](agents/contracts/)
 - Contract collection README: [`agents/contracts/README.md`](agents/contracts/README.md)
-- Reusable skills: [`../skills/`](../skills/)
+- Reusable skills: [`../.agents/skills/`](../.agents/skills/)
 
 ## Oracle and PeopleSoft documentation
 
@@ -217,7 +219,9 @@ not all under `docs/`:
 - [`../templates/`](../templates/) — reusable project, handoff, testing, and
   governance templates.
 - [`../scripts/README.md`](../scripts/README.md) — script collection guide.
-- [`../skills/`](../skills/) — reusable procedural skills.
+- [`../.agents/skills/`](../.agents/skills/) — repository-local reusable
+  procedural skills.
+- [`../skills/agents/`](../skills/agents/) — agent persona documents.
 - [`../peer_repos/`](../peer_repos/) — one-off comparison and diagnostic
   material; not an active source-of-truth layer.
 

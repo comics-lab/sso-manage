@@ -402,7 +402,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 3. Use `docs/agents/system/registry/Director_Routing_Matrix.md` to select the owner for the request.
 4. Load the selected persona file under `skills/agents/`.
 5. Load the matching contract under `docs/agents/contracts/`.
-6. Load any required skill under `skills/<skill-name>/SKILL.md`.
+6. Load any required skill under `.agents/skills/<skill-name>/SKILL.md`.
 7. Record durable decisions in `logs/` and topic notes in `docs/agents/chats/`.
 
 ## Project Bootstrap Entry
@@ -439,7 +439,7 @@ Define which agents exist in this repo, what they do, when to use them, and whic
 - Use `docs/agents/system/registry/Agent_System_Index.md` as the quick location/purpose map.
 - Use `docs/agents/system/registry/Director_Routing_Matrix.md` for deterministic keyword routing.
 - When adding an agent, add a contract under `docs/agents/contracts/` and a persona file under `skills/agents/`.
-- If a skill is required, ensure the skill exists under `skills/<skill-name>/SKILL.md`.
+- If a skill is required, ensure the skill exists under `.agents/skills/<skill-name>/SKILL.md`.
 
 ## Primary Agents
 
@@ -673,22 +673,22 @@ or misclassified reference.
 | Basic | `skills/agents/AGENTS-Basic.md` | `docs/agents/contracts/Basic_Agent.md` | none |
 | Managing / Arthur | `skills/agents/AGENTS-Managing.md` | `docs/agents/contracts/Managing_Agent.md` | none |
 | Controller / Ziggy | `skills/agents/AGENTS-Controller.md` | `docs/agents/contracts/Controller_Agent.md` | none |
-| Programming | `skills/agents/AGENTS-Programming.md` | `docs/agents/contracts/Programming_Agent.md` | `skills/app-coding/SKILL.md` |
-| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/agents/contracts/App_Coding_Agent.md` | `skills/app-coding/SKILL.md` |
-| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/agents/contracts/App_Documentation_Agent.md` | `skills/app-documentation/SKILL.md` |
-| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/agents/contracts/Library_Ingest_Agent.md` | `skills/library-ingest/SKILL.md` |
-| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/agents/contracts/Web_Platform_Agent.md` | `skills/web-platform/SKILL.md` |
-| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/agents/contracts/Monitor_Action_Agent.md` | `skills/monitor-action/SKILL.md` |
-| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/agents/contracts/Policy_Sentinel_Agent.md` | `skills/policy-sentinel/SKILL.md` |
+| Programming | `skills/agents/AGENTS-Programming.md` | `docs/agents/contracts/Programming_Agent.md` | `.agents/skills/app-coding/SKILL.md` |
+| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/agents/contracts/App_Coding_Agent.md` | `.agents/skills/app-coding/SKILL.md` |
+| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/agents/contracts/App_Documentation_Agent.md` | `.agents/skills/app-documentation/SKILL.md` |
+| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/agents/contracts/Library_Ingest_Agent.md` | `.agents/skills/library-ingest/SKILL.md` |
+| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/agents/contracts/Web_Platform_Agent.md` | `.agents/skills/web-platform/SKILL.md` |
+| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/agents/contracts/Monitor_Action_Agent.md` | `.agents/skills/monitor-action/SKILL.md` |
+| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/agents/contracts/Policy_Sentinel_Agent.md` | `.agents/skills/policy-sentinel/SKILL.md` |
 | Thelma | `skills/agents/AGENTS-Thelma.md` | `docs/agents/contracts/Thelma_Agent.md` | none |
 | Ariel | `skills/agents/AGENTS-Ariel.md` | `docs/agents/contracts/Ariel_Agent.md` | none |
 | Archive | `skills/agents/AGENT-ARCHIVE.md` | `docs/agents/contracts/AGENT-ARCHIVE.md` | none |
 | Inventory | `skills/agents/AGENT-INVENTORY.md` | `docs/agents/contracts/AGENT-INVENTORY.md` | none |
 | Bootstrap | `skills/agents/AGENTS-Bootstrap.md` | `docs/agents/contracts/Bootstrap_Agent.md` | none |
-| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
-| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
-| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` | `skills/oracle-peoplesoft-metadata/SKILL.md` |
-| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | `skills/agent-usage-accounting/SKILL.md` |
+| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` | `.agents/skills/oracle-peoplesoft-metadata/SKILL.md` |
+| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` | `.agents/skills/oracle-peoplesoft-metadata/SKILL.md` |
+| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` | `.agents/skills/oracle-peoplesoft-metadata/SKILL.md` |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | `.agents/skills/agent-usage-accounting/SKILL.md` |
 
 ## Legacy Artifacts
 
@@ -1690,7 +1690,7 @@ _Source: `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md`_
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: BRONCODW structure-only discovery and dictionary planning
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`, `truth/TRUTHS_INDEX.md`
+> Related Docs: `.agents/skills/oracle-peoplesoft-metadata/SKILL.md`, `.agents/skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`, `truth/TRUTHS_INDEX.md`
 > Responsible Agents: Managing Agent, Policy Sentinel, Data Request Vetting
 
 ## 1) Purpose
@@ -1824,7 +1824,7 @@ _Source: `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md`_
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: SQLCL execution of approved Oracle metadata queries
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md`
+> Related Docs: `.agents/skills/oracle-peoplesoft-metadata/SKILL.md`, `.agents/skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md`
 > Responsible Agents: Oracle PeopleSoft Metadata Agent, Policy Sentinel
 
 ## 1) Mission and Scope
@@ -1920,7 +1920,7 @@ _Source: `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md`_
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: curated Markdown/CSV data-dictionary artifacts
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `truth/PEOPLESOFT/`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`
+> Related Docs: `.agents/skills/oracle-peoplesoft-metadata/SKILL.md`, `truth/PEOPLESOFT/`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`
 > Responsible Agents: Oracle PeopleSoft Metadata Agent, Policy Sentinel, General Analytics
 
 ## 1) Mission

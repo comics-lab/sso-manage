@@ -6,7 +6,7 @@
 > Owner: Analytics Team
 > Last Updated: 2026-01-29
 > Applies To: training and documentation deliverables
-> Related Docs: skills/agents/AGENTS-General-Analytics.md, skills/general-analytics/SKILL.md
+> Related Docs: skills/agents/AGENTS-General-Analytics.md, .agents/skills/general-analytics/SKILL.md
 
 ---
 

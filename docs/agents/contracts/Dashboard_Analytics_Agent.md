@@ -6,7 +6,7 @@
 > Owner: Analytics Team
 > Last Updated: 2026-01-29
 > Applies To: dashboards and BI deliverables
-> Related Docs: skills/agents/AGENTS-Dashboard-Analytics.md, skills/dashboard-analytics/SKILL.md
+> Related Docs: skills/agents/AGENTS-Dashboard-Analytics.md, .agents/skills/dashboard-analytics/SKILL.md
 
 ---
 

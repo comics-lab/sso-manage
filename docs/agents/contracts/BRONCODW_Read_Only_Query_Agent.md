@@ -6,7 +6,7 @@
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: SQLCL execution of approved Oracle metadata queries
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md`
+> Related Docs: `.agents/skills/oracle-peoplesoft-metadata/SKILL.md`, `.agents/skills/oracle-peoplesoft-metadata/references/metadata-governance.md`, `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md`
 > Responsible Agents: Oracle PeopleSoft Metadata Agent, Policy Sentinel
 
 ## 1) Mission and Scope

@@ -27,7 +27,7 @@ remain authoritative when this guide and another repository file disagree.
 4. [`docs/agents/system/registry/Agent_Registry.md`](docs/agents/system/registry/Agent_Registry.md)
 5. [`docs/agents/system/registry/Director_Routing_Matrix.md`](docs/agents/system/registry/Director_Routing_Matrix.md)
 6. `truth/TRUTHS_INDEX.md` and relevant truth files, if present
-7. The selected persona under [`skills/agents/`](skills/agents), matching contract under [`docs/agents/contracts/`](docs/agents/contracts), and required skill under `skills/*/SKILL.md`
+7. The selected persona under [`skills/agents/`](skills/agents), matching contract under [`docs/agents/contracts/`](docs/agents/contracts), and required skill under `.agents/skills/*/SKILL.md`
 8. [`docs/agents/system/runbooks/Startup_How_To_Guide.md`](docs/agents/system/runbooks/Startup_How_To_Guide.md)
 9. [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](docs/agents/system/runbooks/Extended_Logging_Runbook.md)
 10. [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
@@ -95,7 +95,7 @@ The Manage model is layered:
 - `docs/agents/system/registry/Director_Routing_Matrix.md` defines how work gets routed.
 - `docs/agents/contracts/` defines what each agent is allowed to do.
 - `skills/agents/` defines the persona and capability surface.
-- `skills/*/SKILL.md` defines reusable workflow instructions and required
+- `.agents/skills/*/SKILL.md` defines reusable workflow instructions and required
   operating constraints.
 
 When adding a new agent:

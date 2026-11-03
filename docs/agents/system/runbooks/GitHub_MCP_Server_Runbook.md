@@ -453,7 +453,7 @@ a separate reviewed governance task after the read-only pilot.
 
 #### Add one GitHub MCP governance skill
 
-Proposed path: `skills/github-mcp/SKILL.md`
+Proposed path: `.agents/skills/github-mcp/SKILL.md`
 
 The skill should define:
 
@@ -515,7 +515,7 @@ Recommended changes:
 
 Proposed files:
 
-- `skills/policy-sentinel/SKILL.md`
+- `.agents/skills/policy-sentinel/SKILL.md`
 - `docs/operations/policy_sentinel_gate_checklist.md`
 - `docs/operations/policy_sentinel_rules.md`
 
@@ -556,7 +556,7 @@ this runbook and the approved skill once implemented.
 
 Proposed files:
 
-- `skills/monitor-action/SKILL.md`
+- `.agents/skills/monitor-action/SKILL.md`
 - `docs/agents/contracts/Monitor_Action_Agent.md`
 
 Add GitHub-specific monitor signals, read-only status collection, rate-limit

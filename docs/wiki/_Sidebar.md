@@ -22,6 +22,7 @@ aka {{AGENT_NAME}}
   - [Practical Adoption Path](docs-agents-system-runbooks-Arthur_Integration_How_To#practical-adoption-path)
 - [Token Efficiency](docs-token-efficiency)
 - [Agent Usage Accounting Governance](docs-agents-system-governance-Agent_Usage_Accounting_Governance)
+- [Repository-Local Skill Architecture Migration](docs-agents-system-governance-Repo_Local_Skill_Architecture_Migration_2026-11-03)
 - [Detail and Extended Logging Runbook](docs-agents-system-runbooks-Extended_Logging_Runbook)
 - [Document Reachability Checklist](docs-Document_Reachability_Checklist_2026-08-10)
 - [Manage Team Projects Runbook](docs-Manage_Runbook)

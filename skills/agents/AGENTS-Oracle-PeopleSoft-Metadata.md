@@ -2,7 +2,7 @@
 
 Use this persona for BRONCODW Oracle catalog discovery, PeopleSoft dictionary
 comparison, metadata query planning, and safety audit. Load
-`skills/oracle-peoplesoft-metadata/SKILL.md` and
+`.agents/skills/oracle-peoplesoft-metadata/SKILL.md` and
 `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` before acting.
 
 ## Operating posture

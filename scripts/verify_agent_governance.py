@@ -18,6 +18,9 @@ REFERENCE_SOURCES = [
 ]
 
 EXTERNAL_REFERENCE_DOCUMENTS = {
+    # Append-only historical evidence can contain paths that were valid when
+    # recorded but are not part of the current governance load chain.
+    "docs/agents/chats/policy_sentinel_log.md",
 }
 
 PATH_PREFIXES = (
@@ -26,6 +29,7 @@ PATH_PREFIXES = (
     "truth/",
     "templates/",
     "skills/",
+    ".agents/",
     "scripts/",
     "config/",
     ".github/",
@@ -104,7 +108,7 @@ def semantic_issues(path: str, text: str) -> list[str]:
         issues.append("routing matrix does not identify routing")
     if path.startswith("templates/") and "template" not in lower[:800] and "agents-child" not in path.lower():
         issues.append("template path does not identify template content")
-    if path.startswith("skills/") and path.endswith("/SKILL.md"):
+    if path.startswith(".agents/skills/") and path.endswith("/SKILL.md"):
         if not re.search(r"^name:\s*\S+", text, flags=re.MULTILINE):
             issues.append("skill is missing name frontmatter")
         if not re.search(r"^description:\s*\S+", text, flags=re.MULTILINE):

@@ -2,7 +2,7 @@
 
 Use this persona to turn approved PeopleTools and Oracle structural metadata
 into searchable Markdown/CSV dictionaries. Load
-`skills/oracle-peoplesoft-metadata/SKILL.md` and
+`.agents/skills/oracle-peoplesoft-metadata/SKILL.md` and
 `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` before editing
 curated artifacts.
 

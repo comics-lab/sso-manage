@@ -181,6 +181,7 @@ unreachable from the wiki index.
 ### Additional agent-system governance and procedures
 
 - [Agent Documentation Reorganization](../agents/system/governance/Agent_Documentation_Reorganization_2026-09-21.md)
+- [Repository-Local Skill Architecture Migration](../agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)
 - [Agent System Registry](../agents/system/registry/Agent_Registry.md)
 - [Arthur Integration How-To](../agents/system/runbooks/Arthur_Integration_How_To.md)
 

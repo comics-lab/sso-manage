@@ -6,7 +6,7 @@
 > Owner: Richard
 > Last Updated: 2026-04-28
 > Applies To: Saved scripts, local tools, and repo-maintenance utilities
-> Related Docs: AGENTS.md, docs/agents/system/registry/Agent_Registry.md, docs/agents/system/registry/Director_Routing_Matrix.md, skills/agents/AGENTS-Programming.md, skills/app-coding/SKILL.md
+> Related Docs: AGENTS.md, docs/agents/system/registry/Agent_Registry.md, docs/agents/system/registry/Director_Routing_Matrix.md, skills/agents/AGENTS-Programming.md, .agents/skills/app-coding/SKILL.md
 
 ---
 

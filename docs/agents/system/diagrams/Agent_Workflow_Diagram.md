@@ -31,7 +31,7 @@ flowchart TD
     TRIAGE --> SELECT[Select primary agent/workflow<br/>apply routing and ambiguity rules]
     SELECT --> PERSONA[Load selected persona<br/>skills/agents/]
     SELECT --> CONTRACT[Load matching contract<br/>docs/agents/contracts/]
-    SELECT --> SKILL[Load required skill, if any<br/>skills/*/SKILL.md]
+    SELECT --> SKILL[Load required skill, if any<br/>.agents/skills/*/SKILL.md]
 
     MASTER --> TRUTH[Load relevant truth<br/>truth/TRUTHS_INDEX.md + truth/]
     MASTER --> TEMPLATES[Load relevant templates<br/>templates/]

@@ -10,7 +10,7 @@ Define which agents exist in this repo, what they do, when to use them, and whic
 - Use `docs/agents/system/registry/Agent_System_Index.md` as the quick location/purpose map.
 - Use `docs/agents/system/registry/Director_Routing_Matrix.md` for deterministic keyword routing.
 - When adding an agent, add a contract under `docs/agents/contracts/` and a persona file under `skills/agents/`.
-- If a skill is required, ensure the skill exists under `skills/<skill-name>/SKILL.md`.
+- If a skill is required, ensure the skill exists under `.agents/skills/<skill-name>/SKILL.md`.
 
 ## Primary Agents
 

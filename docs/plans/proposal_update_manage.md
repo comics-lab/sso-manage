@@ -61,7 +61,7 @@ Manage already contains the major human governance surfaces:
 | `AGENTS-master.md` | Shared operating profile, source-of-truth load order, safety rules, and routing guidance |
 | `skills/agents/` | Human-readable agent personas |
 | `docs/agents/contracts/` | Human-readable agent contracts |
-| `skills/*/SKILL.md` | Task-specific procedures |
+| `.agents/skills/*/SKILL.md` | Task-specific procedures |
 | `docs/agents/system/registry/Agent_System_Index.md` | Agent, contract, skill, and routing map |
 | `docs/agents/system/registry/Agent_Registry.md` | Routing lookup and dependency registry |
 | `docs/agents/system/registry/Director_Routing_Matrix.md` | Intent/keyword routing rules |
@@ -134,7 +134,7 @@ The existing persona Markdown would remain the human profile. The manifest would
 
 ### 4.4 Skills
 
-Skills under `skills/*/SKILL.md` would reference contract IDs and bundle requirements instead of relying only on filenames. A skill could still link to Markdown for rationale or examples, but routine execution would load only the selected bundle.
+Skills under `.agents/skills/*/SKILL.md` would reference contract IDs and bundle requirements instead of relying only on filenames. A skill could still link to Markdown for rationale or examples, but routine execution would load only the selected bundle.
 
 The skill files should remain procedural. They should not become another copy of the contract registry.
 
@@ -203,7 +203,7 @@ Define the ID format and authority rules. For Manage, the initial authority boun
 | Repo-specific overrides | `AGENTS.md` |
 | Agent purpose and human behavior | Persona Markdown |
 | Structured agent constraints | Contract YAML |
-| Task procedure | `skills/*/SKILL.md` |
+| Task procedure | `.agents/skills/*/SKILL.md` |
 | Routing metadata | Agent manifest YAML and validated registry |
 | Truth data | `truth/` sources |
 | Executable tooling behavior | `scripts/` |

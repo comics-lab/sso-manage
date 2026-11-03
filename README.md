@@ -22,6 +22,7 @@ This repo is not the application itself. It is the operating layer that keeps pr
 
 - [What This Repo Is](#what-this-repo-is)
 - [What It Should Be Doing](#what-it-should-be-doing)
+- [Repository-Local Skill Architecture](#repository-local-skill-architecture)
 - [Core Entry Points](#core-entry-points)
 - [Current Operating Notes](#current-operating-notes)
 - [Key Docs](#key-docs)
@@ -58,13 +59,61 @@ In practice, that means:
 - keeping logs append-only and resumable
 
 The destination-only archive, transcript, and project-inventory tools are
-retained as supporting capabilities. They extend the operating layer without
-changing its canonical directory structure.
+retained as supporting capabilities. They extend the operating layer while
+remaining outside the canonical skill and persona directories described below.
+
+## Repository-Local Skill Architecture
+
+SSO-MANAGE uses the portable OpenAI repository-skill layout introduced here as
+the repository-local skill architecture v2:
+
+```text
+.agents/skills/<skill-name>/
+├── SKILL.md
+├── agents/openai.yaml      # optional UI and invocation metadata
+├── references/             # optional task-specific guidance
+├── scripts/                # optional deterministic helpers
+└── assets/                 # optional output resources
+```
+
+Codex discovers the skill's `name` and `description` from `SKILL.md`, then
+loads the complete instructions only when the skill is selected. Repository
+policy in `AGENTS.md` and `AGENTS-master.md` may require a particular skill for
+a routed task.
+
+The directory roles are intentionally separate:
+
+- `.agents/skills/` — repository-local, Codex-discoverable skill bundles;
+- `skills/agents/` — SSO-MANAGE persona documents, not skill bundles;
+- `${CODEX_HOME:-$HOME/.codex}/skills/` — user-wide skills available across
+  repositories;
+- `docs/agents/contracts/` — role contracts and acceptance boundaries.
+
+The former `skills/<skill-name>/` custom layout is retired. Dated handoffs,
+append-only logs, and historical audit snapshots may retain the former paths,
+but current governance and routing must use `.agents/skills/`. Start a new
+Codex conversation after changing repository skills so discovery metadata is
+rebuilt for the new session.
+
+Current repository skills are:
+
+- `agent-usage-accounting`
+- `app-coding`
+- `app-documentation`
+- `library-ingest`
+- `monitor-action`
+- `oracle-peoplesoft-metadata`
+- `policy-sentinel`
+- `web-platform`
+
+See the [skill architecture migration record](docs/agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)
+for the path mapping, source guidance, and validation procedure.
 
 ## Core Entry Points
 
 - [Codex Startup Guide](Codex_Startup_Guide.md)
 - [Agent Governance Audit](docs/agents/system/governance/Agent_Governance_Audit.md)
+- [Repository-Local Skill Architecture Migration](docs/agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)
 - [AGENTS.md](AGENTS.md)
 - [AGENTS-master.md](AGENTS-master.md)
 - [docs/agents/system/registry/Agent_System_Index.md](docs/agents/system/registry/Agent_System_Index.md)

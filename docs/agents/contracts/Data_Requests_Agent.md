@@ -6,7 +6,7 @@
 > Owner: Analytics Team
 > Last Updated: 2026-01-29
 > Applies To: data requests and analytics deliverables
-> Related Docs: skills/agents/AGENTS-Data-Requests.md, skills/data-requests/SKILL.md
+> Related Docs: skills/agents/AGENTS-Data-Requests.md, .agents/skills/data-requests/SKILL.md
 
 ---
 

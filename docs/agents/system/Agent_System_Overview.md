@@ -34,7 +34,7 @@ An active role may use three complementary layers:
 | --- | --- | --- |
 | Persona | `skills/agents/` | Describes role behavior and responsibilities |
 | Contract | `docs/agents/contracts/` | Defines scope, obligations, guardrails, and acceptance criteria |
-| Skill | `skills/*/SKILL.md` | Provides specialized procedures and supporting resources |
+| Skill | `.agents/skills/*/SKILL.md` | Provides specialized procedures and supporting resources |
 
 The persona describes how the role behaves, the contract defines what it may
 and must do, and the skill describes how specialized work is performed.
@@ -182,6 +182,6 @@ roles, not guaranteed separate model processes.
 - Routing matrix: `docs/agents/system/registry/Director_Routing_Matrix.md`
 - Contracts: `docs/agents/contracts/`
 - Personas: `skills/agents/`
-- Skills: `skills/*/SKILL.md`
+- Skills: `.agents/skills/*/SKILL.md`
 - Governance audit: `docs/agents/system/governance/Agent_Governance_Audit.md`
 

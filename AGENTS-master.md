@@ -2,7 +2,7 @@
 
 > Owner: Richard
 > Source: basic_template starter pack
-> Last Verified: 2026-07-20
+> Last Verified: 2026-11-03
 > Status: Active
 
 > Workspace: SSO-MANAGE, the durable operating layer for the Student Systems Operations repo family.
@@ -53,7 +53,7 @@ Complete once per project/runtime.
    `.codex/memories/extensions/ad_hoc/notes/` (portable advisory context only)
 6. The selected persona under `skills/agents/`,
    matching contract under `docs/agents/contracts/`,
-   and required `skills/*/SKILL.md`
+   and required `.agents/skills/*/SKILL.md`
 7. Relevant `templates/` (output and governance patterns)
 8. Current handoff/resume files and recent `logs/` (operational context, not higher authority than policy or truth)
 
@@ -63,6 +63,21 @@ must cite their repository authority when one exists, and never override
 policy, contracts, or indexed truth.
 
 `scripts/` is executable tooling, not a truth layer. Read only the scripts relevant to the requested work and inspect their current behavior before relying on them.
+
+### Repository skill layout
+
+- Canonical repository-local skills live under
+  `.agents/skills/<skill-name>/SKILL.md` so compatible Codex runtimes can
+  discover their `name` and `description` metadata automatically.
+- Persona files remain under `skills/agents/`; personas and skills are distinct
+  layers and must not be mixed.
+- User-wide skills belong under `${CODEX_HOME:-$HOME/.codex}/skills/`, not in
+  this repository.
+- References, scripts, assets, and optional `agents/openai.yaml` files remain
+  inside their owning skill directory.
+- Do not maintain a second active copy under the former `skills/<skill-name>/`
+  layout. Historical handoffs and append-only logs may retain old paths as
+  evidence of the state at the time.
 
 If `truth/` exists:
 
@@ -124,7 +139,7 @@ Do not transfer secrets, credentials, `.git/`, or user-local IDE settings.
   the applicable log.
 - Run `docs/agents/system/governance/Agent_Governance_Audit.md` at least once per month.
 - Re-run it immediately when any file under `docs/agents/contracts/`,
-  `skills/agents/`, or `skills/*/` changes, or when a referenced path, routing
+  `skills/agents/`, or `.agents/skills/*/` changes, or when a referenced path, routing
   rule, truth source, archive rule, or logging policy changes.
 - The audit must verify reference existence, semantic fit, and directory
   placement; missing or misclassified references are validation failures.
@@ -173,11 +188,11 @@ Output: <format + assumptions + validation>
 
 - Basic setup/bootstrap/governance work: use `AGENTS-Basic.md`
 - Repo-wide management, routing, handoff, and coordination: use `AGENTS-Managing.md`
-- Utility scripting and saved Python/shell/PowerShell tools: use `AGENTS-Programming.md` + `skills/app-coding/SKILL.md`
-- Library discovery/build work: use `AGENTS-Library-Ingest.md` + `skills/library-ingest/SKILL.md`
-- Web platform/index/access work: use `AGENTS-Web-Platform.md` + `skills/web-platform/SKILL.md`
-- Monitoring/automation/providers: use `AGENTS-Monitor-Action.md` + `skills/monitor-action/SKILL.md`
-- Dynamic guardrail oversight: use `AGENTS-Policy-Sentinel.md` + `skills/policy-sentinel/SKILL.md`
+- Utility scripting and saved Python/shell/PowerShell tools: use `AGENTS-Programming.md` + `.agents/skills/app-coding/SKILL.md`
+- Library discovery/build work: use `AGENTS-Library-Ingest.md` + `.agents/skills/library-ingest/SKILL.md`
+- Web platform/index/access work: use `AGENTS-Web-Platform.md` + `.agents/skills/web-platform/SKILL.md`
+- Monitoring/automation/providers: use `AGENTS-Monitor-Action.md` + `.agents/skills/monitor-action/SKILL.md`
+- Dynamic guardrail oversight: use `AGENTS-Policy-Sentinel.md` + `.agents/skills/policy-sentinel/SKILL.md`
 
 ---
 

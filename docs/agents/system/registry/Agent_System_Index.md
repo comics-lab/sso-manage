@@ -70,7 +70,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 3. Use `docs/agents/system/registry/Director_Routing_Matrix.md` to select the owner for the request.
 4. Load the selected persona file under `skills/agents/`.
 5. Load the matching contract under `docs/agents/contracts/`.
-6. Load any required skill under `skills/<skill-name>/SKILL.md`.
+6. Load any required skill under `.agents/skills/<skill-name>/SKILL.md`.
 7. Record durable decisions in `logs/` and topic notes in `docs/agents/chats/`.
 
 ## Project Bootstrap Entry

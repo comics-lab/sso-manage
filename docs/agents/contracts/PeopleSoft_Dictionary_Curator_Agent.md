@@ -6,7 +6,7 @@
 > Owner: Richard / Arthur
 > Last Updated: 2026-08-07
 > Applies To: curated Markdown/CSV data-dictionary artifacts
-> Related Docs: `skills/oracle-peoplesoft-metadata/SKILL.md`, `truth/PEOPLESOFT/`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`
+> Related Docs: `.agents/skills/oracle-peoplesoft-metadata/SKILL.md`, `truth/PEOPLESOFT/`, `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`
 > Responsible Agents: Oracle PeopleSoft Metadata Agent, Policy Sentinel, General Analytics
 
 ## 1) Mission

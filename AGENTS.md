@@ -2,7 +2,7 @@
 
 > Owner: Richard
 > Master Profile: `AGENTS-master.md`
-> Last Synced: 2026-07-20
+> Last Synced: 2026-11-03
 > Status: Active
 
 This root `AGENTS.md` is the runtime entrypoint.
@@ -14,7 +14,7 @@ For full policy, load `AGENTS-master.md` first, then apply repo-specific overrid
 
 - Master: `AGENTS-master.md`
 - Sync method: manual
-- Last synced: 2026-07-20
+- Last synced: 2026-11-03
 
 ---
 
@@ -74,6 +74,11 @@ Complete once per project/runtime.
 - Registry: `docs/agents/system/registry/Agent_Registry.md`
 - Routing Matrix: `docs/agents/system/registry/Director_Routing_Matrix.md`
 - Contracts: `docs/agents/contracts/Basic_Agent.md`, `docs/agents/contracts/Managing_Agent.md`, `docs/agents/contracts/Programming_Agent.md`, `docs/agents/contracts/Thelma_Agent.md`, `docs/agents/contracts/Ariel_Agent.md`, `docs/agents/contracts/AGENT-ARCHIVE.md`, `docs/agents/contracts/AGENT-INVENTORY.md`
+- Repository-local skills: `.agents/skills/<skill-name>/SKILL.md`
+
+`skills/agents/` contains persona documents. `.agents/skills/` contains
+Codex-discoverable repository skills. Do not place new skill bundles directly
+under `skills/`; use the portable `.agents/skills/` layout instead.
 
 Arthur defaults to the Managing Agent role for repo-wide coordination and routes domain work through the registry.
 

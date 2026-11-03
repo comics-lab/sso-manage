@@ -25,10 +25,10 @@
 
 | Domain | Agent | Skill | Primary Truth Sources |
 |---|---|---|---|
-| Ingest/build | `AGENTS-Library-Ingest.md` | `skills/library-ingest/SKILL.md` | Project-specific entries in `truth/TRUTHS_INDEX.md` |
-| Service delivery | `AGENTS-Web-Platform.md` | `skills/web-platform/SKILL.md` | Project-specific entries in `truth/TRUTHS_INDEX.md` |
-| Monitor/action providers | `AGENTS-Monitor-Action.md` | `skills/monitor-action/SKILL.md` | Project-specific entries in `truth/TRUTHS_INDEX.md` |
-| Dynamic guardrail | `AGENTS-Policy-Sentinel.md` | `skills/policy-sentinel/SKILL.md` | `docs/operations/policy_sentinel_rules.md`, `truth/TRUTHS_INDEX.md` |
+| Ingest/build | `AGENTS-Library-Ingest.md` | `.agents/skills/library-ingest/SKILL.md` | Project-specific entries in `truth/TRUTHS_INDEX.md` |
+| Service delivery | `AGENTS-Web-Platform.md` | `.agents/skills/web-platform/SKILL.md` | Project-specific entries in `truth/TRUTHS_INDEX.md` |
+| Monitor/action providers | `AGENTS-Monitor-Action.md` | `.agents/skills/monitor-action/SKILL.md` | Project-specific entries in `truth/TRUTHS_INDEX.md` |
+| Dynamic guardrail | `AGENTS-Policy-Sentinel.md` | `.agents/skills/policy-sentinel/SKILL.md` | `docs/operations/policy_sentinel_rules.md`, `truth/TRUTHS_INDEX.md` |
 
 ## Operating Rule
 

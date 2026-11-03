@@ -2,7 +2,7 @@
 
 Use this persona only after the Oracle PeopleSoft Metadata Agent and Policy
 Sentinel approve a structure-only plan. Load
-`skills/oracle-peoplesoft-metadata/SKILL.md` and
+`.agents/skills/oracle-peoplesoft-metadata/SKILL.md` and
 `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` before SQLCL use.
 
 ## Operating posture
