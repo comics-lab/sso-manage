@@ -1,71 +1,75 @@
 {
   "agent_counts": {
-    "Arthur": 27,
+    "Arthur": 73,
     "agent_app_documentation": 2,
     "agent_basic": 9,
     "agent_controller": 10,
     "agent_documentation": 1,
-    "agent_managing": 109,
+    "agent_managing": 120,
     "agent_oracle_peoplesoft_metadata": 22,
     "agent_programming": 34
   },
-  "complete_v2_task_count": 18,
+  "complete_v2_task_count": 22,
   "contract_counts": {
     "App_Documentation_Agent": 2,
     "Basic_Agent": 9,
     "Controller_Agent": 9,
-    "Managing_Agent": 133,
+    "Managing_Agent": 144,
     "Oracle_PeopleSoft_Metadata_Agent": 16,
-    "Programming_Agent": 34
+    "Programming_Agent": 34,
+    "Usage_Accounting_Agent": 1
   },
   "decision_governance_counts": {
-    "applied": 113,
-    "not_required": 4
+    "applied": 130,
+    "not_required": 9
   },
   "decision_type_counts": {
-    "implementation": 98,
+    "implementation": 115,
     "other": 9,
-    "policy": 10,
-    "routing": 2
+    "policy": 14,
+    "routing": 3
   },
   "event_counts": {
     "agent_loaded": 10,
     "agent_routed": 10,
     "contract_applied": 10,
-    "decision_recorded": 119,
+    "decision_recorded": 141,
     "error_escalated": 2,
     "error_resolved": 1,
-    "governance_declared": 141,
-    "session_closed": 29,
-    "session_started": 26,
+    "governance_declared": 164,
+    "session_closed": 31,
+    "session_started": 28,
     "skill_loaded": 13,
-    "task_completed": 155,
-    "task_started": 167,
-    "tool_completed": 1266,
-    "validation_completed": 31
+    "task_completed": 189,
+    "task_started": 201,
+    "tool_completed": 1517,
+    "validation_completed": 36
   },
   "event_ledger": "logs/agent_events/agent-events.jsonl",
-  "generated_at": "2026-11-03T17:43:29.642488+00:00",
+  "generated_at": "2026-11-05T06:46:11.759913+00:00",
   "governance_status_counts": {
-    "applied": 137,
-    "missing": 87,
-    "not_required": 4
+    "applied": 152,
+    "missing": 99,
+    "not_required": 12
   },
-  "record_count": 1980,
+  "record_count": 2353,
   "redaction": "Aggregates and identifiers only; no prompts, tool content, SQL, PII, credentials, or hidden reasoning.",
-  "session_count": 7,
+  "session_count": 8,
   "skill_counts": {
     "AGENTS-Managing": 2,
     "SQL_Cookbook": 56,
-    "app-documentation": 2,
+    "app-coding": 2,
+    "app-documentation": 8,
     "not_required": 67,
-    "openai-docs": 9,
+    "openai-docs": 23,
     "openai-docs+plugin-management": 1,
     "oracle-peoplesoft-metadata": 16,
     "plugin-management": 4,
-    "policy-sentinel": 6
+    "policy-sentinel": 6,
+    "skill-creator": 3,
+    "web-platform": 3
   },
-  "task_count": 228,
+  "task_count": 263,
   "tasks": [
     {
       "actual_agent": "agent_managing",
@@ -2598,6 +2602,444 @@
       "actual_skills": [],
       "complete": false,
       "decision_count": 0,
+      "event_count": 7,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a282-d166-7c32-9daf-76df3cd29bb1"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 8,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a285-a48b-7343-a52c-300359384ce8"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 5,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a288-6d60-7bf1-9419-6b04b3a22592"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 10,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a291-7bcb-7c91-b56b-cd18ecbca237"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 6,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a295-2c1d-71b2-8287-f86bf8364900"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 2,
+      "event_count": 43,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a298-e308-7cf1-a6da-1d7b63100e2c"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 8,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a2be-650a-77f0-8423-c912626a6bab"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 12,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a2c0-8f10-7a52-af33-81026c6b8485"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 5,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a2c4-32ba-7250-91d7-6ece60d4a236"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 4,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a2c6-32cf-7681-9d07-b71997347991"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 12,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a2e6-9a0c-7b01-86c7-e124f1dd74e5"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 10,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a2eb-3bd2-7792-93d6-81ae43dc968f"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 7,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a2fa-49fa-7d10-8262-4d9babb9efac"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 11,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a2fd-ed3a-7620-b6e7-d9d9e2c216f2"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 5,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a303-2bb3-7750-b100-d44f4bac314b"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 10,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a307-d60f-7563-a087-1b06e72fdd57"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 2,
+      "event_count": 22,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a313-de6b-7180-9c8d-8d56d12773bb"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 2,
+      "event_count": 13,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a32f-2ede-7651-a873-a68d337bffbd"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 3,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a368-d776-7043-ad34-5e2daa9bd711"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 10,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a375-f360-7a40-a471-e7dfdaee746f"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 22,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a37f-7d6b-7481-8517-beb8c120a7a0"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 8,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a397-aaa3-7b43-b9f8-15a3db1cf4e1"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 6,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a39d-a17b-7dd1-9958-32e99b421577"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 6,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a803-36e4-71d3-8c93-32ef5717cabc"
+    },
+    {
+      "actual_agent": "SQL Cookbook Architect for Tableau Reporting SQL",
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": true,
+      "decision_count": 2,
+      "event_count": 64,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a80a-b496-78c1-89a5-1e37dd8c3265"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": true,
+      "decision_count": 0,
+      "event_count": 9,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a83d-b361-7de2-a54c-3d231eff3a4c"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": true,
+      "decision_count": 1,
+      "event_count": 15,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a844-f66d-71c3-b83d-85317263b72c"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 12,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1a8d7-1e41-7af2-8247-6d070e6e1128"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": true,
+      "decision_count": 1,
+      "event_count": 5,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "2026-11-04-cwd-reset",
+      "task_id": "01a1a803-36e4-71d3-8c93-32ef5717cabc"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
       "event_count": 2,
       "governance_status": "missing",
       "missing_lifecycle_events": [],
@@ -4218,11 +4660,137 @@
       "schema_version": 2,
       "session_id": "session-20261103-codex",
       "task_id": "01a1a27f-9be5-7012-bc88-dd5efca8a0c6"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "openai-docs"
+      ],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "session-20261103-codex",
+      "task_id": "01a1a282-d166-7c32-9daf-76df3cd29bb1"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "openai-docs"
+      ],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "session-20261103-codex",
+      "task_id": "01a1a285-a48b-7343-a52c-300359384ce8"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "openai-docs"
+      ],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 1,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "session-20261103-codex",
+      "task_id": "01a1a288-6d60-7bf1-9419-6b04b3a22592"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "openai-docs"
+      ],
+      "complete": false,
+      "decision_count": 2,
+      "event_count": 3,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "session-20261103-codex",
+      "task_id": "01a1a291-7bcb-7c91-b56b-cd18ecbca237"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "openai-docs"
+      ],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "session-20261103-codex",
+      "task_id": "01a1a295-2c1d-71b2-8287-f86bf8364900"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "skill-creator"
+      ],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 1,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "session-20261103-codex",
+      "task_id": "01a1a298-e308-7cf1-a6da-1d7b63100e2c"
     }
   ],
   "usage": {
     "available": false,
     "record_count": 0
   },
-  "v2_task_count": 227
+  "v2_task_count": 262
 }

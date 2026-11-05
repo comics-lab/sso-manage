@@ -1,15 +1,15 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-11-03T17:43:29.642488+00:00
+> Generated: 2026-11-05T06:46:11.759913+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 1980
-- Sessions: 7
-- Tasks: 228
-- Schema-v2 tasks: 227
-- Complete schema-v2 tasks: 18
+- Event records: 2353
+- Sessions: 8
+- Tasks: 263
+- Schema-v2 tasks: 262
+- Complete schema-v2 tasks: 22
 
 ## Event Counts
 
@@ -18,28 +18,28 @@
 | agent_loaded | 10 |
 | agent_routed | 10 |
 | contract_applied | 10 |
-| decision_recorded | 119 |
+| decision_recorded | 141 |
 | error_escalated | 2 |
 | error_resolved | 1 |
-| governance_declared | 141 |
-| session_closed | 29 |
-| session_started | 26 |
+| governance_declared | 164 |
+| session_closed | 31 |
+| session_started | 28 |
 | skill_loaded | 13 |
-| task_completed | 155 |
-| task_started | 167 |
-| tool_completed | 1266 |
-| validation_completed | 31 |
+| task_completed | 189 |
+| task_started | 201 |
+| tool_completed | 1517 |
+| validation_completed | 36 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 27 |
+| Arthur | 73 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
 | agent_documentation | 1 |
-| agent_managing | 109 |
+| agent_managing | 120 |
 | agent_oracle_peoplesoft_metadata | 22 |
 | agent_programming | 34 |
 
@@ -49,13 +49,16 @@
 | --- | ---: |
 | AGENTS-Managing | 2 |
 | SQL_Cookbook | 56 |
-| app-documentation | 2 |
+| app-coding | 2 |
+| app-documentation | 8 |
 | not_required | 67 |
-| openai-docs | 9 |
+| openai-docs | 23 |
 | openai-docs+plugin-management | 1 |
 | oracle-peoplesoft-metadata | 16 |
 | plugin-management | 4 |
 | policy-sentinel | 6 |
+| skill-creator | 3 |
+| web-platform | 3 |
 
 ## Contract Counts
 
@@ -64,33 +67,34 @@
 | App_Documentation_Agent | 2 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 133 |
+| Managing_Agent | 144 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
+| Usage_Accounting_Agent | 1 |
 
 ## Governance Status
 
 | Value | Count |
 | --- | ---: |
-| applied | 137 |
-| missing | 87 |
-| not_required | 4 |
+| applied | 152 |
+| missing | 99 |
+| not_required | 12 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 98 |
+| implementation | 115 |
 | other | 9 |
-| policy | 10 |
-| routing | 2 |
+| policy | 14 |
+| routing | 3 |
 
 ## Decision Governance
 
 | Value | Count |
 | --- | ---: |
-| applied | 113 |
-| not_required | 4 |
+| applied | 130 |
+| not_required | 9 |
 
 ## Task Coverage
 
@@ -245,6 +249,35 @@
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a240-211b-7f62-9179-b0dd41ec0159 | missing | 0 | no | governance_declared, validation_completed |
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a241-b2b2-7e81-95b3-efb6bb2c0c91 | missing | 0 | no | governance_declared, validation_completed |
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a27f-9be5-7012-bc88-dd5efca8a0c6 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a282-d166-7c32-9daf-76df3cd29bb1 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a285-a48b-7343-a52c-300359384ce8 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a288-6d60-7bf1-9419-6b04b3a22592 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a291-7bcb-7c91-b56b-cd18ecbca237 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a295-2c1d-71b2-8287-f86bf8364900 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a298-e308-7cf1-a6da-1d7b63100e2c | missing | 2 | no | governance_declared |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a2be-650a-77f0-8423-c912626a6bab | not_required | 1 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a2c0-8f10-7a52-af33-81026c6b8485 | applied | 1 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a2c4-32ba-7250-91d7-6ece60d4a236 | not_required | 0 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a2c6-32cf-7681-9d07-b71997347991 | applied | 0 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a2e6-9a0c-7b01-86c7-e124f1dd74e5 | not_required | 1 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a2eb-3bd2-7792-93d6-81ae43dc968f | applied | 1 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a2fa-49fa-7d10-8262-4d9babb9efac | not_required | 0 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a2fd-ed3a-7620-b6e7-d9d9e2c216f2 | applied | 1 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a303-2bb3-7750-b100-d44f4bac314b | applied | 0 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a307-d60f-7563-a087-1b06e72fdd57 | applied | 1 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a313-de6b-7180-9c8d-8d56d12773bb | applied | 2 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a32f-2ede-7651-a873-a68d337bffbd | not_required | 2 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a368-d776-7043-ad34-5e2daa9bd711 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a375-f360-7a40-a471-e7dfdaee746f | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a37f-7d6b-7481-8517-beb8c120a7a0 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a397-aaa3-7b43-b9f8-15a3db1cf4e1 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a39d-a17b-7dd1-9958-32e99b421577 | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a803-36e4-71d3-8c93-32ef5717cabc | missing | 0 | no | governance_declared, validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a80a-b496-78c1-89a5-1e37dd8c3265 | applied | 2 | yes | none |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a83d-b361-7de2-a54c-3d231eff3a4c | not_required | 0 | yes | none |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a844-f66d-71c3-b83d-85317263b72c | applied | 1 | yes | none |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a8d7-1e41-7af2-8247-6d070e6e1128 | not_required | 1 | no | validation_completed |
+| 2026-11-04-cwd-reset | 01a1a803-36e4-71d3-8c93-32ef5717cabc | not_required | 1 | yes | none |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261019-codex | 01a15650-d1a5-7232-a6c2-288c6111d643 | applied | 1 | no | task_completed, task_started, validation_completed |
@@ -324,6 +357,12 @@
 | session-20261103-codex | 01a1a240-211b-7f62-9179-b0dd41ec0159 | not_required | 0 | no | task_completed, task_started, validation_completed |
 | session-20261103-codex | 01a1a241-b2b2-7e81-95b3-efb6bb2c0c91 | not_required | 0 | no | task_completed, task_started, validation_completed |
 | session-20261103-codex | 01a1a27f-9be5-7012-bc88-dd5efca8a0c6 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a282-d166-7c32-9daf-76df3cd29bb1 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a285-a48b-7343-a52c-300359384ce8 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a288-6d60-7bf1-9419-6b04b3a22592 | applied | 0 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a291-7bcb-7c91-b56b-cd18ecbca237 | applied | 2 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a295-2c1d-71b2-8287-f86bf8364900 | applied | 1 | no | task_completed, task_started, validation_completed |
+| session-20261103-codex | 01a1a298-e308-7cf1-a6da-1d7b63100e2c | applied | 0 | no | task_completed, task_started, validation_completed |
 
 ## Usage
 
