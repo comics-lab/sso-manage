@@ -50,3 +50,19 @@
   inside SSO-MANAGE, and placed advisory repo-local extensions in the startup
   load order below indexed truth.
 - Resumed By: Codex after documentation-only plan gate.
+
+### 2026-11-13 — active pointer correction addendum
+
+- Sentinel Decision: `allow_with_warning`
+- Severity: `low`
+- Drift Class: historical path references versus active repository layout
+- Evidence: active topic template and archive README referenced retired paths;
+  dated handoffs and prior log entries also retain retired paths as history.
+- Rule/Source: `AGENTS-master.md` source-of-truth load order, repository
+  documentation maintenance rules, and the 2026-11-03 skill-layout migration.
+- Required Fix: correct active references while preserving append-only and
+  historical records.
+- Resolution: active references now target
+  `docs/agents/system/runbooks/Extended_Logging_Runbook.md`; historical files
+  were not rewritten.
+- Resumed By: Codex after governance validation and test verification.

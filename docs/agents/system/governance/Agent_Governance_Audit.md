@@ -1,7 +1,7 @@
 # Agent Governance Audit
 
 > Status: ACTIVE
-> Last Audited: 2026-09-21
+> Last Audited: 2026-11-13
 > Scope: Manage agent entrypoints, personas, skills, contracts, routing, and guardrails
 
 ## Outcome
@@ -78,6 +78,29 @@ or misclassified reference.
   referenced paths and found no missing or semantically misclassified files.
 - Append-only logs, transcripts, archives, and peer-repository snapshots were
   intentionally not rewritten.
+
+### Verification Record — 2026-11-13
+
+- Scope: active governance load chain, persona/contract/skill placement, truth
+  index paths, Codex hooks and trust pointers, transcript/archive boundaries,
+  environment-variable names, and repository tests.
+- Result: **PASS WITH WARNINGS** — 98 governance-chain references exist and
+  pass semantic-fit checks; all eight active repository skills pass
+  `quick_validate.py`; all 21 repository tests pass; indexed truth paths
+  resolve.
+- Active pointer cleanup: corrected the topic-log template and archive README
+  to point to `docs/agents/system/runbooks/Extended_Logging_Runbook.md`.
+- Historical pointer handling: retained stale paths in dated handoffs,
+  migration records, and prior policy-log entries as historical evidence; an
+  addendum records the corrected active paths.
+- Environment: Codex session/thread/version identifiers were present;
+  credential-bearing variables were absent, consistent with the private
+  credential policy. `CODEX_HOME` was absent and the documented `$HOME/.codex`
+  fallback existed.
+- Remaining warnings: user-level Codex trust state contains both case forms of
+  this Windows/WSL path; `docs/ExportedPDF.pdf` is untracked and its ownership
+  is unknown; plugin connection state is runtime-owned and cannot be proven by
+  repository inspection.
 
 ## Findings And Disposition
 

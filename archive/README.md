@@ -38,4 +38,4 @@ cleanup.
 
 The retired topic-logging definition is preserved at
 `archive/docs_agents_topic_based_logging.md`; the active definition is
-`docs/Extended_Logging_Runbook.md`.
+`docs/agents/system/runbooks/Extended_Logging_Runbook.md`.

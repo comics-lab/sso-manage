@@ -122,8 +122,13 @@ collections:
   — routing rules.
 - [`agents/system/diagrams/Agent_Workflow_Diagram.md`](agents/system/diagrams/Agent_Workflow_Diagram.md)
   — Mermaid workflow.
+- [`Managing_Agent_Operating_Model.md`](Managing_Agent_Operating_Model.md)
+  — visual map of Arthur's installed operations, specialist lanes, outputs,
+  and approval boundaries.
 - [`agents/system/governance/Agent_Governance_Audit.md`](agents/system/governance/Agent_Governance_Audit.md)
   — governance audit.
+- [`Governance_Environment_and_Pointer_Cleanup_2026-11-13.md`](Governance_Environment_and_Pointer_Cleanup_2026-11-13.md)
+  — dated environment, pointer, placement, and guardrail audit summary.
 - [`agents/system/governance/Agent_Diff_Report.md`](agents/system/governance/Agent_Diff_Report.md)
   — cross-repository differences.
 - [`agents/system/governance/Agent_Documentation_Reorganization_2026-09-21.md`](agents/system/governance/Agent_Documentation_Reorganization_2026-09-21.md)

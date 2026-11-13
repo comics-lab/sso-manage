@@ -1,45 +1,45 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-11-05T06:46:11.759913+00:00
+> Generated: 2026-11-13T18:25:06.786005+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 2353
-- Sessions: 8
-- Tasks: 263
-- Schema-v2 tasks: 262
-- Complete schema-v2 tasks: 22
+- Event records: 2442
+- Sessions: 9
+- Tasks: 268
+- Schema-v2 tasks: 267
+- Complete schema-v2 tasks: 26
 
 ## Event Counts
 
 | Value | Count |
 | --- | ---: |
-| agent_loaded | 10 |
-| agent_routed | 10 |
-| contract_applied | 10 |
-| decision_recorded | 141 |
-| error_escalated | 2 |
-| error_resolved | 1 |
-| governance_declared | 164 |
-| session_closed | 31 |
-| session_started | 28 |
+| agent_loaded | 11 |
+| agent_routed | 11 |
+| contract_applied | 11 |
+| decision_recorded | 146 |
+| error_escalated | 4 |
+| error_resolved | 3 |
+| governance_declared | 169 |
+| session_closed | 32 |
+| session_started | 30 |
 | skill_loaded | 13 |
-| task_completed | 189 |
-| task_started | 201 |
-| tool_completed | 1517 |
-| validation_completed | 36 |
+| task_completed | 199 |
+| task_started | 206 |
+| tool_completed | 1567 |
+| validation_completed | 40 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 73 |
+| Arthur | 82 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
 | agent_documentation | 1 |
-| agent_managing | 120 |
+| agent_managing | 137 |
 | agent_oracle_peoplesoft_metadata | 22 |
 | agent_programming | 34 |
 
@@ -50,13 +50,13 @@
 | AGENTS-Managing | 2 |
 | SQL_Cookbook | 56 |
 | app-coding | 2 |
-| app-documentation | 8 |
+| app-documentation | 18 |
 | not_required | 67 |
 | openai-docs | 23 |
 | openai-docs+plugin-management | 1 |
 | oracle-peoplesoft-metadata | 16 |
 | plugin-management | 4 |
-| policy-sentinel | 6 |
+| policy-sentinel | 10 |
 | skill-creator | 3 |
 | web-platform | 3 |
 
@@ -67,7 +67,7 @@
 | App_Documentation_Agent | 2 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 144 |
+| Managing_Agent | 165 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
 | Usage_Accounting_Agent | 1 |
@@ -76,25 +76,25 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 152 |
+| applied | 156 |
 | missing | 99 |
-| not_required | 12 |
+| not_required | 13 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 115 |
+| implementation | 118 |
 | other | 9 |
-| policy | 14 |
-| routing | 3 |
+| policy | 15 |
+| routing | 4 |
 
 ## Decision Governance
 
 | Value | Count |
 | --- | ---: |
-| applied | 130 |
-| not_required | 9 |
+| applied | 134 |
+| not_required | 10 |
 
 ## Task Coverage
 
@@ -277,6 +277,11 @@
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a83d-b361-7de2-a54c-3d231eff3a4c | not_required | 0 | yes | none |
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a844-f66d-71c3-b83d-85317263b72c | applied | 1 | yes | none |
 | 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1a8d7-1e41-7af2-8247-6d070e6e1128 | not_required | 1 | no | validation_completed |
+| 01a0d4fc-585e-7fe2-ad68-a9dc9416e671 | 01a1ace6-9e07-7bc2-88b2-759e4bdec0bc | not_required | 1 | no | validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d5e5-019a-7c90-bcb4-db281764bed8 | applied | 1 | yes | none |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d5eb-5ae4-7a70-93d5-fc1bc95c6aae | applied | 1 | yes | none |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d5fb-4016-7973-bbd4-59cb72eb65ce | applied | 1 | yes | none |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d622-6fcb-7af2-a328-805cb81319f7 | applied | 1 | yes | none |
 | 2026-11-04-cwd-reset | 01a1a803-36e4-71d3-8c93-32ef5717cabc | not_required | 1 | yes | none |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |

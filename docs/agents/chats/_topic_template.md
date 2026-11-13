@@ -1,6 +1,6 @@
 # <Topic Title>
 
-> Logging rules: [`docs/Extended_Logging_Runbook.md`](../../Extended_Logging_Runbook.md)
+> Logging rules: [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](../system/runbooks/Extended_Logging_Runbook.md)
 
 > Startup mode: basic/standard. Topic logging never changes `config/local.yaml`;
 > detail/verbatim and extended modes are session-scoped runtime instructions.

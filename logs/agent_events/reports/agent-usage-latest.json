@@ -1,75 +1,75 @@
 {
   "agent_counts": {
-    "Arthur": 73,
+    "Arthur": 82,
     "agent_app_documentation": 2,
     "agent_basic": 9,
     "agent_controller": 10,
     "agent_documentation": 1,
-    "agent_managing": 120,
+    "agent_managing": 137,
     "agent_oracle_peoplesoft_metadata": 22,
     "agent_programming": 34
   },
-  "complete_v2_task_count": 22,
+  "complete_v2_task_count": 26,
   "contract_counts": {
     "App_Documentation_Agent": 2,
     "Basic_Agent": 9,
     "Controller_Agent": 9,
-    "Managing_Agent": 144,
+    "Managing_Agent": 165,
     "Oracle_PeopleSoft_Metadata_Agent": 16,
     "Programming_Agent": 34,
     "Usage_Accounting_Agent": 1
   },
   "decision_governance_counts": {
-    "applied": 130,
-    "not_required": 9
+    "applied": 134,
+    "not_required": 10
   },
   "decision_type_counts": {
-    "implementation": 115,
+    "implementation": 118,
     "other": 9,
-    "policy": 14,
-    "routing": 3
+    "policy": 15,
+    "routing": 4
   },
   "event_counts": {
-    "agent_loaded": 10,
-    "agent_routed": 10,
-    "contract_applied": 10,
-    "decision_recorded": 141,
-    "error_escalated": 2,
-    "error_resolved": 1,
-    "governance_declared": 164,
-    "session_closed": 31,
-    "session_started": 28,
+    "agent_loaded": 11,
+    "agent_routed": 11,
+    "contract_applied": 11,
+    "decision_recorded": 146,
+    "error_escalated": 4,
+    "error_resolved": 3,
+    "governance_declared": 169,
+    "session_closed": 32,
+    "session_started": 30,
     "skill_loaded": 13,
-    "task_completed": 189,
-    "task_started": 201,
-    "tool_completed": 1517,
-    "validation_completed": 36
+    "task_completed": 199,
+    "task_started": 206,
+    "tool_completed": 1567,
+    "validation_completed": 40
   },
   "event_ledger": "logs/agent_events/agent-events.jsonl",
-  "generated_at": "2026-11-05T06:46:11.759913+00:00",
+  "generated_at": "2026-11-13T18:25:06.786005+00:00",
   "governance_status_counts": {
-    "applied": 152,
+    "applied": 156,
     "missing": 99,
-    "not_required": 12
+    "not_required": 13
   },
-  "record_count": 2353,
+  "record_count": 2442,
   "redaction": "Aggregates and identifiers only; no prompts, tool content, SQL, PII, credentials, or hidden reasoning.",
-  "session_count": 8,
+  "session_count": 9,
   "skill_counts": {
     "AGENTS-Managing": 2,
     "SQL_Cookbook": 56,
     "app-coding": 2,
-    "app-documentation": 8,
+    "app-documentation": 18,
     "not_required": 67,
     "openai-docs": 23,
     "openai-docs+plugin-management": 1,
     "oracle-peoplesoft-metadata": 16,
     "plugin-management": 4,
-    "policy-sentinel": 6,
+    "policy-sentinel": 10,
     "skill-creator": 3,
     "web-platform": 3
   },
-  "task_count": 263,
+  "task_count": 268,
   "tasks": [
     {
       "actual_agent": "agent_managing",
@@ -3025,6 +3025,87 @@
       "actual_agent": null,
       "actual_contracts": [],
       "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 16,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a0d4fc-585e-7fe2-ad68-a9dc9416e671",
+      "task_id": "01a1ace6-9e07-7bc2-88b2-759e4bdec0bc"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [],
+      "complete": true,
+      "decision_count": 1,
+      "event_count": 25,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1d5e5-019a-7c90-bcb4-db281764bed8"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "app-documentation"
+      ],
+      "complete": true,
+      "decision_count": 1,
+      "event_count": 14,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1d5eb-5ae4-7a70-93d5-fc1bc95c6aae"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "app-documentation"
+      ],
+      "complete": true,
+      "decision_count": 1,
+      "event_count": 14,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1d5fb-4016-7973-bbd4-59cb72eb65ce"
+    },
+    {
+      "actual_agent": "agent_managing",
+      "actual_contracts": [
+        "Managing_Agent"
+      ],
+      "actual_skills": [
+        "policy-sentinel"
+      ],
+      "complete": true,
+      "decision_count": 1,
+      "event_count": 17,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1d622-6fcb-7af2-a328-805cb81319f7"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
       "complete": true,
       "decision_count": 1,
       "event_count": 5,
@@ -4792,5 +4873,5 @@
     "available": false,
     "record_count": 0
   },
-  "v2_task_count": 262
+  "v2_task_count": 267
 }

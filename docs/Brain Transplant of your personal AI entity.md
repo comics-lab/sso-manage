@@ -1,5 +1,7 @@
 # Brain Transplant of Your Personal AI Entity
 
+> Last Reviewed: 2026-11-13
+
 ## Purpose
 
 This runbook explains how to reproduce the useful identity and operating state
@@ -48,9 +50,9 @@ The most useful user-scoped paths normally live under
 | `config.toml` | Model, reasoning, permissions, trusted projects, hooks, MCP, plugins, and interface settings | Copy only after reviewing it; update absolute paths on the destination |
 | `memories/` | Accumulated cross-session memory | Copy if continuity is desired |
 | `rules/` | User-level execution rules | Copy if locally customized |
-| `skills/` | User-wide skills | Copy only user-created skills; reinstall bundled `.system` skills with Codex |
+| `skills/` | User-wide skills; location is runtime/version dependent | Copy only user-created skills; verify the active user-skill location before migrating; reinstall bundled `.system` skills with Codex |
 | `sessions/`, `session_index.jsonl`, `history.jsonl` | Local conversation and resume history | Optional; version-sensitive and less reliable than repository handoffs |
-| `plugins/` | Installed plugin cache | Prefer reinstalling plugins from their source |
+| `plugins/` | Installed plugin cache and related local plugin state | Prefer reinstalling plugins from their source and rechecking project enablement |
 | `auth.json` | Authentication credentials | Do not copy; authenticate again |
 
 Do not treat cache, daemon, IPC, lock, queue, temporary, or application-state
@@ -95,6 +97,14 @@ After reviewing the source, migrate only what is needed:
 Copy user-created directories under `~/.codex/skills/` only when they are not
 already provided by a repository or the Codex installation.
 
+Skill locations vary by Codex surface and release. This repository's operating
+profile uses `${CODEX_HOME:-$HOME/.codex}/skills/` for user-wide skills and
+`.agents/skills/` for repository-local skills. Current OpenAI CLI guidance also
+documents `~/.agents/skills/` as a user-wide installation scope. On a new
+computer, verify the installed Codex version's user-skill location before
+copying or creating files; never move the repository's `.agents/skills/` bundle
+into a user directory.
+
 ### 4. Rebuild machine-specific access
 
 - Run `codex login` instead of copying `auth.json`.
@@ -107,6 +117,12 @@ already provided by a repository or the Codex installation.
 Codex CLI and the IDE extension can share settings such as MCP configuration
 through `~/.codex/config.toml`, but they do not automatically share an active
 conversation merely because they use the same repository.
+
+Plugin and MCP state is runtime-owned. A repository can carry a plugin
+manifest, marketplace entry, or local hook, but authentication, connection
+approval, plugin enablement, hook trust, and service permissions must be
+re-established and verified on the destination. Do not infer that a copied
+`config.toml` proves that an integration is connected.
 
 ### 5. Decide whether old conversations are needed
 
@@ -138,6 +154,10 @@ On the destination computer:
 6. Test required external systems without printing credentials or sensitive
    data.
 
+The verification commands are intentionally runtime checks. They confirm the
+destination's installed Codex, configuration, and MCP state; they do not make
+the repository a source of credentials or plugin authorization.
+
 ## Recovery and Rollback
 
 Before replacing an existing destination configuration, make a private backup
@@ -155,6 +175,8 @@ of its `~/.codex` directory. If the migrated configuration fails:
 
 - [OpenAI Codex guidance for `AGENTS.md`](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
 - [OpenAI MCP configuration guidance](https://developers.openai.com/learn/docs-mcp)
+- [OpenAI skills guidance](https://developers.openai.com/plugins/concepts/skills)
+- [OpenAI plugin packaging and configuration](https://developers.openai.com/plugins/build/plugins)
 - [`Codex_Startup_Guide.md`](../Codex_Startup_Guide.md)
 - [`AGENTS.md`](../AGENTS.md)
 - [`AGENTS-master.md`](../AGENTS-master.md)
