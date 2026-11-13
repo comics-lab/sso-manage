@@ -1,15 +1,15 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-11-13T18:25:06.786005+00:00
+> Generated: 2026-11-13T21:58:40.450522+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 2442
-- Sessions: 9
-- Tasks: 268
-- Schema-v2 tasks: 267
-- Complete schema-v2 tasks: 26
+- Event records: 2600
+- Sessions: 19
+- Tasks: 294
+- Schema-v2 tasks: 293
+- Complete schema-v2 tasks: 29
 
 ## Event Counts
 
@@ -18,28 +18,28 @@
 | agent_loaded | 11 |
 | agent_routed | 11 |
 | contract_applied | 11 |
-| decision_recorded | 146 |
+| decision_recorded | 160 |
 | error_escalated | 4 |
 | error_resolved | 3 |
-| governance_declared | 169 |
-| session_closed | 32 |
-| session_started | 30 |
+| governance_declared | 185 |
+| session_closed | 36 |
+| session_started | 34 |
 | skill_loaded | 13 |
-| task_completed | 199 |
-| task_started | 206 |
-| tool_completed | 1567 |
-| validation_completed | 40 |
+| task_completed | 220 |
+| task_started | 224 |
+| tool_completed | 1644 |
+| validation_completed | 44 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 82 |
+| Arthur | 103 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
 | agent_documentation | 1 |
-| agent_managing | 137 |
+| agent_managing | 155 |
 | agent_oracle_peoplesoft_metadata | 22 |
 | agent_programming | 34 |
 
@@ -49,14 +49,14 @@
 | --- | ---: |
 | AGENTS-Managing | 2 |
 | SQL_Cookbook | 56 |
-| app-coding | 2 |
-| app-documentation | 18 |
+| app-coding | 4 |
+| app-documentation | 26 |
 | not_required | 67 |
 | openai-docs | 23 |
 | openai-docs+plugin-management | 1 |
-| oracle-peoplesoft-metadata | 16 |
+| oracle-peoplesoft-metadata | 30 |
 | plugin-management | 4 |
-| policy-sentinel | 10 |
+| policy-sentinel | 14 |
 | skill-creator | 3 |
 | web-platform | 3 |
 
@@ -65,9 +65,10 @@
 | Value | Count |
 | --- | ---: |
 | App_Documentation_Agent | 2 |
+| BRONCODW_Read_Only_Query_Agent | 12 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 165 |
+| Managing_Agent | 186 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
 | Usage_Accounting_Agent | 1 |
@@ -76,25 +77,25 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 156 |
-| missing | 99 |
-| not_required | 13 |
+| applied | 169 |
+| missing | 109 |
+| not_required | 16 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 118 |
-| other | 9 |
-| policy | 15 |
+| implementation | 124 |
+| other | 10 |
+| policy | 22 |
 | routing | 4 |
 
 ## Decision Governance
 
 | Value | Count |
 | --- | ---: |
-| applied | 134 |
-| not_required | 10 |
+| applied | 146 |
+| not_required | 12 |
 
 ## Task Coverage
 
@@ -282,7 +283,33 @@
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d5eb-5ae4-7a70-93d5-fc1bc95c6aae | applied | 1 | yes | none |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d5fb-4016-7973-bbd4-59cb72eb65ce | applied | 1 | yes | none |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d622-6fcb-7af2-a328-805cb81319f7 | applied | 1 | yes | none |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d63d-b571-7321-95bb-1bc15528fcc7 | applied | 1 | yes | none |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d645-402b-7e61-a8eb-db0306457de8 | not_required | 0 | no | validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d647-609d-7fa3-bd7a-a8d80c17b811 | applied | 1 | no | validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d649-a059-7fc0-ba74-766ff632bf28 | applied | 1 | yes | none |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d653-b4d7-72d2-b4c4-751b25555a6a | applied | 0 | no | validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d682-cd62-7580-8a3a-fbdc871c50f5 | applied | 1 | yes | none |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6c1-cc9a-7b32-9130-c1b6fab2a737 | applied | 0 | no | validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6d0-d333-7e63-a4a5-d198183fedee | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6d3-6e5d-7212-893b-bf8e74a3cc37 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6d4-8e10-7fd3-b696-c690fbe13444 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6d6-306c-7192-998e-ffa7eee9f5e7 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6d6-959e-7f22-a738-e18919cff76b | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6da-3d60-7210-b811-1be3b8673c0c | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6e3-7d44-75c1-9d9d-07828c9f92eb | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6e5-7e43-7a33-a988-8e8ed1bc652b | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1d6e6-7a73-7f03-acae-fc82712191e6 | missing | 0 | no | governance_declared, validation_completed |
 | 2026-11-04-cwd-reset | 01a1a803-36e4-71d3-8c93-32ef5717cabc | not_required | 1 | yes | none |
+| codex-2026-11-13-broncodw-env-check | 01a1d6d6-306c-7192-998e-ffa7eee9f5e7 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-broncodw-env-inheritance | 01a1d6d6-959e-7f22-a738-e18919cff76b | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-broncodw-external-manage | 01a1d6da-3d60-7210-b811-1be3b8673c0c | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-broncodw-readonly-check | 01a1d6d3-6e5d-7212-893b-bf8e74a3cc37 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-broncodw-readonly-retry | 01a1d6d4-8e10-7fd3-b696-c690fbe13444 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-broncodw-sqlcl-path | 01a1d6e3-7d44-75c1-9d9d-07828c9f92eb | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-cache-cleanup | 01a1d6d0-d333-7e63-a4a5-d198183fedee | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-java-choice | 01a1d6e5-7e43-7a33-a988-8e8ed1bc652b | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-shell-restart-handoff | 01a1d6e6-7a73-7f03-acae-fc82712191e6 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-13-sso-manage-rescan | 01a1d6c1-cc9a-7b32-9130-c1b6fab2a737 | missing | 1 | no | governance_declared, task_started |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261019-codex | 01a15650-d1a5-7232-a6c2-288c6111d643 | applied | 1 | no | task_completed, task_started, validation_completed |

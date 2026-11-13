@@ -63,6 +63,8 @@ Use it to:
 ## Reference And Operations Pages
 
 - [BRONCODW Metadata Governance](../BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md)
+- [BRONCODW Metadata Catalog Action Plan](../BRONCODW/BRONCODW_Metadata_Catalog_Action_Plan_2026-11-13.md)
+- [BRONCODW Metadata Catalog Project Plan](../BRONCODW/BRONCODW_Metadata_Catalog_Project_Prompt_and_Plan_2026-11-13.md)
 - [BRONCODW Record Dictionary Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md)
 - [BRONCODW Record Dictionary Fields Report](../BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md)
 - [BRONCODW Metadata Source Scan](../BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md)

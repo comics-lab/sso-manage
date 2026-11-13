@@ -156,6 +156,8 @@ The complete persona-to-contract mapping is maintained in
 The BRONCODW collection covers structure-only Oracle/PeopleSoft metadata
 governance, source scans, and record/field dictionary reports:
 
+- [`BRONCODW/BRONCODW_Metadata_Catalog_Action_Plan_2026-11-13.md`](BRONCODW/BRONCODW_Metadata_Catalog_Action_Plan_2026-11-13.md)
+- [`BRONCODW/BRONCODW_Metadata_Catalog_Project_Prompt_and_Plan_2026-11-13.md`](BRONCODW/BRONCODW_Metadata_Catalog_Project_Prompt_and_Plan_2026-11-13.md)
 - [`BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`](BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md)
 - [`BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`](BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md)
 - [`BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`](BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md)

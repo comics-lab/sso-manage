@@ -66,3 +66,23 @@
   `docs/agents/system/runbooks/Extended_Logging_Runbook.md`; historical files
   were not rewritten.
 - Resumed By: Codex after governance validation and test verification.
+
+### 2026-11-13 — BRONCODW metadata catalog project plan
+
+- Sentinel Decision: `allow_with_warning`
+- Severity: `medium`
+- Drift Class: scope size and owner-name ambiguity
+- Evidence: the requested catalog spans five owner scopes, all object fields,
+  semantic enrichment, and cross-reference publication; existing governance
+  documents use `BI_REPORT` while the request says `BI_REPORTS`.
+- Rule/Source: `.agents/skills/oracle-peoplesoft-metadata/SKILL.md`,
+  `.agents/skills/oracle-peoplesoft-metadata/references/metadata-governance.md`,
+  `.agents/skills/policy-sentinel/SKILL.md`, and
+  `truth/PEOPLESOFT/PS_VIEWS_and_PS_TABLES_Source_Policy.md`.
+- Required Fix: execute in phases, verify exact owner names first, preserve
+  owner-qualified structural identity, and separate observed catalog facts
+  from PeopleTools truth and inference.
+- Resolution: created
+  `docs/BRONCODW/BRONCODW_Metadata_Catalog_Project_Prompt_and_Plan_2026-11-13.md`.
+- Resumed By: Richard confirmed the five-owner scope on 2026-11-13:
+  `BI_IRPA`, `BI_REPORT`, `BI_STAGE`, `PS_TABLES`, and `PS_VIEWS`.

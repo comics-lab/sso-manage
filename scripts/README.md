@@ -1,9 +1,10 @@
 # Manage Scripts
 
-This directory contains local utilities for the SSO-MANAGE master library, project
-bootstrapping, GitHub repository inventory, repository comparison, access
-auditing, and workflow operations. The scripts are operator tools, not an
-unattended deployment system.
+This directory contains local utilities for the SSO-MANAGE master library,
+project bootstrapping and inventory rendering, governance and usage accounting,
+GitHub repository inventory/comparison/access auditing, Oracle query metadata,
+and workflow operations. The scripts are operator tools, not an unattended
+deployment system.
 
 ## Operating Rules
 
@@ -73,6 +74,8 @@ not ordinary documentation.
 | [`validate_agent_ledger.py`](validate_agent_ledger.py) | Validate event or usage JSONL records | Read-only validation |
 | [`report_agent_usage.py`](report_agent_usage.py) | Aggregate lifecycle, governance, decision, and available usage metadata | Writes Markdown and JSON reports under the requested output directory |
 | [`describe_oracle_query.py`](describe_oracle_query.py) | Ask Oracle to parse a saved `SELECT`/`WITH` query and report its result-column metadata without executing or fetching rows | Supports `python-oracledb` or SQLcl's JDBC jar; defaults to `BRONCODW_UID`/`BRONCODW_PW` |
+| [`project_inventory.py`](project_inventory.py) | Render or scaffold project content from Markdown, CSV, or YAML inventory sources | Dry-run by default; `--no-dry-run` permits README/wiki/scaffold writes |
+| [`propagate_backup_workflow.py`](propagate_backup_workflow.py) | Discover eligible repositories and plan or propagate backup workflow changes | Planning is default; `--live` permits clone/commit/push operations |
 
 ### Agent invocation and usage records
 
@@ -82,6 +85,25 @@ It supports both Codex CLI and the VS Code extension by recording the runtime,
 host, stable agent/skill/contract identifiers, evidence source, and confidence.
 The scripts are intentionally run with `python3`; executable permissions are
 not required.
+
+### Current Python validation
+
+Run these checks from the repository root after changing a Python script or its
+documented behavior:
+
+```bash
+for script in scripts/*.py; do
+  python3 "$script" --help >/dev/null || exit 1
+done
+python3 -m unittest discover -s tests -q
+python3 scripts/verify_agent_governance.py
+git diff --check
+```
+
+The `--help` sweep checks that every top-level Python utility imports and
+constructs its command-line interface without executing its operational action.
+The unit tests cover the maintained script behaviors; the governance validator
+checks the repository's active reference chain.
 
 ```bash
 python3 scripts/record_agent_event.py --help

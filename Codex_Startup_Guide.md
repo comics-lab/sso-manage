@@ -1,5 +1,7 @@
 # Codex Startup Guide
 
+> Last Reviewed: 2026-11-13
+
 This is the umbrella guide for starting Codex in the SSO-MANAGE workspace.
 It explains how to start Arthur, understand the agent system, and customize a
 small, governed operating layer for a single downstream project.
@@ -26,14 +28,16 @@ remain authoritative when this guide and another repository file disagree.
 3. [`docs/agents/system/registry/Agent_System_Index.md`](docs/agents/system/registry/Agent_System_Index.md)
 4. [`docs/agents/system/registry/Agent_Registry.md`](docs/agents/system/registry/Agent_Registry.md)
 5. [`docs/agents/system/registry/Director_Routing_Matrix.md`](docs/agents/system/registry/Director_Routing_Matrix.md)
-6. `truth/TRUTHS_INDEX.md` and relevant truth files, if present
-7. The selected persona under [`skills/agents/`](skills/agents), matching contract under [`docs/agents/contracts/`](docs/agents/contracts), and required skill under `.agents/skills/*/SKILL.md`
-8. [`docs/agents/system/runbooks/Startup_How_To_Guide.md`](docs/agents/system/runbooks/Startup_How_To_Guide.md)
-9. [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](docs/agents/system/runbooks/Extended_Logging_Runbook.md)
-10. [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
-11. [`docs/token-efficiency.md`](docs/token-efficiency.md)
-12. Working handoff and resume files under [`docs/handoff/`](docs/handoff)
-13. Recent logs under [`logs/`](logs), as context only
+6. [`truth/TRUTHS_INDEX.md`](truth/TRUTHS_INDEX.md) and relevant truth files, if present
+7. Relevant repository-local memory extensions under `.codex/memories/extensions/ad_hoc/notes/`, as advisory context only
+8. The selected persona under [`skills/agents/`](skills/agents), matching contract under [`docs/agents/contracts/`](docs/agents/contracts), and required skill under `.agents/skills/*/SKILL.md`
+9. [`docs/Brain Transplant of your personal AI entity.md`](<docs/Brain Transplant of your personal AI entity.md>) for machine-local Codex state, migration, plugins, MCP, and authentication boundaries
+10. [`docs/agents/system/runbooks/Startup_How_To_Guide.md`](docs/agents/system/runbooks/Startup_How_To_Guide.md)
+11. [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](docs/agents/system/runbooks/Extended_Logging_Runbook.md)
+12. [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
+13. [`docs/token-efficiency.md`](docs/token-efficiency.md)
+14. Working handoff and resume files under [`docs/handoff/`](docs/handoff)
+15. Recent logs under [`logs/`](logs), as context only
 
 Do not load every persona, contract, or skill by default. Select the smallest
 set that matches the request.
@@ -64,9 +68,12 @@ Use for durable project knowledge, operating procedures, comparisons, indexes, r
 
 Use for append-only session logs and dated dialog records. Logs provide context and audit evidence; they do not override policy or truth files.
 
-### `skills/`
+### `skills/` and `.agents/skills/`
 
-Use for reusable agent skills, persona definitions, and behavior boundaries.
+Use `skills/agents/` for persona definitions and behavior boundaries. Use
+`.agents/skills/<skill-name>/SKILL.md` for repository-local, Codex-discoverable
+workflow skills and their optional references, scripts, and assets. Do not add
+new active skill bundles under the former `skills/<skill-name>/` layout.
 
 ### `templates/`
 
@@ -80,6 +87,16 @@ prompt drift. Start with `truth/TRUTHS_INDEX.md` when the directory exists.
 ### `config/`
 
 Use for local identity values and runtime settings that should stay consistent across sessions.
+
+### Machine-local Codex state
+
+Use the [Brain Transplant runbook](<docs/Brain Transplant of your personal AI entity.md>)
+for user-level Codex state such as `~/.codex/config.toml`, memories, rules,
+plugins, MCP connections, hooks, authentication, and conversation history.
+These are runtime-owned and must not be treated as repository truth or copied
+with credentials. The repository's `.codex/hooks.json` is the project-local
+hook definition; user-level trust, plugin enablement, connection approval, and
+authentication still require destination verification.
 
 ### `scripts/`
 
@@ -114,6 +131,11 @@ python3 scripts/verify_agent_governance.py
 
 Run it at least monthly and whenever contracts, personas, skills, routing,
 truth references, or logging policy changes.
+
+When machine-local Codex state or integrations are part of the task, also use
+the destination checks in the Brain Transplant runbook, including `codex doctor`
+and `codex mcp list`. These verify the installed runtime and connections; they
+do not grant permissions or recreate credentials.
 
 ## Multiple Agents and Skillsets
 
