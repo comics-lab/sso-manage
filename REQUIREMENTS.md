@@ -39,16 +39,45 @@ Install or make available:
 | Windows Terminal or PowerShell 7 | Operator shell and environment setup | `$PSVersionTable` |
 | WSL2 with Ubuntu, recommended | Consistent Linux execution environment | `wsl --status`, `wsl -l -v` |
 | Git for Windows | Git access from Windows-side workflows | `git --version` |
-| VS Code, if used | Optional editor/Codex integration surface | `code --version` |
+| Python 3.10+ for Windows, when using Windows-native scripts | Run repository utilities from PowerShell or Windows Codex/VS Code workflows | `python --version`, `py --version` |
+| VS Code desktop for Windows, if used | Editor and WSL integration surface | `code --version` |
 | VPN client, if required | Access to institutional services | Confirm connected state |
 
 Use WSL2 Ubuntu as the primary shell for SSO-MANAGE when the repository is
 stored under a mounted Windows/OneDrive path. Keep Windows and WSL paths
 explicit; do not assume they are interchangeable in Codex configuration.
 
+Install the VS Code graphical application directly in Windows. Use the
+Remote–WSL extension to open the repository in its WSL context; the extension
+installs and manages the lightweight VS Code server inside WSL as needed. A
+second full VS Code graphical installation inside WSL is not required and is
+not the recommended setup for this workspace.
+
+The normal arrangement is therefore:
+
+- Windows: VS Code desktop and display integration.
+- WSL2: repository tools, Linux-side extensions/server, Codex CLI, Git, Python,
+  and project commands.
+
+Install VS Code separately inside WSL only for an independent native-Linux GUI
+workflow; that is an exception, not a requirement, and can create confusing
+settings and extension duplication.
+
 Within WSL2, install the generic Linux baseline in Part III. On Windows,
 install Codex CLI through the supported Node.js/npm route or the current Codex
 installation method, then verify it from the same shell used for the repo.
+Install Windows Python when scripts will be run from PowerShell, Windows-native
+Codex, or Windows-side VS Code. It is not required merely because Windows is
+the host if all repository scripts run inside WSL2.
+
+Maintain separate interpreter paths deliberately:
+
+- WSL workflow: use WSL `python3`, WSL Git, WSL Codex, and WSL paths.
+- Windows workflow: use Windows `python`/`py`, Windows Git, Windows Codex, and
+  Windows paths.
+
+Do not use a Windows Python interpreter to validate a WSL virtual environment,
+or a WSL interpreter to validate a Windows virtual environment.
 
 ### Windows-specific rules
 
@@ -189,6 +218,66 @@ scripts/project/build_new_analyst_reference_guide.py
 scripts/project/landscape_wide_tables.lua
 ```
 
+### VS Code extension baseline
+
+VS Code extensions are installed in the environment where the code runs, not
+merely where the VS Code window is displayed. On Windows with a WSL workspace,
+install VS Code on Windows and use Remote–WSL; install the language and tool
+extensions in the WSL extension host when prompted. VS Code's WSL integration
+installs a separate VS Code Server in WSL; a second full GUI installation in
+WSL is not required. [Microsoft's WSL guidance](https://code.visualstudio.com/docs/remote/wsl)
+documents this split.
+
+Recommended baseline across Windows/WSL, macOS, and Linux:
+
+| Extension | Marketplace ID | Scope | Configuration |
+|---|---|---|---|
+| Codex — OpenAI's coding agent | `openai.chatgpt` | Optional IDE surface; CLI remains the primary governed interface | Sign in through Codex; do not copy `auth.json` into the repo; use the same execution host as the workspace |
+| Python | `ms-python.python` | All platforms when editing/running Python | Select the interpreter belonging to the active Windows, WSL, or macOS environment; do not hard-code another platform's path |
+| Pylance | `ms-python.vscode-pylance` | Python work | Usually installed as a Python-extension dependency; use default analysis mode unless a project specifies otherwise |
+| Markdownlint | `DavidAnson.vscode-markdownlint` | Documentation-heavy work | Prefer `onSave`; keep repository-specific rule exceptions in a reviewed Markdown lint config |
+| YAML Language Support by Red Hat | `redhat.vscode-yaml` | `.yaml`/`.yml` configuration and workflows | Use schema validation where a repository provides a schema; retain two-space YAML indentation |
+
+The official Codex extension is published in the VS Code Marketplace as
+`openai.chatgpt`; the Python extension provides Python tooling and can install
+Pylance and debugger dependencies. [Codex Marketplace listing](https://marketplace.visualstudio.com/items?itemName=OpenAI.chatgpt),
+[Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python),
+[Pylance](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance),
+[Markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint),
+and [YAML support](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml)
+are the relevant extension sources.
+
+Windows/WSL only:
+
+| Extension | Marketplace ID | Configuration |
+|---|---|---|
+| WSL | `ms-vscode-remote.remote-wsl` | Install in Windows VS Code; use `WSL: Connect to WSL` or `code .` from the WSL shell |
+| Remote Development pack | `ms-vscode-remote.vscode-remote-extensionpack` | Optional convenience pack; install only if Remote–SSH, Dev Containers, or Tunnels are also needed |
+
+Optional, task-specific extensions:
+
+- Oracle SQL Developer for VS Code (`oracle.sql-developer`) only when an IDE
+  SQL surface is explicitly wanted. SQLcl remains the repository's primary
+  Oracle execution path. Use read-only credentials, keep passwords out of
+  workspace settings, and do not treat an IDE connection as permission to
+  query application rows.
+- Continue only if the local Ollama workflow is intentionally enabled. The
+  tracked `.continue/agents/new-config.yaml` is an example and does not prove
+  that Ollama is installed or approved. Do not run multiple AI assistants on
+  the same task by default.
+- GitLens or GitHub Pull Requests only if their additional views are useful;
+  built-in Git is sufficient for ordinary status, diff, branch, and commit
+  review.
+
+Avoid installing Copilot, Continue, third-party Codex wrappers, and other AI
+assistants as overlapping defaults. Choose one active agent surface, verify
+its authentication and permissions, and keep the CLI/IDE host consistent.
+
+Recommended workspace settings already present in this repository are LF line
+endings, final newlines, and trimmed trailing whitespace. Keep those settings.
+Do not add personal absolute paths, credentials, connection strings, or
+platform-specific interpreter paths to shared `.vscode/settings.json`.
+
 ### Start Codex from SSO-MANAGE
 
 Start from the repository root so policy and repository-local skills are in
@@ -320,6 +409,51 @@ remote-write mechanism.
 - If a target's instructions conflict or the boundary is unclear, stop and ask
   rather than guessing.
 
+### Git line endings across Windows, macOS, and Linux
+
+The repository's [`.gitattributes`](.gitattributes) is the shared authority for
+line-ending behavior. It normalizes text to LF and marks common binary files as
+binary. This is preferable to relying only on a user's global
+`core.autocrlf` setting.
+
+The warning:
+
+```text
+warning: in the working copy of 'file', CRLF will be replaced by LF the next time Git touches it
+```
+
+usually means that the working-copy file currently contains CRLF while the
+repository policy expects LF. It is informational, but repeated warnings can
+be avoided by normalizing the affected files deliberately.
+
+Diagnose before changing anything:
+
+```bash
+git config --show-origin --get core.autocrlf || true
+git check-attr text eol -- path/to/file
+git status --short
+```
+
+For a reviewed normalization of tracked files, stage the conversion and then
+inspect the result before committing:
+
+```bash
+git add --renormalize -- path/to/file
+git diff --cached --stat
+git diff --cached -- path/to/file
+```
+
+For a whole repository, use `git add --renormalize .` only after checking
+`git status` and confirming that a broad line-ending update is intended. Do not
+combine a normalization-only change with unrelated edits when a clean review
+or commit is possible.
+
+If a file is intentionally non-text, generated, externally managed, or must
+retain CRLF, update `.gitattributes` with a narrow path-specific rule and
+review the result. Do not weaken the repository-wide rule or change global Git
+configuration merely to silence a warning. Never use a destructive checkout or
+reset to normalize a file that contains uncommitted work.
+
 ### `.gitignore` and local-secret setup
 
 Yes: every repository that uses machine-local configuration should document a
@@ -387,6 +521,38 @@ git ls-files --error-unmatch path/to/suspect-file
 If it is tracked, adding it to `.gitignore` is not enough. Stop, preserve
 evidence, and follow the repository's approved secret-remediation process;
 history rewriting or remote removal requires explicit authorization.
+
+### Dot-prefixed repository directories
+
+Do not add every dot-prefixed directory to `.gitignore`. A leading dot is a
+naming convention, not proof that a directory is disposable or secret.
+
+| Directory | Current role | Ignore decision | Configuration guidance |
+|---|---|---|---|
+| `.agents/` | Tracked repository-local skills | Keep tracked | These are active Codex-discoverable skills; optimize only through deliberate skill validation |
+| `.codex/` | Project-local hooks and selected advisory memory | Ignore by default with explicit tracked exceptions | Keep `.codex/hooks.json` and approved memory paths; do not copy authentication or runtime cache into it |
+| `.codex-tmp/` | Currently tracked temporary/project analysis artifacts | Do not blanket-ignore yet | Classify, relocate, archive, or remove through a separate review; its name alone is not enough to change tracking policy |
+| `.continue/` | Tracked Continue example configuration | Keep only if the project supports Continue | Review model endpoints and local-service assumptions; do not store provider keys |
+| `.git/` | Git's internal repository database | Never add to `.gitignore` as a remedy | It is already outside normal tracked content; do not edit or copy it manually |
+| `.github/` | Tracked workflows and repository automation | Keep tracked | Review workflows for permissions, triggers, and write actions; do not hide them from review |
+| `.venv/` | Local Python virtual environment | Ignore | Recreate from documented dependencies; do not commit binaries or site-packages |
+| `.vscode/` | Shared editor/workspace settings | Review file by file | Keep portable settings such as LF formatting; remove or parameterize personal absolute paths |
+
+Before changing any dot-directory rule, inspect both tracking and references:
+
+```bash
+git ls-files .agents .codex .codex-tmp .continue .github .venv .vscode
+rg -n "\.agents|\.codex|\.codex-tmp|\.continue|\.github|\.venv|\.vscode" \
+  AGENTS.md AGENTS-master.md README.md docs scripts .github .vscode .continue
+git check-ignore -v --no-index .venv/any-file .codex/hooks.json
+```
+
+Configuration changes should improve portability and determinism before
+performance. In particular, a hard-coded personal path in shared
+`.vscode/settings.json` is a portability concern and should be reviewed before
+being retained or generalized; it is not a reason to ignore the entire
+`.vscode/` directory. Likewise, a local Continue/Ollama endpoint should remain
+an explicit optional configuration rather than an assumed dependency.
 
 ### Verification checklist
 
