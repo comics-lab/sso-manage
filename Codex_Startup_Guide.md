@@ -17,6 +17,10 @@ Use this guide when you need a single entry point that explains:
 - what not to train the agent to do
 - when to be terse and when to be explicit in prompts
 
+For the complete workstation baseline, Codex CLI startup procedure, and
+cross-repository operating guidance, also read
+[`REQUIREMENTS.md`](REQUIREMENTS.md).
+
 This guide is an orientation document, not a replacement for the governing
 files. `AGENTS.md`, `AGENTS-master.md`, contracts, skills, and truth files
 remain authoritative when this guide and another repository file disagree.

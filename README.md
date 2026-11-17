@@ -112,6 +112,7 @@ for the path mapping, source guidance, and validation procedure.
 ## Core Entry Points
 
 - [Codex Startup Guide](Codex_Startup_Guide.md)
+- [Environment and Operating Requirements](REQUIREMENTS.md)
 - [SSO-MANAGE Reading Order and Familiarization Guide](reading_order_for_SSO_MANAGE.md)
 - [Agent Governance Audit](docs/agents/system/governance/Agent_Governance_Audit.md)
 - [Repository-Local Skill Architecture Migration](docs/agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)

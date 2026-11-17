@@ -80,8 +80,10 @@ Read these in order:
    precedence.
 4. [`Codex_Startup_Guide.md`](Codex_Startup_Guide.md) — practical startup
    orientation.
-5. [`docs/README.md`](docs/README.md) — documentation collection map.
-6. [`docs/Repository_Documentation_TOC.md`](docs/Repository_Documentation_TOC.md)
+5. [`REQUIREMENTS.md`](REQUIREMENTS.md) — platform baseline, Codex CLI, and
+   cross-repository operating requirements.
+6. [`docs/README.md`](docs/README.md) — documentation collection map.
+7. [`docs/Repository_Documentation_TOC.md`](docs/Repository_Documentation_TOC.md)
    — human-facing documentation order and domain branches.
 
 ### Stage 2 — Understand the agent system

@@ -31,15 +31,17 @@ rather than duplicate their detailed contents.
    logging rules, safety boundaries, and domain routing.
 3. [`../Codex_Startup_Guide.md`](../Codex_Startup_Guide.md) — practical startup
    and validation guidance.
-4. [`../reading_order_for_SSO_MANAGE.md`](../reading_order_for_SSO_MANAGE.md)
+4. [`../REQUIREMENTS.md`](../REQUIREMENTS.md) — workstation baseline, Codex
+   CLI operation, and cross-repository procedures.
+5. [`../reading_order_for_SSO_MANAGE.md`](../reading_order_for_SSO_MANAGE.md)
    — precedence, familiarization stages, and task-specific branches.
-5. [`agents/system/Agent_System_Overview.md`](agents/system/Agent_System_Overview.md)
+6. [`agents/system/Agent_System_Overview.md`](agents/system/Agent_System_Overview.md)
    — plain-language summary of the agent system.
-6. [`agents/system/registry/Agent_System_Index.md`](agents/system/registry/Agent_System_Index.md)
+7. [`agents/system/registry/Agent_System_Index.md`](agents/system/registry/Agent_System_Index.md)
    — quick map of personas, contracts, registries, and runbooks.
-7. [`agents/system/registry/Director_Routing_Matrix.md`](agents/system/registry/Director_Routing_Matrix.md)
+8. [`agents/system/registry/Director_Routing_Matrix.md`](agents/system/registry/Director_Routing_Matrix.md)
    — request-to-agent routing rules.
-8. [`agents/system/governance/Agent_Governance_Audit.md`](agents/system/governance/Agent_Governance_Audit.md)
+9. [`agents/system/governance/Agent_Governance_Audit.md`](agents/system/governance/Agent_Governance_Audit.md)
    — current consistency and placement audit.
 
 ### Second reading: operating procedures
