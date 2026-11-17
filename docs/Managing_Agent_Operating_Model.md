@@ -34,7 +34,7 @@ flowchart LR
     subgraph FOUNDATION[Foundation and project setup]
         BASIC[Basic Agent<br/>runtime identity, config, logs]
         BOOT[Bootstrap Agent<br/>audit/install/update project support]
-        SPAWN[Project scaffold<br/>scripts/spawn_project.py]
+        SPAWN[Project scaffold<br/>scripts/project/spawn_project.py]
     end
 
     ROUTE --> BASIC

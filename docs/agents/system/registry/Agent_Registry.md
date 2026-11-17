@@ -49,15 +49,15 @@ are supporting lanes under the canonical Manage structure:
 | Capability | Primary files | Scope |
 | --- | --- | --- |
 | Transcript archive | `skills/agents/AGENT-ARCHIVE.md`, `docs/agents/contracts/AGENT-ARCHIVE.md`, `docs/Transcript_Archive_Policy.md` | Preserve raw transcript truth, archive closed material, and maintain manifests |
-| Project inventory | `skills/agents/AGENT-INVENTORY.md`, `docs/agents/contracts/AGENT-INVENTORY.md`, `scripts/project_inventory.py` | Parse inventory sources and render onboarding/scaffold output |
-| Workflow propagation | `scripts/propagate_backup_workflow.py`, `tests/test_propagate_backup_workflow.py` | Plan and test organization-wide backup workflow propagation |
+| Project inventory | `skills/agents/AGENT-INVENTORY.md`, `docs/agents/contracts/AGENT-INVENTORY.md`, `scripts/project/project_inventory.py` | Parse inventory sources and render onboarding/scaffold output |
+| Workflow propagation | `scripts/workflows/propagate_backup_workflow.py`, `tests/test_propagate_backup_workflow.py` | Plan and test organization-wide backup workflow propagation |
 
 ## Project Bootstrap
 
 | Artifact | Source | Purpose |
 | --- | --- | --- |
 | Project Bootstrap Guide | `docs/Project_Bootstrap_Guide.md` | Documents the Manage master-library project scaffold workflow |
-| Project Bootstrap Script | `scripts/spawn_project.py` | Creates a conservative local scaffold for new projects |
+| Project Bootstrap Script | `scripts/project/spawn_project.py` | Creates a conservative local scaffold for new projects |
 
 ## Contracts
 

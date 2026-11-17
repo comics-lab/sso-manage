@@ -31,13 +31,15 @@ rather than duplicate their detailed contents.
    logging rules, safety boundaries, and domain routing.
 3. [`../Codex_Startup_Guide.md`](../Codex_Startup_Guide.md) — practical startup
    and validation guidance.
-4. [`agents/system/Agent_System_Overview.md`](agents/system/Agent_System_Overview.md)
+4. [`../reading_order_for_SSO_MANAGE.md`](../reading_order_for_SSO_MANAGE.md)
+   — precedence, familiarization stages, and task-specific branches.
+5. [`agents/system/Agent_System_Overview.md`](agents/system/Agent_System_Overview.md)
    — plain-language summary of the agent system.
-5. [`agents/system/registry/Agent_System_Index.md`](agents/system/registry/Agent_System_Index.md)
+6. [`agents/system/registry/Agent_System_Index.md`](agents/system/registry/Agent_System_Index.md)
    — quick map of personas, contracts, registries, and runbooks.
-6. [`agents/system/registry/Director_Routing_Matrix.md`](agents/system/registry/Director_Routing_Matrix.md)
+7. [`agents/system/registry/Director_Routing_Matrix.md`](agents/system/registry/Director_Routing_Matrix.md)
    — request-to-agent routing rules.
-7. [`agents/system/governance/Agent_Governance_Audit.md`](agents/system/governance/Agent_Governance_Audit.md)
+8. [`agents/system/governance/Agent_Governance_Audit.md`](agents/system/governance/Agent_Governance_Audit.md)
    — current consistency and placement audit.
 
 ### Second reading: operating procedures
@@ -82,6 +84,10 @@ Dated handoffs, logs, and archived material provide historical context. They do
 not override `AGENTS.md`, `AGENTS-master.md`, truth sources, or current policy.
 
 ## Repository-level documentation
+
+Start with the collection map [`README.md`](README.md), then follow the
+README in the directory matching the work. Each collection README provides its
+purpose, recommended reading path, scope, and source-of-truth boundary.
 
 ### Root-level entrypoints
 
@@ -197,8 +203,12 @@ Additional dated and project-specific records:
 
 ## Reference and analyst material
 
+- [`reference/README.md`](reference/README.md) — reference-collection map and
+  build guidance.
 - [`reference/New_Analyst_Reference_Guide.md`](reference/New_Analyst_Reference_Guide.md)
   — analyst-facing guide.
+- [`reference/New_Analyst_Reference_Guide_Core_Entries.md`](reference/New_Analyst_Reference_Guide_Core_Entries.md)
+  — embedded copies of the Core Entry Point documents for offline/PDF use.
 - [`reference/New_Analyst_Reference_Guide.manuscript.md`](reference/New_Analyst_Reference_Guide.manuscript.md)
   — source manuscript for the generated guide.
 - [`reference/Windows_WSL_Developer_Setup.md`](reference/Windows_WSL_Developer_Setup.md)

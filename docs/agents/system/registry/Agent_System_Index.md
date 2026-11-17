@@ -75,7 +75,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 
 ## Project Bootstrap Entry
 
-- Use `scripts/spawn_project.py` when Richard wants a new scaffold created from the Manage master library.
+- Use `scripts/project/spawn_project.py` when Richard wants a new scaffold created from the Manage master library.
 - The script is intentionally conservative: it creates the local skeleton, not the remote GitHub repo.
 
 ## Approval Boundary
@@ -85,5 +85,5 @@ Arthur may update local operating docs and approved scripts in this repo. Richar
 ## Retained Operational Support
 
 - Transcript capture and archive procedures: `docs/Transcript_Capture_Guide.md`, `docs/Transcript_Archive_Policy.md`, and `.github/scripts/`.
-- Inventory-driven onboarding: `docs/Project_Inventory_Template.md`, `docs/Project_Inventory_Script_Contract.md`, and `scripts/project_inventory.py`.
-- Backup propagation planning and tests: `scripts/propagate_backup_workflow.py` and `tests/test_propagate_backup_workflow.py`.
+- Inventory-driven onboarding: `docs/Project_Inventory_Template.md`, `docs/Project_Inventory_Script_Contract.md`, and `scripts/project/project_inventory.py`.
+- Backup propagation planning and tests: `scripts/workflows/propagate_backup_workflow.py` and `tests/test_propagate_backup_workflow.py`.

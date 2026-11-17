@@ -5,7 +5,7 @@
 This contract defines a small inventory-driven script that can either generate onboarding content or scaffold repo files from the same inventory input.
 
 The script should support a dry-run mode so the user can review all planned actions before any file is written.
-The local implementation is Python-backed, with a thin shell wrapper in `scripts/project-inventory.sh`.
+The local implementation is Python-backed, with a thin shell wrapper in `scripts/project/project-inventory.sh`.
 
 ## Inputs
 
@@ -85,7 +85,7 @@ Place the script under:
 scripts/
 ```
 
-Use `scripts/project-inventory.sh` for the local helper skeleton.
+Use `scripts/project/project-inventory.sh` for the local helper skeleton.
 
 ## Change Log
 

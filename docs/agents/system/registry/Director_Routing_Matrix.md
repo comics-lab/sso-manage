@@ -16,7 +16,7 @@ Provide deterministic routing rules from user intent to agents, workflows, and r
 | web app, inventory, page index, SQL table map, output map, Mermaid, drawing.io, Ariel | Ariel Agent | None | Use for web-app analysis and diagram-heavy documentation |
 | transcript archive policy, retention, compression, archive index maintenance | AGENT-ARCHIVE | None | Use for transcript truth storage and archive policy |
 | project inventory parsing, README/wiki rendering, scaffold generation | AGENT-INVENTORY | None | Use for inventory-driven rendering and scaffolding |
-| new project, spawn project, project scaffold, bootstrap script, project type, SQL documentation, SQR-to-SQL, webApp analysis, Python scripting, other duties as assigned | Managing Agent (Arthur) + Project Bootstrap Script | None | Use Arthur first, then create the local scaffold with `scripts/spawn_project.py` |
+| new project, spawn project, project scaffold, bootstrap script, project type, SQL documentation, SQR-to-SQL, webApp analysis, Python scripting, other duties as assigned | Managing Agent (Arthur) + Project Bootstrap Script | None | Use Arthur first, then create the local scaffold with `scripts/project/spawn_project.py` |
 | python script, shell script, bash, powershell, ps1, utility script, local tool, saved automation | Programming Agent | `app-coding` | Use for standalone scripts Arthur may save and reuse |
 | code change, bug, error, build, application module, service, package | Application Coding | `app-coding` | Prefer minimal, tested changes |
 | runbook, documentation, docs sync, operational guide | Application Documentation | `app-documentation` | Keep docs tied to actual code behavior |
@@ -36,7 +36,7 @@ Provide deterministic routing rules from user intent to agents, workflows, and r
 
 - If "Arthur" or "manager" is mentioned without a narrower domain, route to Managing Agent.
 - If "Ziggy", "controller", "stage", "promote", or "pull the code base" is mentioned, route to Controller Agent.
-- If a new project scaffold is requested, route to Managing Agent first and use `scripts/spawn_project.py` for the local bootstrap step.
+- If a new project scaffold is requested, route to Managing Agent first and use `scripts/project/spawn_project.py` for the local bootstrap step.
 - If "basic" or "starter" is mentioned with setup/config/logging, route to Basic Agent.
 - If "Thelma", "VB.NET", "WebForms", "page index", "SQL table map", or "output map" is mentioned, route to Thelma Agent.
 - If "Ariel", "Mermaid", "drawing.io", "page index", "SQL table map", or "output map" is mentioned, route to Ariel Agent.

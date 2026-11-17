@@ -112,6 +112,7 @@ for the path mapping, source guidance, and validation procedure.
 ## Core Entry Points
 
 - [Codex Startup Guide](Codex_Startup_Guide.md)
+- [SSO-MANAGE Reading Order and Familiarization Guide](reading_order_for_SSO_MANAGE.md)
 - [Agent Governance Audit](docs/agents/system/governance/Agent_Governance_Audit.md)
 - [Repository-Local Skill Architecture Migration](docs/agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)
 - [AGENTS.md](AGENTS.md)
@@ -135,7 +136,7 @@ for the path mapping, source guidance, and validation procedure.
 - `docs/handoff/HANDOFF_2026-04-29.md` and `docs/handoff/RESUME_2026-04-29.md` capture the historical setup state.
 - `.github/workflows/sync-wiki.yml` syncs repo docs to the GitHub wiki.
 - `.github/scripts/sync-to-wiki.sh` is the local/wiki sync implementation.
-- `scripts/spawn_project.py` creates a conservative local scaffold for a new project.
+- `scripts/project/spawn_project.py` creates a conservative local scaffold for a new project.
 
 ## Key Docs
 

@@ -229,7 +229,7 @@ The merged workspace also provides optional operational lanes:
 
 - `bash .github/scripts/capture-transcript.sh` records a structured raw transcript entry when `TRANSCRIPT_SUMMARY` is supplied.
 - `bash .github/scripts/archive-transcripts.sh` evaluates closed transcript directories using the archive policy; dry-run is the default.
-- `bash scripts/project-inventory.sh --input <file> --emit-readme --dry-run` renders inventory-driven onboarding content.
-- `bash scripts/propagate-backup-workflow.sh --dry-run` plans organization-wide backup workflow propagation without changing repositories.
+- `bash scripts/project/project-inventory.sh --input <file> --emit-readme --dry-run` renders inventory-driven onboarding content.
+- `bash scripts/workflows/propagate-backup-workflow.sh --dry-run` plans organization-wide backup workflow propagation without changing repositories.
 
 These extensions do not replace the startup load order or the approval boundary.

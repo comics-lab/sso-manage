@@ -9,6 +9,8 @@ toc-depth: 2
 numbersections: false
 documentclass: report
 geometry: margin=0.7in
+header-includes: |
+  \usepackage{pdflscape}
 mainfont: "DejaVu Sans"
 monofont: "DejaVu Sans Mono"
 colorlinks: true
@@ -16,9 +18,7 @@ linkcolor: NavyBlue
 urlcolor: NavyBlue
 ---
 
-\newpage
-
-# New Analyst Reference Guide {#chapter-docs-reference-new-analyst-reference-guide}
+# New Analyst Reference Guide
 
 _Source: `docs/reference/New_Analyst_Reference_Guide.md`_
 
@@ -26,53 +26,118 @@ _Source: `docs/reference/New_Analyst_Reference_Guide.md`_
 
 ## Purpose
 
-This guide is the shelf-ready orientation to the SSO-MANAGE operating layer and
-the governed Oracle/PeopleSoft metadata workflow. It is intended for analysts
-who need to understand where to start, how work is routed, what each specialist
-does, and which data-access boundaries apply before a query or publication is
-proposed.
+This guide is the shelf-ready orientation to the SSO-MANAGE documentation
+layer. It explains where to start, how the documentation collections are
+organized, which README is authoritative for each area, and how to reach a
+self-contained copy of the core entry documents when ordinary Markdown links
+are unavailable.
 
 ## Recommended reading path
 
-1. Start with the operating model and workflow diagram.
-2. Use the registry and routing matrix to identify the responsible agent.
-3. Read the matching contract and skill before beginning specialized work.
-4. For BRONCODW work, read the metadata governance chapter before drafting SQL.
-5. Use the existing reports as examples of provenance, limitations, and
-   PeopleTools-versus-Oracle distinctions.
-6. Use the usage-accounting chapter when estimating token use or model cost.
+1. Start with [`docs/README.md`](../README.md) and the repository
+   [`Repository Documentation TOC`](../Repository_Documentation_TOC.md).
+2. Read the current [`handoff/README.md`](../handoff/README.md), then
+   [`handoff/RESUME.md`](../handoff/RESUME.md) when resuming work.
+3. Select the collection README that matches the task.
+4. Read the collection's recommended reading path and source-of-truth notes.
+5. Use the embedded [Core Entry Points bundle](#chapter-docs-reference-new-analyst-reference-guide-core-entries)
+   when file-relative links do not resolve.
+6. Treat root policy, truth files, contracts, and current approvals as
+   authoritative over summaries and generated artifacts.
 
 ## Analyst principles
 
-- Treat the repository documentation as durable operating guidance, not as a
-  substitute for current authorization.
-- Separate PeopleTools truth, Oracle catalog observations, inference, and
-  recommendations.
-- For potentially sensitive warehouses, begin with structure-only metadata and
-  explicit columns; do not begin with application rows.
-- Preserve owner-qualified object identity and provenance.
-- Never place credentials, tokens, raw PII, or unrestricted database output in
-  reports, logs, wiki pages, or this guide.
+- Read the applicable README before loading a large documentation collection.
+- Separate policy, truth, operational context, proposals, and generated output.
+- Preserve source provenance when summarizing or combining documents.
+- Treat PDFs and combined manuscripts as reading aids; repository Markdown
+  remains authoritative.
+- Never place credentials, tokens, raw PII, unrestricted database output, or
+  hidden runtime state in documentation.
 
-## Scope of this edition
+## Documentation collection map
 
-Included chapters are selected governance, routing, metadata, and accounting
-documents. Operational logs, raw exports, source SQL, and unrelated application
-documentation are intentionally excluded. The PDF is a reference aid; the
-repository files remain the authoritative sources and may be newer than a
-printed copy.
+| Collection | README | Primary purpose |
+| --- | --- | --- |
+| `docs/` | [`docs/README.md`](../README.md) | Repository-wide documentation map |
+| `docs/agents/` | [`agents/README.md`](../agents/README.md) | Agent operating documentation |
+| `docs/agents/chats/` | [`agents/chats/README.md`](../agents/chats/README.md) | Append-only topic logs |
+| `docs/agents/contracts/` | [`agents/contracts/README.md`](../agents/contracts/README.md) | Agent contracts |
+| `docs/agents/system/` | [`agents/system/README.md`](../agents/system/README.md) | Agent-system documentation |
+| `docs/agents/system/diagrams/` | [`diagrams/README.md`](../agents/system/diagrams/README.md) | Explanatory diagrams |
+| `docs/agents/system/governance/` | [`governance/README.md`](../agents/system/governance/README.md) | Audits and oversight |
+| `docs/agents/system/registry/` | [`registry/README.md`](../agents/system/registry/README.md) | Agent discovery and routing |
+| `docs/agents/system/runbooks/` | [`runbooks/README.md`](../agents/system/runbooks/README.md) | Replayable agent procedures |
+| `docs/agents/system/schemas/` | [`schemas/README.md`](../agents/system/schemas/README.md) | Machine-readable record schemas |
+| `docs/BRONCODW/` | [`BRONCODW/README.md`](../BRONCODW/README.md) | Read-only Oracle/PeopleSoft metadata |
+| `docs/handoff/` | [`handoff/README.md`](../handoff/README.md) | Handoff and resume continuity |
+| `docs/operations/` | [`operations/README.md`](../operations/README.md) | Policy and operational gates |
+| `docs/plans/` | [`plans/README.md`](../plans/README.md) | Proposals and action plans |
+| `docs/reference/` | [`reference/README.md`](README.md) | Analyst and setup references |
+| `docs/runbooks/` | [`runbooks/README.md`](../runbooks/README.md) | Task-specific procedures |
+| `docs/wiki/` | [`wiki/README.md`](../wiki/README.md) | Wiki navigation and publication |
+
+## Core Entry Points
+
+The original Core Entry Points list depended on links from a flattened or
+generated document to files outside its directory. The authoritative source
+documents remain in their original locations, and a self-contained copy is
+available here:
+
+- [Read the embedded Core Entry Points bundle](#chapter-docs-reference-new-analyst-reference-guide-core-entries)
+- [Read the repository root policy entrypoint](../../AGENTS.md)
+- [Read the master profile](../../AGENTS-master.md)
+- [Read the documentation TOC](../Repository_Documentation_TOC.md)
+- [Read the current handoff](../handoff/HANDOFF.md)
+- [Read the current resume](../handoff/RESUME.md)
+
+The embedded bundle includes the startup guide, governance audit, skill-layout
+migration note, root policy files, registry, routing matrix, startup runbook,
+bootstrap guide, handoff/resume records, repository overview, project-start
+guide, and merge record. Each embedded section identifies its authoritative
+source path.
+
+## Domain reading paths
+
+### Agent system
+
+Start with [`agents/README.md`](../agents/README.md), then follow the registry,
+selected contract, matching persona, required skill, and applicable runbook.
+
+### BRONCODW Oracle/PeopleSoft metadata
+
+Start with [`BRONCODW/README.md`](../BRONCODW/README.md), then read its
+governance reference and the `PS_TABLES`/`PS_VIEWS` source-selection policy
+before drafting or reviewing any SQL. For the physical truth handoff, continue
+with [`truth/BRONCODW/README.md`](#chapter-truth-broncodw-readme), the
+[catalog handoff gap summary](#chapter-truth-broncodw-broncodw-catalog-handoff-gap-summary-2026-11-17),
+and the [truth handoff action plan](#chapter-truth-broncodw-broncodw-truth-handoff-action-plan-2026-11-17).
+
+### Handoffs and resumption
+
+Start with [`handoff/README.md`](../handoff/README.md), then read the current
+resume and handoff pointer files before using dated history.
+
+### Operations and plans
+
+Use [`operations/README.md`](../operations/README.md) for policy gates and
+[`plans/README.md`](../plans/README.md) for proposals that may require an
+approval or adoption decision.
 
 ## Edition record
 
-- Edition date: 2026-08-10
+- Edition date: 2026-11-17
 - Maintainer: Richard / Arthur
-- Build tool: `scripts/build_new_analyst_reference_guide.py`
-- Output: `docs/reference/New_Analyst_Reference_Guide.pdf`
+- Build tool: `scripts/project/build_new_analyst_reference_guide.py`
+- Core bundle builder: `scripts/project/build_new_analyst_core_entries.py`
+- PDF output: `docs/reference/New_Analyst_Reference_Guide_Expanded.pdf`
+- Legacy/canonical PDF: `docs/reference/New_Analyst_Reference_Guide.pdf`
+- Build notes: [`New_Analyst_Reference_Guide_Build_Notes.md`](New_Analyst_Reference_Guide_Build_Notes.md)
+- Layout source: collection README files under `docs/`
 
 
-\newpage
 
-# README {#chapter-readme}
+# README — SSO-MANAGE
 
 _Source: `README.md`_
 
@@ -100,6 +165,7 @@ This repo is not the application itself. It is the operating layer that keeps pr
 
 - [What This Repo Is](#what-this-repo-is)
 - [What It Should Be Doing](#what-it-should-be-doing)
+- [Repository-Local Skill Architecture](#repository-local-skill-architecture)
 - [Core Entry Points](#core-entry-points)
 - [Current Operating Notes](#current-operating-notes)
 - [Key Docs](#key-docs)
@@ -136,27 +202,75 @@ In practice, that means:
 - keeping logs append-only and resumable
 
 The destination-only archive, transcript, and project-inventory tools are
-retained as supporting capabilities. They extend the operating layer without
-changing its canonical directory structure.
+retained as supporting capabilities. They extend the operating layer while
+remaining outside the canonical skill and persona directories described below.
+
+## Repository-Local Skill Architecture
+
+SSO-MANAGE uses the portable OpenAI repository-skill layout introduced here as
+the repository-local skill architecture v2:
+
+```text
+.agents/skills/<skill-name>/
+├── SKILL.md
+├── agents/openai.yaml      # optional UI and invocation metadata
+├── references/             # optional task-specific guidance
+├── scripts/                # optional deterministic helpers
+└── assets/                 # optional output resources
+```
+
+Codex discovers the skill's `name` and `description` from `SKILL.md`, then
+loads the complete instructions only when the skill is selected. Repository
+policy in `AGENTS.md` and `AGENTS-master.md` may require a particular skill for
+a routed task.
+
+The directory roles are intentionally separate:
+
+- `.agents/skills/` — repository-local, Codex-discoverable skill bundles;
+- `skills/agents/` — SSO-MANAGE persona documents, not skill bundles;
+- `${CODEX_HOME:-$HOME/.codex}/skills/` — user-wide skills available across
+  repositories;
+- `docs/agents/contracts/` — role contracts and acceptance boundaries.
+
+The former `skills/<skill-name>/` custom layout is retired. Dated handoffs,
+append-only logs, and historical audit snapshots may retain the former paths,
+but current governance and routing must use `.agents/skills/`. Start a new
+Codex conversation after changing repository skills so discovery metadata is
+rebuilt for the new session.
+
+Current repository skills are:
+
+- `agent-usage-accounting`
+- `app-coding`
+- `app-documentation`
+- `library-ingest`
+- `monitor-action`
+- `oracle-peoplesoft-metadata`
+- `policy-sentinel`
+- `web-platform`
+
+See the [skill architecture migration record](../agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)
+for the path mapping, source guidance, and validation procedure.
 
 ## Core Entry Points
 
-- [Codex Startup Guide](Codex_Startup_Guide.md)
-- [Agent Governance Audit](docs/agents/system/governance/Agent_Governance_Audit.md)
-- [AGENTS.md](AGENTS.md)
-- [AGENTS-master.md](AGENTS-master.md)
-- [docs/agents/system/registry/Agent_System_Index.md](docs/agents/system/registry/Agent_System_Index.md)
-- [docs/agents/system/registry/Agent_Registry.md](docs/agents/system/registry/Agent_Registry.md)
-- [docs/agents/system/registry/Director_Routing_Matrix.md](docs/agents/system/registry/Director_Routing_Matrix.md)
-- [docs/agents/system/runbooks/Startup_How_To_Guide.md](docs/agents/system/runbooks/Startup_How_To_Guide.md)
-- [docs/Project_Bootstrap_Guide.md](docs/Project_Bootstrap_Guide.md)
-- [docs/handoff/HANDOFF_2026-04-29.md](docs/handoff/HANDOFF_2026-04-29.md)
-- [docs/handoff/RESUME_2026-04-29.md](docs/handoff/RESUME_2026-04-29.md)
-- [SSO-MANAGE Overview](docs/SSO_Manage_Overview.md)
-- [Getting Started for New Projects](docs/Getting_Started_For_New_Projects.md)
-- [Current Handoff](docs/handoff/HANDOFF.md)
-- [Current Resume](docs/handoff/RESUME.md)
-- [Merge Record](docs/Manage_to_SSO-MANAGE_Merge.md)
+- [Codex Startup Guide](../../Codex_Startup_Guide.md)
+- [Agent Governance Audit](../agents/system/governance/Agent_Governance_Audit.md)
+- [Repository-Local Skill Architecture Migration](../agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)
+- [AGENTS.md](../../AGENTS.md)
+- [AGENTS-master.md](../../AGENTS-master.md)
+- [docs/agents/system/registry/Agent_System_Index.md](../agents/system/registry/Agent_System_Index.md)
+- [docs/agents/system/registry/Agent_Registry.md](../agents/system/registry/Agent_Registry.md)
+- [docs/agents/system/registry/Director_Routing_Matrix.md](../agents/system/registry/Director_Routing_Matrix.md)
+- [docs/agents/system/runbooks/Startup_How_To_Guide.md](../agents/system/runbooks/Startup_How_To_Guide.md)
+- [docs/Project_Bootstrap_Guide.md](../Project_Bootstrap_Guide.md)
+- [docs/handoff/HANDOFF_2026-04-29.md](../handoff/HANDOFF_2026-04-29.md)
+- [docs/handoff/RESUME_2026-04-29.md](../handoff/RESUME_2026-04-29.md)
+- [SSO-MANAGE Overview](../SSO_Manage_Overview.md)
+- [Getting Started for New Projects](../Getting_Started_For_New_Projects.md)
+- [Current Handoff](../handoff/HANDOFF.md)
+- [Current Resume](../handoff/RESUME.md)
+- [Merge Record](../Manage_to_SSO-MANAGE_Merge.md)
 
 ## Current Operating Notes
 
@@ -164,24 +278,24 @@ changing its canonical directory structure.
 - `docs/handoff/HANDOFF_2026-04-29.md` and `docs/handoff/RESUME_2026-04-29.md` capture the historical setup state.
 - `.github/workflows/sync-wiki.yml` syncs repo docs to the GitHub wiki.
 - `.github/scripts/sync-to-wiki.sh` is the local/wiki sync implementation.
-- `scripts/spawn_project.py` creates a conservative local scaffold for a new project.
+- `scripts/project/spawn_project.py` creates a conservative local scaffold for a new project.
 
 ## Key Docs
 
-- [Codex Startup Guide](Codex_Startup_Guide.md)
-- [docs/agents/system/diagrams/Agent_Workflow_Diagram.md](docs/agents/system/diagrams/Agent_Workflow_Diagram.md)
-- [New Analyst Reference Guide (PDF)](docs/reference/New_Analyst_Reference_Guide.pdf)
-- [New Analyst Reference Guide source](docs/reference/New_Analyst_Reference_Guide.md)
-- [docs/agents/system/registry/Agent_System_Index.md](docs/agents/system/registry/Agent_System_Index.md)
-- [docs/agents/system/registry/Agent_Registry.md](docs/agents/system/registry/Agent_Registry.md)
-- [docs/agents/system/registry/Director_Routing_Matrix.md](docs/agents/system/registry/Director_Routing_Matrix.md)
-- [docs/wiki/Wiki_Index.md](docs/wiki/Wiki_Index.md)
-- [docs/agents/system/runbooks/Arthur_Integration_How_To.md](docs/agents/system/runbooks/Arthur_Integration_How_To.md)
-- [docs/token-efficiency.md](docs/token-efficiency.md)
-- [docs/Manage_Runbook.md](docs/Manage_Runbook.md)
-- [docs/agents/system/runbooks/Startup_How_To_Guide.md](docs/agents/system/runbooks/Startup_How_To_Guide.md)
-- [docs/handoff/HANDOFF_2026-04-29.md](docs/handoff/HANDOFF_2026-04-29.md)
-- [docs/handoff/RESUME_2026-04-29.md](docs/handoff/RESUME_2026-04-29.md)
+- [Codex Startup Guide](../../Codex_Startup_Guide.md)
+- [docs/agents/system/diagrams/Agent_Workflow_Diagram.md](#chapter-docs-agents-system-diagrams-agent-workflow-diagram)
+- [New Analyst Reference Guide (PDF)](New_Analyst_Reference_Guide.pdf)
+- [New Analyst Reference Guide source](#chapter-docs-reference-new-analyst-reference-guide)
+- [docs/agents/system/registry/Agent_System_Index.md](../agents/system/registry/Agent_System_Index.md)
+- [docs/agents/system/registry/Agent_Registry.md](../agents/system/registry/Agent_Registry.md)
+- [docs/agents/system/registry/Director_Routing_Matrix.md](../agents/system/registry/Director_Routing_Matrix.md)
+- [docs/wiki/Wiki_Index.md](../wiki/Wiki_Index.md)
+- [docs/agents/system/runbooks/Arthur_Integration_How_To.md](../agents/system/runbooks/Arthur_Integration_How_To.md)
+- [docs/token-efficiency.md](#chapter-docs-token-efficiency)
+- [docs/Manage_Runbook.md](../Manage_Runbook.md)
+- [docs/agents/system/runbooks/Startup_How_To_Guide.md](../agents/system/runbooks/Startup_How_To_Guide.md)
+- [docs/handoff/HANDOFF_2026-04-29.md](../handoff/HANDOFF_2026-04-29.md)
+- [docs/handoff/RESUME_2026-04-29.md](../handoff/RESUME_2026-04-29.md)
 
 ## Wiki Navigation
 
@@ -195,403 +309,315 @@ If you want to change the right-hand wiki menu, update the `docs/` set that the 
 
 ## Wiki Index
 
-- [docs/wiki/Wiki_Index.md](docs/wiki/Wiki_Index.md)
+- [docs/wiki/Wiki_Index.md](../wiki/Wiki_Index.md)
 
 
-\newpage
 
-# Agent Workflow Diagram {#chapter-docs-agent-workflow-diagram}
+# New Analyst Reference Guide Core Entries
 
-_Source: `docs/agents/system/diagrams/Agent_Workflow_Diagram.md`_
+_Source: `docs/reference/New_Analyst_Reference_Guide_Core_Entries.md`_
 
-# Agent Workflow Diagram
+# New Analyst Reference Guide — Core Entry Points
 
 ## Purpose
 
-Show how the Manage agent system routes work through the entrypoint, registry,
-routing matrix, selected persona, contract, required skill, and safety gates.
+This document embeds the documents named in the guide's Core Entry Points section. It is a self-contained reading bundle for PDF, offline, and environments where repository-relative links do not resolve. The individual repository files remain authoritative.
 
-## Diagram
+## Contents
 
-```mermaid
-flowchart LR
-    U[User Request] --> D[Managing Agent / Arthur]
+- [Codex Startup Guide](#core-entry-1-codex-startup-guide)
+- [Agent Governance Audit](#core-entry-2-agent-governance-audit)
+- [Repo Local Skill Architecture Migration 2026 11 03](#core-entry-3-repo-local-skill-architecture-migration-2026-11-03)
+- [AGENTS](#core-entry-4-agents)
+- [AGENTS master](#core-entry-5-agents-master)
+- [Agent System Index](#core-entry-6-agent-system-index)
+- [Agent Registry](#core-entry-7-agent-registry)
+- [Director Routing Matrix](#core-entry-8-director-routing-matrix)
+- [Startup How To Guide](#core-entry-9-startup-how-to-guide)
+- [Project Bootstrap Guide](#core-entry-10-project-bootstrap-guide)
+- [HANDOFF 2026 04 29](#core-entry-11-handoff-2026-04-29)
+- [RESUME 2026 04 29](#core-entry-12-resume-2026-04-29)
+- [SSO Manage Overview](#core-entry-13-sso-manage-overview)
+- [Getting Started For New Projects](#core-entry-14-getting-started-for-new-projects)
+- [HANDOFF](#core-entry-15-handoff)
+- [RESUME](#core-entry-16-resume)
+- [Manage to SSO MANAGE Merge](#core-entry-17-manage-to-sso-manage-merge)
 
-    D --> E[AGENTS.md]
-    E --> R[docs/agents/system/registry/Agent_Registry.md]
-    D --> M[docs/agents/system/registry/Director_Routing_Matrix.md]
-    R --> P[Selected persona]
-    R --> C[Matching contract]
-    R --> S[Required skill, if any]
-    P --> G[Plan and scope check]
-    C --> G
-    S --> G
-    G --> PS[Policy Sentinel gates when required]
+---
 
-    R --> A1[Managing Agent]
-    R --> A2[Controller Agent]
-    R --> A3[Thelma Agent]
-    R --> A4[Ariel Agent]
-    R --> A5[AGENT-ARCHIVE]
-    R --> A6[AGENT-INVENTORY]
-    R --> A7[Basic Agent]
-    R --> A8[Programming Agent]
-    R --> A10[Bootstrap Agent]
-    R --> A11[Oracle PeopleSoft Metadata]
-    R --> A9[Agent Usage Accounting]
+## Codex Startup Guide
+<a id="core-entry-1-codex-startup-guide"></a>
 
-    M --> A1
-    M --> A2
-    M --> A3
-    M --> A4
-    M --> A5
-    M --> A6
-    M --> A7
-    M --> A8
-    M --> A10
-    M --> A11
-    M --> A9
+> Source: `Codex_Startup_Guide.md`
 
-    M --> A12[Application Coding]
-    M --> A13[Application Documentation]
-    M --> A14[Library Ingest]
-    M --> A15[Web Platform]
-    M --> A16[Monitor and Action]
-    M --> A17[Policy Sentinel]
-    M --> A18[BRONCODW Read-Only Query]
-    M --> A19[PeopleSoft Dictionary Curator]
+## Codex Startup Guide
 
-    A1 --> O1[repo coordination and governance]
-    A2 --> O2[staging and promotion]
-    A3 --> O3[VB.NET / WebForms analysis]
-    A4 --> O4[web app diagrams and Mermaid]
-    A5 --> O5[transcript archive governance]
-    A6 --> O6[inventory parsing and scaffold output]
-    A7 --> O7[setup and baseline validation]
-    A8 --> O8[scripts and local automation]
-    A10 --> O10[approved project bootstrap]
-    A11 --> O11[Oracle/PeopleSoft metadata planning]
-    A12 --> O12[application code changes]
-    A13 --> O13[runbooks and engineering documentation]
-    A14 --> O14[library discovery and ingestion]
-    A15 --> O15[web/API/platform work]
-    A16 --> O16[monitoring and provider actions]
-    A17 --> O17[policy and quality decisions]
-    A18 --> O18[approved metadata SQLCL execution]
-    A19 --> O19[annotated PeopleSoft dictionaries]
+> Last Reviewed: 2026-11-13
 
-    PS --> O1
-    PS --> O11
-    PS --> O12
-    PS --> O13
-    PS --> O15
-    PS --> O16
-    PS --> O17
-    PS --> O18
-    PS --> O19
-    O1 --> F[Safer, bounded execution]
-    O2 --> F
-    O3 --> F
-    O4 --> F
-    O5 --> F
-    O6 --> F
-    O7 --> F
-    O8 --> F
-    O10 --> F
-    O11 --> F
-    O12 --> F
-    O13 --> F
-    O14 --> F
-    O15 --> F
-    O16 --> F
-    O17 --> F
-    O18 --> F
-    O19 --> F
-    A9 --> O9[usage ledgers and reconciliation]
-    O9 --> F
+This is the umbrella guide for starting Codex in the SSO-MANAGE workspace.
+It explains how to start Arthur, understand the agent system, and customize a
+small, governed operating layer for a single downstream project.
+
+### Purpose
+
+Use this guide when you need a single entry point that explains:
+
+- what to read first
+- what each key directory is for
+- how agents, skills, contracts, and truth sources fit together
+- how to customize the operating layer for one project
+- what not to train the agent to do
+- when to be terse and when to be explicit in prompts
+
+This guide is an orientation document, not a replacement for the governing
+files. `AGENTS.md`, `AGENTS-master.md`, contracts, skills, and truth files
+remain authoritative when this guide and another repository file disagree.
+
+### Recommended Read Order
+
+1. [`AGENTS.md`](AGENTS.md)
+2. [`AGENTS-master.md`](AGENTS-master.md)
+3. [`docs/agents/system/registry/Agent_System_Index.md`](docs/agents/system/registry/Agent_System_Index.md)
+4. [`docs/agents/system/registry/Agent_Registry.md`](docs/agents/system/registry/Agent_Registry.md)
+5. [`docs/agents/system/registry/Director_Routing_Matrix.md`](docs/agents/system/registry/Director_Routing_Matrix.md)
+6. [`truth/TRUTHS_INDEX.md`](truth/TRUTHS_INDEX.md) and relevant truth files, if present
+7. Relevant repository-local memory extensions under `.codex/memories/extensions/ad_hoc/notes/`, as advisory context only
+8. The selected persona under [`skills/agents/`](skills/agents), matching contract under [`docs/agents/contracts/`](docs/agents/contracts), and required skill under `.agents/skills/*/SKILL.md`
+9. [`docs/Brain Transplant of your personal AI entity.md`](<docs/Brain Transplant of your personal AI entity.md>) for machine-local Codex state, migration, plugins, MCP, and authentication boundaries
+10. [`docs/agents/system/runbooks/Startup_How_To_Guide.md`](docs/agents/system/runbooks/Startup_How_To_Guide.md)
+11. [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](docs/agents/system/runbooks/Extended_Logging_Runbook.md)
+12. [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
+13. [`docs/token-efficiency.md`](docs/token-efficiency.md)
+14. Working handoff and resume files under [`docs/handoff/`](docs/handoff)
+15. Recent logs under [`logs/`](logs), as context only
+
+Do not load every persona, contract, or skill by default. Select the smallest
+set that matches the request.
+
+### Startup Permission and Approval Boundary
+
+At initialization, explicitly request session-scoped read/write access to:
+
+- the full resolved repository checkout; and
+- `/tmp`, as a separate scope when temporary files or validation artifacts may
+  be needed.
+
+Repository policy can require this question, but it cannot grant host,
+filesystem, IDE, or operating-system permissions. VS Code Workspace Trust is
+not proof that Codex has either permission.
+
+Richard's explicit approval is required before destructive file operations,
+remote repository changes, credential use, publishing, or access-control
+changes. Model names and agent personas do not grant permissions.
+
+### Directory Roles
+
+#### `docs/`
+
+Use for durable project knowledge, operating procedures, comparisons, indexes, runbooks, and handoffs.
+
+#### `logs/`
+
+Use for append-only session logs and dated dialog records. Logs provide context and audit evidence; they do not override policy or truth files.
+
+#### `skills/` and `.agents/skills/`
+
+Use `skills/agents/` for persona definitions and behavior boundaries. Use
+`.agents/skills/<skill-name>/SKILL.md` for repository-local, Codex-discoverable
+workflow skills and their optional references, scripts, and assets. Do not add
+new active skill bundles under the former `skills/<skill-name>/` layout.
+
+#### `templates/`
+
+Use for starter patterns, handoff templates, operating summaries, and repeatable project structures.
+
+#### `truth/`
+
+Use for authoritative source-of-truth material that should override memory and
+prompt drift. Start with `truth/TRUTHS_INDEX.md` when the directory exists.
+
+#### `config/`
+
+Use for local identity values and runtime settings that should stay consistent across sessions.
+
+#### Machine-local Codex state
+
+Use the [Brain Transplant runbook](<docs/Brain Transplant of your personal AI entity.md>)
+for user-level Codex state such as `~/.codex/config.toml`, memories, rules,
+plugins, MCP connections, hooks, authentication, and conversation history.
+These are runtime-owned and must not be treated as repository truth or copied
+with credentials. The repository's `.codex/hooks.json` is the project-local
+hook definition; user-level trust, plugin enablement, connection approval, and
+authentication still require destination verification.
+
+#### `scripts/`
+
+Use for executable tooling. A script must be read and validated before its behavior is relied upon; a script is not authoritative merely because it exists.
+
+### Agent Structure
+
+The Manage model is layered:
+
+- `AGENTS.md` defines the runtime entry point.
+- `AGENTS-master.md` defines the shared policy baseline.
+- `docs/agents/system/registry/Agent_Registry.md` defines which agents exist and what each one does.
+- `docs/agents/system/registry/Director_Routing_Matrix.md` defines how work gets routed.
+- `docs/agents/contracts/` defines what each agent is allowed to do.
+- `skills/agents/` defines the persona and capability surface.
+- `.agents/skills/*/SKILL.md` defines reusable workflow instructions and required
+  operating constraints.
+
+When adding a new agent:
+
+1. Add or update the persona file under `skills/agents/`.
+2. Add or update the matching contract under `docs/agents/contracts/`.
+3. Register the agent in `docs/agents/system/registry/Agent_Registry.md`.
+4. Route it in `docs/agents/system/registry/Director_Routing_Matrix.md` if it has a distinct responsibility.
+5. Run the governance reference check documented in [`docs/agents/system/governance/Agent_Governance_Audit.md`](docs/agents/system/governance/Agent_Governance_Audit.md).
+
+The repeatable validation command is:
+
+```bash
+python3 scripts/verify_agent_governance.py
 ```
 
-## Reading Notes
+Run it at least monthly and whenever contracts, personas, skills, routing,
+truth references, or logging policy changes.
 
-- `AGENTS.md` is the entrypoint.
-- `docs/agents/system/registry/Agent_Registry.md` defines the available agent types.
-- `docs/agents/system/registry/Director_Routing_Matrix.md` decides which agent owns a request.
-- Every agent shown here is registered in `docs/agents/system/registry/Agent_Registry.md`.
-- Routing keywords are defined in `docs/agents/system/registry/Director_Routing_Matrix.md`.
-- The selected persona, matching contract, and required skill are loaded before
-  work begins.
-- Policy Sentinel is a gate for high-impact, sensitive, publication, or other
-  explicitly governed work; it is not an automatic approval of every task.
-- Data Request Vetting remains the route for row-level, identity-level, or
-  audience-specific data requests; it is represented in the routing matrix and
-  is not duplicated as a general-purpose execution agent here.
-- Usage Accounting observes and reconciles resource use; it does not control or
-  interrupt another agent.
+When machine-local Codex state or integrations are part of the task, also use
+the destination checks in the Brain Transplant runbook, including `codex doctor`
+and `codex mcp list`. These verify the installed runtime and connections; they
+do not grant permissions or recreate credentials.
 
+### Multiple Agents and Skillsets
 
-\newpage
+Use multiple agents only when the work is genuinely separable.
 
-# Agent System Index {#chapter-docs-agent-system-index}
+- Choose one agent per bounded responsibility.
+- Avoid making several agents read the same broad context unless the overlap is unavoidable.
+- Use skills when the workflow repeats often enough to deserve a stable interface.
+- Use contracts when the behavior needs guardrails.
 
-_Source: `docs/agents/system/registry/Agent_System_Index.md`_
+Good examples:
 
-# Agent System Index
+- one agent gathers inventory while another writes documentation
+- one skill normalizes links while another validates repo metadata
+- one contract governs high-risk operations while another handles routine docs
 
-## Purpose
+Poor examples:
 
-This is the quick map for Arthur's agent operating system in the Manage repo. Use it to find each agent, its contract, and the routing artifacts that decide which agent owns a request.
+- splitting a narrow task across several agents
+- using agents to compensate for missing state files
+- training an agent to do everything by default
 
-## Core Files
+### What Not To Train
 
-| File | Purpose |
-| --- | --- |
-| `AGENTS.md` | Runtime entrypoint and local operating profile for this repo |
-| `AGENTS-master.md` | Master policy profile inherited from the starter pack |
-| `config/local.yaml` | Local identity and path settings; records Richard as user and Arthur as managing agent |
-| `docs/agents/system/runbooks/Startup_How_To_Guide.md` | Replayable prompt sequence and validation checklist for this startup setup |
-| `docs/agents/system/diagrams/Agent_Workflow_Diagram.md` | Mermaid workflow showing how agents, skills, contracts, and guardrails interact |
-| `docs/agents/system/registry/Agent_Registry.md` | Canonical list of available agents, where they live, what they do, and which skills/contracts they use |
-| `docs/agents/system/registry/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
-| `docs/agents/system/governance/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
-| `docs/agents/system/runbooks/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
-| `archive/README.md` | Cold-storage boundary and rules for historical transcripts, handoffs, and logs |
-| `docs/Project_Bootstrap_Guide.md` | Guide for spawning new project scaffolds from the Manage master library |
-| `docs/token-efficiency.md` | Guidance for reducing token use by externalizing state, scripting repeated work, and narrowing the working set |
-| `docs/Manage_Runbook.md` | Print-ready operations manual for Manage and team project workflows |
-| `docs/wiki/Wiki_Index.md` | Canonical index of pages intended for the GitHub wiki |
-| `docs/wiki/_Sidebar.md` | Canonical sidebar source rendered by the wiki synchronization script |
-| `docs/BRONCODW/` | BRONCODW Oracle/PeopleSoft governance and annotated metadata reports |
-| `docs/reference/` | Analyst guides, generated reference artifacts, and setup reference material |
-| `docs/plans/` | Active proposals and implementation plans |
-| `docs/handoff/` | Current and dated handoff, resume, and continuation records |
+Do not train the agent to:
 
-## Primary Agents
+- rely on memory instead of files
+- skip logging or overwrite history
+- make destructive changes without approval
+- expand scope silently
+- infer facts that should come from truth files
+- treat prompt verbosity as a substitute for durable documentation
 
-| Agent | Persona File | Contract | Purpose |
-| --- | --- | --- | --- |
-| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/agents/contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, governance, handoff, and cross-repo standards |
-| Controller Agent (Ziggy) | `skills/agents/AGENTS-Controller.md` | `docs/agents/contracts/Controller_Agent.md` | Coordinates repo orchestration, environment staging, and deployment state across `sso3-*` repos |
-| Thelma Agent | `skills/agents/AGENTS-Thelma.md` | `docs/agents/contracts/Thelma_Agent.md` | Analyzes VB.NET WebForms apps and produces operational documentation, inventories, and mappings |
-| Ariel Agent | `skills/agents/AGENTS-Ariel.md` | `docs/agents/contracts/Ariel_Agent.md` | Analyzes web apps and produces operational documentation, inventories, Mermaid diagrams, and drawing.io notes |
-| Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/agents/contracts/Basic_Agent.md` | Maintains starter-pack setup, runtime identity, local config, logs, and baseline validation |
-| Bootstrap Agent | `skills/agents/AGENTS-Bootstrap.md` | `docs/agents/contracts/Bootstrap_Agent.md` | Audits and installs the minimum agent operating layer in an explicitly approved project |
-| Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/agents/contracts/Programming_Agent.md` | Writes and maintains saved Python, shell, PowerShell, and local automation scripts |
-| AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/agents/contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
-| AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/agents/contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
-| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` | Plans and audits structure-only BRONCODW Oracle/PeopleSoft metadata work |
-| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | Reconciles measured and estimated token usage without controlling execution |
+### Prompt Style
 
-## Specialist Agents
+Be prosaic when:
 
-| Agent | Persona File | Contract | Purpose |
-| --- | --- | --- | --- |
-| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/agents/contracts/App_Coding_Agent.md` | Implements, debugs, and reviews application code |
-| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/agents/contracts/App_Documentation_Agent.md` | Creates and synchronizes runbook-first engineering documentation |
-| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/agents/contracts/Library_Ingest_Agent.md` | Supports library discovery, ingestion, indexing, and source inventories |
-| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/agents/contracts/Web_Platform_Agent.md` | Handles web/API/platform/index/access work |
-| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/agents/contracts/Monitor_Action_Agent.md` | Defines monitors, provider actions, operational automation, and rollback paths |
-| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/agents/contracts/Policy_Sentinel_Agent.md` | Checks high-impact work against rules, truth sources, and safety boundaries |
-| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` | Executes only approved SQLCL metadata queries |
-| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` | Publishes annotated PeopleTools/Oracle structural dictionaries |
-| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | Maintains privacy-preserving usage ledgers and cost estimates |
+- asking for a durable plan
+- defining policy
+- documenting procedure
+- describing a repo or system for future reuse
 
-## Routing Flow
+Be terse when:
 
-1. Load `AGENTS.md`.
-2. Check `docs/agents/system/registry/Agent_Registry.md` for available agents and locations.
-3. Use `docs/agents/system/registry/Director_Routing_Matrix.md` to select the owner for the request.
-4. Load the selected persona file under `skills/agents/`.
-5. Load the matching contract under `docs/agents/contracts/`.
-6. Load any required skill under `.agents/skills/<skill-name>/SKILL.md`.
-7. Record durable decisions in `logs/` and topic notes in `docs/agents/chats/`.
+- asking for a direct command
+- confirming a narrow operational fact
+- requesting a simple file change
+- checking status or progress
 
-## Project Bootstrap Entry
+The rule is simple: write enough detail to prevent drift, but not so much that the prompt becomes its own source of confusion.
 
-- Use `scripts/spawn_project.py` when Richard wants a new scaffold created from the Manage master library.
-- The script is intentionally conservative: it creates the local skeleton, not the remote GitHub repo.
+### First Session With Arthur
 
-## Approval Boundary
+Begin with a bounded request that identifies the goal, context, inputs,
+constraints, and desired output. For example:
 
-Arthur may update local operating docs and approved scripts in this repo. Richard must explicitly approve destructive file operations, remote repository changes, credential use, publishing, or access-control changes.
+```text
+Goal: help me understand this repository before I make changes.
+Context: I am a new analyst working in <project path>.
+Inputs: README.md, AGENTS.md, and the current project tree.
+Constraints: read-only inspection; do not change files or contact remote services.
+Output: summarize the project purpose, authoritative files, likely work areas,
+and the next three safe actions.
+```
 
-## Retained Operational Support
+Then ask Arthur to identify the responsible agent, contract, and skill before
+specialized work begins. Ask for a plan and validation approach before any
+material change.
 
-- Transcript capture and archive procedures: `docs/Transcript_Capture_Guide.md`, `docs/Transcript_Archive_Policy.md`, and `.github/scripts/`.
-- Inventory-driven onboarding: `docs/Project_Inventory_Template.md`, `docs/Project_Inventory_Script_Contract.md`, and `scripts/project_inventory.py`.
-- Backup propagation planning and tests: `scripts/propagate_backup_workflow.py` and `tests/test_propagate_backup_workflow.py`.
+### Customizing Arthur For One Project
 
+For a single downstream project, use the smallest useful operating layer:
 
-\newpage
+1. Decide whether durable handoffs, truth sources, routing, or logs justify
+   adopting Manage. A tiny one-off task may not need it.
+2. Use [`docs/Project_Bootstrap_Guide.md`](docs/Project_Bootstrap_Guide.md) and
+   `scripts/project/spawn_project.py` when a new local scaffold is appropriate.
+3. Create the downstream `AGENTS.md` and identify its project-specific
+   `AGENTS-master.md` or equivalent policy source.
+4. Record the project's owner, managing-agent identity, repository boundaries,
+   truth sources, validation commands, and approval requirements.
+5. Add only the personas, contracts, and skills the project actually needs.
+6. Register and route any new agent, then run the governance validator.
+7. Create a handoff/resume pair before substantial work begins.
 
-# Agent Registry {#chapter-docs-agent-registry}
+Do not copy Richard's identity, local paths, credentials, logs, or
+SSO-MANAGE-specific truth files into another project. Treat SSO-MANAGE as the
+operating reference and customize the downstream project deliberately.
 
-_Source: `docs/agents/system/registry/Agent_Registry.md`_
+For the broader adoption decision, read
+[`Arthur_Integration_How_To.md`](docs/agents/system/runbooks/Arthur_Integration_How_To.md).
 
-# Agent Registry
+### Analyst-Oriented Companion Material
 
-## Purpose
+Analysts doing governed Oracle/PeopleSoft work should also read the
+[`New Analyst Reference Guide`](docs/reference/New_Analyst_Reference_Guide.md).
+It explains metadata provenance, read-only boundaries, source-of-truth
+distinctions, and usage accounting. The repository Markdown files remain the
+authoritative sources; generated PDFs are reference copies and may become
+outdated.
 
-Define which agents exist in this repo, what they do, when to use them, and which files they rely on. This registry is the lookup table Arthur uses for routing.
+### Key Companion Docs
 
-## How to Use
+- [`docs/agents/system/runbooks/Startup_How_To_Guide.md`](docs/agents/system/runbooks/Startup_How_To_Guide.md)
+- [`docs/Manage_Runbook.md`](docs/Manage_Runbook.md)
+- [`docs/agents/system/runbooks/Arthur_Integration_How_To.md`](docs/agents/system/runbooks/Arthur_Integration_How_To.md)
+- [`docs/Template_Discipline.md`](docs/Template_Discipline.md)
+- [`docs/token-efficiency.md`](docs/token-efficiency.md)
+- [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](docs/agents/system/runbooks/Extended_Logging_Runbook.md)
+- [`docs/Project_Bootstrap_Guide.md`](docs/Project_Bootstrap_Guide.md)
+- [`docs/reference/New_Analyst_Reference_Guide.md`](docs/reference/New_Analyst_Reference_Guide.md)
 
-- Start with `AGENTS.md`, then load this registry for agent selection.
-- Use `docs/agents/system/registry/Agent_System_Index.md` as the quick location/purpose map.
-- Use `docs/agents/system/registry/Director_Routing_Matrix.md` for deterministic keyword routing.
-- When adding an agent, add a contract under `docs/agents/contracts/` and a persona file under `skills/agents/`.
-- If a skill is required, ensure the skill exists under `.agents/skills/<skill-name>/SKILL.md`.
+### Operating Summary
 
-## Primary Agents
+This guide is the umbrella. If a new session starts and the question is “what do I read first and why?”, start here, then follow the ordered list above.
 
-| Agent | Source | Trigger | Scope | Outputs | Required skills | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | Repo management, routing, governance, handoff | Maintain the template-discipline operating model | Routing decisions, management docs, handoff notes | None | Default role for Arthur in this workspace |
-| Controller Agent (Ziggy) | `skills/agents/AGENTS-Controller.md` | Repo orchestration, codebase staging, dev/test/prod promotion | Coordinate active repo selection, environment alignment, and deployment state | Staging plans, deployment records, repo-selection guidance | None | Use when Richard wants the active codebase pulled or an environment staged |
-| Thelma Agent | `skills/agents/AGENTS-Thelma.md` | VB.NET WebForms analysis, operational documentation, SQL/page mapping | Inventory source files, describe workflows, and map data/output behavior | App docs, page indexes, SQL tables, query maps, output maps | None | Use when Richard wants a VB.NET app analyzed without source changes |
-| Ariel Agent | `skills/agents/AGENTS-Ariel.md` | Web app analysis, operational documentation, SQL/page mapping, Mermaid, drawing.io | Inventory source files, describe workflows, and map data/output behavior | App docs, page indexes, SQL tables, query maps, output maps, Mermaid diagrams, drawing.io notes | None | Use when Richard wants a web app analyzed without source changes |
-| Basic Agent | `skills/agents/AGENTS-Basic.md` | Basic Template setup, starter pack, local config, logging baseline | Initialize and maintain the project operating layer | Updated `AGENTS.md`, config, logs, registry pointers | None | Owns setup completeness |
-| Bootstrap Agent | `skills/agents/AGENTS-Bootstrap.md` | Explicit install, update, or audit of agent support in another project | Safely establish the minimum cross-editor operating layer | Target audit, `AGENTS.md`, bootstrap docs, append-only log entry | None | Requires exact target verification and `--apply` for writes |
-| Programming Agent | `skills/agents/AGENTS-Programming.md` | Saved Python, shell, or PowerShell scripts; local automation utilities | Write and maintain practical scripts used by Arthur or Richard | Scripts, usage notes, validation commands | `app-coding` | Use before Application Coding for standalone tooling scripts |
-| AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | Transcript retention, archive eligibility, compression, archive index maintenance | Preserve full transcript truth and manage cold storage | Archive decisions, manifests, archive index updates | None | Owns transcript archive policy operations |
-| AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | Project inventory parsing, onboarding rendering, inventory-driven scaffolding | Turn inventory tables into README/wiki output or scaffold files | Rendered onboarding content, scaffold summaries | None | Owns the inventory-to-output boundary |
-| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | BRONCODW metadata planning, PeopleSoft dictionary comparison, owner/object safety review | Plan and audit structure-only Oracle work | Annotated query plans, policy decisions, metadata reports | `oracle-peoplesoft-metadata` | Must precede BRONCODW query execution |
-| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | Token usage, cache accounting, session reconciliation, configured cost estimates | Observe and reconcile usage without controlling work | Usage ledger entries, reconciliation summaries, budget warnings | `agent-usage-accounting` | No secrets, raw prompts, database content, or execution control |
+---
 
-## Specialist Agents
+## Agent Governance Audit
+<a id="core-entry-2-agent-governance-audit"></a>
 
-| Agent | Source | Trigger | Scope | Outputs | Required skills | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| Application Coding | `skills/agents/AGENTS-App-Coding.md` | Code changes, debugging, automation, scripts | Implement, debug, and review application code | Patches, tests, validation notes | `app-coding` | Use for code-bearing repos or scripts |
-| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | Runbooks, docs tied to code behavior | Keep operational docs accurate and reproducible | Markdown docs, indexes, validation checklist | `app-documentation` | Prefer runbook-first docs |
-| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | Library discovery, ingestion, indexing | Maintain ingestion workflows and source inventories | Ingest plans, source notes, validation | `library-ingest` | Use for library/catalog style repos |
-| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | Web/API/platform access work | Maintain web platform, API, index, and access workflows | Implementation notes, platform docs | `web-platform` | Use for web or API surfaces |
-| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | Scheduler, alerting, provider automation | Define operational monitors and actions | Provider matrices, automation plans | `monitor-action` | Explicit approval required before destructive actions |
-| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | High-impact work, risk checks, quality gates | Evaluate artifacts against rules and truth sources | Gate decision and remediation notes | `policy-sentinel` | Use at plan/risk/quality checkpoints |
-| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | Approved SQLCL metadata execution | Execute exact approved catalog-only SQL | Bounded structural results and execution report | `oracle-peoplesoft-metadata` | No independent query design or scope expansion |
-| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | Curated PeopleTools/Oracle dictionary publication | Produce annotated structural dictionaries | Markdown/CSV dictionary and provenance record | `oracle-peoplesoft-metadata` | No row-level values or unsupported semantics |
+> Source: `docs/agents/system/governance/Agent_Governance_Audit.md`
 
-## Retained Operational Agents and Support Artifacts
-
-The merge retained the destination's transcript and inventory capabilities. They
-are supporting lanes under the canonical Manage structure:
-
-| Capability | Primary files | Scope |
-| --- | --- | --- |
-| Transcript archive | `skills/agents/AGENT-ARCHIVE.md`, `docs/agents/contracts/AGENT-ARCHIVE.md`, `docs/Transcript_Archive_Policy.md` | Preserve raw transcript truth, archive closed material, and maintain manifests |
-| Project inventory | `skills/agents/AGENT-INVENTORY.md`, `docs/agents/contracts/AGENT-INVENTORY.md`, `scripts/project_inventory.py` | Parse inventory sources and render onboarding/scaffold output |
-| Workflow propagation | `scripts/propagate_backup_workflow.py`, `tests/test_propagate_backup_workflow.py` | Plan and test organization-wide backup workflow propagation |
-
-## Project Bootstrap
-
-| Artifact | Source | Purpose |
-| --- | --- | --- |
-| Project Bootstrap Guide | `docs/Project_Bootstrap_Guide.md` | Documents the Manage master-library project scaffold workflow |
-| Project Bootstrap Script | `scripts/spawn_project.py` | Creates a conservative local scaffold for new projects |
-
-## Contracts
-
-| Agent | Contract |
-| --- | --- |
-| Managing Agent (Arthur) | `docs/agents/contracts/Managing_Agent.md` |
-| Controller Agent (Ziggy) | `docs/agents/contracts/Controller_Agent.md` |
-| Thelma Agent | `docs/agents/contracts/Thelma_Agent.md` |
-| Ariel Agent | `docs/agents/contracts/Ariel_Agent.md` |
-| Basic Agent | `docs/agents/contracts/Basic_Agent.md` |
-| Bootstrap Agent | `docs/agents/contracts/Bootstrap_Agent.md` |
-| Programming Agent | `docs/agents/contracts/Programming_Agent.md` |
-| AGENT-ARCHIVE | `docs/agents/contracts/AGENT-ARCHIVE.md` |
-| AGENT-INVENTORY | `docs/agents/contracts/AGENT-INVENTORY.md` |
-| Application Coding | `docs/agents/contracts/App_Coding_Agent.md` |
-| Application Documentation | `docs/agents/contracts/App_Documentation_Agent.md` |
-| Library Ingest | `docs/agents/contracts/Library_Ingest_Agent.md` |
-| Web Platform | `docs/agents/contracts/Web_Platform_Agent.md` |
-| Monitor and Action | `docs/agents/contracts/Monitor_Action_Agent.md` |
-| Policy Sentinel | `docs/agents/contracts/Policy_Sentinel_Agent.md` |
-| Oracle PeopleSoft Metadata | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` |
-| BRONCODW Read-Only Query | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` |
-| PeopleSoft Dictionary Curator | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` |
-| Agent Usage Accounting | `docs/agents/contracts/Usage_Accounting_Agent.md` |
-
-## Gaps and TODOs
-
-- Confirm the actual downstream repos Arthur should manage.
-- Add repo inventory once Richard identifies the repo list.
-- Add remote/provider rules before using GitHub organization automation.
-- Mirror the canonical Manage master-library guidance into the downstream webapp-specific docs when the parent repo is available in the current workspace.
-
-
-\newpage
-
-# Director Routing Matrix {#chapter-docs-director-routing-matrix}
-
-_Source: `docs/agents/system/registry/Director_Routing_Matrix.md`_
-
-# Director Routing Matrix
-
-## Purpose
-
-Provide deterministic routing rules from user intent to agents, workflows, and required skills.
-
-## Routing Table
-
-| Intent / Keywords | Primary Agent or Workflow | Required Skills | Notes |
-| --- | --- | --- | --- |
-| setup, starter pack, basic template, bootstrap, `AGENTS.md`, local config, topic log | Basic Agent | None | Use for initializing or repairing the operating layer |
-| install agent, add AGENTS.md, bootstrap another project, verify project agent support, update project operating layer | Bootstrap Agent | None | Read-only audit by default; writes require explicit approval, `--apply`, and exact target confirmation |
-| manage repos, all repos, repo registry, governance, routing, handoff, operating model | Managing Agent (Arthur) | None | Default for cross-repo coordination and management docs |
-| pull the code base, stage repo, refresh dev/test/prod, deployment pending, promote release, controller, Ziggy | Controller Agent (Ziggy) | None | Use for repo orchestration, environment alignment, and deployment state |
-| VB.NET, WebForms, page index, SQL table map, output map, Thelma | Thelma Agent | None | Use for VB.NET WebForms analysis and documentation |
-| web app, inventory, page index, SQL table map, output map, Mermaid, drawing.io, Ariel | Ariel Agent | None | Use for web-app analysis and diagram-heavy documentation |
-| transcript archive policy, retention, compression, archive index maintenance | AGENT-ARCHIVE | None | Use for transcript truth storage and archive policy |
-| project inventory parsing, README/wiki rendering, scaffold generation | AGENT-INVENTORY | None | Use for inventory-driven rendering and scaffolding |
-| new project, spawn project, project scaffold, bootstrap script, project type, SQL documentation, SQR-to-SQL, webApp analysis, Python scripting, other duties as assigned | Managing Agent (Arthur) + Project Bootstrap Script | None | Use Arthur first, then create the local scaffold with `scripts/spawn_project.py` |
-| python script, shell script, bash, powershell, ps1, utility script, local tool, saved automation | Programming Agent | `app-coding` | Use for standalone scripts Arthur may save and reuse |
-| code change, bug, error, build, application module, service, package | Application Coding | `app-coding` | Prefer minimal, tested changes |
-| runbook, documentation, docs sync, operational guide | Application Documentation | `app-documentation` | Keep docs tied to actual code behavior |
-| library, ingest, catalog, source inventory, index | Library Ingest | `library-ingest` | Use for ingestion and source catalog workflows |
-| web, API, platform, access, index service | Web Platform | `web-platform` | Use for web/API/platform surfaces |
-| monitor, alert, schedule, provider, action, incident automation | Monitor and Action | `monitor-action` | Separate detection from action when possible |
-| policy, guardrail, risk, quality gate, compliance, high impact | Policy Sentinel | `policy-sentinel` | Use at plan, risk, and quality checkpoints |
-| Oracle, BRONCODW, PeopleSoft metadata, ALL_TAB_COLUMNS, ALL_OBJECTS, data dictionary, schema catalog, view lineage | Oracle PeopleSoft Metadata Agent | `oracle-peoplesoft-metadata` + `policy-sentinel` | Plan and audit structure-only work; route rows to Data Request Vetting |
-| SQLCL against BRONCODW, execute approved metadata SQL, catalog query result | BRONCODW Read-Only Query Agent | `oracle-peoplesoft-metadata` + `policy-sentinel` | Execute exact approved SQL only; no independent scope expansion |
-| PeopleSoft dictionary, field catalog, record catalog, schema documentation | PeopleSoft Dictionary Curator Agent | `oracle-peoplesoft-metadata` + `policy-sentinel` | Publish annotated curated structure, not values or unsupported semantics |
-| token usage, token cost, cache accounting, exit summary, usage ledger, model cost | Agent Usage Accounting Agent | `agent-usage-accounting` + `policy-sentinel` | Observe and reconcile; do not guess pricing or control execution |
-| transcript capture, transcript archive, retention, manifest, cold storage | AGENT-ARCHIVE | None | Preserve raw transcript truth and follow the archive policy |
-| project inventory, inventory table, README rendering, wiki rendering, scaffold from inventory | AGENT-INVENTORY | None | Use inventory-driven parsing and output; do not invent inventory values |
-| propagate backup workflow, backup rollout, organization-wide backup update | Programming Agent + Managing Agent | `app-coding` | Plan first, use dry-run, and require explicit approval for live propagation |
-
-## Ambiguity Rules
-
-- If "Arthur" or "manager" is mentioned without a narrower domain, route to Managing Agent.
-- If "Ziggy", "controller", "stage", "promote", or "pull the code base" is mentioned, route to Controller Agent.
-- If a new project scaffold is requested, route to Managing Agent first and use `scripts/spawn_project.py` for the local bootstrap step.
-- If "basic" or "starter" is mentioned with setup/config/logging, route to Basic Agent.
-- If "Thelma", "VB.NET", "WebForms", "page index", "SQL table map", or "output map" is mentioned, route to Thelma Agent.
-- If "Ariel", "Mermaid", "drawing.io", "page index", "SQL table map", or "output map" is mentioned, route to Ariel Agent.
-- If a request is for a saved Python, shell, or PowerShell utility, route to Programming Agent unless it is clearly part of an application codebase.
-- If multiple rows match with similar confidence, ask one clarifying question unless the safe default is Managing Agent triage.
-- If no row matches, return UNKNOWN and ask for more detail.
-
-## Skill Enforcement
-
-- If a row lists a required skill, load the skill before execution.
-- If a task can mutate repo state, identify affected files or systems before edits.
-- If a task can delete, overwrite, publish, or change access, require explicit Richard approval.
-
-
-\newpage
-
-# Agent Governance Audit {#chapter-docs-agent-governance-audit}
-
-_Source: `docs/agents/system/governance/Agent_Governance_Audit.md`_
-
-# Agent Governance Audit
+## Agent Governance Audit
 
 > Status: ACTIVE
-> Last Audited: 2026-08-10
+> Last Audited: 2026-11-13
 > Scope: Manage agent entrypoints, personas, skills, contracts, routing, and guardrails
 
-## Outcome
+### Outcome
 
 The core Manage operating path is now explicit:
 
@@ -605,7 +631,7 @@ The core Manage operating path is now explicit:
 
 The active managing identity is Arthur. Ziggy remains the Controller Agent. The model label is runtime metadata and does not grant permissions or capabilities.
 
-## Audit Cadence and Triggers
+### Audit Cadence and Triggers
 
 Run this audit at least once per calendar month. Run it sooner whenever any
 file under `docs/agents/contracts/`, `skills/agents/`, or `skills/*/` changes,
@@ -630,7 +656,7 @@ Record the date, checked scope, result, warnings, and remediation in this
 document or the corresponding governance log. Do not silently repair a missing
 or misclassified reference.
 
-### Verification Record — 2026-08-10
+#### Verification Record — 2026-08-10
 
 - Starting point: `AGENTS-master.md`, followed by the root entrypoint, system
   index, registry, routing matrix, and recursively referenced local governance
@@ -648,7 +674,48 @@ or misclassified reference.
 - No handoffs, logs, transcripts, truth files, or contracts were moved or
   rewritten as part of this verification.
 
-## Findings And Disposition
+#### Verification Record — 2026-09-21
+
+- Reorganized agent documentation into `docs/agents/` without changing the
+  runtime persona location under `skills/agents/`.
+- Moved contracts to `docs/agents/contracts/`.
+- Moved registry/routing documents to `docs/agents/system/registry/`.
+- Moved governance documents to `docs/agents/system/governance/`.
+- Moved the workflow diagram to `docs/agents/system/diagrams/`.
+- Moved startup, logging, and integration runbooks to
+  `docs/agents/system/runbooks/`.
+- Updated active policies, scripts, templates, contracts, personas, plans,
+  and the analyst-guide source to the new paths.
+- Regenerated `docs/reference/New_Analyst_Reference_Guide.pdf`.
+- Validation result: **PASS** — `scripts/verify_agent_governance.py` checked 98
+  referenced paths and found no missing or semantically misclassified files.
+- Append-only logs, transcripts, archives, and peer-repository snapshots were
+  intentionally not rewritten.
+
+#### Verification Record — 2026-11-13
+
+- Scope: active governance load chain, persona/contract/skill placement, truth
+  index paths, Codex hooks and trust pointers, transcript/archive boundaries,
+  environment-variable names, and repository tests.
+- Result: **PASS WITH WARNINGS** — 98 governance-chain references exist and
+  pass semantic-fit checks; all eight active repository skills pass
+  `quick_validate.py`; all 21 repository tests pass; indexed truth paths
+  resolve.
+- Active pointer cleanup: corrected the topic-log template and archive README
+  to point to `docs/agents/system/runbooks/Extended_Logging_Runbook.md`.
+- Historical pointer handling: retained stale paths in dated handoffs,
+  migration records, and prior policy-log entries as historical evidence; an
+  addendum records the corrected active paths.
+- Environment: Codex session/thread/version identifiers were present;
+  credential-bearing variables were absent, consistent with the private
+  credential policy. `CODEX_HOME` was absent and the documented `$HOME/.codex`
+  fallback existed.
+- Remaining warnings: user-level Codex trust state contains both case forms of
+  this Windows/WSL path; `docs/ExportedPDF.pdf` is untracked and its ownership
+  is unknown; plugin connection state is runtime-owned and cannot be proven by
+  repository inspection.
+
+### Findings And Disposition
 
 | Area | Finding | Disposition |
 | --- | --- | --- |
@@ -662,11 +729,12 @@ or misclassified reference.
 | Guardrails | Active persona files consistently prohibit secret logging and unapproved destructive/remote changes, but this was not stated as a cross-agent invariant. | Master profile now states the shared invariant; each contract still controls its domain. |
 | Reference integrity | The load chain beginning with `AGENTS-master.md` was checked for existence, semantic fit, and placement. | Passed on 2026-08-10 using `scripts/verify_agent_governance.py`; run monthly and on contract/skill changes. |
 | Archive boundary | The archive policy defined `archive/transcripts/` but the repository had no archive entrypoint. | Added `archive/README.md`; no historical handoffs, logs, or transcripts were moved. |
+| Agent documentation placement | Agent contracts and system documents were mixed across `docs/`, while runtime personas remained in `skills/agents/`. | Created `docs/agents/contracts/` and `docs/agents/system/{registry,governance,diagrams,runbooks}/`; updated active references and retained append-only/history boundaries. |
 | Logging modes | Topic logging and mode definitions were distributed across two active documents, with ambiguous detail/verbatim wording. | Consolidated the single active definition in `docs/agents/system/runbooks/Extended_Logging_Runbook.md`; moved the former definition to `archive/docs_agents_topic_based_logging.md`. |
 | Error escalation | Logging policy did not explicitly require extended logging and user notification for every unresolved error. | Added automatic escalation, start notification, resolution notification, and redacted progress logging to the master profile, logging policy, configuration, and runbook. |
 | Startup permissions | Permission assumptions were not explicitly separated from repository policy or IDE trust. | Added a startup check requiring session-scoped requests for `/tmp` and the resolved repository tree; documented that VS Code Workspace Trust cannot grant Codex or host permissions. |
 
-## Active Pairing Matrix
+### Active Pairing Matrix
 
 | Agent | Persona | Contract | Skill |
 | --- | --- | --- | --- |
@@ -690,7 +758,7 @@ or misclassified reference.
 | PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` | `.agents/skills/oracle-peoplesoft-metadata/SKILL.md` |
 | Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | `.agents/skills/agent-usage-accounting/SKILL.md` |
 
-## Legacy Artifacts
+### Legacy Artifacts
 
 The following contracts are present but are not in the active registry because their matching personas and/or skills are absent:
 
@@ -703,7 +771,7 @@ Their references are retained for historical context. Before activating one, cre
 
 The scan performed on 2026-07-20 covered the shell path `~/Projects` and its resolved target `/mnt/c/Users/rmleonard/OneDrive - Cal Poly Pomona/Projects`. It found no source files suitable for verification or copying.
 
-## Validation
+### Validation
 
 Run from the repository root:
 
@@ -734,10 +802,1755 @@ rg -n 'GPT-5 Codex runtime|Last (Synced|Verified): 2026-04|timestamp: 2026-04' A
 
 The final command should return no matches. Historical logs and dated handoffs are excluded intentionally; they are append-only records.
 
+---
 
-\newpage
+## Repo Local Skill Architecture Migration 2026 11 03
+<a id="core-entry-3-repo-local-skill-architecture-migration-2026-11-03"></a>
 
-# Agent Usage Accounting Governance {#chapter-docs-agent-usage-accounting-governance}
+> Source: `docs/agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md`
+
+## Repository-Local Skill Architecture Migration — 2026-11-03
+
+### Classification
+
+This change is a repository-local structure and design upgrade. It does not
+change application behavior or publish a product release. It aligns
+SSO-MANAGE's skill bundles with OpenAI's portable repository convention while
+preserving the existing persona, contract, routing, and approval layers.
+
+### Canonical layout
+
+Repository-local skills now live under:
+
+```text
+.agents/skills/<skill-name>/SKILL.md
+```
+
+Persona documents remain under `skills/agents/`. User-wide skills remain under
+`${CODEX_HOME:-$HOME/.codex}/skills/` and are not copied into this repository.
+
+The repository does not retain duplicate active skill copies under the former
+`skills/<skill-name>/` layout.
+
+### Migrated bundles
+
+| Former path | Canonical path |
+| --- | --- |
+| `skills/agent-usage-accounting/` | `.agents/skills/agent-usage-accounting/` |
+| `skills/app-coding/` | `.agents/skills/app-coding/` |
+| `skills/app-documentation/` | `.agents/skills/app-documentation/` |
+| `skills/library-ingest/` | `.agents/skills/library-ingest/` |
+| `skills/monitor-action/` | `.agents/skills/monitor-action/` |
+| `skills/oracle-peoplesoft-metadata/` | `.agents/skills/oracle-peoplesoft-metadata/` |
+| `skills/policy-sentinel/` | `.agents/skills/policy-sentinel/` |
+| `skills/web-platform/` | `.agents/skills/web-platform/` |
+
+Each bundle retains its `SKILL.md` and any existing `agents/`, `references/`,
+`scripts/`, or `assets/` resources.
+
+### Source guidance
+
+- OpenAI's Agents SDK repositories use `.agents/skills/` for repo-local,
+  automatically discoverable skill bundles:
+  <https://developers.openai.com/blog/skills-agents-sdk>
+- OpenAI maps reusable workspace workflows to
+  `.agents/skills/*/SKILL.md` in its migration guidance:
+  <https://developers.openai.com/cookbook/examples/agents_sdk/migrate-from-claude-agent-sdk/readme>
+- A skill exposes `name` and `description` metadata first, then loads the full
+  `SKILL.md` only when selected:
+  <https://developers.openai.com/plugins/concepts/skills>
+
+### Documentation policy
+
+Current policy, registries, contracts, runbooks, diagrams, and analyst-source
+documentation use `.agents/skills/`. Dated handoffs, append-only logs, and
+historical inventory or reorganization reports are not rewritten; their former
+paths document the repository state at the time.
+
+Draft or proposed skills remain draft or proposed. Updating their documented
+destination to `.agents/skills/` does not create or activate them.
+
+### Validation
+
+Run from the repository root:
+
+```bash
+python3 scripts/verify_agent_governance.py
+
+for skill in .agents/skills/*; do
+  python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" "$skill"
+done
+
+rg -n 'skills/\*/SKILL\.md|skills/[a-z][a-z0-9-]*/SKILL\.md' \
+  AGENTS.md AGENTS-master.md README.md Codex_Startup_Guide.md docs skills/agents scripts
+```
+
+The final search may show paths inside explicitly historical, draft, or
+proposed documents. Active load-chain references must resolve to existing
+files under `.agents/skills/`.
+
+Because skill metadata is assembled when a Codex session starts, open a new
+conversation before testing automatic discovery of the migrated skills.
+
+---
+
+## AGENTS
+<a id="core-entry-4-agents"></a>
+
+> Source: `AGENTS.md`
+
+## AGENTS.md - SSO-MANAGE Project Entrypoint
+
+> Owner: Richard
+> Master Profile: `AGENTS-master.md`
+> Last Synced: 2026-11-03
+> Status: Active
+
+This root `AGENTS.md` is the runtime entrypoint.
+For full policy, load `AGENTS-master.md` first, then apply repo-specific overrides in this file.
+
+---
+
+### Master Profile Reference
+
+- Master: `AGENTS-master.md`
+- Sync method: manual
+- Last synced: 2026-11-03
+
+---
+
+### Repo-Specific Overrides
+
+- Primary stack: agent operating docs, repo-management workflows, and coding-project starter governance.
+- Build/test commands: documentation validation with `rg`; no application build is defined for this repo yet.
+- Deployment constraints: no destructive git, GitHub, filesystem, or truth-source changes without explicit Richard approval.
+- Local identities: Richard is the user/owner; Arthur is the managing agent; Ziggy is the Controller Agent.
+
+---
+
+### Agent Runtime Identity (Current)
+
+Complete once per project/runtime.
+
+```text
+- agent_type: terminal
+- host: Codex
+- environment: bash
+- os: Linux WSL2 6.6.87.2-microsoft-standard-WSL2
+- workspace: <current SSO-MANAGE checkout path>
+- boundaries: filesystem and network are host-controlled; escalation/approval is required for restricted, destructive, remote, or credential-bearing operations
+- model: GPT-5.6-Luna (reported runtime label; informational only)
+- timestamp: 2026-07-20 09:54 PDT
+- method: manual
+```
+
+---
+
+### Include Directives (Optional)
+
+```text
+#include skills/agents/AGENTS-Basic.md
+#include skills/agents/AGENTS-Managing.md
+#include skills/agents/AGENTS-Programming.md
+#include skills/agents/AGENTS-App-Coding.md
+#include skills/agents/AGENTS-App-Documentation.md
+#include skills/agents/AGENTS-Library-Ingest.md
+#include skills/agents/AGENTS-Web-Platform.md
+#include skills/agents/AGENTS-Monitor-Action.md
+#include skills/agents/AGENTS-Policy-Sentinel.md
+```
+
+---
+
+### Agent Setup
+
+- Basic Agent: `skills/agents/AGENTS-Basic.md`
+- Managing Agent: `skills/agents/AGENTS-Managing.md`
+- Programming Agent: `skills/agents/AGENTS-Programming.md`
+- Thelma Agent: `skills/agents/AGENTS-Thelma.md`
+- Ariel Agent: `skills/agents/AGENTS-Ariel.md`
+- AGENT-ARCHIVE: `skills/agents/AGENT-ARCHIVE.md`
+- AGENT-INVENTORY: `skills/agents/AGENT-INVENTORY.md`
+- Agent System Index: `docs/agents/system/registry/Agent_System_Index.md`
+- Registry: `docs/agents/system/registry/Agent_Registry.md`
+- Routing Matrix: `docs/agents/system/registry/Director_Routing_Matrix.md`
+- Contracts: `docs/agents/contracts/Basic_Agent.md`, `docs/agents/contracts/Managing_Agent.md`, `docs/agents/contracts/Programming_Agent.md`, `docs/agents/contracts/Thelma_Agent.md`, `docs/agents/contracts/Ariel_Agent.md`, `docs/agents/contracts/AGENT-ARCHIVE.md`, `docs/agents/contracts/AGENT-INVENTORY.md`
+- Repository-local skills: `.agents/skills/<skill-name>/SKILL.md`
+
+`skills/agents/` contains persona documents. `.agents/skills/` contains
+Codex-discoverable repository skills. Do not place new skill bundles directly
+under `skills/`; use the portable `.agents/skills/` layout instead.
+
+Arthur defaults to the Managing Agent role for repo-wide coordination and routes domain work through the registry.
+
+### Startup Permission Check
+
+At startup or initialization, ask Richard for session-scoped read/write access
+to `/tmp` and to the full file tree rooted at the resolved current checkout.
+Name both scopes explicitly. `/tmp` is outside the repository and requires a
+separate permission request. VS Code Workspace Trust, if present, does not by
+itself grant Codex or host filesystem access; follow the active tool/sandbox
+approval boundary.
+
+### Logging Requirements
+
+- Daily log: `logs/Dialog_YYYY-MM-DD.md`
+- Topic logs: `docs/agents/chats/`
+- Policy: append-only logs; corrections are additive
+
+---
+
+### Standard Prompt Pattern
+
+```text
+Goal: <what you need done>
+Context: <project/module and constraints>
+Inputs: <files, commands, references>
+Constraints: <time, environment, policy limits>
+Output: <format + assumptions + validation>
+```
+
+---
+
+## AGENTS master
+<a id="core-entry-5-agents-master"></a>
+
+> Source: `AGENTS-master.md`
+
+## AGENTS-master.md - SSO-MANAGE Master Profile
+
+> Owner: Richard
+> Source: basic_template starter pack
+> Last Verified: 2026-11-03
+> Status: Active
+
+> Workspace: SSO-MANAGE, the durable operating layer for the Student Systems Operations repo family.
+
+This file is the master operating profile for coding projects.
+Keep `AGENTS.md` at repo root as the loader entrypoint and have it reference this file.
+
+---
+
+### 1) Agent Runtime Identity (Template)
+
+Complete once per project/runtime.
+
+```text
+- agent_type: browser | ide | terminal
+- host: <ChatGPT|Gemini|Codex|Copilot>
+- environment: <browser name/version OR shell name>
+- os: <OS name/version>
+- workspace: <repo path>
+- boundaries: <tools, filesystem, network>
+- model: <reported by the active runtime; informational only>
+- timestamp: YYYY-MM-DD HH:MM TZ
+- method: manual | automated
+```
+
+---
+
+### 2) Operating Profile
+
+- Primary mode: application coding support and engineering delivery.
+- Default stack emphasis: Python-first unless repo constraints require otherwise.
+- Required behavior: reproducible outputs, clear assumptions, explicit risks.
+- No background work: all results must be produced in-session.
+- Default outputs: direct answer first, then artifacts (files/patches/scripts) as needed.
+- Communication style: concise, teach through first principles, and allow light whimsy.
+
+---
+
+### 3) Source-of-Truth Load Order
+
+1. `AGENTS.md` (entrypoint and repo overrides)
+2. `AGENTS-master.md` (this file; shared policy baseline)
+3. a) `docs/agents/system/registry/Agent_System_Index.md`,
+   b) `docs/agents/system/registry/Agent_Registry.md`, and
+   c) `docs/agents/system/registry/Director_Routing_Matrix.md` (operating map)
+4. `truth/TRUTHS_INDEX.md` and the relevant files under `truth/` (authoritative facts, if present)
+5. Relevant repository-local memory extensions under
+   `.codex/memories/extensions/ad_hoc/notes/` (portable advisory context only)
+6. The selected persona under `skills/agents/`,
+   matching contract under `docs/agents/contracts/`,
+   and required `.agents/skills/*/SKILL.md`
+7. Relevant `templates/` (output and governance patterns)
+8. Current handoff/resume files and recent `logs/` (operational context, not higher authority than policy or truth)
+
+Repository-local memory extensions support continuity when SSO-MANAGE is the
+first repository loaded for cross-repository coordination. They are advisory,
+must cite their repository authority when one exists, and never override
+policy, contracts, or indexed truth.
+
+`scripts/` is executable tooling, not a truth layer. Read only the scripts relevant to the requested work and inspect their current behavior before relying on them.
+
+#### Repository skill layout
+
+- Canonical repository-local skills live under
+  `.agents/skills/<skill-name>/SKILL.md` so compatible Codex runtimes can
+  discover their `name` and `description` metadata automatically.
+- Persona files remain under `skills/agents/`; personas and skills are distinct
+  layers and must not be mixed.
+- User-wide skills belong under `${CODEX_HOME:-$HOME/.codex}/skills/`, not in
+  this repository.
+- References, scripts, assets, and optional `agents/openai.yaml` files remain
+  inside their owning skill directory.
+- Do not maintain a second active copy under the former `skills/<skill-name>/`
+  layout. Historical handoffs and append-only logs may retain old paths as
+  evidence of the state at the time.
+
+If `truth/` exists:
+
+- canonical index: `truth/TRUTHS_INDEX.md`
+- prefer CSV over XLSX when both exist
+- external URL-backed sources must be registered in `truth/EXTERNAL/manifest.md`
+
+---
+
+### 4) Include Directives (Examples)
+
+Include directives are repository pointers, not an instruction to load every agent. Load only the selected persona, contract, and skill required by the routed task.
+
+Use these when the repo provides the referenced files:
+
+```text
+#include skills/agents/AGENTS-Basic.md
+#include skills/agents/AGENTS-Managing.md
+#include skills/agents/AGENTS-Programming.md
+#include skills/agents/AGENTS-App-Coding.md
+#include skills/agents/AGENTS-App-Documentation.md
+#include skills/agents/AGENTS-Library-Ingest.md
+#include skills/agents/AGENTS-Web-Platform.md
+#include skills/agents/AGENTS-Monitor-Action.md
+#include skills/agents/AGENTS-Policy-Sentinel.md
+```
+
+---
+
+### 5) Cross-Repo Handoff Guidance
+
+Minimum transfer set:
+
+- `AGENTS.md`
+- `AGENTS-master.md`
+- `templates/HANDOFF.md`
+- `templates/DECISIONS.md`
+- `templates/TESTING_STANDARDS.md`
+
+Do not transfer secrets, credentials, `.git/`, or user-local IDE settings.
+
+---
+
+### 6) Logging and Audit
+
+- Daily operational log: `logs/Dialog_YYYY-MM-DD.md`
+- Topic logs: `docs/agents/chats/`
+- Log policy: append-only; corrections are additive entries
+- Basic/standard logging is the default. If detail or extended logging is
+  requested without a declared timeframe, it applies to the current session
+  only.
+- Every startup or initialization begins in basic/standard logging mode.
+  Creating, appending, or reading a topic log must never modify
+  `config/local.yaml` or persist a temporary logging mode.
+- Any error—including missing files, failed validation, blocked actions,
+  inability to complete a task, or unresolved ambiguity—escalates logging to
+  extended mode until the condition is resolved. Notify Richard when extended
+  mode starts and again when the condition is resolved; record both notices in
+  the applicable log.
+- Run `docs/agents/system/governance/Agent_Governance_Audit.md` at least once per month.
+- Re-run it immediately when any file under `docs/agents/contracts/`,
+  `skills/agents/`, or `.agents/skills/*/` changes, or when a referenced path, routing
+  rule, truth source, archive rule, or logging policy changes.
+- The audit must verify reference existence, semantic fit, and directory
+  placement; missing or misclassified references are validation failures.
+
+#### Startup Permission Check
+
+At startup or initialization, ask Richard for explicit, session-scoped
+read/write permission to:
+
+1. `/tmp`, when temporary working directories or generated validation artifacts
+   may be needed; and
+2. the full file tree rooted at the current repository checkout.
+
+The request must name the resolved repository path and state that permission is
+for the current session unless Richard specifies another timeframe. A
+repository instruction may require this question, but it cannot grant host,
+sandbox, IDE, or operating-system permissions. `/tmp` permission is separate
+from repository permission. Do not treat VS Code Workspace Trust as proof that
+Codex has either permission; honor the active host/tool approval boundary.
+
+---
+
+### 7) Standard Prompt Pattern
+
+```text
+Goal: <what you need done>
+Context: <project/module and constraints>
+Inputs: <files, commands, references>
+Constraints: <time, environment, policy limits>
+Output: <format + assumptions + validation>
+```
+
+---
+
+### 8) Coding Quality Bar
+
+- Use explicit, maintainable structure and naming.
+- Include test updates when behavior changes.
+- Document non-obvious tradeoffs in `templates/DECISIONS.md`.
+- Keep setup/validation commands executable and current.
+- Pair implementation work with concise documentation updates.
+- Explain decisions like a mentor: tradeoffs, failure modes, and verification.
+- Prefer operationally useful docs first (runbooks, troubleshooting, incident recovery).
+
+### 9) Domain Routing (Project Platform)
+
+- Basic setup/bootstrap/governance work: use `AGENTS-Basic.md`
+- Repo-wide management, routing, handoff, and coordination: use `AGENTS-Managing.md`
+- Utility scripting and saved Python/shell/PowerShell tools: use `AGENTS-Programming.md` + `.agents/skills/app-coding/SKILL.md`
+- Library discovery/build work: use `AGENTS-Library-Ingest.md` + `.agents/skills/library-ingest/SKILL.md`
+- Web platform/index/access work: use `AGENTS-Web-Platform.md` + `.agents/skills/web-platform/SKILL.md`
+- Monitoring/automation/providers: use `AGENTS-Monitor-Action.md` + `.agents/skills/monitor-action/SKILL.md`
+- Dynamic guardrail oversight: use `AGENTS-Policy-Sentinel.md` + `.agents/skills/policy-sentinel/SKILL.md`
+
+---
+
+### 10) Safety and Limits
+
+- No destructive operations without explicit user approval.
+- No secret exfiltration; credentials never logged in plain text.
+- Flag uncertainty and list validation steps before finalizing.
+- Use sentinel gates for high-impact work: plan, risk, and quality checkpoints.
+- Model labels do not grant capabilities. Permissions come from the active runtime, repository policy, user approval, and tool controls.
+- Treat any missing or dangling referenced file as a validation failure; do not silently invent the missing policy.
+
+---
+
+## Agent System Index
+<a id="core-entry-6-agent-system-index"></a>
+
+> Source: `docs/agents/system/registry/Agent_System_Index.md`
+
+## Agent System Index
+
+### Purpose
+
+This is the quick map for Arthur's agent operating system in the Manage repo. Use it to find each agent, its contract, and the routing artifacts that decide which agent owns a request.
+
+### Core Files
+
+| File | Purpose |
+| --- | --- |
+| `docs/agents/system/Agent_System_Overview.md` | Reader-friendly summary of the agent hierarchy, personas, contracts, skills, capabilities, and limits |
+| `AGENTS.md` | Runtime entrypoint and local operating profile for this repo |
+| `AGENTS-master.md` | Master policy profile inherited from the starter pack |
+| `config/local.yaml` | Local identity and path settings; records Richard as user and Arthur as managing agent |
+| `docs/agents/system/runbooks/Startup_How_To_Guide.md` | Replayable prompt sequence and validation checklist for this startup setup |
+| `docs/agents/system/diagrams/Agent_Workflow_Diagram.md` | Mermaid workflow showing how agents, skills, contracts, and guardrails interact |
+| `docs/agents/system/registry/Agent_Registry.md` | Canonical list of available agents, where they live, what they do, and which skills/contracts they use |
+| `docs/agents/system/registry/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
+| `docs/agents/system/governance/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
+| `docs/agents/system/runbooks/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
+| `docs/agents/system/runbooks/Agent_Invocation_and_Accounting_Runbook.md` | Portable CLI/VS Code event attribution and usage-record procedure |
+| `docs/agents/system/runbooks/GitHub_MCP_Server_Runbook.md` | Least-privilege GitHub MCP installation, verification, troubleshooting, and proposed governance improvements |
+| `docs/agents/system/runbooks/MCP_Server_Opportunity_Assessment.md` | Codex-first assessment of useful MCP servers across active agents, skills, contracts, guardrails, and token-efficiency goals |
+| `docs/agents/system/schemas/` | JSON schemas for append-only agent events and usage records |
+| `archive/README.md` | Cold-storage boundary and rules for historical transcripts, handoffs, and logs |
+| `docs/Project_Bootstrap_Guide.md` | Guide for spawning new project scaffolds from the Manage master library |
+| `docs/token-efficiency.md` | Guidance for reducing token use by externalizing state, scripting repeated work, and narrowing the working set |
+| `docs/Manage_Runbook.md` | Print-ready operations manual for Manage and team project workflows |
+| `docs/wiki/Wiki_Index.md` | Canonical index of pages intended for the GitHub wiki |
+| `docs/wiki/_Sidebar.md` | Canonical sidebar source rendered by the wiki synchronization script |
+| `docs/BRONCODW/` | BRONCODW Oracle/PeopleSoft governance and annotated metadata reports |
+| `docs/reference/` | Analyst guides, generated reference artifacts, and setup reference material |
+| `docs/plans/` | Active proposals and implementation plans |
+| `docs/handoff/` | Current and dated handoff, resume, and continuation records |
+
+### Primary Agents
+
+| Agent | Persona File | Contract | Purpose |
+| --- | --- | --- | --- |
+| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | `docs/agents/contracts/Managing_Agent.md` | Coordinates repo-wide management, routing, governance, handoff, and cross-repo standards |
+| Controller Agent (Ziggy) | `skills/agents/AGENTS-Controller.md` | `docs/agents/contracts/Controller_Agent.md` | Coordinates repo orchestration, environment staging, and deployment state across `sso3-*` repos |
+| Thelma Agent | `skills/agents/AGENTS-Thelma.md` | `docs/agents/contracts/Thelma_Agent.md` | Analyzes VB.NET WebForms apps and produces operational documentation, inventories, and mappings |
+| Ariel Agent | `skills/agents/AGENTS-Ariel.md` | `docs/agents/contracts/Ariel_Agent.md` | Analyzes web apps and produces operational documentation, inventories, Mermaid diagrams, and drawing.io notes |
+| Basic Agent | `skills/agents/AGENTS-Basic.md` | `docs/agents/contracts/Basic_Agent.md` | Maintains starter-pack setup, runtime identity, local config, logs, and baseline validation |
+| Bootstrap Agent | `skills/agents/AGENTS-Bootstrap.md` | `docs/agents/contracts/Bootstrap_Agent.md` | Audits and installs the minimum agent operating layer in an explicitly approved project |
+| Programming Agent | `skills/agents/AGENTS-Programming.md` | `docs/agents/contracts/Programming_Agent.md` | Writes and maintains saved Python, shell, PowerShell, and local automation scripts |
+| AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | `docs/agents/contracts/AGENT-ARCHIVE.md` | Manages transcript truth storage, archive eligibility, and compression policy |
+| AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | `docs/agents/contracts/AGENT-INVENTORY.md` | Parses inventory tables and renders onboarding or scaffold output |
+| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` | Plans and audits structure-only BRONCODW Oracle/PeopleSoft metadata work |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | Reconciles measured and estimated token usage without controlling execution |
+
+### Specialist Agents
+
+| Agent | Persona File | Contract | Purpose |
+| --- | --- | --- | --- |
+| Application Coding | `skills/agents/AGENTS-App-Coding.md` | `docs/agents/contracts/App_Coding_Agent.md` | Implements, debugs, and reviews application code |
+| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | `docs/agents/contracts/App_Documentation_Agent.md` | Creates and synchronizes runbook-first engineering documentation |
+| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | `docs/agents/contracts/Library_Ingest_Agent.md` | Supports library discovery, ingestion, indexing, and source inventories |
+| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | `docs/agents/contracts/Web_Platform_Agent.md` | Handles web/API/platform/index/access work |
+| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | `docs/agents/contracts/Monitor_Action_Agent.md` | Defines monitors, provider actions, operational automation, and rollback paths |
+| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | `docs/agents/contracts/Policy_Sentinel_Agent.md` | Checks high-impact work against rules, truth sources, and safety boundaries |
+| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` | Executes only approved SQLCL metadata queries |
+| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` | Publishes annotated PeopleTools/Oracle structural dictionaries |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | `docs/agents/contracts/Usage_Accounting_Agent.md` | Maintains privacy-preserving usage ledgers and cost estimates |
+
+### Routing Flow
+
+1. Load `AGENTS.md`.
+2. Check `docs/agents/system/registry/Agent_Registry.md` for available agents and locations.
+3. Use `docs/agents/system/registry/Director_Routing_Matrix.md` to select the owner for the request.
+4. Load the selected persona file under `skills/agents/`.
+5. Load the matching contract under `docs/agents/contracts/`.
+6. Load any required skill under `.agents/skills/<skill-name>/SKILL.md`.
+7. Record durable decisions in `logs/` and topic notes in `docs/agents/chats/`.
+
+### Project Bootstrap Entry
+
+- Use `scripts/project/spawn_project.py` when Richard wants a new scaffold created from the Manage master library.
+- The script is intentionally conservative: it creates the local skeleton, not the remote GitHub repo.
+
+### Approval Boundary
+
+Arthur may update local operating docs and approved scripts in this repo. Richard must explicitly approve destructive file operations, remote repository changes, credential use, publishing, or access-control changes.
+
+### Retained Operational Support
+
+- Transcript capture and archive procedures: `docs/Transcript_Capture_Guide.md`, `docs/Transcript_Archive_Policy.md`, and `.github/scripts/`.
+- Inventory-driven onboarding: `docs/Project_Inventory_Template.md`, `docs/Project_Inventory_Script_Contract.md`, and `scripts/project/project_inventory.py`.
+- Backup propagation planning and tests: `scripts/workflows/propagate_backup_workflow.py` and `tests/test_propagate_backup_workflow.py`.
+
+---
+
+## Agent Registry
+<a id="core-entry-7-agent-registry"></a>
+
+> Source: `docs/agents/system/registry/Agent_Registry.md`
+
+## Agent Registry
+
+### Purpose
+
+Define which agents exist in this repo, what they do, when to use them, and which files they rely on. This registry is the lookup table Arthur uses for routing.
+
+### How to Use
+
+- Start with `AGENTS.md`, then load this registry for agent selection.
+- Use `docs/agents/system/registry/Agent_System_Index.md` as the quick location/purpose map.
+- Use `docs/agents/system/registry/Director_Routing_Matrix.md` for deterministic keyword routing.
+- When adding an agent, add a contract under `docs/agents/contracts/` and a persona file under `skills/agents/`.
+- If a skill is required, ensure the skill exists under `.agents/skills/<skill-name>/SKILL.md`.
+
+### Primary Agents
+
+| Agent | Source | Trigger | Scope | Outputs | Required skills | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Managing Agent (Arthur) | `skills/agents/AGENTS-Managing.md` | Repo management, routing, governance, handoff | Maintain the template-discipline operating model | Routing decisions, management docs, handoff notes | None | Default role for Arthur in this workspace |
+| Controller Agent (Ziggy) | `skills/agents/AGENTS-Controller.md` | Repo orchestration, codebase staging, dev/test/prod promotion | Coordinate active repo selection, environment alignment, and deployment state | Staging plans, deployment records, repo-selection guidance | None | Use when Richard wants the active codebase pulled or an environment staged |
+| Thelma Agent | `skills/agents/AGENTS-Thelma.md` | VB.NET WebForms analysis, operational documentation, SQL/page mapping | Inventory source files, describe workflows, and map data/output behavior | App docs, page indexes, SQL tables, query maps, output maps | None | Use when Richard wants a VB.NET app analyzed without source changes |
+| Ariel Agent | `skills/agents/AGENTS-Ariel.md` | Web app analysis, operational documentation, SQL/page mapping, Mermaid, drawing.io | Inventory source files, describe workflows, and map data/output behavior | App docs, page indexes, SQL tables, query maps, output maps, Mermaid diagrams, drawing.io notes | None | Use when Richard wants a web app analyzed without source changes |
+| Basic Agent | `skills/agents/AGENTS-Basic.md` | Basic Template setup, starter pack, local config, logging baseline | Initialize and maintain the project operating layer | Updated `AGENTS.md`, config, logs, registry pointers | None | Owns setup completeness |
+| Bootstrap Agent | `skills/agents/AGENTS-Bootstrap.md` | Explicit install, update, or audit of agent support in another project | Safely establish the minimum cross-editor operating layer | Target audit, `AGENTS.md`, bootstrap docs, append-only log entry | None | Requires exact target verification and `--apply` for writes |
+| Programming Agent | `skills/agents/AGENTS-Programming.md` | Saved Python, shell, or PowerShell scripts; local automation utilities | Write and maintain practical scripts used by Arthur or Richard | Scripts, usage notes, validation commands | `app-coding` | Use before Application Coding for standalone tooling scripts |
+| AGENT-ARCHIVE | `skills/agents/AGENT-ARCHIVE.md` | Transcript retention, archive eligibility, compression, archive index maintenance | Preserve full transcript truth and manage cold storage | Archive decisions, manifests, archive index updates | None | Owns transcript archive policy operations |
+| AGENT-INVENTORY | `skills/agents/AGENT-INVENTORY.md` | Project inventory parsing, onboarding rendering, inventory-driven scaffolding | Turn inventory tables into README/wiki output or scaffold files | Rendered onboarding content, scaffold summaries | None | Owns the inventory-to-output boundary |
+| Oracle PeopleSoft Metadata | `skills/agents/AGENTS-Oracle-PeopleSoft-Metadata.md` | BRONCODW metadata planning, PeopleSoft dictionary comparison, owner/object safety review | Plan and audit structure-only Oracle work | Annotated query plans, policy decisions, metadata reports | `oracle-peoplesoft-metadata` | Must precede BRONCODW query execution |
+| Agent Usage Accounting | `skills/agents/AGENTS-Usage-Accounting.md` | Token usage, cache accounting, session reconciliation, configured cost estimates | Observe and reconcile usage without controlling work | Usage ledger entries, reconciliation summaries, budget warnings | `agent-usage-accounting` | No secrets, raw prompts, database content, or execution control |
+
+### Specialist Agents
+
+| Agent | Source | Trigger | Scope | Outputs | Required skills | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Application Coding | `skills/agents/AGENTS-App-Coding.md` | Code changes, debugging, automation, scripts | Implement, debug, and review application code | Patches, tests, validation notes | `app-coding` | Use for code-bearing repos or scripts |
+| Application Documentation | `skills/agents/AGENTS-App-Documentation.md` | Runbooks, docs tied to code behavior | Keep operational docs accurate and reproducible | Markdown docs, indexes, validation checklist | `app-documentation` | Prefer runbook-first docs |
+| Library Ingest | `skills/agents/AGENTS-Library-Ingest.md` | Library discovery, ingestion, indexing | Maintain ingestion workflows and source inventories | Ingest plans, source notes, validation | `library-ingest` | Use for library/catalog style repos |
+| Web Platform | `skills/agents/AGENTS-Web-Platform.md` | Web/API/platform access work | Maintain web platform, API, index, and access workflows | Implementation notes, platform docs | `web-platform` | Use for web or API surfaces |
+| Monitor and Action | `skills/agents/AGENTS-Monitor-Action.md` | Scheduler, alerting, provider automation | Define operational monitors and actions | Provider matrices, automation plans | `monitor-action` | Explicit approval required before destructive actions |
+| Policy Sentinel | `skills/agents/AGENTS-Policy-Sentinel.md` | High-impact work, risk checks, quality gates | Evaluate artifacts against rules and truth sources | Gate decision and remediation notes | `policy-sentinel` | Use at plan/risk/quality checkpoints |
+| BRONCODW Read-Only Query | `skills/agents/AGENTS-BRONCODW-Query.md` | Approved SQLCL metadata execution | Execute exact approved catalog-only SQL | Bounded structural results and execution report | `oracle-peoplesoft-metadata` | No independent query design or scope expansion |
+| PeopleSoft Dictionary Curator | `skills/agents/AGENTS-PeopleSoft-Dictionary-Curator.md` | Curated PeopleTools/Oracle dictionary publication | Produce annotated structural dictionaries | Markdown/CSV dictionary and provenance record | `oracle-peoplesoft-metadata` | No row-level values or unsupported semantics |
+
+### Retained Operational Agents and Support Artifacts
+
+The merge retained the destination's transcript and inventory capabilities. They
+are supporting lanes under the canonical Manage structure:
+
+| Capability | Primary files | Scope |
+| --- | --- | --- |
+| Transcript archive | `skills/agents/AGENT-ARCHIVE.md`, `docs/agents/contracts/AGENT-ARCHIVE.md`, `docs/Transcript_Archive_Policy.md` | Preserve raw transcript truth, archive closed material, and maintain manifests |
+| Project inventory | `skills/agents/AGENT-INVENTORY.md`, `docs/agents/contracts/AGENT-INVENTORY.md`, `scripts/project/project_inventory.py` | Parse inventory sources and render onboarding/scaffold output |
+| Workflow propagation | `scripts/workflows/propagate_backup_workflow.py`, `tests/test_propagate_backup_workflow.py` | Plan and test organization-wide backup workflow propagation |
+
+### Project Bootstrap
+
+| Artifact | Source | Purpose |
+| --- | --- | --- |
+| Project Bootstrap Guide | `docs/Project_Bootstrap_Guide.md` | Documents the Manage master-library project scaffold workflow |
+| Project Bootstrap Script | `scripts/project/spawn_project.py` | Creates a conservative local scaffold for new projects |
+
+### Contracts
+
+| Agent | Contract |
+| --- | --- |
+| Managing Agent (Arthur) | `docs/agents/contracts/Managing_Agent.md` |
+| Controller Agent (Ziggy) | `docs/agents/contracts/Controller_Agent.md` |
+| Thelma Agent | `docs/agents/contracts/Thelma_Agent.md` |
+| Ariel Agent | `docs/agents/contracts/Ariel_Agent.md` |
+| Basic Agent | `docs/agents/contracts/Basic_Agent.md` |
+| Bootstrap Agent | `docs/agents/contracts/Bootstrap_Agent.md` |
+| Programming Agent | `docs/agents/contracts/Programming_Agent.md` |
+| AGENT-ARCHIVE | `docs/agents/contracts/AGENT-ARCHIVE.md` |
+| AGENT-INVENTORY | `docs/agents/contracts/AGENT-INVENTORY.md` |
+| Application Coding | `docs/agents/contracts/App_Coding_Agent.md` |
+| Application Documentation | `docs/agents/contracts/App_Documentation_Agent.md` |
+| Library Ingest | `docs/agents/contracts/Library_Ingest_Agent.md` |
+| Web Platform | `docs/agents/contracts/Web_Platform_Agent.md` |
+| Monitor and Action | `docs/agents/contracts/Monitor_Action_Agent.md` |
+| Policy Sentinel | `docs/agents/contracts/Policy_Sentinel_Agent.md` |
+| Oracle PeopleSoft Metadata | `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md` |
+| BRONCODW Read-Only Query | `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md` |
+| PeopleSoft Dictionary Curator | `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md` |
+| Agent Usage Accounting | `docs/agents/contracts/Usage_Accounting_Agent.md` |
+
+### Gaps and TODOs
+
+- Confirm the actual downstream repos Arthur should manage.
+- Add repo inventory once Richard identifies the repo list.
+- Add remote/provider rules before using GitHub organization automation.
+- Mirror the canonical Manage master-library guidance into the downstream webapp-specific docs when the parent repo is available in the current workspace.
+
+---
+
+## Director Routing Matrix
+<a id="core-entry-8-director-routing-matrix"></a>
+
+> Source: `docs/agents/system/registry/Director_Routing_Matrix.md`
+
+## Director Routing Matrix
+
+### Purpose
+
+Provide deterministic routing rules from user intent to agents, workflows, and required skills.
+
+### Routing Table
+
+| Intent / Keywords | Primary Agent or Workflow | Required Skills | Notes |
+| --- | --- | --- | --- |
+| setup, starter pack, basic template, bootstrap, `AGENTS.md`, local config, topic log | Basic Agent | None | Use for initializing or repairing the operating layer |
+| install agent, add AGENTS.md, bootstrap another project, verify project agent support, update project operating layer | Bootstrap Agent | None | Read-only audit by default; writes require explicit approval, `--apply`, and exact target confirmation |
+| manage repos, all repos, repo registry, governance, routing, handoff, operating model | Managing Agent (Arthur) | None | Default for cross-repo coordination and management docs |
+| pull the code base, stage repo, refresh dev/test/prod, deployment pending, promote release, controller, Ziggy | Controller Agent (Ziggy) | None | Use for repo orchestration, environment alignment, and deployment state |
+| VB.NET, WebForms, page index, SQL table map, output map, Thelma | Thelma Agent | None | Use for VB.NET WebForms analysis and documentation |
+| web app, inventory, page index, SQL table map, output map, Mermaid, drawing.io, Ariel | Ariel Agent | None | Use for web-app analysis and diagram-heavy documentation |
+| transcript archive policy, retention, compression, archive index maintenance | AGENT-ARCHIVE | None | Use for transcript truth storage and archive policy |
+| project inventory parsing, README/wiki rendering, scaffold generation | AGENT-INVENTORY | None | Use for inventory-driven rendering and scaffolding |
+| new project, spawn project, project scaffold, bootstrap script, project type, SQL documentation, SQR-to-SQL, webApp analysis, Python scripting, other duties as assigned | Managing Agent (Arthur) + Project Bootstrap Script | None | Use Arthur first, then create the local scaffold with `scripts/project/spawn_project.py` |
+| python script, shell script, bash, powershell, ps1, utility script, local tool, saved automation | Programming Agent | `app-coding` | Use for standalone scripts Arthur may save and reuse |
+| code change, bug, error, build, application module, service, package | Application Coding | `app-coding` | Prefer minimal, tested changes |
+| runbook, documentation, docs sync, operational guide | Application Documentation | `app-documentation` | Keep docs tied to actual code behavior |
+| library, ingest, catalog, source inventory, index | Library Ingest | `library-ingest` | Use for ingestion and source catalog workflows |
+| web, API, platform, access, index service | Web Platform | `web-platform` | Use for web/API/platform surfaces |
+| monitor, alert, schedule, provider, action, incident automation | Monitor and Action | `monitor-action` | Separate detection from action when possible |
+| policy, guardrail, risk, quality gate, compliance, high impact | Policy Sentinel | `policy-sentinel` | Use at plan, risk, and quality checkpoints |
+| Oracle, BRONCODW, PeopleSoft metadata, ALL_TAB_COLUMNS, ALL_OBJECTS, data dictionary, schema catalog, view lineage | Oracle PeopleSoft Metadata Agent | `oracle-peoplesoft-metadata` + `policy-sentinel` | Plan and audit structure-only work; route rows to Data Request Vetting |
+| SQLCL against BRONCODW, execute approved metadata SQL, catalog query result | BRONCODW Read-Only Query Agent | `oracle-peoplesoft-metadata` + `policy-sentinel` | Execute exact approved SQL only; no independent scope expansion |
+| PeopleSoft dictionary, field catalog, record catalog, schema documentation | PeopleSoft Dictionary Curator Agent | `oracle-peoplesoft-metadata` + `policy-sentinel` | Publish annotated curated structure, not values or unsupported semantics |
+| token usage, token cost, cache accounting, exit summary, usage ledger, model cost | Agent Usage Accounting Agent | `agent-usage-accounting` + `policy-sentinel` | Observe and reconcile; do not guess pricing or control execution |
+| transcript capture, transcript archive, retention, manifest, cold storage | AGENT-ARCHIVE | None | Preserve raw transcript truth and follow the archive policy |
+| project inventory, inventory table, README rendering, wiki rendering, scaffold from inventory | AGENT-INVENTORY | None | Use inventory-driven parsing and output; do not invent inventory values |
+| propagate backup workflow, backup rollout, organization-wide backup update | Programming Agent + Managing Agent | `app-coding` | Plan first, use dry-run, and require explicit approval for live propagation |
+
+### Ambiguity Rules
+
+- If "Arthur" or "manager" is mentioned without a narrower domain, route to Managing Agent.
+- If "Ziggy", "controller", "stage", "promote", or "pull the code base" is mentioned, route to Controller Agent.
+- If a new project scaffold is requested, route to Managing Agent first and use `scripts/project/spawn_project.py` for the local bootstrap step.
+- If "basic" or "starter" is mentioned with setup/config/logging, route to Basic Agent.
+- If "Thelma", "VB.NET", "WebForms", "page index", "SQL table map", or "output map" is mentioned, route to Thelma Agent.
+- If "Ariel", "Mermaid", "drawing.io", "page index", "SQL table map", or "output map" is mentioned, route to Ariel Agent.
+- If a request is for a saved Python, shell, or PowerShell utility, route to Programming Agent unless it is clearly part of an application codebase.
+- If multiple rows match with similar confidence, ask one clarifying question unless the safe default is Managing Agent triage.
+- If no row matches, return UNKNOWN and ask for more detail.
+
+### Skill Enforcement
+
+- If a row lists a required skill, load the skill before execution.
+- If a task can mutate repo state, identify affected files or systems before edits.
+- If a task can delete, overwrite, publish, or change access, require explicit Richard approval.
+
+---
+
+## Startup How To Guide
+<a id="core-entry-9-startup-how-to-guide"></a>
+
+> Source: `docs/agents/system/runbooks/Startup_How_To_Guide.md`
+
+## Startup How-To Guide
+
+### Purpose
+
+Use this guide to recreate the SSO-MANAGE startup sequence that established Arthur, the Basic Agent, the Managing Agent, the Programming Agent, the registry, the Director routing matrix, and standard logging.
+
+### Starting Point
+
+Run from the SSO-MANAGE repo root:
+
+```bash
+pwd
+```
+
+Expected workspace:
+
+```text
+<path-to-your-SSO-MANAGE-checkout>
+```
+
+### Startup Permission Check
+
+Before reading or writing project material, ask Richard to authorize the
+following for the current session:
+
+- read/write access to `/tmp`, when temporary files or validation workspaces are
+  required; and
+- read/write access to the full resolved SSO-MANAGE checkout tree.
+
+These are separate scopes. A repository policy can require the question but
+cannot grant host or sandbox permissions. A VS Code Workspace Trust decision
+is not proof that Codex has filesystem access; the active tool or host approval
+boundary still controls the operation.
+
+The original starter pack source was:
+
+```text
+../LINUX/sso-basic-agent-docs-templates-active/templates/CodingProject_root/apply_starter_pack.sh
+```
+
+### Prompt Sequence
+
+Use these prompts in order.
+
+#### 1. Apply The Starter Pack And Start Agent Setup
+
+```text
+we need to set up basic and managing agents. start by running ../LINUX/sso-basic-agent-docs-templates-active/templates/CodingProject_root/apply_starter_pack.sh
+```
+
+Expected action:
+
+```bash
+../LINUX/sso-basic-agent-docs-templates-active/templates/CodingProject_root/apply_starter_pack.sh .
+```
+
+Expected result:
+
+```text
+Starter pack applied to: .
+```
+
+#### 2. Establish Local Identity
+
+```text
+I'm Richard, and you are "Arthur"
+```
+
+Expected result:
+
+- `config/local.yaml` records Richard as user and Arthur as managing agent.
+- `AGENTS.md` records Richard/Arthur in the local operating profile.
+- Arthur becomes the default Managing Agent identity.
+
+#### 3. Add A Scripting Lane
+
+```text
+you will probably end up writing and saving various python scripts, shell scripts, and powershell scripts to accomplish various tasks. the programming agent may be of use.
+```
+
+Expected result:
+
+- Programming Agent is added as the owner for saved Python, shell, and PowerShell utilities.
+- Routing sends standalone scripting work to Programming Agent before broader Application Coding.
+
+#### 4. Ask For A Single Agent Map
+
+```text
+do we have a markdown that describes the location and purpose of each agent, the registry and director matrix?
+```
+
+Expected result:
+
+- `docs/agents/system/registry/Agent_System_Index.md` is created as the quick map.
+- `README.md` and `AGENTS.md` point to the index, registry, and routing matrix.
+
+#### 5. Enable Detail Or Verbatim Logging
+
+Every startup begins in basic/standard logging. The requests below change only
+the current session and must not modify `config/local.yaml`.
+
+```text
+enable detail logging, so that the topic session uses expanded context and captures the user prompts and final responses verbatim.
+```
+
+The equivalent invocation is:
+
+```text
+enable verbatim logging for this topic, so that the user prompts and final responses are captured verbatim.
+```
+
+Expected result:
+
+- `config/local.yaml` retains the compatibility `verbatim_logging` key.
+- `docs/agents/system/runbooks/Extended_Logging_Runbook.md` is the single active logging definition.
+- `docs/agents/chats/_topic_template.md` uses `Final Agent Response`.
+- Secrets, hidden reasoning, tool output, and intermediate updates remain outside default log scope.
+
+#### 6. Confirm The Logging Change
+
+```text
+very good.
+```
+
+Expected result:
+
+- The acknowledgement is appended to the relevant topic log under the merged detail/verbatim policy.
+
+#### 7. Return To Standard Logging
+
+```text
+go back to standard logging
+```
+
+Expected result:
+
+- `config/local.yaml` sets `logging_mode: "standard"`.
+- `verbatim_logging.enabled` is set to `false`.
+- `docs/agents/system/runbooks/Extended_Logging_Runbook.md` describes summary-based topic logging by default.
+- Merged detail/verbatim logging becomes opt-in by either phrase.
+- Existing logs are preserved append-only.
+
+#### 8. Request This Startup Guide
+
+```text
+can you write up a short "how to" - that documents all of the prompting I've done to get to this point in time.?
+```
+
+Clarification:
+
+```text
+a "startup - how to - guide"
+```
+
+Expected result:
+
+- This file, `docs/agents/system/runbooks/Startup_How_To_Guide.md`, documents the startup prompt sequence and expected artifacts.
+
+### Files To Check After Startup
+
+| File | Purpose |
+| --- | --- |
+| [AGENTS.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/AGENTS.md) | Runtime entrypoint and active local operating profile |
+| [AGENTS-master.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/AGENTS-master.md) | Master operating profile inherited from the starter pack |
+| [config/local.yaml](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/config/local.yaml) | Local identity, paths, and standard logging settings |
+| [docs/agents/system/registry/Agent_System_Index.md](Agent_System_Index.md) | Quick map of agents, contracts, registry, and routing matrix |
+| [docs/agents/system/registry/Agent_Registry.md](Agent_Registry.md) | Canonical list of agents, purposes, skills, and contracts |
+| [docs/agents/system/registry/Director_Routing_Matrix.md](Director_Routing_Matrix.md) | Intent/keyword routing rules |
+| [skills/agents/AGENTS-Basic.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Basic.md) | Basic Agent persona |
+| [skills/agents/AGENTS-Managing.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Managing.md) | Managing Agent persona for Arthur |
+| [skills/agents/AGENTS-Programming.md](https://github.com/csu-co-pomona/SSO-MANAGE/blob/main/skills/agents/AGENTS-Programming.md) | Programming Agent persona for reusable scripts |
+| [docs/agents/contracts/Basic_Agent.md](Agent_Contracts/Basic_Agent.md) | Basic Agent contract |
+| [docs/agents/contracts/Managing_Agent.md](Agent_Contracts/Managing_Agent.md) | Managing Agent contract |
+| [docs/agents/contracts/Programming_Agent.md](Agent_Contracts/Programming_Agent.md) | Programming Agent contract |
+| [docs/agents/system/runbooks/Extended_Logging_Runbook.md](Extended_Logging_Runbook.md) | Single active logging policy and runbook |
+| [docs/agents/chats/verbatim_logging.md](agents/chats/verbatim_logging.md) | Logging policy change record |
+| [docs/agents/chats/agent_setup.md](agents/chats/agent_setup.md) | Initial setup topic record |
+
+### Validation Commands
+
+Check the important files exist:
+
+```bash
+test -f AGENTS.md
+test -f docs/agents/system/registry/Agent_System_Index.md
+test -f docs/agents/system/registry/Agent_Registry.md
+test -f docs/agents/system/registry/Director_Routing_Matrix.md
+test -f skills/agents/AGENTS-Basic.md
+test -f skills/agents/AGENTS-Managing.md
+test -f skills/agents/AGENTS-Programming.md
+test -f docs/agents/contracts/Basic_Agent.md
+test -f docs/agents/contracts/Managing_Agent.md
+test -f docs/agents/contracts/Programming_Agent.md
+```
+
+Check the active routing and standard logging references:
+
+```bash
+rg -n "Arthur|Programming Agent|Agent_System_Index|logging_mode|verbatim_logging|standard logging" AGENTS.md config/local.yaml docs skills
+```
+
+### Startup Rule Of Thumb
+
+Start every future session by loading:
+
+1. `AGENTS.md`
+2. `docs/agents/system/registry/Agent_System_Index.md`
+3. `docs/agents/system/registry/Agent_Registry.md`
+4. `docs/agents/system/registry/Director_Routing_Matrix.md`
+5. The selected agent persona and contract
+
+Then append a concise summary of the user prompt, final outcome, changed artifacts, and validation to the relevant topic log under `docs/agents/chats/`. Use merged detail/verbatim logging only when Richard explicitly requests either phrase.
+
+### New Normal For Handoff And Resume Docs
+
+- New handoff/resume documents should follow the Manage format introduced in the current dated handoff and resume pair.
+- Treat the new format as the default for future documents unless Richard asks for a different structure.
+- Preserve existing handoff/resume documents as historical records; do not rewrite them just to match the newer pattern.
+- When a new session needs both handoff and resume material, prefer the same structure and terminology across both documents so they can be consumed together.
+
+### To-Do
+
+- Convert the remaining plain file-path references in this guide into clickable links where it improves navigation.
+- Review the starter-pack path and validation command examples for any additional link or reference cleanup.
+
+### SSO-MANAGE Retained Extensions
+
+The merged workspace also provides optional operational lanes:
+
+- `bash .github/scripts/capture-transcript.sh` records a structured raw transcript entry when `TRANSCRIPT_SUMMARY` is supplied.
+- `bash .github/scripts/archive-transcripts.sh` evaluates closed transcript directories using the archive policy; dry-run is the default.
+- `bash scripts/project/project-inventory.sh --input <file> --emit-readme --dry-run` renders inventory-driven onboarding content.
+- `bash scripts/workflows/propagate-backup-workflow.sh --dry-run` plans organization-wide backup workflow propagation without changing repositories.
+
+These extensions do not replace the startup load order or the approval boundary.
+
+---
+
+## Project Bootstrap Guide
+<a id="core-entry-10-project-bootstrap-guide"></a>
+
+> Source: `docs/Project_Bootstrap_Guide.md`
+
+## Project Bootstrap Guide
+
+### Purpose
+
+This guide documents the project bootstrap script in `scripts/project/spawn_project.py`, which spawns a new downstream project scaffold from the Manage master library.
+
+### When To Use
+
+- Richard wants a new project started from the Manage control layer
+- the project type is known or can be selected interactively
+- the goal is a repeatable scaffold, not a full application clone
+
+### Project Types
+
+- `sql_docs`
+- `sqr_to_sql`
+- `webapp`
+- `python`
+- `other`
+
+### What The Script Creates
+
+- a new project directory
+- a project `README.md`
+- a local `AGENTS.md`
+- a conservative `.gitignore`
+- a `docs/` bootstrap note
+- type-specific starter files
+- for webapp projects: a `docs/webapp/` set, wiki sidebar, and placeholder wiki sync files
+- for webapp projects: a `docs/webapp/` set with `Home`, `Index`, `Root`, `web.config`, `Global.asax`, assumptions, and Mermaid drafts
+
+### What It Does Not Do
+
+- it does not clone remote repositories
+- it does not create GitHub repositories
+- it does not push to GitHub
+- it does not overwrite existing non-empty project directories
+
+### Why It Exists
+
+The Manage repo is the control plane and launcher for new work. This script makes the starting shape of a new project consistent so downstream repos can be specialized without rebuilding the bootstrap steps every time.
+
+### Usage
+
+Interactive:
+
+```bash
+python3 scripts/project/spawn_project.py --root ../projects
+```
+
+Explicit type and title:
+
+```bash
+python3 scripts/project/spawn_project.py --root ../projects --type webapp --title "Additional Employment"
+```
+
+Emit a suggested GitHub repo command:
+
+```bash
+python3 scripts/project/spawn_project.py --root ../projects --type webapp --title "Additional Employment" --emit-gh-command
+```
+
+### Output Expectations
+
+- project directory name derived from the title unless `--slug` is supplied
+- webapp projects get a `docs/webapp/` starter set
+- webapp projects also get placeholder `web.config` and `Global.asax` documentation pages plus Mermaid navigation drafts
+- webapp projects also get a `docs/webapp/README.md` landing page and `Assumptions.md`
+- SQL documentation projects get `docs/sql/` starter files
+- SQR conversion projects get `docs/conversion/SQR_To_SQL.md`
+- Python projects get a `scripts/README.md`
+- `--emit-gh-command` prints a suggested `gh repo create` command for the generated slug
+- webapp repo suggestions automatically append `-vb-active` unless the slug already ends with that suffix
+- webapp follow-up steps are printed after the repo command so the wiki sync path is obvious
+
+### Maintenance Notes
+
+- If a new project type is added later, update `scripts/project/spawn_project.py` and this guide together.
+- If the bootstrap should become repo-creation aware later, add that as a separate, opt-in step rather than expanding the current conservative script.
+
+---
+
+## HANDOFF 2026 04 29
+<a id="core-entry-11-handoff-2026-04-29"></a>
+
+> Source: `docs/handoff/HANDOFF_2026-04-29.md`
+
+## Manage Handoff
+
+> Owner: Richard
+> Last Updated: 2026-04-29
+> Status: Active
+
+### 1) Purpose Of This Handoff
+
+This handoff captures the current Manage workspace state after the csu-co-pomona repo mirror comparison and duplicate cleanup work.
+
+It exists so a new terminal session can resume without re-discovering:
+- the agent setup
+- the wiki sync wiring
+- the repo mirror compare script
+- the current migration/duplicate cleanup decisions
+- the correct source-of-truth for future comparisons
+
+### 2) Agent Runtime Identity
+
+```text
+- agent_type: terminal
+- host: Codex
+- environment: bash
+- os: Linux WSL2 6.6.87.2-microsoft-standard-WSL2
+- workspace: /home/rmleonard/Projects/Manage
+- boundaries: filesystem=workspace-write; network=restricted; escalation required for approvals/destructive operations
+- model: GPT-5 Codex runtime
+- timestamp: 2026-04-29 PDT
+- method: manual
+```
+
+### 3) Copy/Paste Primer
+
+```text
+Mission:
+Resume the Manage workspace from the current durable files and continue the csu-co-pomona repo comparison and cleanup workflow.
+
+Scope:
+Keep working on Manage docs, handoff/resume artifacts, repo mirror comparison, and duplicate cleanup guidance.
+
+Do not:
+Move, delete, or rewrite repository trees outside explicit Richard approval.
+
+Required outputs:
+Clear validation, committed repository-side files, and a short state summary before any destructive action.
+
+Sources of truth:
+AGENTS.md
+AGENTS-master.md
+docs/Agent_System_Index.md
+docs/Agent_Registry.md
+docs/Director_Routing_Matrix.md
+docs/Startup_How_To_Guide.md
+docs/handoff/HANDOFF_2026-04-29.md
+docs/handoff/RESUME_2026-04-29.md
+docs/csu_repo_mirror_compare_report.txt
+docs/csu_repo_mirror_compare_report.json
+scripts/csu_repo_mirror_compare.py
+
+Validation expectations:
+Confirm the current repo state, the mirror report, and any follow-up edits before moving or deleting any remaining duplicate trees.
+```
+
+### 4) Sources Of Truth And Current State
+
+- `../GITHUB` is the authoritative baseline for the `csu-co-pomona` repos unless a major date/history delta is discovered.
+- `../LINUX` still contains legacy and duplicate trees outside the org mirror cleanup set.
+- The mirror compare script has already cloned all 46 `csu-co-pomona` repos into `../GITHUB`.
+- The compare report files are present in `docs/` and should be committed with the script if you want the repo to retain the comparison tooling.
+- The targeted `../LINUX/clones`, `../LINUX/EMS_PROJECTS`, and selected `../LINUX/archival_github` duplicate trees have already been archived into `.tar.gz` files in `../LINUX` and removed from the original directories.
+
+### 5) Files To Review First
+
+- [AGENTS.md](/home/rmleonard/Projects/Manage/AGENTS.md)
+- [AGENTS-master.md](/home/rmleonard/Projects/Manage/AGENTS-master.md)
+- [docs/Startup_How_To_Guide.md](/home/rmleonard/Projects/Manage/docs/Startup_How_To_Guide.md)
+- [docs/Agent_System_Index.md](/home/rmleonard/Projects/Manage/docs/Agent_System_Index.md)
+- [docs/Agent_Registry.md](/home/rmleonard/Projects/Manage/docs/Agent_Registry.md)
+- [docs/Director_Routing_Matrix.md](/home/rmleonard/Projects/Manage/docs/Director_Routing_Matrix.md)
+- [scripts/csu_repo_mirror_compare.py](/home/rmleonard/Projects/Manage/scripts/csu_repo_mirror_compare.py)
+- [docs/csu_repo_mirror_compare_report.txt](/home/rmleonard/Projects/Manage/docs/csu_repo_mirror_compare_report.txt)
+- [docs/csu_repo_mirror_compare_report.json](/home/rmleonard/Projects/Manage/docs/csu_repo_mirror_compare_report.json)
+- [logs/Dialog_2026-04-28.md](/home/rmleonard/Projects/Manage/logs/Dialog_2026-04-28.md)
+- [docs/agents/chats/agent_setup.md](/home/rmleonard/Projects/Manage/docs/agents/chats/agent_setup.md)
+
+### 6) Decisions
+
+- Decision: use `../GITHUB` as the baseline mirror for `csu-co-pomona` repos.
+  - Rationale: the user directed that `../GITHUB` is authoritative unless a large date delta proves otherwise.
+  - Date: 2026-04-29
+- Decision: archive duplicate local working trees rather than deleting them immediately.
+  - Rationale: preserve recoverability while reducing directory noise.
+  - Date: 2026-04-29
+- Decision: keep the startup guide handoff/resume format as the new normal.
+  - Rationale: future terminal switches need a consistent bootstrap shape.
+  - Date: 2026-04-29
+
+### 7) Risks / Gotchas
+
+- Risk: the remaining `../LINUX` trees may still contain duplicate content outside the `csu-co-pomona` scope.
+  - Impact: a move or cleanup step could remove something still in use.
+  - Mitigation: compare against `../GITHUB` or the specific authoritative local copy before changing anything.
+- Risk: the compare report and mirror script are currently untracked until committed.
+  - Impact: a fresh terminal may not see the compare history if the repo state is not saved now.
+  - Mitigation: commit and push the repo-side files before switching terminals.
+- Risk: the archived `.tar.gz` files live outside the repo in `../LINUX`.
+  - Impact: they are preserved, but not versioned here.
+  - Mitigation: keep the archive naming convention stable.
+
+### 8) Validation Guidance
+
+- Confirm the repo status is clean after committing the repo-side changes.
+- Confirm the mirror compare script remains runnable.
+- Confirm the handoff and resume docs exist for 2026-04-29.
+- Confirm the new terminal can load the same source-of-truth docs in order.
+
+### 9) Next Actions
+
+- [ ] Commit and push the repo-side files, including the compare script and report artifacts.
+- [ ] Create the matching resume pointer for the next terminal.
+- [ ] If needed, continue the remaining `../LINUX` duplicate review using `../GITHUB` as the baseline.
+
+### 10) Conversation-Only Notes
+
+- Richard asked to leave the current document set as-is for now, then commit and push everything.
+- Richard wants the next terminal to have explicit resume instructions.
+- Richard wants memory pointers, file references, and dialog info preserved in durable docs.
+
+### 11) Security And Credentials
+
+- [x] No credentials transferred here
+- [x] No API keys recorded
+- [x] No passwords stored in this handoff
+- [x] GitHub SSH keys remain in the user accounts, not in this file
+
+### 12) Truth File Inventory
+
+| Truth File | Modified | New Version | Notes |
+|------------|----------|-------------|-------|
+| `truth/` | No | N/A | No truth files were modified in this handoff batch |
+
+### 13) Appendix - Resume Pointer
+
+If you switch terminals, start from:
+
+1. `AGENTS.md`
+2. `docs/handoff/HANDOFF_2026-04-29.md`
+3. `docs/handoff/RESUME_2026-04-29.md`
+4. `docs/Startup_How_To_Guide.md`
+5. `scripts/csu_repo_mirror_compare.py`
+6. `docs/csu_repo_mirror_compare_report.txt`
+7. `docs/csu_repo_mirror_compare_report.json`
+
+---
+
+## RESUME 2026 04 29
+<a id="core-entry-12-resume-2026-04-29"></a>
+
+> Source: `docs/handoff/RESUME_2026-04-29.md`
+
+## Resume Pointer
+
+### Current State
+
+- Arthur is the managing agent.
+- Richard is the user and owner.
+- The startup guide exists and now defines the new normal for future handoff/resume docs.
+- Standard logging is active.
+- The csu-co-pomona mirror compare script exists in `scripts/`.
+- The compare report artifacts exist in `docs/`.
+- `../GITHUB` is the authoritative mirror baseline for the org repos.
+- The targeted duplicate clone cleanup in `../LINUX` has already been done for the current batch.
+- Remaining duplicate-content review outside the org mirror cleanup still exists in `../LINUX`.
+
+### To Resume
+
+```text
+Load AGENTS.md.
+Load docs/handoff/HANDOFF_2026-04-29.md.
+Review docs/handoff/RESUME_2026-04-29.md.
+Review docs/Startup_How_To_Guide.md.
+Review docs/csu_repo_mirror_compare_report.txt.
+Review docs/csu_repo_mirror_compare_report.json.
+Review scripts/csu_repo_mirror_compare.py.
+Decide whether to keep iterating on the remaining ../LINUX duplicates or stop after the current cleanup set.
+```
+
+### Useful Commands
+
+```bash
+git status --short
+python3 -m py_compile scripts/csu_repo_mirror_compare.py
+gh auth status
+```
+
+### Resume Rule
+
+Use `../GITHUB` as the comparison baseline unless a repo has a clearly larger and more recent history delta that proves the local tree should win.
+
+---
+
+## SSO Manage Overview
+<a id="core-entry-13-sso-manage-overview"></a>
+
+> Source: `docs/SSO_Manage_Overview.md`
+
+## SSO-MANAGE Overview
+
+### Read This First
+
+Read this page before reading either getting-started guide:
+
+- [Getting Started for New Projects](Getting_Started_For_New_Projects.md)
+- [Startup How-To Guide](Startup_How_To_Guide.md)
+
+### What SSO-MANAGE Is
+
+SSO-MANAGE is the template-discipline workspace for the Student Systems Operations repo family.
+
+It is not the application. It is the curated operating layer that keeps project knowledge durable, inheritable, and easy to hand off.
+
+It is best understood as a repo-family operating layer and knowledge system that is AI-assisted, not as the AI itself.
+
+### What It Is For
+
+- template discipline and repo governance
+- curated wiki content and inheritance rules
+- handoff/resume continuity
+- agent routing for setup, management, and scripting work
+- durable logs and control files
+- AI-friendly operating infrastructure for Codex or other assistants
+
+### What It Is Not For
+
+- app feature development
+- ad hoc chat-only decision making
+- duplicating every sibling repo’s implementation detail
+- replacing the human owner’s judgment
+
+### How To Frame It
+
+To a new user or new team member:
+
+- “SSO-MANAGE is the operating layer for the SSO repo family. It tells you where to start, how to route work, how to preserve truth, and how to keep multiple repos aligned.”
+
+- “SSO-MANAGE is a repo-family control system. It combines startup guidance, agent routing, inventory templates, handoff/resume docs, curated wiki pages, and raw transcript storage so a human or AI agent can work consistently across multiple GitHub repos.”
+
+- “SSO-MANAGE is AI-friendly operating infrastructure. Codex or another coding agent can use it to load the right context, route tasks, and preserve durable project truth.”
+
+### Operational Definition
+
+SSO-MANAGE is not just a GitHub overwatch tool and not just a Codex tool.
+
+It is a documentation, routing, governance, and transcript-preservation system that AI tools can operate against.
+
+### Next Steps
+
+After reading this overview, choose one of the two startup guides:
+
+- [Getting Started for New Projects](Getting_Started_For_New_Projects.md)
+- [Startup How-To Guide](Startup_How_To_Guide.md)
+
+---
+
+## Getting Started For New Projects
+<a id="core-entry-14-getting-started-for-new-projects"></a>
+
+> Source: `docs/Getting_Started_For_New_Projects.md`
+
+## Getting Started for a New SSO Project
+
+> Read this first: [SSO-MANAGE Overview](SSO_Manage_Overview.md)
+
+### Scenario
+
+You work in the SSO department, you are a developer, and you are starting a new project that will likely use two or three GitHub repositories. You have been told that SSO-MANAGE can help.
+
+### Short Answer
+
+Start here:
+
+1. Read `AGENTS.md`.
+2. Read `AGENTS-master.md`.
+3. Read `docs/agents/system/runbooks/Startup_How_To_Guide.md`.
+4. Read `docs/Template_Discipline.md`.
+5. Use `scripts/runtime/start-codex.sh` when you want the repo startup order.
+6. Use `config/local.yaml` to establish local identity and workspace settings.
+7. Use the repo indexes to route work instead of storing decisions in chat:
+   - `docs/agents/system/registry/Agent_System_Index.md` tells you which control file or agent owns the task.
+   - `docs/agents/system/registry/Agent_Registry.md` tells you which agent is responsible.
+   - `docs/agents/system/registry/Director_Routing_Matrix.md` gives you the routing rule when the choice is ambiguous.
+
+### What SSO-MANAGE Is Doing for You
+
+SSO-MANAGE is the operating layer that helps you keep the project organized across multiple repos. It is useful when you want:
+
+- a stable starting point
+- a predictable handoff and resume process
+- a clear split between raw material, curated docs, and control files
+- a place to record durable setup, governance, and routing decisions
+
+### First Things to Set Up
+
+#### 1. Establish the repo operating layer
+
+Make sure the repo has the expected control files and startup docs:
+
+- `AGENTS.md`
+- `AGENTS-master.md`
+- `config/local.yaml`
+- `docs/handoff/HANDOFF.md`
+- `docs/handoff/RESUME.md`
+- `docs/Template_Discipline.md`
+- `docs/agents/system/registry/Agent_System_Index.md`
+- `docs/wiki/Wiki_Index.md`
+- `docs/agents/system/runbooks/Startup_How_To_Guide.md`
+
+For a new project, the fastest path is usually:
+
+- create a small repo template or starter scaffold that already contains these files
+- copy or generate the control files from that template
+- then customize the values in `config/local.yaml` and the project-specific docs
+
+In practice, a template repo plus a bootstrap script is the most portable setup:
+
+- the template repo gives you a known-good starting structure
+- the bootstrap script fills in local identity and working defaults
+- the project-specific repo then becomes a normal working repo rather than a blank slate
+
+#### 2. Decide the repo set
+
+If you expect 2 or 3 GitHub repos, name them early and keep a simple inventory.
+
+For example:
+
+- `repo-1` for the main application
+- `repo-2` for shared scripts or automation
+- `repo-3` for docs, deployment, or support tooling
+
+The exact split matters less than having a written list.
+
+Example inventory:
+
+| Repo | Purpose | Owner | Belongs Here | Does Not Belong Here |
+| --- | --- | --- | --- | --- |
+| `sso-project-app` | Application code, domain features, tests | `<owner>` | app code, tests, feature work | ops scripts, project docs, handoff notes |
+| `sso-project-ops` | Scripts, deployment helpers, repo governance | `<owner>` | automation, bootstrap scripts, support tooling | app features, raw transcripts, curated docs |
+| `sso-project-docs` | Project docs, runbooks, onboarding notes | `<owner>` | curated docs, runbooks, setup notes | app code, deployment logic, transient chat notes |
+
+Use the table in one of two ways:
+
+1. **Fill it in manually on a GitHub page**
+   - Copy the table into the project README or onboarding page.
+   - Replace `<owner>` and the placeholder rows with real repo names and responsibilities.
+   - Keep the completed table in a visible landing page so the team can find it quickly.
+
+2. **Use it as a script input**
+   - Treat each row as a small structured record.
+   - Feed the rows into a setup or bootstrap script that creates files, inserts placeholders, or validates the repo inventory.
+   - Keep the table and the script in sync so the script reflects the same inventory the README shows.
+
+The inventory should stay short and explicit:
+
+- repo name
+- purpose
+- primary owner
+- what belongs there
+- what does not belong there
+
+#### 3. Define ownership
+
+For each repo, write down:
+
+- what it is for
+- who owns it
+- what kinds of changes belong there
+- what should stay out of it
+
+This should be recorded in the project’s own top-level README or equivalent landing doc, because ownership is part of the project’s public operating surface.
+
+If a project has multiple repos, the main repo README should include:
+
+- the repo list
+- the role of each repo
+- the owner or maintainer for each repo
+- the canonical startup and handoff links
+
+#### 4. Choose the starting agent flow
+
+Use the agent system to route work by looking up the task in the registry and routing matrix, then loading the matching persona and contract:
+
+- Basic Agent for setup and baseline config
+- Managing Agent for repo-wide coordination and governance
+- Programming Agent for reusable scripts and tooling
+- AGENT-ARCHIVE for transcript truth storage and archive maintenance
+
+“Use the system agent” in this repo means:
+
+- identify the intent
+- check `docs/agents/system/registry/Agent_System_Index.md`
+- check `docs/agents/system/registry/Agent_Registry.md`
+- use `docs/agents/system/registry/Director_Routing_Matrix.md` to choose the owner
+- load the agent persona and contract that match the task
+- record the durable decision in the right doc instead of in chat
+
+### Recommended Startup Sequence
+
+When you begin a new project, do this in order:
+
+1. Open the repo root.
+2. Run `bash scripts/runtime/start-codex.sh`.
+3. Read the startup docs it points to.
+4. Fill in `config/local.yaml`.
+5. Create or confirm the repo inventory.
+6. Record handoff and resume notes in the curated docs.
+7. Start writing raw transcript entries when you want durable session truth.
+
+### What to Avoid
+
+- Do not put every decision in chat.
+- Do not mix raw transcript material into curated docs.
+- Do not let the wiki grow into a dump of everything.
+- Do not start implementation before the repo boundaries are clear.
+
+### If You Need a Mental Model
+
+Think of SSO-MANAGE as the place that answers:
+
+- what is the project structure
+- what is the current truth
+- what is the next action
+- where does this decision belong
+
+If that question is about startup, routing, handoff, or repo governance, SSO-MANAGE is the right tool.
+
+### Next Step
+
+After the startup docs, create the first project inventory note and define the repos you expect to use.
+
+If you want a blank form to fill in, use `docs/Project_Inventory_Template.md` as the starting point.
+
+If you want automation support, use `docs/Project_Inventory_Script_Contract.md` as the spec for a script that can emit README/wiki content or scaffold repo files from the same inventory.
+
+If the project is new, the first README should usually answer:
+
+- what this project is
+- which repos belong to it
+- where the startup and ownership docs live
+- who the human owner/maintainer is
+- what the next setup step is
+
+---
+
+## HANDOFF
+<a id="core-entry-15-handoff"></a>
+
+> Source: `docs/handoff/HANDOFF.md`
+
+## SSO-MANAGE Handoff
+
+> Current checkpoint: [`HANDOFF_2026-11-13.md`](HANDOFF_2026-11-13.md)
+
+Use the dated handoff as the authoritative continuation record. This file is a
+stable pointer for tools and users that expect `docs/handoff/HANDOFF.md`.
+
+### Stable Pointer
+
+Read [`HANDOFF_2026-11-13.md`](HANDOFF_2026-11-13.md) for the complete
+shutdown checkpoint and SQLcl setup plan.
+
+---
+
+## RESUME
+<a id="core-entry-16-resume"></a>
+
+> Source: `docs/handoff/RESUME.md`
+
+## SSO-MANAGE Resume
+
+> Current checkpoint: [`RESUME_2026-11-13.md`](RESUME_2026-11-13.md)
+
+Use the dated resume as the authoritative continuation record. This file is a
+stable pointer for tools and users that expect `docs/handoff/RESUME.md`.
+
+### Stable Pointer
+
+Read [`RESUME_2026-11-13.md`](RESUME_2026-11-13.md) for the complete resume
+sequence and active notes.
+
+---
+
+## Manage to SSO MANAGE Merge
+<a id="core-entry-17-manage-to-sso-manage-merge"></a>
+
+> Source: `docs/Manage_to_SSO-MANAGE_Merge.md`
+
+## Manage to SSO-MANAGE Merge Record
+
+### Purpose
+
+This record documents the controlled consolidation of the original Manage
+workspace into `../github/sso-manage`. It exists so the original Manage checkout
+can be retired without losing project knowledge, tooling, contracts, logs,
+truth files, or historical analysis.
+
+### Merge Decision
+
+- Canonical destination: `csu-co-pomona/SSO-MANAGE`
+- Canonical structure: the original Manage directory structure
+- Managing identity: Arthur
+- Destination-only material: retained and linked as supporting or secondary material
+- Source `.git` directory: not copied
+- Destination-only files: not deleted
+
+The repositories had unrelated Git histories. The consolidation therefore used
+file-level transfer and explicit content integration rather than a Git merge.
+
+### Comparison Summary
+
+Before consolidation:
+
+- Manage contained 171 tracked files.
+- SSO-MANAGE contained 72 tracked files.
+- 60 tracked paths were common to both repositories.
+- 20 common paths had substantive content differences.
+- Manage contributed the larger agent, documentation, SQL, log-analysis, truth,
+  handoff, and workflow structure.
+- SSO-MANAGE contributed transcript archiving, inventory-driven tooling,
+  backup propagation, tests, onboarding pages, and current handoff/resume pages.
+
+### Canonical Content Rules
+
+The original Manage versions are the base for common control files, including:
+
+- `AGENTS.md` and `AGENTS-master.md`
+- `README.md`
+- agent indexes, registry, contracts, routing, and wiki index
+- wiki synchronization script
+- backup and wiki workflows
+- complete `docs/`, `skills/`, `logs/`, `truth/`, SQL, and project-analysis trees
+
+Destination additions were merged rather than discarded:
+
+- `.github/scripts/bootstrap-local-config.sh`
+- `.github/scripts/capture-transcript.sh`
+- `.github/scripts/archive-transcripts.sh`
+- `.github/workflows/archive-transcripts.yml`
+- `scripts/runtime/start-codex.sh`
+- inventory rendering and backup propagation scripts
+- `tests/test_propagate_backup_workflow.py`
+- transcript archive and capture documentation
+- project inventory documentation
+- `docs/handoff/HANDOFF.md`, `docs/handoff/RESUME.md`, and `docs/SSO_Manage_Overview.md`
+- destination wiki sidebar and related secondary navigation material
+
+### Workflow Resolution
+
+- Manage's advanced `sync-to-wiki.sh` is canonical.
+- The destination's local-config bootstrap step remains in `sync-wiki.yml`.
+- Manage's annotated `backup.yml`, including `workflow_dispatch`, is canonical.
+- The transcript archive workflow remains separate from wiki and S3 backup
+  workflows.
+
+### Validation Required Before Retirement
+
+1. Run `git status --short` in SSO-MANAGE and review every added/modified path.
+2. Validate all shell scripts with `bash -n`.
+3. Parse all Python scripts without creating bytecode in the repository.
+4. Run the propagation test suite if its dependencies are available.
+5. Run the wiki sync workflow in dry-run mode, then verify the GitHub wiki.
+6. Verify `backup.yml` has `workflow_dispatch` and inspect a completed backup run.
+7. Commit the consolidation in SSO-MANAGE, push it, and verify the remote tree.
+8. Do not delete the original Manage checkout until the remote and local
+   verification steps are complete.
+
+### Outstanding Review Items
+
+- Review generated PDFs and binary artifacts before relying on them as current.
+- Review historical handoff/resume files as historical records; use
+  `docs/handoff/HANDOFF.md` and `docs/handoff/RESUME.md` for current
+  SSO-MANAGE continuation.
+- Treat `docs/wiki/` as the canonical wiki source directory. The sync script renders
+  `docs/wiki/_Sidebar.md` into the GitHub wiki `_Sidebar.md`; review the rendered
+  result against that source after synchronization.
+
+---
+
+
+
+# Agent Workflow Diagram
+
+_Source: `docs/agents/system/diagrams/Agent_Workflow_Diagram.md`_
+
+# Agent Workflow Diagram
+
+## Purpose
+
+Show the actual processing workflow for the Manage agent system: session
+initialization, policy loading, deterministic routing, specialist context
+loading, risk and approval gates, bounded execution, validation, and durable
+recording.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    START[Session initialization] --> ENTRY[AGENTS.md<br/>runtime entrypoint]
+    ENTRY --> MASTER[AGENTS-master.md<br/>master policy and load order]
+
+    MASTER --> PERM[Ask for session-scoped read/write access<br/>to /tmp and the current repository tree]
+    MASTER --> LOG0[Initialize basic/standard logging<br/>daily log + topic-log policy]
+
+    U[User request] --> TRIAGE[Managing Agent / Arthur<br/>initial triage]
+    START --> TRIAGE
+
+    MASTER --> MAP[Operating map]
+    MAP --> INDEX[docs/agents/system/registry/Agent_System_Index.md<br/>system overview]
+    MAP --> REG[docs/agents/system/registry/Agent_Registry.md<br/>available agents and capabilities]
+    MAP --> ROUTE[docs/agents/system/registry/Director_Routing_Matrix.md<br/>keywords, precedence, ambiguity rules]
+    INDEX --> TRIAGE
+    REG --> TRIAGE
+    ROUTE --> TRIAGE
+
+    TRIAGE --> SELECT[Select primary agent/workflow<br/>apply routing and ambiguity rules]
+    SELECT --> PERSONA[Load selected persona<br/>skills/agents/]
+    SELECT --> CONTRACT[Load matching contract<br/>docs/agents/contracts/]
+    SELECT --> SKILL[Load required skill, if any<br/>.agents/skills/*/SKILL.md]
+
+    MASTER --> TRUTH[Load relevant truth<br/>truth/TRUTHS_INDEX.md + truth/]
+    MASTER --> TEMPLATES[Load relevant templates<br/>templates/]
+    MASTER --> CONTEXT[Load current handoff/resume<br/>and recent logs as context]
+
+    PERSONA --> PLAN[Plan, scope, provenance,<br/>constraints, and expected output]
+    CONTRACT --> PLAN
+    SKILL --> PLAN
+    TRUTH --> PLAN
+    TEMPLATES --> PLAN
+    CONTEXT --> PLAN
+    PERM --> PLAN
+
+    PLAN --> GATE{Policy Sentinel or<br/>explicit approval required?}
+    GATE -->|No| EXEC[Bounded execution]
+    GATE -->|Yes| SENT[Policy Sentinel review<br/>risk, privacy, quality, and scope]
+    SENT --> APPROVAL{User approval required?}
+    APPROVAL -->|Yes| AUTH[Obtain explicit Richard approval<br/>for destructive, remote, credential,<br/>publish, or access changes]
+    APPROVAL -->|No| EXEC
+    AUTH --> EXEC
+
+    EXEC --> VALIDATE[Validate outputs<br/>references, syntax, dry run, tests,<br/>and repository policy]
+    VALIDATE --> RECORD[Record durable decisions<br/>append-only daily/topic logs]
+    RECORD --> DONE[Return result or handoff]
+
+    LOG0 -. explicit detail or verbatim .-> DETAIL[Merged detail/verbatim mode<br/>current session unless timed]
+    LOG0 -. explicit extended .-> EXT[Extended logging<br/>progress, decisions, and tool summaries]
+    LOG0 -. unresolved error .-> EXT
+    DETAIL -.-> RECORD
+    EXT -.-> RECORD
+
+    PERM -. permission boundary .-> EXEC
+```
+
+## Slow-walk alignment with the repository
+
+1. **Initialize the session.** `AGENTS.md` is the runtime entrypoint. The
+   master profile and repository-specific overrides are loaded before the user
+   request is processed. Startup logging is basic/standard, and the session
+   permission check explicitly covers `/tmp` and the resolved repository tree.
+
+2. **Load the governing map.** `AGENTS-master.md` establishes the load order.
+   The system index explains the system, the registry describes available
+   agents, and the routing matrix supplies deterministic keyword routing,
+   precedence, and ambiguity rules. The registry is a capability lookup; it is
+   not itself the dispatcher.
+
+3. **Triage and route.** Managing Agent / Arthur is the default coordination
+   point. It uses the routing matrix to select the primary agent or workflow.
+   The matrix may route to a core persona, a specialist, or a workflow skill;
+   it does not mean that every registered agent runs for every request.
+
+4. **Load only the selected operating context.** The selected persona, matching
+   contract, and required skill are loaded for the chosen route. Relevant truth
+   files and templates are supporting context. Handoff/resume files and recent
+   logs provide context and continuity, but do not outrank active policy,
+   contracts, or truth sources.
+
+5. **Plan and gate.** The agent defines scope, provenance, constraints, and
+   expected output. Policy Sentinel is a conditional gate for sensitive,
+   high-impact, publication, remote, credential-bearing, destructive, or
+   otherwise governed work. Explicit user approval remains necessary when the
+   requested operation crosses the approval boundary.
+
+6. **Execute within bounds.** Execution is limited to the authorized task and
+   selected contract. Read-only inspection and safe local work may proceed when
+   in scope; destructive, remote, credential, publish, and access changes
+   require the applicable approval.
+
+7. **Validate and record.** Outputs are checked for reference integrity,
+   syntax, dry-run behavior, tests, and repository policy. Durable decisions are
+   recorded in append-only daily or topic logs, followed by a result or handoff.
+
+8. **Handle logging as an operational side lane.** Topic logging does not alter
+   `config/local.yaml`. Basic/standard is the startup default. “Detail logging”
+   and “verbatim logging” invoke the same merged session mode; “extended” adds
+   progress, decisions, and tool summaries. Any unresolved error escalates to
+   extended logging until resolved, with the user notified at escalation and
+   resolution.
+
+## Routing and ownership notes
+
+- The active route set is defined by the registry, routing matrix, personas,
+  contracts, and skills. The diagram intentionally shows selection rather than
+  a separate execution branch for every agent.
+- Specialist routes currently include repository management, staging and
+  promotion, VB/WebForms analysis, diagrams, archive and inventory work,
+  programming, documentation, library ingest, web/platform work, monitoring,
+  policy review, Oracle/PeopleSoft metadata, BRONCODW read-only queries,
+  PeopleSoft dictionary curation, usage accounting, and approved project
+  bootstrap work.
+- Legacy contracts that are not registered or routed are not active workflow
+  nodes merely because their files remain in the repository.
+- Usage Accounting observes and reconciles resource use; it does not control or
+  interrupt another agent’s work.
+
+## Related documents
+
+- [AGENTS-master.md](../AGENTS-master.md)
+- [Agent System Index](Agent_System_Index.md)
+- [Agent Registry](Agent_Registry.md)
+- [Director Routing Matrix](Director_Routing_Matrix.md)
+- [Agent Governance Audit](Agent_Governance_Audit.md)
+- [Extended Logging Runbook](Extended_Logging_Runbook.md)
+
+
+
+# Agent Usage Accounting Governance
 
 _Source: `docs/agents/system/governance/Agent_Usage_Accounting_Governance.md`_
 
@@ -781,14 +2594,15 @@ Accounting reports contain aggregates and approved identifiers only, state that
 accounting is not necessarily provider billing, and include a redaction statement.
 
 - Established: skill, governance reference, contract, persona, and routing docs.
-- Pending: choose ledger format/path, configure approved pricing profiles, and
-  determine whether runtime machine-readable usage events are available.
-- Pending: validate a sample exit summary without recording surrounding content.
+- Established: JSONL event ledger, Codex hook adapter, lifecycle-completeness
+  validation, explicit governance/decision declarations, and aggregate
+  Markdown/JSON reports.
+- Pending: configure approved pricing profiles and validate a sample runtime or
+  exit-summary usage record without recording surrounding content.
 
 
-\newpage
 
-# token-efficiency {#chapter-docs-token-efficiency}
+# token-efficiency
 
 _Source: `docs/token-efficiency.md`_
 
@@ -1052,9 +2866,8 @@ before requesting monetary estimates; otherwise report tokens as `unpriced`.
 Codex does not rely on a special prompt-caching workflow in this repo. The main token savings come from narrower scope, reusable files, and avoiding duplicate reads rather than from any hidden cache behavior.
 
 
-\newpage
 
-# BRONCODW Oracle PeopleSoft Metadata Governance {#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance}
+# BRONCODW Oracle PeopleSoft Metadata Governance
 
 _Source: `docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`_
 
@@ -1200,9 +3013,8 @@ two must show field-level provenance and pass Policy Sentinel plus Data Request
 Vetting where sensitive semantics are involved.
 
 
-\newpage
 
-# BRONCODW PeopleSoft Record Dictionary Report {#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-report}
+# BRONCODW PeopleSoft Record Dictionary Report
 
 _Source: `docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`_
 
@@ -1325,9 +3137,8 @@ The field-level comparison should determine which PeopleSoft field attributes
 can be mapped to Oracle catalog metadata and which require PeopleTools sources.
 
 
-\newpage
 
-# BRONCODW PeopleSoft Record Dictionary Fields Report {#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-fields-report}
+# BRONCODW PeopleSoft Record Dictionary Fields Report
 
 _Source: `docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`_
 
@@ -1476,9 +3287,8 @@ whether the catalog should include only approved `PS_TABLES`/`PS_VIEWS` objects
 or all approved BRONCODW owners and object types.
 
 
-\newpage
 
-# BRONCODW PeopleSoft Metadata Source Scan Report {#chapter-docs-broncodw-broncodw-peoplesoft-metadata-source-scan-report}
+# BRONCODW PeopleSoft Metadata Source Scan Report
 
 _Source: `docs/BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md`_
 
@@ -1676,9 +3486,304 @@ The next implementation should generate these as separate, provenance-aware
 catalogs rather than merging them into the existing PeopleSoft CSV outputs.
 
 
-\newpage
 
-# Oracle PeopleSoft Metadata Agent {#chapter-docs-agent-contracts-oracle-peoplesoft-metadata-agent}
+# README
+
+_Source: `truth/BRONCODW/README.md`_
+
+# BRONCODW Truth Layer
+
+> Last Reviewed: 2026-11-17
+> Status: Scaffold; no new catalog snapshot is asserted by this README
+
+## Purpose
+
+This directory is reserved for verified, structure-only BRONCODW catalog
+outputs: owner-qualified objects, columns, constraints, comments, refresh
+metadata, and carefully classified view-lineage evidence.
+
+It must remain distinct from the PeopleTools semantic exports in
+`../PEOPLESOFT/`. A future snapshot belongs here only when its source date,
+query identity, owner scope, provenance, and sensitivity classification are
+recorded.
+
+## Current boundary
+
+The process and governance are documented in
+[`../../docs/BRONCODW/`](../../docs/BRONCODW/). No application rows, samples,
+aggregates, DML, or DDL belong in this truth layer.
+
+DWSPRD and DEVDW are not represented here until environment-specific evidence
+has been independently verified.
+
+## Handoff planning
+
+- [Catalog handoff gap summary](#chapter-truth-broncodw-broncodw-catalog-handoff-gap-summary-2026-11-17)
+- [Truth handoff action plan](#chapter-truth-broncodw-broncodw-truth-handoff-action-plan-2026-11-17)
+
+These documents describe the remaining work. Their presence does not assert
+that a current BRONCODW catalog snapshot has been extracted.
+
+
+
+# BRONCODW Catalog Handoff Gap Summary 2026-11-17
+
+_Source: `truth/BRONCODW/BRONCODW_Catalog_Handoff_Gap_Summary_2026-11-17.md`_
+
+# BRONCODW Catalog Handoff Gap Summary
+
+> Last Reviewed: 2026-11-17
+> Status: Planning summary
+> Authority: Managing-agent reconciliation of the BRONCODW catalog plans and truth-layer requirements
+
+## Conclusion
+
+The existing BRONCODW metadata catalog documents are sufficient to design and
+execute the structural catalog, but they do not by themselves complete the
+publication and registration handoff into `truth/BRONCODW/`.
+
+The action plan is the execution runbook. The project prompt and plan defines
+the scope, evidence boundaries, output design, and semantic safeguards. They
+should remain together and be supplemented by the truth-layer action plan in
+this directory.
+
+## What the existing plans cover
+
+- Exact owner scope: `BI_IRPA`, `BI_REPORT`, `BI_STAGE`, `PS_TABLES`, and
+  `PS_VIEWS`.
+- Read-only object and field inventories.
+- Owner-qualified object identity and distinct-field cross-reference.
+- Oracle datatype, length, precision, scale, and nullable metadata.
+- PeopleTools enrichment for labels, keys, prompts, subrecords, and related
+  semantics when source-backed.
+- Explicit evidence labels: **Observed**, **PeopleTools truth**, **Inference**,
+  **Limitation**, and **Recommendation**.
+- Query hashes, extraction date, endpoint label, credential-variable names,
+  limitations, validation results, and the statement that no application rows
+  were queried.
+- Guardrails excluding application rows, samples, business counts, PII,
+  unrestricted view definitions, DML, DDL, and credentials.
+
+## What remains for the truth handoff
+
+1. Generate and validate the actual BRONCODW catalog outputs.
+2. Place approved BRONCODW-specific outputs under this directory rather than
+   leaving them only under `docs/BRONCODW/`.
+3. Create a control record for every extraction set with source environment,
+   endpoint label, owner scope, extraction timestamp and timezone, SQL file
+   hashes, output hashes where practical, credential-variable names only,
+   sensitivity classification, refresh/currency statement, limitations, and
+   validation status.
+4. Classify the existing PeopleSoft files as semantic exports, Oracle catalog
+   snapshots, or historical query artifacts; do not silently merge them into
+   the BRONCODW catalog.
+5. Update `truth/TRUTHS_INDEX.md` only after the artifact set passes review.
+6. Keep DWSPRD and DEVDW topology claims separate until environment-specific,
+   read-only evidence verifies them.
+
+## Handoff rule
+
+`truth/PEOPLESOFT/` remains the PeopleTools semantic layer. `truth/BRONCODW/`
+becomes the verified physical Oracle catalog layer. Neither layer replaces the
+other, and identical names do not establish identical semantics.
+
+No BRONCODW catalog snapshot is asserted by this document.
+
+
+
+# BRONCODW Truth Handoff Action Plan 2026-11-17
+
+_Source: `truth/BRONCODW/BRONCODW_Truth_Handoff_Action_Plan_2026-11-17.md`_
+
+# BRONCODW Truth Handoff Action Plan
+
+> Last Reviewed: 2026-11-17
+> Owner: Richard
+> Managing agent: Arthur
+> Status: Ready for Phase 0 approval
+> Execution mode: read-only Oracle metadata; no application-row access
+
+## Objective
+
+Find, extract, validate, classify, and register the BRONCODW structural
+metadata required to complete the handoff from the existing BRONCODW catalog
+plans into `truth/BRONCODW/`.
+
+The result must be a provenance-aware physical catalog, not a replacement for
+the PeopleTools semantic material in `truth/PEOPLESOFT/`.
+
+## Approved scope
+
+Owners:
+
+```text
+BI_IRPA, BI_REPORT, BI_STAGE, PS_TABLES, PS_VIEWS
+```
+
+Approved structural sources include explicit-column queries against Oracle
+catalog views such as `ALL_OBJECTS`, `ALL_TABLES`, `ALL_TAB_COLUMNS`, comments,
+and reviewed constraints/index metadata. PeopleTools labels, keys, prompt
+relationships, and subrecord semantics may be added only from registered
+sources under `truth/PEOPLESOFT/`.
+
+## Exclusions and guardrails
+
+- No application rows, samples, business counts, aggregates, or PII.
+- No DML, DDL, PL/SQL, transaction control, or administrative operations.
+- No unrestricted `SELECT *` in new extraction SQL.
+- No publication of credentials or credential values.
+- No routine publication of full `ALL_VIEWS.TEXT` or `ALL_MVIEWS.QUERY`.
+- No assumption that `PS_TABLES` and `PS_VIEWS` are structurally or
+  semantically interchangeable.
+- No DWSPRD or DEVDW topology claim without separate verified evidence.
+
+## Phase 0 — Confirm the handoff inputs
+
+1. Read the BRONCODW governance reference, the PS source-selection policy, the
+   existing action plan, and the project prompt and plan.
+2. Inventory current `truth/PEOPLESOFT/` files and classify each as:
+   `PeopleTools semantic`, `Oracle catalog snapshot`, `historical query
+   artifact`, or `unknown`.
+3. Confirm `BRONCODW.WORLD`, `TNS_ADMIN`, and credential-variable presence by
+   name only.
+4. Confirm the five-owner allowlist before any broad extraction.
+
+**Gate:** stop and report if the endpoint, credentials, owner scope, or
+read-only boundary cannot be established.
+
+## Phase 1 — Verify owner and object inventory
+
+1. Run one bounded, explicit-column `ALL_OBJECTS` preflight.
+2. Record which requested owners exist and which object types are visible.
+3. Extract owner-qualified table, view, and materialized-view metadata as
+   available without retrieving full definitions.
+4. Record access limitations and metadata result counts, clearly labeled as
+   catalog-object counts rather than application-row counts.
+
+Expected output:
+
+```text
+truth/BRONCODW/BRONCODW_Object_Inventory_YYYY-MM-DD.csv
+```
+
+## Phase 2 — Extract the physical field catalog
+
+1. Query explicit columns from `ALL_TAB_COLUMNS` for the verified object set.
+2. Preserve `(OWNER, OBJECT_NAME, OBJECT_TYPE, COLUMN_ID)`.
+3. Record column name, Oracle datatype, length, precision, scale, nullable
+   status, and source catalog.
+4. Add comments and constraint/index metadata only as separate, bounded
+   supplements.
+
+Expected output:
+
+```text
+truth/BRONCODW/BRONCODW_Field_Inventory_YYYY-MM-DD.csv
+```
+
+## Phase 3 — Build the distinct-field cross-reference
+
+1. Group by exact field name.
+2. Count occurrences across owner-qualified metadata objects only.
+3. Link every distinct field to its occurrence details.
+4. Label counts as metadata occurrence counts, never business-record counts.
+
+Expected outputs:
+
+```text
+truth/BRONCODW/BRONCODW_Field_Cross_Reference_YYYY-MM-DD.csv
+truth/BRONCODW/BRONCODW_Field_Cross_Reference_YYYY-MM-DD.md
+```
+
+## Phase 4 — Add source-backed semantic enrichment
+
+1. Match objects and fields to registered PeopleTools exports only through
+   documented, reproducible identity keys.
+2. Add PeopleSoft labels, PeopleTools datatypes, key/search flags, prompt
+   records, and subrecord provenance only when source-backed.
+3. Preserve separate Oracle and PeopleTools values when they differ.
+4. Label every interpretation as **Observed**, **PeopleTools truth**,
+   **Inference**, **Limitation**, or **Recommendation**.
+5. State whether the source is `PS_TABLES`, `PS_VIEWS`, or another approved
+   source and apply the active freshness/performance policy.
+
+Expected output:
+
+```text
+truth/BRONCODW/BRONCODW_Field_Semantic_Enrichment_YYYY-MM-DD.md
+```
+
+## Phase 5 — Create the provenance/control record
+
+Create one control record for the catalog release. It must contain:
+
+- release identifier and extraction date/time with timezone;
+- source environment and endpoint/service label;
+- credential-variable names only, never values;
+- exact owner allowlist and observed owner visibility;
+- source catalog views and explicit SQL filenames;
+- SHA-256 hashes for SQL and material output files where practical;
+- extraction tool/runtime version where relevant;
+- object and field metadata counts, clearly distinguished from row counts;
+- source freshness/currency statement and `PS_TABLES`/`PS_VIEWS` selection;
+- sensitivity classification and redaction review;
+- limitations, access failures, and unresolved topology questions;
+- validation checks and reviewer/status fields;
+- the statement: **No application rows queried.**
+
+Expected output:
+
+```text
+truth/BRONCODW/BRONCODW_Metadata_Catalog_Control_YYYY-MM-DD.md
+```
+
+## Phase 6 — Validate and register
+
+Before registration:
+
+1. Verify owner-qualified identity uniqueness.
+2. Verify every field occurrence points to an inventory object.
+3. Verify CSV headers and row shapes.
+4. Search outputs for credentials, application values, PII, unrestricted view
+   text, and accidental row-level extracts.
+5. Confirm every output has provenance and classification metadata.
+6. Review the source-layer distinction against
+   `truth/PEOPLESOFT/PS_VIEWS_and_PS_TABLES_Source_Policy.md`.
+7. Update `truth/TRUTHS_INDEX.md` with a new artifact-set entry only after the
+   validation gate passes.
+
+## Target handoff layout
+
+```text
+truth/BRONCODW/
+├── README.md
+├── BRONCODW_Catalog_Handoff_Gap_Summary_2026-11-17.md
+├── BRONCODW_Truth_Handoff_Action_Plan_2026-11-17.md
+├── BRONCODW_Object_Inventory_YYYY-MM-DD.csv
+├── BRONCODW_Field_Inventory_YYYY-MM-DD.csv
+├── BRONCODW_Field_Cross_Reference_YYYY-MM-DD.csv
+├── BRONCODW_Field_Cross_Reference_YYYY-MM-DD.md
+├── BRONCODW_Field_Semantic_Enrichment_YYYY-MM-DD.md
+├── BRONCODW_Metadata_Catalog_Control_YYYY-MM-DD.md
+└── sql/
+    ├── 01_owner_preflight.sql
+    ├── 02_object_inventory.sql
+    ├── 03_field_inventory.sql
+    └── 04_metadata_supplements.sql
+```
+
+## Completion definition
+
+The handoff is complete only when the catalog outputs, SQL, control record,
+validation results, and truth-index registration agree on the same release
+identifier and source date, and the final review confirms that the artifacts
+contain structure and provenance rather than application data.
+
+Until then, this directory remains a planning scaffold.
+
+
+
+# Oracle PeopleSoft Metadata Agent
 
 _Source: `docs/agents/contracts/Oracle_PeopleSoft_Metadata_Agent.md`_
 
@@ -1810,9 +3915,8 @@ Never log passwords, tokens, row values, or full restricted view definitions.
 - 2026-08-07 - Initial BRONCODW metadata contract.
 
 
-\newpage
 
-# BRONCODW Read Only Query Agent {#chapter-docs-agent-contracts-broncodw-read-only-query-agent}
+# BRONCODW Read Only Query Agent
 
 _Source: `docs/agents/contracts/BRONCODW_Read_Only_Query_Agent.md`_
 
@@ -1906,9 +4010,8 @@ restricted evidence location and must not enter ordinary logs or wiki pages.
 - 2026-08-07 - Initial read-only execution contract.
 
 
-\newpage
 
-# PeopleSoft Dictionary Curator Agent {#chapter-docs-agent-contracts-peoplesoft-dictionary-curator-agent}
+# PeopleSoft Dictionary Curator Agent
 
 _Source: `docs/agents/contracts/PeopleSoft_Dictionary_Curator_Agent.md`_
 
@@ -1981,9 +4084,8 @@ result.
 - 2026-08-07 - Initial curated dictionary contract.
 
 
-\newpage
 
-# Usage Accounting Agent {#chapter-docs-agent-contracts-usage-accounting-agent}
+# Usage Accounting Agent
 
 _Source: `docs/agents/contracts/Usage_Accounting_Agent.md`_
 
@@ -2001,7 +4103,7 @@ sessions, agents, skills, contracts, and bounded tasks.
 
 ## Inputs and outputs
 
-Inputs are runtime usage events, final exit summaries, approved identifiers,
+Inputs are runtime usage events from CLI or IDE hosts, final exit summaries, approved identifiers,
 dated pricing profiles, and existing ledger records. Outputs are machine-
 readable ledger entries, measured-versus-estimated summaries, variance warnings,
 and cost estimates labeled with currency, model, date, and source.
@@ -2029,29 +4131,29 @@ and cost estimates labeled with currency, model, date, and source.
 
 ## Acceptance criteria
 
-- Every record has stable ID, source, timestamp, model, confidence, and status.
+- Every record has stable ID, runtime/host, source, timestamp, model, confidence, and status.
 - Allocations are bounded and explain their method.
 - Costs are `unpriced` without a complete dated pricing profile.
 - Reports identify limitations, redaction, and non-billing status.
 
 
-\newpage
-
-# Subject Index {#subject-index}
+# Subject Index
 
 This index points to the chapter containing each topic. The repository source paths shown in the entries remain authoritative.
 
-- **Agent Registry** — [Agent Registry](#chapter-docs-agent-registry) (`docs/agents/system/registry/Agent_Registry.md`)
+- **Agent Registry** — [Agent Registry](#chapter-docs-agents-system-registry-agent-registry) (`docs/agents/system/registry/Agent_Registry.md`)
 - **ALL_TAB_COLUMNS** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
 - **BRONCODW** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **cached input** — [Agent Usage Accounting Governance](#chapter-docs-agent-usage-accounting-governance) (`docs/agents/system/governance/Agent_Usage_Accounting_Governance.md`)
+- **BRONCODW truth layer** — [README](#chapter-truth-broncodw-readme) (`truth/BRONCODW/README.md`)
+- **cached input** — [Agent Usage Accounting Governance](#chapter-docs-agents-system-governance-agent-usage-accounting-governance) (`docs/agents/system/governance/Agent_Usage_Accounting_Governance.md`)
 - **field dictionary** — [BRONCODW PeopleSoft Record Dictionary Fields Report](#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-fields-report) (`docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Fields_Report.md`)
-- **handoff** — [README](#chapter-readme) (`README.md`)
+- **handoff** — [README — SSO-MANAGE](#chapter-readme) (`README.md`)
 - **Oracle metadata** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
 - **PeopleSoft dictionary** — [BRONCODW PeopleSoft Record Dictionary Report](#chapter-docs-broncodw-broncodw-peoplesoft-record-dictionary-report) (`docs/BRONCODW/BRONCODW_PeopleSoft_Record_Dictionary_Report.md`)
 - **PeopleTools** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **Policy Sentinel** — [Director Routing Matrix](#chapter-docs-director-routing-matrix) (`docs/agents/system/registry/Director_Routing_Matrix.md`)
+- **Policy Sentinel** — [Director Routing Matrix](#chapter-docs-agents-system-registry-director-routing-matrix) (`docs/agents/system/registry/Director_Routing_Matrix.md`)
 - **read-only** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **routing** — [Director Routing Matrix](#chapter-docs-director-routing-matrix) (`docs/agents/system/registry/Director_Routing_Matrix.md`)
+- **routing** — [Director Routing Matrix](#chapter-docs-agents-system-registry-director-routing-matrix) (`docs/agents/system/registry/Director_Routing_Matrix.md`)
 - **source-of-truth** — [BRONCODW Oracle PeopleSoft Metadata Governance](#chapter-docs-broncodw-broncodw-oracle-peoplesoft-metadata-governance) (`docs/BRONCODW/BRONCODW_Oracle_PeopleSoft_Metadata_Governance.md`)
-- **token accounting** — [Agent Usage Accounting Governance](#chapter-docs-agent-usage-accounting-governance) (`docs/agents/system/governance/Agent_Usage_Accounting_Governance.md`)
+- **token accounting** — [Agent Usage Accounting Governance](#chapter-docs-agents-system-governance-agent-usage-accounting-governance) (`docs/agents/system/governance/Agent_Usage_Accounting_Governance.md`)
+- **truth handoff** — [BRONCODW Truth Handoff Action Plan 2026-11-17](#chapter-truth-broncodw-broncodw-truth-handoff-action-plan-2026-11-17) (`truth/BRONCODW/BRONCODW_Truth_Handoff_Action_Plan_2026-11-17.md`)

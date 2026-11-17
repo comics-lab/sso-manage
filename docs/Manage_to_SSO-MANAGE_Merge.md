@@ -49,7 +49,7 @@ Destination additions were merged rather than discarded:
 - `.github/scripts/capture-transcript.sh`
 - `.github/scripts/archive-transcripts.sh`
 - `.github/workflows/archive-transcripts.yml`
-- `scripts/start-codex.sh`
+- `scripts/runtime/start-codex.sh`
 - inventory rendering and backup propagation scripts
 - `tests/test_propagate_backup_workflow.py`
 - transcript archive and capture documentation

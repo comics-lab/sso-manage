@@ -86,3 +86,26 @@
   `docs/BRONCODW/BRONCODW_Metadata_Catalog_Project_Prompt_and_Plan_2026-11-13.md`.
 - Resumed By: Richard confirmed the five-owner scope on 2026-11-13:
   `BI_IRPA`, `BI_REPORT`, `BI_STAGE`, `PS_TABLES`, and `PS_VIEWS`.
+
+### 2026-11-17 — BRONCODW and PeopleSoft truth-layer reconciliation
+
+- Sentinel Decision: `allow_with_warning`
+- Severity: `medium`
+- Drift Class: mixed semantic truth, physical catalog truth, and database-topology provenance
+- Evidence: `truth/PEOPLESOFT/` contains PeopleTools-oriented record and field
+  exports; `docs/BRONCODW/` defines a separate Oracle catalog workflow; the
+  active `PS_VIEWS`/`PS_TABLES` policy distinguishes remote freshness from local
+  snapshots; direct DWSPRD/DEVDW topology evidence is not yet a dedicated truth
+  set.
+- Rule/Source: `.agents/skills/oracle-peoplesoft-metadata/SKILL.md`,
+  `.agents/skills/oracle-peoplesoft-metadata/references/metadata-governance.md`,
+  `.agents/skills/policy-sentinel/SKILL.md`, and `truth/TRUTHS_INDEX.md`.
+- Required Fix: preserve the current PeopleSoft truth layer, classify source
+  artifacts, and verify environment-specific topology before moving or
+  duplicating files.
+- Resolution: added
+  `docs/BRONCODW/BRONCODW_Truth_Layer_Reconciliation_2026-11-17.md`, added
+  bounded READMEs for `truth/PEOPLESOFT/` and `truth/BRONCODW/`, and indexed the
+  BRONCODW scaffold. No database query, file move, or source snapshot was
+  performed.
+- Resumed By: Codex after documentation-only reconciliation review.

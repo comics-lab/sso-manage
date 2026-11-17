@@ -36,6 +36,21 @@ committed or printed. The directory also contains connection-scan reports and
 spreadsheets that may contain sensitive values; treat them as data artifacts,
 not ordinary documentation.
 
+## Directory layout
+
+- [`project/`](project/) — project scaffolding, inventory rendering, and
+  reference-guide generation.
+- [`repositories/`](repositories/) — GitHub/CSU repository inventory, mirror,
+  comparison, and access-audit utilities.
+- [`oracle/`](oracle/) — Oracle metadata-description Python and JDBC helpers.
+- [`workflows/`](workflows/) — backup workflow planning, scanning, dispatch,
+  verification, and propagation utilities.
+- [`runtime/`](runtime/) — Codex startup launcher.
+- [`environment_scripts/`](environment_scripts/) — workstation/environment
+  helpers and connection-scan artifacts.
+- The `scripts/` root retains governance and lifecycle entrypoints used by
+  Codex hooks and established runbooks.
+
 ## Common Prerequisites
 
 - Python 3.10+ for the Python scripts.
@@ -56,26 +71,27 @@ not ordinary documentation.
 | Script | Primary purpose | Default write behavior |
 | --- | --- | --- |
 | [`bootstrap_agent.py`](bootstrap_agent.py) | Audit or install a basic Manage-compatible agent layer | Audit is read-only; writes require `--apply` and exact target confirmation |
-| [`spawn_project.py`](spawn_project.py) | Create a type-aware project scaffold | Writes a new local scaffold; does not create or clone a GitHub repo |
-| [`inventory_csu_repos.py`](inventory_csu_repos.py) | Inventory local remotes for the organization | Reads repositories; writes/replaces the report file |
-| [`clone_compare_csu_repos.py`](clone_compare_csu_repos.py) | Plan or perform clone/move and tree comparisons | Dry-run by default; `--execute` can clone or move |
-| [`csu_repo_mirror_compare.py`](csu_repo_mirror_compare.py) | Clone GitHub repos into a mirror and compare local candidates | Creates mirror/report output when requested; does not move or delete sources |
-| [`check_sso3_repo_access.py`](check_sso3_repo_access.py) | Audit user/team access on `sso3-*` repos | GitHub reads; optional report file and command text only |
-| [`grant_sso3_student_systems_admin.py`](grant_sso3_student_systems_admin.py) | Generate team-admin grant commands | GitHub reads; never executes generated grants |
-| [`remove_sso3_ems_admin.py`](remove_sso3_ems_admin.py) | Generate team-admin removal commands | GitHub reads; never executes generated removals |
-| [`update_backup_workflows.sh`](update_backup_workflows.sh) | Add/annotate manual backup dispatch in local workflows | Dry-run by default; `--apply` edits workflow files but does not commit/push |
-| [`scan_backup.sh`](scan_backup.sh) | Verify and dispatch each remote S3 backup workflow | Dispatches remote workflows; does not edit, commit, push, or wait |
-| [`scan_push.sh`](scan_push.sh) | Commit and push `config/local.yaml` in local repos | Stages, commits, and pushes directly to `main` |
-| [`scan_verify.sh`](scan_verify.sh) | Show the latest wiki-sync workflow result | Read-only GitHub status query |
-| [`build_new_analyst_reference_guide.py`](build_new_analyst_reference_guide.py) | Build the curated analyst reference PDF from selected Markdown | Writes only the requested local manuscript/PDF output |
+| [`project/spawn_project.py`](project/spawn_project.py) | Create a type-aware project scaffold | Writes a new local scaffold; does not create or clone a GitHub repo |
+| [`repositories/inventory_csu_repos.py`](repositories/inventory_csu_repos.py) | Inventory local remotes for the organization | Reads repositories; writes/replaces the report file |
+| [`repositories/clone_compare_csu_repos.py`](repositories/clone_compare_csu_repos.py) | Plan or perform clone/move and tree comparisons | Dry-run by default; `--execute` can clone or move |
+| [`repositories/csu_repo_mirror_compare.py`](repositories/csu_repo_mirror_compare.py) | Clone GitHub repos into a mirror and compare local candidates | Creates mirror/report output when requested; does not move or delete sources |
+| [`repositories/check_sso3_repo_access.py`](repositories/check_sso3_repo_access.py) | Audit user/team access on `sso3-*` repos | GitHub reads; optional report file and command text only |
+| [`repositories/grant_sso3_student_systems_admin.py`](repositories/grant_sso3_student_systems_admin.py) | Generate team-admin grant commands | GitHub reads; never executes generated grants |
+| [`repositories/remove_sso3_ems_admin.py`](repositories/remove_sso3_ems_admin.py) | Generate team-admin removal commands | GitHub reads; never executes generated removals |
+| [`workflows/update_backup_workflows.sh`](workflows/update_backup_workflows.sh) | Add/annotate manual backup dispatch in local workflows | Dry-run by default; `--apply` edits workflow files but does not commit/push |
+| [`workflows/scan_backup.sh`](workflows/scan_backup.sh) | Verify and dispatch each remote S3 backup workflow | Dispatches remote workflows; does not edit, commit, push, or wait |
+| [`workflows/scan_push.sh`](workflows/scan_push.sh) | Commit and push `config/local.yaml` in local repos | Stages, commits, and pushes directly to `main` |
+| [`workflows/scan_verify.sh`](workflows/scan_verify.sh) | Show the latest wiki-sync workflow result | Read-only GitHub status query |
+| [`project/build_new_analyst_reference_guide.py`](project/build_new_analyst_reference_guide.py) | Build the curated analyst reference PDF from selected Markdown | Writes only the requested local manuscript/PDF output |
+| [`project/build_new_analyst_core_entries.py`](project/build_new_analyst_core_entries.py) | Embed the analyst guide's Core Entry Point documents into one offline Markdown bundle | Rebuilds the generated bundle from authoritative source files |
 | [`verify_agent_governance.py`](verify_agent_governance.py) | Check referenced governance files for existence and basic semantic fit | Read-only validation |
 | [`record_agent_event.py`](record_agent_event.py) | Append a redaction-safe agent lifecycle event to the JSONL ledger | Appends only to the specified local ledger |
 | [`capture_codex_hook_event.py`](capture_codex_hook_event.py) | Convert allowlisted Codex lifecycle hook metadata into agent events | Appends metadata; generates reports at session end |
 | [`validate_agent_ledger.py`](validate_agent_ledger.py) | Validate event or usage JSONL records | Read-only validation |
 | [`report_agent_usage.py`](report_agent_usage.py) | Aggregate lifecycle, governance, decision, and available usage metadata | Writes Markdown and JSON reports under the requested output directory |
-| [`describe_oracle_query.py`](describe_oracle_query.py) | Ask Oracle to parse a saved `SELECT`/`WITH` query and report its result-column metadata without executing or fetching rows | Supports `python-oracledb` or SQLcl's JDBC jar; defaults to `BRONCODW_UID`/`BRONCODW_PW` |
-| [`project_inventory.py`](project_inventory.py) | Render or scaffold project content from Markdown, CSV, or YAML inventory sources | Dry-run by default; `--no-dry-run` permits README/wiki/scaffold writes |
-| [`propagate_backup_workflow.py`](propagate_backup_workflow.py) | Discover eligible repositories and plan or propagate backup workflow changes | Planning is default; `--live` permits clone/commit/push operations |
+| [`oracle/describe_oracle_query.py`](oracle/describe_oracle_query.py) | Ask Oracle to parse a saved `SELECT`/`WITH` query and report its result-column metadata without executing or fetching rows | Supports `python-oracledb` or SQLcl's JDBC jar; defaults to `BRONCODW_UID`/`BRONCODW_PW` |
+| [`project/project_inventory.py`](project/project_inventory.py) | Render or scaffold project content from Markdown, CSV, or YAML inventory sources | Dry-run by default; `--no-dry-run` permits README/wiki/scaffold writes |
+| [`workflows/propagate_backup_workflow.py`](workflows/propagate_backup_workflow.py) | Discover eligible repositories and plan or propagate backup workflow changes | Planning is default; `--live` permits clone/commit/push operations |
 
 ### Agent invocation and usage records
 
@@ -92,16 +108,19 @@ Run these checks from the repository root after changing a Python script or its
 documented behavior:
 
 ```bash
-for script in scripts/*.py; do
-  python3 "$script" --help >/dev/null || exit 1
-done
+find scripts -mindepth 1 -maxdepth 2 -type f -name '*.py' \
+  ! -path 'scripts/environment_scripts/*' -print0 |
+  while IFS= read -r -d '' script; do
+    python3 "$script" --help >/dev/null || exit 1
+  done
 python3 -m unittest discover -s tests -q
 python3 scripts/verify_agent_governance.py
 git diff --check
 ```
 
-The `--help` sweep checks that every top-level Python utility imports and
-constructs its command-line interface without executing its operational action.
+The `--help` sweep checks every maintained Python utility in the root and
+category directories, excluding the workstation connection scanner, without
+executing its operational action.
 The unit tests cover the maintained script behaviors; the governance validator
 checks the repository's active reference chain.
 
@@ -109,7 +128,7 @@ checks the repository's active reference chain.
 python3 scripts/record_agent_event.py --help
 python3 scripts/validate_agent_ledger.py --help
 python3 scripts/report_agent_usage.py --help
-python3 scripts/describe_oracle_query.py --help
+python3 scripts/oracle/describe_oracle_query.py --help
 ```
 
 Repository-local Codex automation is configured in `.codex/hooks.json`. Review
@@ -122,18 +141,23 @@ reasoning content.
 
 Builds `docs/reference/New_Analyst_Reference_Guide.pdf` from the curated source list in
 the script. It creates a cover, linked table of contents, subject index, source
-labels, page breaks, a Pandoc-generated table of contents, and a subject index.
+labels, chapter-level navigation, a Pandoc-generated table of contents, and a
+subject index. It also rewrites repository-relative links for the flattened PDF
+and can emit a clean reviewable manuscript.
 It requires Pandoc and XeLaTeX; no network access or database connection is
 required.
 
 ```bash
-python3 scripts/build_new_analyst_reference_guide.py \
+python3 scripts/project/build_new_analyst_reference_guide.py \
   --output docs/reference/New_Analyst_Reference_Guide.pdf
 ```
 
 Use `--keep-manuscript` when reviewing the combined Markdown input. The
 repository Markdown files remain authoritative; regenerate the PDF after
-substantive source changes.
+substantive source changes. Use `--manuscript-only` to validate or refresh the
+combined manuscript before Pandoc and XeLaTeX are installed. See the
+[`New Analyst Reference Guide build notes`](../docs/reference/New_Analyst_Reference_Guide_Build_Notes.md)
+for prerequisites and validation.
 
 ## Agent and Project Bootstrap
 
@@ -177,7 +201,7 @@ non-interactive invocation. `--emit-gh-command` prints a suggested private
 `gh repo create` command but does not execute it.
 
 ```bash
-python3 scripts/spawn_project.py --root ../github \
+python3 scripts/project/spawn_project.py --root ../github \
   --type webapp --title "Example App" --slug example-app \
   --emit-gh-command
 ```
@@ -197,7 +221,7 @@ names. The default source is `../LINUX`; the default output is
 `peer_repos/csu_co_pomona_repo_inventory.tsv`.
 
 ```bash
-python3 scripts/inventory_csu_repos.py \
+python3 scripts/repositories/inventory_csu_repos.py \
   --source ../LINUX \
   --output peer_repos/csu_co_pomona_repo_inventory.tsv
 ```
@@ -211,10 +235,10 @@ Reads the inventory TSV and handles one candidate per repository. Without
 resolve conflicts, delete sources, or push.
 
 ```bash
-python3 scripts/clone_compare_csu_repos.py \
+python3 scripts/repositories/clone_compare_csu_repos.py \
   --inventory peer_repos/csu_co_pomona_repo_inventory.tsv \
   --destination ../GITHUB
-python3 scripts/clone_compare_csu_repos.py \
+python3 scripts/repositories/clone_compare_csu_repos.py \
   --inventory peer_repos/csu_co_pomona_repo_inventory.tsv \
   --destination ../GITHUB --execute --prefer clone
 ```
@@ -229,7 +253,7 @@ candidates under `--source-root`, and reports clean/dirty state, branch, commit
 differences, and candidate ambiguity. It never moves or deletes source repos.
 
 ```bash
-python3 scripts/csu_repo_mirror_compare.py \
+python3 scripts/repositories/csu_repo_mirror_compare.py \
   --source-root ../LINUX --mirror-root ../GITHUB --clone \
   --report-out peer_repos/csu_repo_mirror_compare_report.tsv \
   --json-out peer_repos/csu_repo_mirror_compare_report.json
@@ -249,7 +273,7 @@ access. It queries GitHub through `gh api` and exits nonzero when any audit
 fails.
 
 ```bash
-python3 scripts/check_sso3_repo_access.py \
+python3 scripts/repositories/check_sso3_repo_access.py \
   --org csu-co-pomona --prefix sso3- --user rmleonard \
   --required-team Student-Systems --forbidden-team EMS \
   --report-file docs/sso3-access.tsv --emit-commands
@@ -266,7 +290,7 @@ Finds `sso3-*` repos where the selected team lacks admin permission and emits
 the commands.
 
 ```bash
-python3 scripts/grant_sso3_student_systems_admin.py \
+python3 scripts/repositories/grant_sso3_student_systems_admin.py \
   --org csu-co-pomona --prefix sso3- --team Student-Systems \
   --report-file docs/sso3-grant-commands.txt
 ```
@@ -281,7 +305,7 @@ Finds `sso3-*` repos where the selected team has admin permission and emits
 never executes the removals.
 
 ```bash
-python3 scripts/remove_sso3_ems_admin.py \
+python3 scripts/repositories/remove_sso3_ems_admin.py \
   --org csu-co-pomona --prefix sso3- --team EMS \
   --report-file docs/sso3-remove-commands.txt
 ```
@@ -300,8 +324,8 @@ trigger and explanatory Manage comments. It does not create missing workflow
 files, commit, push, open pull requests, or touch the two excluded repos.
 
 ```bash
-./scripts/update_backup_workflows.sh --root ../github
-./scripts/update_backup_workflows.sh --root ../github --apply
+./scripts/workflows/update_backup_workflows.sh --root ../github
+./scripts/workflows/update_backup_workflows.sh --root ../github --apply
 ```
 
 Use the first command as the required dry-run. After `--apply`, inspect each
@@ -315,7 +339,7 @@ For each eligible local checkout, verifies the GitHub repo, reads the remote
 positional argument. `DELAY_SECONDS` defaults to 2.
 
 ```bash
-DELAY_SECONDS=5 ./scripts/scan_backup.sh ../github
+DELAY_SECONDS=5 ./scripts/workflows/scan_backup.sh ../github
 ```
 
 The output includes remote accessibility, workflow-read errors, dispatch
@@ -331,7 +355,7 @@ For each eligible local checkout on branch `main`, force-adds
 between repositories.
 
 ```bash
-./scripts/scan_push.sh
+./scripts/workflows/scan_push.sh
 ```
 
 This is a write operation. The script currently leaves the explicit
@@ -346,7 +370,7 @@ Queries the newest `sync-wiki.yml` run for each eligible local checkout. It is
 read-only and does not dispatch, wait, or produce a durable CSV report.
 
 ```bash
-./scripts/scan_verify.sh
+./scripts/workflows/scan_verify.sh
 ```
 
 Treat `queued` and `in_progress` as pending. A completed run should be checked
@@ -378,8 +402,8 @@ launches `codex`. It accepts the optional `resume` argument for an explicit
 warning about continuing an existing session.
 
 ```bash
-bash scripts/start-codex.sh
-bash scripts/start-codex.sh resume
+bash scripts/runtime/start-codex.sh
+bash scripts/runtime/start-codex.sh resume
 ```
 
 ### `project_inventory.py` and `project-inventory.sh`
@@ -389,9 +413,9 @@ README/wiki content or scaffolds repository directories. The shell wrapper
 passes arguments through unchanged.
 
 ```bash
-bash scripts/project-inventory.sh --input docs/Project_Inventory_Template.md \
+bash scripts/project/project-inventory.sh --input docs/Project_Inventory_Template.md \
   --emit-readme --dry-run
-python3 scripts/project_inventory.py --input inventory.csv \
+python3 scripts/project/project_inventory.py --input inventory.csv \
   --scaffold-repo --output ../github --no-dry-run
 ```
 
@@ -405,8 +429,8 @@ updates, and can clone, commit, and push when explicitly enabled. The shell
 wrapper passes all arguments to the Python utility.
 
 ```bash
-bash scripts/propagate-backup-workflow.sh --dry-run --report docs/backup-plan.json
-python3 scripts/propagate_backup_workflow.py --no-dry-run \
+bash scripts/workflows/propagate-backup-workflow.sh --dry-run --report docs/backup-plan.json
+python3 scripts/workflows/propagate_backup_workflow.py --no-dry-run \
   --target-root ../github --report docs/backup-propagation.json
 ```
 

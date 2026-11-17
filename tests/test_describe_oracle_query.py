@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.describe_oracle_query import QueryValidationError, extract_single_query
+from scripts.oracle.describe_oracle_query import QueryValidationError, extract_single_query
 
 
 class ExtractSingleQueryTests(unittest.TestCase):

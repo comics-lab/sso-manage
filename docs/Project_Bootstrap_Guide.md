@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide documents the project bootstrap script in `scripts/spawn_project.py`, which spawns a new downstream project scaffold from the Manage master library.
+This guide documents the project bootstrap script in `scripts/project/spawn_project.py`, which spawns a new downstream project scaffold from the Manage master library.
 
 ## When To Use
 
@@ -45,19 +45,19 @@ The Manage repo is the control plane and launcher for new work. This script make
 Interactive:
 
 ```bash
-python3 scripts/spawn_project.py --root ../projects
+python3 scripts/project/spawn_project.py --root ../projects
 ```
 
 Explicit type and title:
 
 ```bash
-python3 scripts/spawn_project.py --root ../projects --type webapp --title "Additional Employment"
+python3 scripts/project/spawn_project.py --root ../projects --type webapp --title "Additional Employment"
 ```
 
 Emit a suggested GitHub repo command:
 
 ```bash
-python3 scripts/spawn_project.py --root ../projects --type webapp --title "Additional Employment" --emit-gh-command
+python3 scripts/project/spawn_project.py --root ../projects --type webapp --title "Additional Employment" --emit-gh-command
 ```
 
 ## Output Expectations
@@ -75,5 +75,5 @@ python3 scripts/spawn_project.py --root ../projects --type webapp --title "Addit
 
 ## Maintenance Notes
 
-- If a new project type is added later, update `scripts/spawn_project.py` and this guide together.
+- If a new project type is added later, update `scripts/project/spawn_project.py` and this guide together.
 - If the bootstrap should become repo-creation aware later, add that as a separate, opt-in step rather than expanding the current conservative script.

@@ -212,7 +212,7 @@ For a single downstream project, use the smallest useful operating layer:
 1. Decide whether durable handoffs, truth sources, routing, or logs justify
    adopting Manage. A tiny one-off task may not need it.
 2. Use [`docs/Project_Bootstrap_Guide.md`](docs/Project_Bootstrap_Guide.md) and
-   `scripts/spawn_project.py` when a new local scaffold is appropriate.
+   `scripts/project/spawn_project.py` when a new local scaffold is appropriate.
 3. Create the downstream `AGENTS.md` and identify its project-specific
    `AGENTS-master.md` or equivalent policy source.
 4. Record the project's owner, managing-agent identity, repository boundaries,

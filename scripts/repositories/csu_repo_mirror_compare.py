@@ -18,7 +18,7 @@ Requirements:
 - gh authenticated to github.com
 
 Example:
-  python3 scripts/csu_repo_mirror_compare.py \
+  python3 scripts/repositories/csu_repo_mirror_compare.py \
     --source-root ../LINUX \
     --mirror-root ../GITHUB \
     --org csu-co-pomona \

@@ -62,7 +62,7 @@ Policy:
 Inventory script:
 
 ```bash
-python scripts/inventory_csu_repos.py --source ../LINUX --output docs/csu_co_pomona_repo_inventory.tsv
+python scripts/repositories/inventory_csu_repos.py --source ../LINUX --output docs/csu_co_pomona_repo_inventory.tsv
 ```
 
 Current result:
@@ -75,7 +75,7 @@ Current result:
 Dry-run clone/compare helper:
 
 ```bash
-python scripts/clone_compare_csu_repos.py --inventory docs/csu_co_pomona_repo_inventory.tsv --destination ../GITHUB --prefer clone
+python scripts/repositories/clone_compare_csu_repos.py --inventory docs/csu_co_pomona_repo_inventory.tsv --destination ../GITHUB --prefer clone
 ```
 
 Recommended execution path:
@@ -88,7 +88,7 @@ Recommended execution path:
 Execute only after approval:
 
 ```bash
-python scripts/clone_compare_csu_repos.py --inventory docs/csu_co_pomona_repo_inventory.tsv --destination ../GITHUB --prefer clone --execute
+python scripts/repositories/clone_compare_csu_repos.py --inventory docs/csu_co_pomona_repo_inventory.tsv --destination ../GITHUB --prefer clone --execute
 ```
 
 If cloning from Windows PowerShell, run from the Manage repo root after restarting PowerShell so Windows `uv` and Python are on PATH:

@@ -14,7 +14,7 @@ Start here:
 2. Read `AGENTS-master.md`.
 3. Read `docs/agents/system/runbooks/Startup_How_To_Guide.md`.
 4. Read `docs/Template_Discipline.md`.
-5. Use `scripts/start-codex.sh` when you want the repo startup order.
+5. Use `scripts/runtime/start-codex.sh` when you want the repo startup order.
 6. Use `config/local.yaml` to establish local identity and workspace settings.
 7. Use the repo indexes to route work instead of storing decisions in chat:
    - `docs/agents/system/registry/Agent_System_Index.md` tells you which control file or agent owns the task.
@@ -139,7 +139,7 @@ Use the agent system to route work by looking up the task in the registry and ro
 When you begin a new project, do this in order:
 
 1. Open the repo root.
-2. Run `bash scripts/start-codex.sh`.
+2. Run `bash scripts/runtime/start-codex.sh`.
 3. Read the startup docs it points to.
 4. Fill in `config/local.yaml`.
 5. Create or confirm the repo inventory.

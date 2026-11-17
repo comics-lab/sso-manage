@@ -8,7 +8,7 @@
 #   that backup.yml exposes workflow_dispatch, and request one backup run.
 #
 # Usage:
-#   ./scripts/scan_backup.sh [ROOT]
+#   ./scripts/workflows/scan_backup.sh [ROOT]
 #   ROOT may also be supplied as the first positional argument. It defaults to
 #   ../github relative to the directory from which the script is run.
 #   DELAY_SECONDS controls the pause after each dispatch and defaults to 2.

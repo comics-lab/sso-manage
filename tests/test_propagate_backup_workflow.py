@@ -6,17 +6,17 @@ import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from propagate_backup_workflow import RepoInfo, filter_repos, load_manifest_repos, render_readme_annotation, repo_is_complete, repo_is_marked_skip, slice_repos
+from scripts.workflows.propagate_backup_workflow import RepoInfo, filter_repos, load_manifest_repos, render_readme_annotation, repo_is_complete, repo_is_marked_skip, slice_repos
 
 
 class PropagateBackupWorkflowTests(unittest.TestCase):
     def test_discovery_targets_org_named_repositories(self):
-        from propagate_backup_workflow import discover_repos
+        from scripts.workflows.propagate_backup_workflow import discover_repos
 
         sample_list = '[{"name":"sso0-alpha","owner":{"login":"csu-co-pomona"}},{"name":"ignored","owner":{"login":"other"}}]'
         sample_view = '{"name":"sso0-alpha","owner":{"login":"csu-co-pomona"},"viewerPermission":"ADMIN"}'
         with patch(
-            "propagate_backup_workflow.run_gh",
+            "scripts.workflows.propagate_backup_workflow.run_gh",
             side_effect=[sample_list, sample_view],
         ) as mocked:
             repos = discover_repos("csu-co-pomona")
@@ -87,12 +87,12 @@ class PropagateBackupWorkflowTests(unittest.TestCase):
         self.assertEqual([r.name for r in slice_repos(repos, 3, 0)], ["repo3", "repo4"])
 
     def test_report_path_is_separate_from_manifest(self):
-        from propagate_backup_workflow import parse_args
+        from scripts.workflows.propagate_backup_workflow import parse_args
 
         self.assertTrue(hasattr(parse_args, "__call__"))
 
     def test_missing_readme_would_be_created(self):
-        from propagate_backup_workflow import ensure_readme_annotation
+        from scripts.workflows.propagate_backup_workflow import ensure_readme_annotation
         from unittest.mock import MagicMock
 
         repo = RepoInfo(name="alpha", owner="csu-co-pomona", permission="admin")
@@ -114,11 +114,11 @@ class PropagateBackupWorkflowTests(unittest.TestCase):
             self.assertTrue(repo_is_complete(repo_dir))
 
     def test_push_uses_upstream_main(self):
-        from propagate_backup_workflow import git_commit_and_push
+        from scripts.workflows.propagate_backup_workflow import git_commit_and_push
         from unittest.mock import MagicMock
 
         repo_dir = Path("/tmp/repo")
-        with patch("propagate_backup_workflow.time.sleep"), patch("propagate_backup_workflow.subprocess.run") as run_mock:
+        with patch("scripts.workflows.propagate_backup_workflow.time.sleep"), patch("scripts.workflows.propagate_backup_workflow.subprocess.run") as run_mock:
             run_mock.side_effect = [
                 MagicMock(stdout="M README.md\n"),
                 MagicMock(),
