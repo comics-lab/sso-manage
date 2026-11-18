@@ -14,3 +14,7 @@ permissions, dry-run behavior, validation, and rollback guidance.
 
 Runbooks are executable guidance and remain subordinate to current policy,
 contracts, truth sources, and user authorization.
+
+## Onboarding
+
+- [New Developer Onboarding Runbook](new-developer-onboarding.md) — first-session setup, repository orientation, development workflow, validation, and safety boundaries.

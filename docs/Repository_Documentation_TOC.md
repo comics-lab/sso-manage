@@ -219,6 +219,8 @@ Additional dated and project-specific records:
 
 ## Runbooks and wiki material
 
+- [`runbooks/new-developer-onboarding.md`](runbooks/new-developer-onboarding.md) — onboarding runbook for developers and analysts joining SSO-MANAGE.
+
 - [`runbooks/python_api_service_runbook.md`](runbooks/python_api_service_runbook.md)
   — Python API service operations.
 - [`wiki/Wiki_Index.md`](wiki/Wiki_Index.md) — canonical wiki page index.
