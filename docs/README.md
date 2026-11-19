@@ -29,3 +29,9 @@ SSO-MANAGE.
 
 Root-level documents remain the canonical source for broad repository policy;
 dated logs and handoffs provide context but do not override policy or truth.
+
+## Important operational lessons
+
+- [`Git_Upstream_Review_Worktree_Exercise_2026-11-18.md`](Git_Upstream_Review_Worktree_Exercise_2026-11-18.md)
+  — safe upstream review worktree workflow, observed errors, and corrective
+  procedures.

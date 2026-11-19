@@ -100,6 +100,9 @@ purpose, recommended reading path, scope, and source-of-truth boundary.
 
 ### General `docs/` guides
 
+- [`Git_Upstream_Review_Worktree_Exercise_2026-11-18.md`](Git_Upstream_Review_Worktree_Exercise_2026-11-18.md)
+  — important Git worktree review exercise, errors, fixes, and repeatable
+  playbook.
 - [`Brain Transplant of your personal AI entity.md`](<Brain Transplant of your personal AI entity.md>)
   — migration runbook for repository identity and user-scoped Codex state.
 - [`SSO_Manage_Overview.md`](SSO_Manage_Overview.md)
