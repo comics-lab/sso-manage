@@ -104,6 +104,7 @@ Current repository skills are:
 - `monitor-action`
 - `oracle-peoplesoft-metadata`
 - `policy-sentinel`
+- `tableau-twb-lineage`
 - `web-platform`
 
 See the [skill architecture migration record](docs/agents/system/governance/Repo_Local_Skill_Architecture_Migration_2026-11-03.md)

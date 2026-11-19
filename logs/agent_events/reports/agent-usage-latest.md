@@ -1,14 +1,14 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-11-18T19:17:10.501275+00:00
+> Generated: 2026-11-19T04:27:01.475727+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 2974
-- Sessions: 55
-- Tasks: 366
-- Schema-v2 tasks: 365
+- Event records: 3058
+- Sessions: 59
+- Tasks: 374
+- Schema-v2 tasks: 373
 - Complete schema-v2 tasks: 29
 
 ## Event Counts
@@ -18,23 +18,23 @@
 | agent_loaded | 11 |
 | agent_routed | 11 |
 | contract_applied | 11 |
-| decision_recorded | 187 |
+| decision_recorded | 190 |
 | error_escalated | 4 |
 | error_resolved | 3 |
-| governance_declared | 221 |
-| session_closed | 44 |
-| session_started | 37 |
+| governance_declared | 225 |
+| session_closed | 45 |
+| session_started | 38 |
 | skill_loaded | 13 |
-| task_completed | 256 |
-| task_started | 268 |
-| tool_completed | 1864 |
+| task_completed | 260 |
+| task_started | 273 |
+| tool_completed | 1930 |
 | validation_completed | 44 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 166 |
+| Arthur | 173 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
@@ -49,8 +49,8 @@
 | --- | ---: |
 | AGENTS-Managing | 2 |
 | SQL_Cookbook | 56 |
-| app-coding | 6 |
-| app-documentation | 56 |
+| app-coding | 8 |
+| app-documentation | 58 |
 | not_required | 67 |
 | openai-docs | 23 |
 | openai-docs+plugin-management | 1 |
@@ -58,6 +58,7 @@
 | plugin-management | 4 |
 | policy-sentinel | 16 |
 | skill-creator | 3 |
+| tableau-twb-lineage | 2 |
 | web-platform | 3 |
 
 ## Contract Counts
@@ -68,7 +69,7 @@
 | BRONCODW_Read_Only_Query_Agent | 28 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 229 |
+| Managing_Agent | 236 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
 | Usage_Accounting_Agent | 1 |
@@ -77,15 +78,15 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 195 |
-| missing | 145 |
-| not_required | 26 |
+| applied | 198 |
+| missing | 149 |
+| not_required | 27 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 136 |
+| implementation | 139 |
 | other | 10 |
 | policy | 37 |
 | routing | 4 |
@@ -94,7 +95,7 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 172 |
+| applied | 175 |
 | not_required | 13 |
 
 ## Task Coverage
@@ -335,6 +336,10 @@
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1eff8-d962-7b70-af18-076595441a6b | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1f00a-63fa-79f3-a192-71ecb03bde0f | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1f016-8ccb-7b11-ab75-b63c32a1f516 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1f01b-a70e-7323-89e4-edc39aa9add0 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1f01f-b5f9-7ab3-85d2-df95324746d4 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1f0ad-5515-79b3-9c15-e2bb53a01890 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1f1a9-b784-7e52-a64b-9d3d8cb25c24 | missing | 0 | no | governance_declared, validation_completed |
 | 2026-11-04-cwd-reset | 01a1a803-36e4-71d3-8c93-32ef5717cabc | not_required | 1 | yes | none |
 | codex-2026-11-13-broncodw-action-plan | 01a1d716-6f65-7910-9031-267df520dd19 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-13-broncodw-catalog-plan | 01a1d710-e15d-7ef2-badc-2ef500ea0a55 | applied | 1 | no | task_completed, task_started, validation_completed |
@@ -381,7 +386,11 @@
 | codex-2026-11-17-windows-python-requirement | 01a1eba6-f88d-7f93-89cd-ceccb11022ee | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-18-git-upstream-review-fix | 01a1f00a-63fa-79f3-a192-71ecb03bde0f | not_required | 0 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-18-git-upstream-review-guidance | 01a1eff8-d962-7b70-af18-076595441a6b | not_required | 0 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-18-git-worktree-exercise-summary | 01a1f01f-b5f9-7ab3-85d2-df95324746d4 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-18-grade-distribution-cte | 01a1f0ad-5515-79b3-9c15-e2bb53a01890 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-18-pwd-guidance | 01a1f016-8ccb-7b11-ab75-b63c32a1f516 | not_required | 0 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-18-tableau-twb-lineage | 01a1f1a9-b784-7e52-a64b-9d3d8cb25c24 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-18-worktree-removal-diagnosis | 01a1f01b-a70e-7323-89e4-edc39aa9add0 | not_required | 0 | no | task_completed, task_started, validation_completed |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261019-codex | 01a15650-d1a5-7232-a6c2-288c6111d643 | applied | 1 | no | task_completed, task_started, validation_completed |

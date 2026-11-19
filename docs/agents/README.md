@@ -15,7 +15,7 @@ SSO-MANAGE.
 | `chats/` | Topic-based agent discussion logs | Append-only operational record |
 
 Runtime persona files remain under `skills/agents/`. Reusable skills remain
-under `skills/`. The root `AGENTS.md` remains the runtime entrypoint.
+under `.agents/skills/`. The root `AGENTS.md` remains the runtime entrypoint.
 
 ## Load order
 

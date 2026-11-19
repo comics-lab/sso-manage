@@ -161,6 +161,8 @@ The complete persona-to-contract mapping is maintained in
 - Contracts: [`agents/contracts/`](agents/contracts/)
 - Contract collection README: [`agents/contracts/README.md`](agents/contracts/README.md)
 - Reusable skills: [`../.agents/skills/`](../.agents/skills/)
+  - [`tableau-twb-lineage`](../.agents/skills/tableau-twb-lineage/) — decode
+    Tableau TWB/TWBX workbooks into field lineage and SQL-pruning evidence.
 
 ## Oracle and PeopleSoft documentation
 

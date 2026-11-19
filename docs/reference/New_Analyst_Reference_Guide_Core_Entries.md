@@ -524,6 +524,7 @@ The repository does not retain duplicate active skill copies under the former
 | `skills/monitor-action/` | `.agents/skills/monitor-action/` |
 | `skills/oracle-peoplesoft-metadata/` | `.agents/skills/oracle-peoplesoft-metadata/` |
 | `skills/policy-sentinel/` | `.agents/skills/policy-sentinel/` |
+| `skills/tableau-twb-lineage/` | `.agents/skills/tableau-twb-lineage/` |
 | `skills/web-platform/` | `.agents/skills/web-platform/` |
 
 Each bundle retains its `SKILL.md` and any existing `agents/`, `references/`,
