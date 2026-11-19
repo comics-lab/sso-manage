@@ -1,0 +1,56 @@
+worksheet,location_type,pane_id,field_or_expression,detail
+Changelog Sheet,pane,2,,marks=Automatic
+Dictionary Terms,pane,,,marks=Automatic
+FTES,pane,,,marks=Automatic
+FTES,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[:Measure Names]""}"
+FTES,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:COLLEGE:nk]""}"
+FTES,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:Calculation_1325184250405986304:nk]""}"
+FTES,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:Calculation_638666746989625356:nk]"", ""filter-group"": ""7""}"
+FTES,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:DEPARTMENT:nk]""}"
+FTES,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:SUBJECT:nk]""}"
+FTES,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:TERM LDESC (copy)_1837187187307429890:nk]"", ""filter-group"": ""3""}"
+FTES Taught by College - viz % Complete,pane,1,,marks=Automatic
+FTES Taught by College - viz % Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:COLLEGE:nk]"", ""filter-group"": ""19""}"
+FTES Taught by College - viz % Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:Calculation_1325184250405986304:nk]"", ""filter-group"": ""10""}"
+FTES Taught by College - viz % Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:Calculation_638666746989625356:nk]"", ""filter-group"": ""7""}"
+FTES Taught by College - viz % Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:DEPARTMENT:nk]"", ""filter-group"": ""20""}"
+FTES Taught by College - viz % Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:SUBJECT:nk]"", ""filter-group"": ""21""}"
+FTES Taught by College CY - viz Complete,pane,,,marks=Automatic
+FTES Taught by College CY - viz Complete,filter,,Term Buttons (copy)_1862238453020487682; Term Buttons (group) (copy)_1862238453020545027,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (CY Buttons,CY Buttons (group))]""}"
+FTES Taught by College CY - viz Complete,filter,,CY (copy)_1837187187307356160,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (CY.)]""}"
+FTES Taught by College CY - viz Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:COLLEGE:nk]"", ""filter-group"": ""19""}"
+FTES Taught by College CY - viz Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:CY (copy)_1837187187307356160:nk]"", ""filter-group"": ""4""}"
+FTES Taught by College CY - viz Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:DEPARTMENT:nk]"", ""filter-group"": ""20""}"
+FTES Taught by College CY - viz Complete,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:SUBJECT:nk]"", ""filter-group"": ""21""}"
+FTES Taught by College Year and Term,pane,,,marks=Automatic
+FTES Taught by College Year and Term,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[:Measure Names]""}"
+FTES Taught by College Year and Term,filter,,CY (copy)_1837187187307356160,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (CY.)]""}"
+FTES Taught by College Year and Term,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:COLLEGE:nk]"", ""filter-group"": ""17""}"
+FTES Taught by College Year and Term,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:CY (copy)_1837187187307356160:nk]"", ""filter-group"": ""4""}"
+FTES Taught by College Year and Term,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:DEPARTMENT:nk]"", ""filter-group"": ""18""}"
+FTES Taught by College Year and Term,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:SUBJECT:nk]""}"
+FTES Taught by College Year and Term,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:TERM LDESC (copy)_1837187187307429890:nk]"", ""filter-group"": ""3""}"
+FTES Taught for College Year,pane,,,marks=Automatic
+FTES Taught for College Year,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[:Measure Names]""}"
+FTES Taught for College Year,filter,,CY (copy)_1837187187307356160,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (CY.)]""}"
+FTES Taught for College Year,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:COLLEGE:nk]"", ""filter-group"": ""17""}"
+FTES Taught for College Year,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:CY (copy)_1837187187307356160:nk]"", ""filter-group"": ""4""}"
+FTES Taught for College Year,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:DEPARTMENT:nk]"", ""filter-group"": ""18""}"
+FTES Taught for College Year,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:TERM LDESC (copy)_1837187187307429890:nk]"", ""filter-group"": ""3""}"
+Parameter Buttons [DO NOT DOWNLOAD],pane,,,marks=Bar
+Prev Term Button (2),pane,,,marks=Bar
+Prev Term Button (2),filter,,Term Buttons Current (copy)_730709049143791625,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (Term Buttons Current (all))]""}"
+Prev Term Button (2),filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:Calculation_1325184250405986304:nk]"", ""filter-group"": ""10""}"
+Prev Term Button (2),filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:PRIOR_TERM (copy)_730709049126649864:nk]""}"
+Prev Term Button (2),filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:TERM LDESC (copy)_1837187187307429890:nk]""}"
+Prev Term Button (2),filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:Term Buttons (copy)_730709048489459714:nk]""}"
+Previous Term Parameter,pane,,,marks=Bar
+Previous Term Parameter,filter,,Calculation_1325184250405986304; Term Buttons (copy)_730709049120251909,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (Term  ,Term Buttons Previous)]""}"
+Previous Term Parameter,filter,,Term Buttons Current (copy)_730709049143791625,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (Term Buttons Current (all))]""}"
+Previous Term Parameter,filter,,Calculation_1862238452375928832; Term Buttons (group),"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (Term Buttons Current,Term Buttons (group))]""}"
+Previous Term Parameter,filter,,Term Buttons (copy)_730709049120251909,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[Action (Term Buttons Previous)]""}"
+Previous Term Parameter,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:Calculation_1325184250405986304:nk]""}"
+Previous Term Parameter,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:Calculation_638666746989625356:nk]"", ""filter-group"": ""7""}"
+Previous Term Parameter,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:PRIOR_TERM (copy)_730709049126649864:nk]""}"
+Previous Term Parameter,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:PRIOR_TERM:nk]""}"
+Previous Term Parameter,filter,,,"{""class"": ""categorical"", ""column"": ""[federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)].[none:TERM LDESC (copy)_1837187187307429890:nk]"", ""filter-group"": ""3""}"

@@ -1,0 +1,209 @@
+{
+  "workbook": "../sso-Tableau-DEV-active/PROJECTS/FTES_TAUGHT-2026-10-16/FTES_Taught-2026-10-16.twbx",
+  "twb_member": "FTES Taught.twb",
+  "main_datasource": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+  "main_caption": "FTES TAUGHT SQL",
+  "counts": {
+    "datasources": 4,
+    "relations": 34,
+    "worksheets": 10,
+    "dashboards": 6,
+    "zones": 108,
+    "panes": 10,
+    "filters": 47,
+    "columns": 325,
+    "main_columns": 126,
+    "main_metadata_records": 134,
+    "calculations": 151,
+    "groups": 27
+  },
+  "relations": [
+    {
+      "relation": "FTES_TAUGHT_SQL",
+      "text_length": 9747
+    },
+    {
+      "relation": "FTES_TAUGHT CY",
+      "text_length": 2493
+    },
+    {
+      "relation": "CURRENT TERM",
+      "text_length": 243
+    },
+    {
+      "relation": "NEXT TERM",
+      "text_length": 207
+    },
+    {
+      "relation": "PREVIOUS TERM",
+      "text_length": 179
+    },
+    {
+      "relation": "FTES TAUGHT CY",
+      "text_length": 2493
+    },
+    {
+      "relation": "FTES_TAUGHT_SQL",
+      "text_length": 9747
+    },
+    {
+      "relation": "FTES_TAUGHT CY",
+      "text_length": 2493
+    },
+    {
+      "relation": "CURRENT TERM",
+      "text_length": 243
+    },
+    {
+      "relation": "NEXT TERM",
+      "text_length": 207
+    },
+    {
+      "relation": "PREVIOUS TERM",
+      "text_length": 179
+    },
+    {
+      "relation": "FTES TAUGHT CY",
+      "text_length": 2493
+    }
+  ],
+  "source_objects": {
+    "PS_ACAD_GROUP_TBL": [
+      "FTES TAUGHT CY",
+      "FTES_TAUGHT CY",
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_ACAD_ORG_TBL": [
+      "FTES TAUGHT CY",
+      "FTES_TAUGHT CY",
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_ACAD_PLAN": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_ACAD_PLAN_TBL": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_ACAD_PROG": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_CLASS_ATTRIBUTE": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_CLASS_TBL": [
+      "FTES TAUGHT CY",
+      "FTES_TAUGHT CY",
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_CSU_DEGREE_SBR": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_DEGREE_TBL": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_POM_FTES_T_GOAL": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_POM_FTES_Y_GOAL": [
+      "FTES TAUGHT CY",
+      "FTES_TAUGHT CY"
+    ],
+    "PS_SCTN_CMBND": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_STDNT_CAR_TERM": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_STDNT_ENRL": [
+      "FTES_TAUGHT_SQL"
+    ],
+    "PS_TERM_TBL": [
+      "CURRENT TERM",
+      "FTES TAUGHT CY",
+      "FTES_TAUGHT CY",
+      "FTES_TAUGHT_SQL",
+      "NEXT TERM",
+      "PREVIOUS TERM"
+    ]
+  },
+  "worksheets": [
+    {
+      "worksheet": "Changelog Sheet",
+      "datasources": "federated.0dmtrkd1hry7h116fakc207hefcj",
+      "pane_count": 1,
+      "filter_count": 0,
+      "main_used_fields": ""
+    },
+    {
+      "worksheet": "Dictionary Terms",
+      "datasources": "federated.0vs1sv30j7xaxg1dcju6u0exmm09",
+      "pane_count": 1,
+      "filter_count": 0,
+      "main_used_fields": ""
+    },
+    {
+      "worksheet": "FTES",
+      "datasources": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+      "pane_count": 1,
+      "filter_count": 7,
+      "main_used_fields": "COLLEGE; Calculation_1034983494765662208; Calculation_1126462863943970837; Calculation_1325184250405986304; Calculation_44473113642921985; Calculation_638666746989625356; Calculation_911415994024955905; DEPARTMENT; FTES_ACTUALS; FTES_GOAL; SEATS_FILLED; SEATS_OFFERED; SECTION_COUNT; STRM; SUBJECT; TERM LDESC (copy)_1837187187307429890; Term Ldesc (copy)_1837187187307384833"
+    },
+    {
+      "worksheet": "FTES Taught by College - viz % Complete",
+      "datasources": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+      "pane_count": 1,
+      "filter_count": 5,
+      "main_used_fields": "COLLEGE; Calculation_1325184250405986304; Calculation_44473113642921985; Calculation_638666746989625356; DEPARTMENT; FTES_ACTUALS; STRM; SUBJECT; TERM LDESC (copy)_1837187187307429890; Term Ldesc (copy)_1837187187307384833"
+    },
+    {
+      "worksheet": "FTES Taught by College CY - viz Complete",
+      "datasources": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+      "pane_count": 1,
+      "filter_count": 6,
+      "main_used_fields": "COLLEGE; CURRENT_TERM; CY (copy)_1837187187307356160; CY. (Class TBL) (copy) (copy) (copy)_1787366113903452188; CY. (Class TBL) (copy)_1787366113903435802; CY. (copy) (copy)_1787366113900556306; Calculation_1862238452375928832; Calculation_44473113642921985; Calculation_638666746980720647; Calculation_638666746989625356; Calculation_638666746989625356 - Split 1; Calculation_638666746989625356 - Split 2; DEPARTMENT; DESCRSHORT; DESCRSHORT (CURRENT TERM); DESCRSHORT (PREVIOUS TERM); FTES_ACTUALS; NEXT_TERM; STRM; STRM (PS_TERM_TBL); SUBJECT; TERM LDESC (copy)_1837187187307429890; Term Buttons (copy)_1862238453020487682; Term Buttons (group) (copy)_1862238453020545027; Term. - Split 1 (copy) (copy) (copy) (copy)_1787366113902735382; Term. - Split 1 (copy) (copy)_1787366113902604307; Term. - Split 1 (copy)_1787366113899147280; Term. - Split 2 (copy) (copy) (copy) (copy)_1787366113903104025; Term. - Split 2 (copy) (copy)_1787366113903087639; Term. - Split 2 (copy)_1787366113899147281"
+    },
+    {
+      "worksheet": "FTES Taught by College Year and Term",
+      "datasources": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+      "pane_count": 1,
+      "filter_count": 7,
+      "main_used_fields": "ACAD_GROUP; ACAD_ORG; COLLEGE; CY (copy)_1837187187307356160; CY FTES Goal Calculation (copy)_1599622314306072578; Calculation_1250311851550687250; Calculation_1415537682759614467; Calculation_2074189125814472713; Calculation_44473113642921985; Calculation_638666746980720647; Calculation_638666746981998602; Calculation_638666746989625356; Calculation_638666746989625356 - Split 1; Calculation_638666746989625356 - Split 2; Current FTES Actuals (copy)_1599622314379309068; DEPARTMENT; FTES_ACTUALS; FTES_GOAL; POM_REG_TGHT_FTES; POM_REG_TGHT_FTES (Custom SQL Query1); STRM; SUBJECT; TERM LDESC (copy)_1837187187307429890"
+    },
+    {
+      "worksheet": "FTES Taught for College Year",
+      "datasources": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+      "pane_count": 1,
+      "filter_count": 6,
+      "main_used_fields": "COLLEGE; CY (copy)_1837187187307356160; Calculation_1034983494765662208; Calculation_1126462863943970837; Calculation_1325184250405986304; Calculation_44473113642921985; Calculation_638666746989625356; Calculation_638666746989625356 - Split 1; Calculation_638666746989625356 - Split 2; Calculation_911415994024955905; DEPARTMENT; FTES_ACTUALS; FTES_GOAL; STRM; SUBJECT; TERM LDESC (copy)_1837187187307429890; Term Ldesc (copy)_1837187187307384833"
+    },
+    {
+      "worksheet": "Parameter Buttons [DO NOT DOWNLOAD]",
+      "datasources": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+      "pane_count": 1,
+      "filter_count": 0,
+      "main_used_fields": "CY (copy)_1837187187307356160; Calculation_1862238452383461377; Calculation_638666746989625356; Calculation_638666746989625356 - Split 1; Calculation_638666746989625356 - Split 2; STRM; TERM LDESC (copy)_1837187187307429890"
+    },
+    {
+      "worksheet": "Prev Term Button (2)",
+      "datasources": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+      "pane_count": 1,
+      "filter_count": 5,
+      "main_used_fields": "CURRENT_TERM; Calculation_1325184250405986304; Calculation_1862238452383461377; NEXT_TERM; PRIOR_TERM; PRIOR_TERM (copy)_730709049126649864; STRM; STRM (PS_TERM_TBL); TERM LDESC (copy)_1837187187307429890; Term Buttons (copy)_730709048489459714; Term Buttons (copy)_730709049120251909; Term Buttons Current (copy)_730709049143791625; Term Ldesc (copy)_1837187187307384833"
+    },
+    {
+      "worksheet": "Previous Term Parameter",
+      "datasources": "federated.0qq0u5x12uibrc0zsi45c1ti540b (copy 4)",
+      "pane_count": 1,
+      "filter_count": 9,
+      "main_used_fields": "CURRENT_TERM; Calculation_1325184250405986304; Calculation_1862238452375928832; Calculation_638666746989625356; NEXT_TERM; PRIOR_TERM; PRIOR_TERM (copy)_730709049126649864; STRM; STRM (PS_TERM_TBL); TERM LDESC (copy)_1837187187307429890; Term Buttons (copy)_730709049120251909; Term Buttons (group); Term Buttons Current (copy)_730709049143791625; Term Ldesc (copy)_1837187187307384833"
+    }
+  ],
+  "dashboards": [
+    "Changelog",
+    "Data Dictionary",
+    "FTES Taught",
+    "FTES Taught - Viz",
+    "FTES Taught CY",
+    "FTES Taught CY - Viz"
+  ]
+}

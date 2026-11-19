@@ -1,0 +1,127 @@
+field_name,tableau_caption,kind,source_parent,workbook_used,worksheets,dashboards,usage
+ACAD_CAREER,Acad Career,physical,[PS_TERM_TBL],no,,,
+ACAD_GROUP,ACAD_GROUP,physical,[FTES_TAUGHT_SQL],yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; worksheet-reference
+ACAD_GROUP (Custom SQL Query),ACAD_GROUP (Custom SQL Query),physical,[FTES TAUGHT CY],no,,,
+ACAD_GROUP (Custom SQL Query1),ACAD_GROUP (Custom SQL Query1),physical,[FTES_TAUGHT CY],no,,,
+ACAD_ORG,ACAD_ORG,physical,[FTES_TAUGHT_SQL],yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; worksheet-reference
+ACAD_ORG (Custom SQL Query),ACAD_ORG (Custom SQL Query),physical,[FTES TAUGHT CY],no,,,
+ACAD_ORG (Custom SQL Query1),ACAD_ORG (Custom SQL Query1),physical,[FTES_TAUGHT CY],no,,,
+ACAD_YEAR,Acad Year,physical,[PS_TERM_TBL],no,,,
+ACAD_YEAR (CURRENT TERM),ACAD_YEAR (CURRENT TERM),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],no,,,
+ACAD_YEAR (FTES_TAUGHT_SQL),ACAD_YEAR (FTES_TAUGHT_SQL),physical,[FTES_TAUGHT_SQL],no,,,
+ACAD_YEAR (NEXT TERM),ACAD_YEAR (NEXT TERM),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],no,,,
+ACAD_YEAR (PREVIOUS TERM),ACAD_YEAR (PREVIOUS TERM),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],no,,,
+COLLEGE,College,physical,[FTES_TAUGHT_SQL],yes,FTES; FTES Taught by College - viz % Complete; FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year,FTES Taught; FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; dependency; instance; instance; instance; instance; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+COLLEGE (Custom SQL Query),COLLEGE (Custom SQL Query),physical,[FTES TAUGHT CY],no,,,
+COLLEGE (Custom SQL Query1),COLLEGE (Custom SQL Query1),physical,[FTES_TAUGHT CY],no,,,
+CURRENT_TERM,CURRENT_TERM,physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],yes,FTES Taught by College CY - viz Complete; Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz; FTES Taught CY - Viz,dependency; dependency; dependency; worksheet-reference; worksheet-reference; worksheet-reference
+CY (copy)_1837187187307356160,CY.,calculation,,yes,FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year; Parameter Buttons [DO NOT DOWNLOAD],FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; filter; filter; filter; instance; instance; instance; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+CY Buttons (copy)_730709048522706947,CY Previous Button (copy),calculation,,no,,,
+CY FTES Goal Calculation (copy)_1599622314306072578,CY FTES Goal,calculation,,yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; worksheet-reference
+CY. (Class TBL) (copy) (copy) (copy)_1787366113903452188,CY. (Prev Term),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+CY. (Class TBL) (copy) (copy)_1787366113903443995,CY. (Next Term),calculation,,no,,,
+CY. (Class TBL) (copy)_1787366113903435802,CY. (Current Term),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+CY. (copy) (copy)_1787366113900556306,CY. (Class TBL),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+CY. (copy)_1837187187307982851,CY. (copy),calculation,,no,,,
+Calculation_1034983494765662208,TERM GOAL,calculation,,yes,FTES; FTES Taught for College Year,FTES Taught; FTES Taught CY,dependency; dependency; worksheet-reference; worksheet-reference
+Calculation_1126462863943970837,FTES Variance,calculation,,yes,FTES; FTES Taught for College Year,FTES Taught; FTES Taught CY,dependency; dependency; instance; instance; worksheet-reference; worksheet-reference
+Calculation_1250311851529760784,Calendar Year,calculation,,no,,,
+Calculation_1250311851550687250,CY FTES Goal Calculation,calculation,,yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; worksheet-reference
+Calculation_1325184250405986304,Term  ,calculation,,yes,FTES; FTES Taught by College - viz % Complete; FTES Taught for College Year; Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz; FTES Taught CY,dependency; dependency; dependency; dependency; dependency; filter; instance; instance; instance; instance; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+Calculation_1415537682759614467,FTES CY Goal,calculation,,yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; instance; worksheet-reference
+Calculation_1599622314012327937,FTES CY Goals Calc,calculation,,no,,,
+Calculation_1787366113477197825,Calculation1,calculation,,no,,,
+Calculation_1789617915943043072,Updated Term Ldesc,calculation,,no,,,
+Calculation_1862238452375928832,Term Buttons Current,calculation,,yes,FTES Taught by College CY - viz Complete; Previous Term Parameter,FTES Taught; FTES Taught CY - Viz,dependency; dependency; filter; worksheet-reference; worksheet-reference
+Calculation_1862238452383461377,1,calculation,,yes,Parameter Buttons [DO NOT DOWNLOAD]; Prev Term Button (2),FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; instance; instance; worksheet-reference; worksheet-reference
+Calculation_1862238453043859460,PREVIOUS TERM,calculation,,no,,,
+Calculation_2074189125814472713,CY FTES Goals,calculation,,yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; instance; worksheet-reference
+Calculation_2252081315692322816,CY Variance Calc 1,calculation,,no,,,
+Calculation_44473113642921985,FTES Taught Actual,calculation,,yes,FTES; FTES Taught by College - viz % Complete; FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year,FTES Taught; FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; dependency; instance; instance; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+Calculation_638666746980720647,Current FTES Taught,calculation,,yes,FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term,FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; instance; worksheet-reference; worksheet-reference
+Calculation_638666746981998602,FTES Variance CY,calculation,,yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; instance; worksheet-reference
+Calculation_638666746989625356,Term.,calculation,,yes,FTES; FTES Taught by College - viz % Complete; FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year; Parameter Buttons [DO NOT DOWNLOAD]; Previous Term Parameter,FTES Taught; FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; dependency; dependency; dependency; instance; instance; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+Calculation_638666746989625356 - Split 1,Term. - Split 1,calculation,,yes,FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year; Parameter Buttons [DO NOT DOWNLOAD],FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+Calculation_638666746989625356 - Split 2,Term. - Split 2,calculation,,yes,FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year; Parameter Buttons [DO NOT DOWNLOAD],FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+Calculation_730709048800604164,Previous Term Logic,calculation,,no,,,
+Calculation_911415994024955905,Term Goal,calculation,,yes,FTES; FTES Taught for College Year,FTES Taught; FTES Taught CY,dependency; dependency; instance; instance; worksheet-reference; worksheet-reference
+Current FTES Actuals (copy)_1599622314379309068,Current CY FTES Actuals,calculation,,yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; instance; worksheet-reference
+Current FTES Taught (copy)_1599622314372042761,GBA Adjustment ,calculation,,no,,,
+DEPARTMENT,Department,physical,[FTES_TAUGHT_SQL],yes,FTES; FTES Taught by College - viz % Complete; FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year,FTES Taught; FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; dependency; instance; instance; instance; instance; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+DEPARTMENT (Custom SQL Query),DEPARTMENT (Custom SQL Query),physical,[FTES TAUGHT CY],no,,,
+DEPARTMENT (Custom SQL Query1),DEPARTMENT (Custom SQL Query1),physical,[FTES_TAUGHT CY],no,,,
+DESCR,Descr,physical,[PS_TERM_TBL],no,,,
+DESCR (Custom SQL Query1),DESCR (Current Term),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],no,,,
+DESCR (Custom SQL Query1) #1,DESCR (Next Term),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],no,,,
+DESCR (Custom SQL Query1) #2,DESCR (Previous Term),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],no,,,
+DESCRSHORT,Descrshort,physical,[PS_TERM_TBL],yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+DESCRSHORT (CURRENT TERM),DESCRSHORT (CURRENT TERM),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+DESCRSHORT (NEXT TERM),DESCRSHORT (NEXT TERM),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],no,,,
+DESCRSHORT (PREVIOUS TERM),DESCRSHORT (PREVIOUS TERM),physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+FTES_ACTUALS,Ftes Actuals,physical,[FTES_TAUGHT_SQL],yes,FTES; FTES Taught by College - viz % Complete; FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year,FTES Taught; FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; dependency; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+FTES_GOAL,FTES_GOAL,physical,[FTES_TAUGHT_SQL],yes,FTES; FTES Taught by College Year and Term; FTES Taught for College Year,FTES Taught; FTES Taught CY,dependency; dependency; dependency; instance; worksheet-reference; worksheet-reference; worksheet-reference
+FTES_VARIANCE,FTES_VARIANCE,physical,[FTES_TAUGHT_SQL],no,,,
+FTES_VARIANCE - Split 1,Ftes Variance - Split 1,calculation,,no,,,
+FTES_VARIANCE - Split 2,Ftes Variance - Split 2,calculation,,no,,,
+Ftes Variance (copy)_1748522568937660416,Ftes Variance (copy),calculation,,no,,,
+Ftes Variance - Split 2 (copy)_1748522568939393025,Ftes Variance - Split 2 (copy),calculation,,no,,,
+HOLIDAY_SCHEDULE,Holiday Schedule,physical,[PS_TERM_TBL],no,,,
+INSTITUTION (PS_TERM_TBL),Institution (Ps Term Tbl),physical,[PS_TERM_TBL],no,,,
+NEXT_TERM,NEXT_TERM,physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],yes,FTES Taught by College CY - viz Complete; Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz; FTES Taught CY - Viz,dependency; dependency; dependency; worksheet-reference; worksheet-reference; worksheet-reference
+POM_COLLEGE_YEAR,,physical,[FTES TAUGHT CY],no,,,
+POM_COLLEGE_YEAR (Custom SQL Query1),POM_COLLEGE_YEAR (Custom SQL Query1),physical,[FTES_TAUGHT CY],no,,,
+POM_REG_TGHT_FTES,FTES CY Goals,physical,[FTES TAUGHT CY],yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; worksheet-reference
+POM_REG_TGHT_FTES (Custom SQL Query1),POM_REG_TGHT_FTES (Custom SQL Query1),physical,[FTES_TAUGHT CY],yes,FTES Taught by College Year and Term,FTES Taught CY,dependency; instance; worksheet-reference
+PRIOR_TERM,Previous Terms,physical,[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5],yes,Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz,dependency; dependency; instance; worksheet-reference; worksheet-reference
+PRIOR_TERM (copy)_730709049126649864,PRIOR_TERM (Remove Null),calculation,,yes,Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz,dependency; dependency; instance; instance; worksheet-reference; worksheet-reference
+SEATS_FILLED,Seats Filled,physical,[FTES_TAUGHT_SQL],yes,FTES,FTES Taught,dependency; instance; worksheet-reference
+SEATS_OFFERED,Seats Offered,physical,[FTES_TAUGHT_SQL],yes,FTES,FTES Taught,dependency; instance; worksheet-reference
+SECTION_COUNT,Section Count,physical,[FTES_TAUGHT_SQL],yes,FTES,FTES Taught,dependency; instance; worksheet-reference
+SESSION_CODE,Session Code,physical,[PS_TERM_TBL],no,,,
+SIXTY_PCT_DT,Sixty Pct Dt,physical,[PS_TERM_TBL],no,,,
+SSR_SSENRLDISP_BDT,Ssr Ssenrldisp Bdt,physical,[PS_TERM_TBL],no,,,
+SSR_SSENRLDISP_EDT,Ssr Ssenrldisp Edt,physical,[PS_TERM_TBL],no,,,
+SSR_SSPLNRDISP_BDT,Ssr Ssplnrdisp Bdt,physical,[PS_TERM_TBL],no,,,
+SSR_SSPLNRDISP_EDT,Ssr Ssplnrdisp Edt,physical,[PS_TERM_TBL],no,,,
+SSR_SSWHIFADVR_BDT,Ssr Sswhifadvr Bdt,physical,[PS_TERM_TBL],no,,,
+SSR_SSWHIFADVR_EDT,Ssr Sswhifadvr Edt,physical,[PS_TERM_TBL],no,,,
+SSR_SSWHIFPREM_BDT,Ssr Sswhifprem Bdt,physical,[PS_TERM_TBL],no,,,
+SSR_SSWHIFPREM_EDT,Ssr Sswhifprem Edt,physical,[PS_TERM_TBL],no,,,
+SSR_SSWHIFSTD_BDT,Ssr Sswhifstd Bdt,physical,[PS_TERM_TBL],no,,,
+SSR_SSWHIFSTD_EDT,Ssr Sswhifstd Edt,physical,[PS_TERM_TBL],no,,,
+SSR_TRMAC_LAST_DT,Ssr Trmac Last Dt,physical,[PS_TERM_TBL],no,,,
+STRM,Strm,physical,[FTES_TAUGHT_SQL],yes,FTES; FTES Taught by College - viz % Complete; FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year; Parameter Buttons [DO NOT DOWNLOAD]; Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; dependency; dependency; dependency; dependency; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+STRM (Custom SQL Query),STRM (Custom SQL Query),physical,[FTES TAUGHT CY],no,,,
+STRM (Custom SQL Query1),STRM (Custom SQL Query1),physical,[FTES_TAUGHT CY],no,,,
+STRM (PS_TERM_TBL),Strm (Ps Term Tbl),physical,[PS_TERM_TBL],yes,FTES Taught by College CY - viz Complete; Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz; FTES Taught CY - Viz,dependency; dependency; dependency; worksheet-reference; worksheet-reference; worksheet-reference
+SUBJECT,Subject,physical,[FTES_TAUGHT_SQL],yes,FTES; FTES Taught by College - viz % Complete; FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year,FTES Taught; FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; dependency; instance; instance; instance; instance; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+SUBJECT (Custom SQL Query),SUBJECT (Custom SQL Query),physical,[FTES TAUGHT CY],no,,,
+SUBJECT (Custom SQL Query1),SUBJECT (Custom SQL Query1),physical,[FTES_TAUGHT CY],no,,,
+TERM LDESC (copy)_1837187187307429890,TERM SDESC,calculation,,yes,FTES; FTES Taught by College - viz % Complete; FTES Taught by College CY - viz Complete; FTES Taught by College Year and Term; FTES Taught for College Year; Parameter Buttons [DO NOT DOWNLOAD]; Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz; FTES Taught CY; FTES Taught CY - Viz,dependency; dependency; dependency; dependency; dependency; dependency; dependency; dependency; instance; instance; instance; instance; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+TERM_BEGIN_DT,Term Begin Dt,physical,[PS_TERM_TBL],no,,,
+TERM_CATEGORY,Term Category,physical,[PS_TERM_TBL],no,,,
+TERM_END_DT,Term End Dt,physical,[PS_TERM_TBL],no,,,
+TRANSCIPT_DT_PRT,Transcipt Dt Prt,physical,[PS_TERM_TBL],no,,,
+Term   (copy)_1787366111765024768,Term   (copy),calculation,,no,,,
+Term Buttons (copy)_1862238453020487682,CY Buttons,calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; filter; worksheet-reference
+Term Buttons (copy)_730709048489459714,Previous Term Button,calculation,,yes,Prev Term Button (2),FTES Taught - Viz,dependency; instance; worksheet-reference
+Term Buttons (copy)_730709049120251909,Term Buttons Previous,calculation,,yes,Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz,dependency; dependency; filter; instance; worksheet-reference; worksheet-reference
+Term Buttons (copy)_730709049124843526,Term Buttons Next,calculation,,no,,,
+Term Buttons (group),,calculation,,yes,Previous Term Parameter,FTES Taught,dependency; filter; worksheet-reference
+Term Buttons (group) (copy)_1862238453020545027,CY Buttons (group),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; filter; worksheet-reference
+Term Buttons Current (copy)_730709049143791625,Term Buttons Current (all),calculation,,yes,Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz,dependency; dependency; filter; filter; worksheet-reference; worksheet-reference
+Term Ldesc (copy)_1837187187307384833,TERM LDESC,calculation,,yes,FTES; FTES Taught by College - viz % Complete; FTES Taught for College Year; Prev Term Button (2); Previous Term Parameter,FTES Taught; FTES Taught - Viz; FTES Taught CY,dependency; dependency; dependency; dependency; dependency; instance; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference; worksheet-reference
+Term. - Split 1 (copy) (copy) (copy) (copy)_1787366113902735382,Term. - Split 1 (Prev Term),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+Term. - Split 1 (copy) (copy) (copy)_1787366113902616596,Term. - Split 1 (Next Term),calculation,,no,,,
+Term. - Split 1 (copy) (copy)_1787366113902604307,Term. - Split 1 (Current Term),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+Term. - Split 1 (copy)_1787366113899147280,Term. - Split 1 (Class Table Main),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+Term. - Split 2 (copy) (copy) (copy) (copy)_1787366113903104025,Term. - Split 2 (Prev Term),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+Term. - Split 2 (copy) (copy) (copy)_1787366113903095832,Term. - Split 2 (Next Term),calculation,,no,,,
+Term. - Split 2 (copy) (copy)_1787366113903087639,Term. - Split 2 (Current Term),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+Term. - Split 2 (copy)_1787366113899147281,Term. - Split 2 (Class Table Main),calculation,,yes,FTES Taught by College CY - viz Complete,FTES Taught CY - Viz,dependency; worksheet-reference
+USE_DYN_CLASS_DATE,Use Dyn Class Date,physical,[PS_TERM_TBL],no,,,
+Updated Term Ldesc (copy)_1789617915943247873,Updated Term Sdesc,calculation,,no,,,
+WEEKS_OF_INSTRUCT,Weeks Of Instruct,physical,[PS_TERM_TBL],no,,,
+__tableau_internal_object_id__].[FTES_TAUGHT_VWS (BI_REPORT.FTES_TAUGHT_VWS)_2869D8B9F643499EA31A4FEF124411DA,FTES TAUGHT SQL,physical,,no,,,
+__tableau_internal_object_id__].[PS_TERM_TBL (PS_TABLES.PS_TERM_TBL)_2AF08161180C4120865272875374C3C5,PS_TERM_TBL,physical,,no,,,
+__tableau_internal_object_id__].[_9A68C3C522444BA1BAFB0C756B7E4DDA,FTES TAUGHT CY,physical,,no,,,

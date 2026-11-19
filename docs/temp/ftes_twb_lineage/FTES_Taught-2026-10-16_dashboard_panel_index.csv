@@ -1,0 +1,109 @@
+dashboard,zone_id,zone_type,panel_name,worksheet,x,y,width,height
+Changelog,4,layout-basic,,,0,0,100000,100000
+Changelog,3,,Changelog Sheet,Changelog Sheet,800,1000,98400,98000
+Changelog,18,layout-basic,,,0,0,100000,100000
+Changelog,17,layout-flow,,,800,1000,98400,98000
+Changelog,3,,Changelog Sheet,Changelog Sheet,800,1000,98400,98000
+Data Dictionary,4,layout-basic,,,0,0,100000,100000
+Data Dictionary,3,,Dictionary Terms,Dictionary Terms,800,1000,98400,98000
+Data Dictionary,20,layout-basic,,,0,0,100000,100000
+Data Dictionary,19,layout-flow,,,800,1000,98400,98000
+Data Dictionary,3,,Dictionary Terms,Dictionary Terms,800,1000,98400,98000
+FTES Taught,2,layout-basic,,,0,0,100000,100000
+FTES Taught,40,layout-flow,,,593,471,98814,99058
+FTES Taught,35,layout-basic,,,593,471,98814,99058
+FTES Taught,15,layout-flow,,,13704,471,85703,99058
+FTES Taught,4,layout-basic,,,13704,471,85703,99058
+FTES Taught,19,layout-flow,,,13704,471,85703,99058
+FTES Taught,53,,FTES,FTES,13704,471,85703,92824
+FTES Taught,84,,Previous Term Parameter,Previous Term Parameter,13772,73940,85560,25589
+FTES Taught,7,layout-flow,,,593,27055,13111,72474
+FTES Taught,12,text,,,593,27055,13111,21295
+FTES Taught,39,layout-flow,,,593,471,13111,15172
+FTES Taught,58,empty,,,593,471,13111,2000
+FTES Taught,81,layout-flow,,,593,2471,13111,4118
+FTES Taught,87,filter,FTES,FTES,593,2471,13111,3353
+FTES Taught,55,filter,FTES,FTES,593,6589,13111,4412
+FTES Taught,56,filter,FTES,FTES,593,11001,13111,4642
+FTES Taught,61,filter,FTES,FTES,593,15643,13111,11412
+FTES Taught - Viz,4,layout-basic,,,0,0,100000,100000
+FTES Taught - Viz,13,layout-basic,,,615,585,98770,98830
+FTES Taught - Viz,11,layout-flow,,,17171,585,82214,98830
+FTES Taught - Viz,7,layout-flow,,,17171,585,82214,98830
+FTES Taught - Viz,20,,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,17171,585,82214,98830
+FTES Taught - Viz,240,,Prev Term Button (2),Prev Term Button (2),17219,50000,82095,49415
+FTES Taught - Viz,6,text,,,615,28363,16556,21637
+FTES Taught - Viz,18,empty,,,615,50000,16556,49415
+FTES Taught - Viz,218,empty,,,615,585,16556,3727
+FTES Taught - Viz,221,layout-flow,,,615,10306,16556,18057
+FTES Taught - Viz,26,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,615,10306,16556,6067
+FTES Taught - Viz,73,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,615,16373,16556,5775
+FTES Taught - Viz,76,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,615,22148,16556,6215
+FTES Taught - Viz,222,layout-flow,,,615,4312,16556,5994
+FTES Taught - Viz,247,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,615,4312,16556,4167
+FTES Taught - Viz,228,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,772,5327,16361,1753
+FTES Taught - Viz,241,filter,Prev Term Button (2),Prev Term Button (2),772,8493,16361,1783
+FTES Taught - Viz,359,layout-basic,,,0,0,100000,100000
+FTES Taught - Viz,358,layout-flow,,,8000,8000,84000,84000
+FTES Taught - Viz,26,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,615,10306,16556,6067
+FTES Taught - Viz,73,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,615,16373,16556,5775
+FTES Taught - Viz,76,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,615,22148,16556,6215
+FTES Taught - Viz,247,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,615,4312,16556,4167
+FTES Taught - Viz,228,filter,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,772,5327,16361,1753
+FTES Taught - Viz,20,,FTES Taught by College - viz % Complete,FTES Taught by College - viz % Complete,17171,585,82214,98830
+FTES Taught - Viz,6,text,,,615,28363,16556,21637
+FTES Taught - Viz,241,filter,Prev Term Button (2),Prev Term Button (2),772,8493,16361,1783
+FTES Taught - Viz,240,,Prev Term Button (2),Prev Term Button (2),17219,50000,82095,49415
+FTES Taught CY,4,layout-basic,,,0,0,100000,100000
+FTES Taught CY,170,layout-flow,,,640,615,98720,98770
+FTES Taught CY,13,layout-basic,,,640,615,98720,98770
+FTES Taught CY,11,layout-flow,,,16434,615,82926,98770
+FTES Taught CY,7,layout-flow,,,16434,615,82926,98770
+FTES Taught CY,8,layout-flow,,,16434,615,82926,98770
+FTES Taught CY,9,,FTES Taught by College Year and Term,FTES Taught by College Year and Term,16434,615,82926,50846
+FTES Taught CY,17,,FTES Taught for College Year,FTES Taught for College Year,16434,51461,82926,47924
+FTES Taught CY,16,filter,FTES Taught by College Year and Term,FTES Taught by College Year and Term,640,23626,15794,4297
+FTES Taught CY,6,text,,,640,37846,15794,21135
+FTES Taught CY,18,empty,,,640,58981,15794,40404
+FTES Taught CY,19,empty,,,640,615,15794,2702
+FTES Taught CY,77,filter,FTES Taught by College Year and Term,FTES Taught by College Year and Term,640,32462,15794,5384
+FTES Taught CY,74,filter,FTES Taught by College Year and Term,FTES Taught by College Year and Term,640,27923,15794,4539
+FTES Taught CY,180,layout-flow,,,640,3317,15794,20309
+FTES Taught CY,179,text,,,640,3317,15794,2615
+FTES Taught CY,110,filter,FTES Taught by College Year and Term,FTES Taught by College Year and Term,686,8855,15781,4468
+FTES Taught CY,181,,Parameter Buttons [DO NOT DOWNLOAD],Parameter Buttons [DO NOT DOWNLOAD],640,5932,15794,17694
+FTES Taught CY,307,layout-basic,,,0,0,100000,100000
+FTES Taught CY,306,layout-flow,,,640,615,98720,98770
+FTES Taught CY,16,filter,FTES Taught by College Year and Term,FTES Taught by College Year and Term,640,23626,15794,4297
+FTES Taught CY,77,filter,FTES Taught by College Year and Term,FTES Taught by College Year and Term,640,32462,15794,5384
+FTES Taught CY,74,filter,FTES Taught by College Year and Term,FTES Taught by College Year and Term,640,27923,15794,4539
+FTES Taught CY,110,filter,FTES Taught by College Year and Term,FTES Taught by College Year and Term,686,8855,15781,4468
+FTES Taught CY,9,,FTES Taught by College Year and Term,FTES Taught by College Year and Term,16434,615,82926,50846
+FTES Taught CY,179,text,,,640,3317,15794,2615
+FTES Taught CY,181,,Parameter Buttons [DO NOT DOWNLOAD],Parameter Buttons [DO NOT DOWNLOAD],640,5932,15794,17694
+FTES Taught CY,6,text,,,640,37846,15794,21135
+FTES Taught CY,17,,FTES Taught for College Year,FTES Taught for College Year,16434,51461,82926,47924
+FTES Taught CY - Viz,4,layout-basic,,,0,0,100000,100000
+FTES Taught CY - Viz,173,layout-flow,,,615,585,98770,98830
+FTES Taught CY - Viz,13,layout-basic,,,615,585,98770,98830
+FTES Taught CY - Viz,11,layout-flow,,,16843,585,82542,98830
+FTES Taught CY - Viz,7,layout-flow,,,16843,585,82542,98830
+FTES Taught CY - Viz,8,layout-flow,,,16843,585,82542,98830
+FTES Taught CY - Viz,27,,FTES Taught by College CY - viz Complete,FTES Taught by College CY - viz Complete,16843,585,82542,98830
+FTES Taught CY - Viz,6,text,,,615,38520,16228,19443
+FTES Taught CY - Viz,18,empty,,,615,57963,16228,41452
+FTES Taught CY - Viz,19,empty,,,615,585,16228,2628
+FTES Taught CY - Viz,30,filter,FTES Taught by College CY - viz Complete,FTES Taught by College CY - viz Complete,615,23389,16228,5044
+FTES Taught CY - Viz,80,filter,FTES Taught by College CY - viz Complete,FTES Taught by College CY - viz Complete,615,28433,16228,4897
+FTES Taught CY - Viz,83,filter,FTES Taught by College CY - viz Complete,FTES Taught by College CY - viz Complete,615,33330,16228,5190
+FTES Taught CY - Viz,171,,Parameter Buttons [DO NOT DOWNLOAD],Parameter Buttons [DO NOT DOWNLOAD],615,6210,16228,17179
+FTES Taught CY - Viz,180,text,,,615,3213,16228,2997
+FTES Taught CY - Viz,306,layout-basic,,,0,0,100000,100000
+FTES Taught CY - Viz,305,layout-flow,,,8000,8000,84000,84000
+FTES Taught CY - Viz,30,filter,FTES Taught by College CY - viz Complete,FTES Taught by College CY - viz Complete,615,23389,16228,5044
+FTES Taught CY - Viz,80,filter,FTES Taught by College CY - viz Complete,FTES Taught by College CY - viz Complete,615,28433,16228,4897
+FTES Taught CY - Viz,83,filter,FTES Taught by College CY - viz Complete,FTES Taught by College CY - viz Complete,615,33330,16228,5190
+FTES Taught CY - Viz,27,,FTES Taught by College CY - viz Complete,FTES Taught by College CY - viz Complete,16843,585,82542,98830
+FTES Taught CY - Viz,180,text,,,615,3213,16228,2997
+FTES Taught CY - Viz,171,,Parameter Buttons [DO NOT DOWNLOAD],Parameter Buttons [DO NOT DOWNLOAD],615,6210,16228,17179
+FTES Taught CY - Viz,6,text,,,615,38520,16228,19443
