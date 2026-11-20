@@ -1,6 +1,6 @@
 {
   "agent_counts": {
-    "Arthur": 181,
+    "Arthur": 191,
     "agent_app_documentation": 2,
     "agent_basic": 9,
     "agent_controller": 10,
@@ -15,52 +15,52 @@
     "BRONCODW_Read_Only_Query_Agent": 28,
     "Basic_Agent": 9,
     "Controller_Agent": 9,
-    "Managing_Agent": 244,
+    "Managing_Agent": 254,
     "Oracle_PeopleSoft_Metadata_Agent": 16,
     "Programming_Agent": 34,
     "Usage_Accounting_Agent": 1
   },
   "decision_governance_counts": {
-    "applied": 179,
+    "applied": 184,
     "not_required": 13
   },
   "decision_type_counts": {
-    "implementation": 143,
+    "implementation": 147,
     "other": 10,
-    "policy": 37,
+    "policy": 38,
     "routing": 4
   },
   "event_counts": {
     "agent_loaded": 11,
     "agent_routed": 11,
     "contract_applied": 11,
-    "decision_recorded": 194,
+    "decision_recorded": 199,
     "error_escalated": 4,
     "error_resolved": 3,
-    "governance_declared": 229,
-    "session_closed": 48,
-    "session_started": 39,
+    "governance_declared": 234,
+    "session_closed": 49,
+    "session_started": 40,
     "skill_loaded": 13,
-    "task_completed": 264,
-    "task_started": 277,
-    "tool_completed": 1995,
+    "task_completed": 268,
+    "task_started": 281,
+    "tool_completed": 2084,
     "validation_completed": 44
   },
   "event_ledger": "logs/agent_events/agent-events.jsonl",
-  "generated_at": "2026-11-20T17:46:13.006619+00:00",
+  "generated_at": "2026-11-20T19:49:06.435551+00:00",
   "governance_status_counts": {
-    "applied": 202,
-    "missing": 153,
+    "applied": 206,
+    "missing": 157,
     "not_required": 27
   },
-  "record_count": 3143,
+  "record_count": 3252,
   "redaction": "Aggregates and identifiers only; no prompts, tool content, SQL, PII, credentials, or hidden reasoning.",
-  "session_count": 63,
+  "session_count": 67,
   "skill_counts": {
     "AGENTS-Managing": 2,
     "SQL_Cookbook": 56,
     "app-coding": 8,
-    "app-documentation": 60,
+    "app-documentation": 62,
     "not_required": 67,
     "openai-docs": 23,
     "openai-docs+plugin-management": 1,
@@ -68,10 +68,10 @@
     "plugin-management": 4,
     "policy-sentinel": 16,
     "skill-creator": 5,
-    "tableau-twb-lineage": 6,
+    "tableau-twb-lineage": 14,
     "web-platform": 3
   },
-  "task_count": 382,
+  "task_count": 390,
   "tasks": [
     {
       "actual_agent": "agent_managing",
@@ -4077,6 +4077,70 @@
       "actual_agent": null,
       "actual_contracts": [],
       "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 29,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1fa1e-4524-78c0-ba0d-8bd91d38a2f0"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 7,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1fa29-e086-7163-ac32-8480cb543d46"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 9,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1fa4d-94cc-7bd0-a843-779a6d6ccf17"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 52,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1fa6d-cc83-7eb1-ad30-dec459ab7029"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
       "complete": true,
       "decision_count": 1,
       "event_count": 5,
@@ -5002,6 +5066,74 @@
       "schema_version": 2,
       "session_id": "codex-2026-11-19-install-tableau-twb-lineage",
       "task_id": "01a1f51a-faae-7a31-adde-f92f2179b9c3"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "codex-2026-11-20-grade-distribution-environment-rule",
+      "task_id": "01a1fa29-e086-7163-ac32-8480cb543d46"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "codex-2026-11-20-grade-distribution-inventory",
+      "task_id": "01a1fa1e-4524-78c0-ba0d-8bd91d38a2f0"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 2,
+      "event_count": 4,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "codex-2026-11-20-grade-distribution-odi-sql",
+      "task_id": "01a1fa6d-cc83-7eb1-ad30-dec459ab7029"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "codex-2026-11-20-grade-distribution-runbook",
+      "task_id": "01a1fa4d-94cc-7bd0-a843-779a6d6ccf17"
     },
     {
       "actual_agent": null,
@@ -6761,5 +6893,5 @@
     "available": false,
     "record_count": 0
   },
-  "v2_task_count": 381
+  "v2_task_count": 389
 }
