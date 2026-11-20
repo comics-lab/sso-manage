@@ -62,6 +62,33 @@ single legacy SQL statement:
 
 ## Repository implementation
 
+The complete workflow is portable from this repository. The preferred single
+entry point is:
+
+```bash
+python3 .agents/skills/tableau-twb-lineage/scripts/run_complete_runtime_analysis.py \
+  --workbook "/path/to/Workbook.twbx" \
+  --output-dir "/path/to/workbook-analysis" \
+  --pdf
+```
+
+`--pdf` is optional and requires `pandoc` and `xelatex`. Without it, the
+workflow still produces the complete Markdown/XML/CSV/JSON/SVG evidence set.
+The scripts use Python’s standard library; no `~/.codex` files or neighboring
+Tableau projects are required.
+
+The reusable scripts are stored in this skill’s `scripts/` directory:
+
+- `run_complete_runtime_analysis.py` — portable end-to-end entry point;
+- `analyze_workbook.py` — TWB/TWBX XML, datasource, worksheet, dashboard,
+  relationship, filter, index, and SVG generation;
+- `extract_twb_lineage.py` — field/calc lineage JSON and CSV extraction;
+- `build_runbook.py` — project Markdown assembly with relative-link rewriting;
+- `build_twb_project_inventory.py` — retained compatible inventory utility from
+  the earlier FTES analysis;
+- `build_ftes_sql_artifacts.py` — retained FTES-specific legacy/CTE SQL helper;
+  it is not required for unrelated Tableau workbooks.
+
 Run the bundled extractor:
 
 ```bash

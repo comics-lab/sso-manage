@@ -57,6 +57,23 @@ workbook; all outputs go to the approved working directory.
     exist, a PDF runbook. Include the prompt, method, limitations, indexes,
     SQL artifacts, diagrams, and validation results.
 
+## Portable entry point
+
+From an SSO-MANAGE clone, run:
+
+```bash
+python3 .agents/skills/tableau-twb-lineage/scripts/run_complete_runtime_analysis.py \
+  --workbook "/path/to/Workbook.twbx" \
+  --output-dir "/path/to/workbook-analysis" \
+  --pdf
+```
+
+The entry point accepts `.twb` and `.twbx`, extracts or parses the workbook,
+creates the datasource/worksheet/dashboard/filter/relationship evidence,
+runs lineage extraction for every substantive datasource, and assembles the
+runbook. Omit `--pdf` when `pandoc`/`xelatex` are unavailable. It never reads
+other Tableau projects unless they are explicitly supplied as the workbook.
+
 ## Minimum output set
 
 The target directory should contain, as applicable:

@@ -57,4 +57,7 @@ requested, diagrams, prompt/action notes, and an assembled runbook. Ambiguous
 scope, conflicting environment instructions, or uncertain join semantics must
 be clarified before derived SQL or relationship claims are made. Static
 analysis must remain distinct from live Oracle, ODI, Tableau, Hyper, or Excel
-operations.
+operations. Prefer the repository-contained entry point
+`.agents/skills/tableau-twb-lineage/scripts/run_complete_runtime_analysis.py`;
+do not depend on project-local copies of the analysis scripts or files under
+`~/.codex`.

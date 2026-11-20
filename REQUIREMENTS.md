@@ -148,6 +148,17 @@ The maintained Python utilities use the standard library unless a specific
 script documents an optional dependency. Do not create a broad Python
 environment merely because this repository contains Python scripts.
 
+### Tableau workbook runtime analysis
+
+The repository-contained `tableau-twb-lineage` workflow is portable from a
+clone. Its analysis scripts use only Python 3.10+ standard-library modules and
+do not require files from `~/.codex`, Tableau Desktop, Tableau Server, Oracle,
+ODI, Hyper tooling, or neighboring Tableau projects. The single entry point is
+`.agents/skills/tableau-twb-lineage/scripts/run_complete_runtime_analysis.py`.
+
+`pandoc` and `xelatex` are optional and are required only when the `--pdf`
+option is used. `poppler-utils` is optional for PDF metadata/rendering checks.
+
 On Ubuntu/Debian, the conditional documentation baseline is:
 
 ```bash
