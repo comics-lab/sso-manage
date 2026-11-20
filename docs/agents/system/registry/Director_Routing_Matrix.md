@@ -21,6 +21,7 @@ Provide deterministic routing rules from user intent to agents, workflows, and r
 | code change, bug, error, build, application module, service, package | Application Coding | `app-coding` | Prefer minimal, tested changes |
 | runbook, documentation, docs sync, operational guide | Application Documentation | `app-documentation` | Keep docs tied to actual code behavior |
 | Tableau, TWB, TWBX, workbook lineage, worksheet fields, dashboard fields, Tableau SQL pruning, complete runtime analysis of Tableau workbook | Tableau Workbook Lineage Workflow | `tableau-twb-lineage` | Require exact workbook and writable target; invoke the repository-contained `run_complete_runtime_analysis.py`; use only supplied workbook evidence |
+| REQUIREMENTS.md, environment check, missing tools, PATH audit, relative paths, absolute paths, apt, winget, toolchain verification | Requirements and Path Audit | `requirements-audit` | Run the report-only checker; preserve clone-safe relative links; require explicit approval before installation or profile/PATH changes |
 | library, ingest, catalog, source inventory, index | Library Ingest | `library-ingest` | Use for ingestion and source catalog workflows |
 | web, API, platform, access, index service | Web Platform | `web-platform` | Use for web/API/platform surfaces |
 | monitor, alert, schedule, provider, action, incident automation | Monitor and Action | `monitor-action` | Separate detection from action when possible |

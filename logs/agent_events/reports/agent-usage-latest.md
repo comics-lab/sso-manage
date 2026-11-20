@@ -1,14 +1,14 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-11-20T21:31:42.995570+00:00
+> Generated: 2026-11-20T21:48:50.547144+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 3337
-- Sessions: 70
-- Tasks: 396
-- Schema-v2 tasks: 395
+- Event records: 3362
+- Sessions: 72
+- Tasks: 400
+- Schema-v2 tasks: 399
 - Complete schema-v2 tasks: 29
 
 ## Event Counts
@@ -18,23 +18,23 @@
 | agent_loaded | 11 |
 | agent_routed | 11 |
 | contract_applied | 11 |
-| decision_recorded | 202 |
+| decision_recorded | 204 |
 | error_escalated | 4 |
 | error_resolved | 3 |
-| governance_declared | 237 |
-| session_closed | 52 |
-| session_started | 43 |
+| governance_declared | 239 |
+| session_closed | 53 |
+| session_started | 44 |
 | skill_loaded | 13 |
-| task_completed | 271 |
-| task_started | 284 |
-| tool_completed | 2151 |
+| task_completed | 273 |
+| task_started | 286 |
+| tool_completed | 2166 |
 | validation_completed | 44 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 197 |
+| Arthur | 201 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
@@ -58,7 +58,7 @@
 | plugin-management | 4 |
 | policy-sentinel | 16 |
 | skill-creator | 5 |
-| tableau-twb-lineage | 20 |
+| tableau-twb-lineage | 24 |
 | web-platform | 3 |
 
 ## Contract Counts
@@ -69,7 +69,7 @@
 | BRONCODW_Read_Only_Query_Agent | 28 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 260 |
+| Managing_Agent | 264 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
 | Usage_Accounting_Agent | 1 |
@@ -78,15 +78,15 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 209 |
-| missing | 160 |
-| not_required | 27 |
+| applied | 210 |
+| missing | 162 |
+| not_required | 28 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 150 |
+| implementation | 152 |
 | other | 10 |
 | policy | 38 |
 | routing | 4 |
@@ -95,8 +95,8 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 187 |
-| not_required | 13 |
+| applied | 188 |
+| not_required | 14 |
 
 ## Task Coverage
 
@@ -351,6 +351,8 @@
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fa96-5c7f-7352-a577-bd928be2f068 | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1facc-7d0c-74a0-807d-3d9243ef7a2f | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fad7-4ede-7df2-a94d-0c2f29877c5d | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fae3-6f73-7fc3-9e5c-f08435b7452f | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1faea-9ed0-77f0-b748-d683b59543d5 | missing | 0 | no | governance_declared, validation_completed |
 | 2026-11-04-cwd-reset | 01a1a803-36e4-71d3-8c93-32ef5717cabc | not_required | 1 | yes | none |
 | codex-2026-11-13-broncodw-action-plan | 01a1d716-6f65-7910-9031-267df520dd19 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-13-broncodw-catalog-plan | 01a1d710-e15d-7ef2-badc-2ef500ea0a55 | applied | 1 | no | task_completed, task_started, validation_completed |
@@ -413,6 +415,8 @@
 | codex-2026-11-20-grade-distribution-runbook | 01a1fa4d-94cc-7bd0-a843-779a6d6ccf17 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-new-ftes-twbx | 01a1fa96-5c7f-7352-a577-bd928be2f068 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-tableau-runtime-analysis-skill | 01a1facc-7d0c-74a0-807d-3d9243ef7a2f | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-20-tableau-runtime-portability-audit | 01a1fae3-6f73-7fc3-9e5c-f08435b7452f | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-20-tableau-runtime-portability-upgrade | 01a1faea-9ed0-77f0-b748-d683b59543d5 | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261019-codex | 01a15650-d1a5-7232-a6c2-288c6111d643 | applied | 1 | no | task_completed, task_started, validation_completed |

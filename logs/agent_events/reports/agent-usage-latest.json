@@ -1,6 +1,6 @@
 {
   "agent_counts": {
-    "Arthur": 197,
+    "Arthur": 201,
     "agent_app_documentation": 2,
     "agent_basic": 9,
     "agent_controller": 10,
@@ -15,17 +15,17 @@
     "BRONCODW_Read_Only_Query_Agent": 28,
     "Basic_Agent": 9,
     "Controller_Agent": 9,
-    "Managing_Agent": 260,
+    "Managing_Agent": 264,
     "Oracle_PeopleSoft_Metadata_Agent": 16,
     "Programming_Agent": 34,
     "Usage_Accounting_Agent": 1
   },
   "decision_governance_counts": {
-    "applied": 187,
-    "not_required": 13
+    "applied": 188,
+    "not_required": 14
   },
   "decision_type_counts": {
-    "implementation": 150,
+    "implementation": 152,
     "other": 10,
     "policy": 38,
     "routing": 4
@@ -34,28 +34,28 @@
     "agent_loaded": 11,
     "agent_routed": 11,
     "contract_applied": 11,
-    "decision_recorded": 202,
+    "decision_recorded": 204,
     "error_escalated": 4,
     "error_resolved": 3,
-    "governance_declared": 237,
-    "session_closed": 52,
-    "session_started": 43,
+    "governance_declared": 239,
+    "session_closed": 53,
+    "session_started": 44,
     "skill_loaded": 13,
-    "task_completed": 271,
-    "task_started": 284,
-    "tool_completed": 2151,
+    "task_completed": 273,
+    "task_started": 286,
+    "tool_completed": 2166,
     "validation_completed": 44
   },
   "event_ledger": "logs/agent_events/agent-events.jsonl",
-  "generated_at": "2026-11-20T21:31:42.995570+00:00",
+  "generated_at": "2026-11-20T21:48:50.547144+00:00",
   "governance_status_counts": {
-    "applied": 209,
-    "missing": 160,
-    "not_required": 27
+    "applied": 210,
+    "missing": 162,
+    "not_required": 28
   },
-  "record_count": 3337,
+  "record_count": 3362,
   "redaction": "Aggregates and identifiers only; no prompts, tool content, SQL, PII, credentials, or hidden reasoning.",
-  "session_count": 70,
+  "session_count": 72,
   "skill_counts": {
     "AGENTS-Managing": 2,
     "SQL_Cookbook": 56,
@@ -68,10 +68,10 @@
     "plugin-management": 4,
     "policy-sentinel": 16,
     "skill-creator": 5,
-    "tableau-twb-lineage": 20,
+    "tableau-twb-lineage": 24,
     "web-platform": 3
   },
-  "task_count": 396,
+  "task_count": 400,
   "tasks": [
     {
       "actual_agent": "agent_managing",
@@ -4189,6 +4189,38 @@
       "actual_agent": null,
       "actual_contracts": [],
       "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 5,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1fae3-6f73-7fc3-9e5c-f08435b7452f"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 14,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a1faea-9ed0-77f0-b748-d683b59543d5"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
       "complete": true,
       "decision_count": 1,
       "event_count": 5,
@@ -5233,6 +5265,40 @@
       "schema_version": 2,
       "session_id": "codex-2026-11-20-tableau-runtime-analysis-skill",
       "task_id": "01a1facc-7d0c-74a0-807d-3d9243ef7a2f"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "codex-2026-11-20-tableau-runtime-portability-audit",
+      "task_id": "01a1fae3-6f73-7fc3-9e5c-f08435b7452f"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "applied",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "codex-2026-11-20-tableau-runtime-portability-upgrade",
+      "task_id": "01a1faea-9ed0-77f0-b748-d683b59543d5"
     },
     {
       "actual_agent": null,
@@ -6992,5 +7058,5 @@
     "available": false,
     "record_count": 0
   },
-  "v2_task_count": 395
+  "v2_task_count": 399
 }

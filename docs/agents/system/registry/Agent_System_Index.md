@@ -18,6 +18,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | `docs/agents/system/registry/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
 | `.agents/skills/tableau-twb-lineage/references/complete_runtime_analysis.md` | Required package-independent workflow for a complete Tableau workbook runtime analysis |
 | `.agents/skills/tableau-twb-lineage/scripts/run_complete_runtime_analysis.py` | Portable one-command Tableau TWB/TWBX analysis and runbook entry point |
+| `.agents/skills/requirements-audit/` | Requirements, environment, external-path, and installation-guidance audit skill |
 | `docs/agents/system/governance/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
 | `docs/agents/system/runbooks/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
 | `docs/agents/system/runbooks/Agent_Invocation_and_Accounting_Runbook.md` | Portable CLI/VS Code event attribution and usage-record procedure |

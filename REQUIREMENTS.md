@@ -27,6 +27,38 @@ plugin approval, MCP connections, VPN state, and other machine-local state are
 rebuilt and verified on each computer; they are never copied into this file or
 committed to Git.
 
+## Path resolution and requirements auditing
+
+Repository-relative paths and Markdown links are intentional and must remain
+relative so a clone works on another machine. Do not convert internal links to
+the current workstation’s absolute path. For commands that cross repository or
+machine boundaries, resolve and display the absolute path at runtime:
+
+```bash
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+ORACLE_ROOT="$(cd "$REPO_ROOT/../../../Oracle" && pwd)"
+```
+
+External locations such as Oracle SQLcl, `tnsnames.ora`, `TNS_ADMIN`, VPN
+clients, Windows installations, and Codex state are machine-specific. The
+operator must supply or approve their locations; they must not be copied into
+the repository.
+
+Run the report-only requirements and path audit with:
+
+```bash
+python3 .agents/skills/requirements-audit/scripts/check_requirements.py \
+  --repo-root "$REPO_ROOT" \
+  --report-out "docs/Requirements_Audit_$(date +%F).md" \
+  --emit-install-commands
+```
+
+The checker locates tools, checks documented environment variables without
+printing their values, resolves external paths, and flags absolute or stale
+references in tracked instruction files. It never installs packages or edits
+PATH/profile files. Review its generated `apt` or PowerShell `winget` commands
+before executing them.
+
 ## Part I — Windows 11
 
 ### Host baseline

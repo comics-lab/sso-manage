@@ -61,3 +61,9 @@ operations. Prefer the repository-contained entry point
 `.agents/skills/tableau-twb-lineage/scripts/run_complete_runtime_analysis.py`;
 do not depend on project-local copies of the analysis scripts or files under
 `~/.codex`.
+
+When Richard asks to check `REQUIREMENTS.md`, verify the environment, or audit
+relative/absolute paths, route to the repository-local `requirements-audit`
+skill. Preserve clone-safe repository-relative links, resolve external paths at
+runtime, and use its report-only checker before proposing package installation.
+Do not install software or modify profiles/PATH without explicit instruction.
