@@ -16,6 +16,7 @@ This is the quick map for Arthur's agent operating system in the Manage repo. Us
 | `docs/agents/system/diagrams/Agent_Workflow_Diagram.md` | Mermaid workflow showing how agents, skills, contracts, and guardrails interact |
 | `docs/agents/system/registry/Agent_Registry.md` | Canonical list of available agents, where they live, what they do, and which skills/contracts they use |
 | `docs/agents/system/registry/Director_Routing_Matrix.md` | Deterministic routing table from user intent/keywords to the right agent or workflow |
+| `.agents/skills/tableau-twb-lineage/references/complete_runtime_analysis.md` | Required package-independent workflow for a complete Tableau workbook runtime analysis |
 | `docs/agents/system/governance/Agent_Governance_Audit.md` | Current consistency audit for runtime identity, active pairings, references, and legacy artifacts |
 | `docs/agents/system/runbooks/Extended_Logging_Runbook.md` | Explicit entry, exit, redaction, and retention rules for detail and extended logging |
 | `docs/agents/system/runbooks/Agent_Invocation_and_Accounting_Runbook.md` | Portable CLI/VS Code event attribution and usage-record procedure |

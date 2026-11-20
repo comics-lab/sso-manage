@@ -20,6 +20,7 @@ Provide deterministic routing rules from user intent to agents, workflows, and r
 | python script, shell script, bash, powershell, ps1, utility script, local tool, saved automation | Programming Agent | `app-coding` | Use for standalone scripts Arthur may save and reuse |
 | code change, bug, error, build, application module, service, package | Application Coding | `app-coding` | Prefer minimal, tested changes |
 | runbook, documentation, docs sync, operational guide | Application Documentation | `app-documentation` | Keep docs tied to actual code behavior |
+| Tableau, TWB, TWBX, workbook lineage, worksheet fields, dashboard fields, Tableau SQL pruning, complete runtime analysis of Tableau workbook | Tableau Workbook Lineage Workflow | `tableau-twb-lineage` | Require the exact workbook and a writable target directory; use the package-independent complete runtime analysis workflow |
 | library, ingest, catalog, source inventory, index | Library Ingest | `library-ingest` | Use for ingestion and source catalog workflows |
 | web, API, platform, access, index service | Web Platform | `web-platform` | Use for web/API/platform surfaces |
 | monitor, alert, schedule, provider, action, incident automation | Monitor and Action | `monitor-action` | Separate detection from action when possible |

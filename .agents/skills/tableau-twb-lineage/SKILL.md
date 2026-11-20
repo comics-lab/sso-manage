@@ -1,13 +1,24 @@
 ---
 name: tableau-twb-lineage
-description: Decode Tableau .twb/.twbx workbooks into datasource field lineage, worksheet and dashboard usage, calculation dependencies, and SQL-pruning inputs.
+description: Perform a complete, package-independent runtime analysis of a Tableau .twb/.twbx workbook, including XML structure, datasource lineage, SQL, filters, relationships, worksheet/dashboard usage, diagrams, and a reproducible runbook.
 ---
 
-# Tableau TWB lineage
+# Complete runtime analysis of a Tableau workbook
 
-Use this skill when a Tableau workbook must be inspected to determine which
-source fields are actually used, where they are used, and which calculations,
-filters, worksheets, panes, dashboard zones, or sets depend on them.
+Use this skill when a Tableau workbook must be fully inspected and documented.
+The canonical workflow name is **complete runtime analysis of Tableau
+workbook**. It is self-contained: analyze only the workbook supplied for the
+current request and do not reuse previous Tableau project data as evidence.
+The target project directory and the `.twb`/`.twbx` input are required.
+
+If either is missing, ask for it before starting. If the requested output,
+environment routing, datasource scope, or relationship interpretation is
+ambiguous or contradictory, ask for clarification before generating derived
+SQL or diagrams. Read-only static package analysis may proceed only when the
+scope is clear.
+
+For the complete workflow, read
+[`references/complete_runtime_analysis.md`](references/complete_runtime_analysis.md).
 
 ## Required workflow
 

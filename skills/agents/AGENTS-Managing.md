@@ -40,3 +40,21 @@ Use this agent when Richard asks for repo management, all-repo coordination, age
 4. State assumptions and approval boundaries.
 5. Execute only the approved local changes.
 6. Update logs with decisions and changed artifacts.
+
+## Tableau Workbook Runtime Analysis Routing
+
+When Richard asks for a “complete runtime analysis of Tableau workbook,” or
+requests the equivalent full `.twb`/`.twbx` breakout, route the work to the
+`tableau-twb-lineage` skill and follow its complete-runtime-analysis reference.
+Before work begins, confirm the exact workbook and a writable target working
+directory. Ask for the missing item rather than selecting a nearby workbook or
+reusing a previous Tableau project.
+
+The workflow is package-independent and starts from the supplied workbook. It
+must produce the XML/datasource/worksheet/dashboard breakout, lineage and
+relationship indexes, exact SQL plus explicitly labeled derived SQL when
+requested, diagrams, prompt/action notes, and an assembled runbook. Ambiguous
+scope, conflicting environment instructions, or uncertain join semantics must
+be clarified before derived SQL or relationship claims are made. Static
+analysis must remain distinct from live Oracle, ODI, Tableau, Hyper, or Excel
+operations.

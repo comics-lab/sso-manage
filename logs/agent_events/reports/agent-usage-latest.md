@@ -1,14 +1,14 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-11-20T19:49:06.435551+00:00
+> Generated: 2026-11-20T20:48:50.354295+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 3252
-- Sessions: 67
-- Tasks: 390
-- Schema-v2 tasks: 389
+- Event records: 3291
+- Sessions: 68
+- Tasks: 392
+- Schema-v2 tasks: 391
 - Complete schema-v2 tasks: 29
 
 ## Event Counts
@@ -18,23 +18,23 @@
 | agent_loaded | 11 |
 | agent_routed | 11 |
 | contract_applied | 11 |
-| decision_recorded | 199 |
+| decision_recorded | 200 |
 | error_escalated | 4 |
 | error_resolved | 3 |
-| governance_declared | 234 |
-| session_closed | 49 |
-| session_started | 40 |
+| governance_declared | 235 |
+| session_closed | 50 |
+| session_started | 41 |
 | skill_loaded | 13 |
-| task_completed | 268 |
-| task_started | 281 |
-| tool_completed | 2084 |
+| task_completed | 269 |
+| task_started | 282 |
+| tool_completed | 2117 |
 | validation_completed | 44 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 191 |
+| Arthur | 193 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
@@ -58,7 +58,7 @@
 | plugin-management | 4 |
 | policy-sentinel | 16 |
 | skill-creator | 5 |
-| tableau-twb-lineage | 14 |
+| tableau-twb-lineage | 16 |
 | web-platform | 3 |
 
 ## Contract Counts
@@ -69,7 +69,7 @@
 | BRONCODW_Read_Only_Query_Agent | 28 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 254 |
+| Managing_Agent | 256 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
 | Usage_Accounting_Agent | 1 |
@@ -78,15 +78,15 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 206 |
-| missing | 157 |
+| applied | 207 |
+| missing | 158 |
 | not_required | 27 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 147 |
+| implementation | 148 |
 | other | 10 |
 | policy | 38 |
 | routing | 4 |
@@ -95,7 +95,7 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 184 |
+| applied | 185 |
 | not_required | 13 |
 
 ## Task Coverage
@@ -348,6 +348,7 @@
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fa29-e086-7163-ac32-8480cb543d46 | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fa4d-94cc-7bd0-a843-779a6d6ccf17 | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fa6d-cc83-7eb1-ad30-dec459ab7029 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fa96-5c7f-7352-a577-bd928be2f068 | missing | 0 | no | governance_declared, validation_completed |
 | 2026-11-04-cwd-reset | 01a1a803-36e4-71d3-8c93-32ef5717cabc | not_required | 1 | yes | none |
 | codex-2026-11-13-broncodw-action-plan | 01a1d716-6f65-7910-9031-267df520dd19 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-13-broncodw-catalog-plan | 01a1d710-e15d-7ef2-badc-2ef500ea0a55 | applied | 1 | no | task_completed, task_started, validation_completed |
@@ -407,6 +408,7 @@
 | codex-2026-11-20-grade-distribution-inventory | 01a1fa1e-4524-78c0-ba0d-8bd91d38a2f0 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-grade-distribution-odi-sql | 01a1fa6d-cc83-7eb1-ad30-dec459ab7029 | applied | 2 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-grade-distribution-runbook | 01a1fa4d-94cc-7bd0-a843-779a6d6ccf17 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-20-new-ftes-twbx | 01a1fa96-5c7f-7352-a577-bd928be2f068 | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261019-codex | 01a15650-d1a5-7232-a6c2-288c6111d643 | applied | 1 | no | task_completed, task_started, validation_completed |
