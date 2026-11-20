@@ -28,6 +28,27 @@ filters, worksheets, panes, dashboard zones, or sets depend on them.
 8. Validate the extraction counts and review unresolved or stale workbook
    fields before changing production-facing SQL.
 
+## ODI relationship-graph handoff
+
+When a datasource is represented by Tableau logical relationships instead of a
+single legacy SQL statement:
+
+1. Read `object-graph/objects` and capture each source or custom-SQL relation
+   as an ODI source-object candidate.
+2. Read `object-graph/relationships` and preserve every endpoint and nested
+   expression as a join-key record.
+3. Do not infer `INNER` versus `LEFT` from the presence of a relationship. If
+   a flattened Oracle query is required, choose and document a join-type
+   assumption, then validate it against the Tableau extract.
+4. Extract datasource and worksheet filters separately. A filter on an
+   extract/live datasource must either be implemented in Oracle or explicitly
+   annotated as remaining in Tableau.
+5. Generate relationship evidence alongside any reviewable SQL candidate;
+   never replace the relationship graph with an undocumented fabricated join.
+6. Produce environment-specific variants when schema routing matters: use
+   `PS_VIEWS` for production-facing PeopleSoft queries and `PS_TABLES` for
+   development/local-snapshot work.
+
 ## Repository implementation
 
 Run the bundled extractor:

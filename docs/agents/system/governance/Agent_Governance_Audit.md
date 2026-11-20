@@ -121,6 +121,12 @@ or misclassified reference.
 | Error escalation | Logging policy did not explicitly require extended logging and user notification for every unresolved error. | Added automatic escalation, start notification, resolution notification, and redacted progress logging to the master profile, logging policy, configuration, and runbook. |
 | Startup permissions | Permission assumptions were not explicitly separated from repository policy or IDE trust. | Added a startup check requiring session-scoped requests for `/tmp` and the resolved repository tree; documented that VS Code Workspace Trust cannot grant Codex or host permissions. |
 
+### Verification Record — 2026-11-20
+
+- Scope: repository-local `tableau-twb-lineage` skill and its processing reference after adding ODI relationship-graph extraction guidance.
+- Result: **PASS** — `scripts/verify_agent_governance.py` checked 98 referenced paths and found no missing or semantically misclassified files.
+- Change: documented extraction of `object-graph/objects`, `object-graph/relationships`, filter handling, join-type assumptions, and `PS_VIEWS`/`PS_TABLES` environment routing for ODI handoffs.
+
 ## Active Pairing Matrix
 
 | Agent | Persona | Contract | Skill |

@@ -18,6 +18,10 @@ from either form and does not unpack or rewrite the package in place.
 - `panes`, `rows`, `cols`, `encodings`, and `filter`: pane and visual usage.
 - `dashboard/zones`: dashboard panels, worksheet placements, filters, and
   parameter controls.
+- `object-graph/objects`: logical relationship objects and their physical or
+  custom-SQL source relations.
+- `object-graph/relationships`: endpoint object IDs and nested join-key
+  expressions used by Tableau's relationship canvas.
 
 ## Field-resolution method
 
@@ -31,6 +35,11 @@ from either form and does not unpack or rewrite the package in place.
 5. Record all worksheets and dashboard zones that mention each field. A field
    used only as a calculation dependency is marked as a dependency rather than
    a visible shelf field.
+
+For ODI conversion, additionally write one row per
+`object-graph/relationship` and retain the raw endpoint IDs. A relationship is
+not itself proof of an Oracle join type. Generate a flattened query only with
+a documented join-type assumption and a row-count comparison plan.
 
 ## SQL-pruning method
 
