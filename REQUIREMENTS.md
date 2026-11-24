@@ -1,6 +1,6 @@
 # SSO-MANAGE Environment and Operating Requirements
 
-> Last Reviewed: 2026-11-17
+> Last Reviewed: 2026-11-24
 > Status: Active workstation and operating baseline
 > Audience: Richard, Arthur, and analysts operating Codex CLI from SSO-MANAGE
 
@@ -58,6 +58,52 @@ printing their values, resolves external paths, and flags absolute or stale
 references in tracked instruction files. It never installs packages or edits
 PATH/profile files. Review its generated `apt` or PowerShell `winget` commands
 before executing them.
+
+### Cross-platform Python version synchronization
+
+For Windows 11 and WSL2, use `uv` as the common Python version manager. Install
+`uv` separately in each operating system, then install the same requested
+Python version in each environment. The installations are independent; do not
+share a Windows virtual environment with WSL or point one interpreter at the
+other platform's site-packages.[^python-sync]
+
+Example using Python 3.12.13:
+
+```bash
+# WSL2 Ubuntu
+uv python install 3.12.13
+uv python pin 3.12.13
+uv python list --only-installed
+python3 --version
+```
+
+```powershell
+# Windows PowerShell
+uv python install 3.12.13
+uv python pin 3.12.13
+uv python list --only-installed
+python --version
+py --version
+```
+
+Keep the version declaration in the clone-safe `.python-version` file and
+verify it independently from both shells. Create virtual environments with the
+active platform's interpreter, such as `uv venv --python 3.12.13`; recreate
+them separately on Windows and WSL. `uv` supports managed Python distributions
+on Windows, Linux, and macOS, and can use `.python-version` as the requested
+version.[^uv-docs]
+
+This is a synchronization method, not a requirement to replace system Python.
+Keep OS package-manager Python available for OS tooling.
+
+[^python-sync]: Richard supplied the shared AI Mode reference
+[`share.google/aimode/CMm8K0NqqDNiHCuqT`](https://share.google/aimode/CMm8K0NqqD).
+The shortlink and its Google redirect were live when checked on 2026-11-24,
+but the conversation content was not retrievable by this session; this is the
+repository's operational interpretation, not a verbatim transcription.
+[^uv-docs]: Astral, “Python versions,”
+[`docs.astral.sh/uv/concepts/python-versions/`](https://docs.astral.sh/uv/concepts/python-versions/),
+accessed 2026-11-24.
 
 ## Part I — Windows 11
 
@@ -262,6 +308,9 @@ scripts/project/landscape_wide_tables.lua
 ```
 
 ### VS Code extension baseline
+
+The complete Windows 11 + WSL2 installation and extension placement guide is
+[`docs/ComputerConfiguration/Windows11_WSL2_VSCode_Setup_2026-11-24.md`](docs/ComputerConfiguration/Windows11_WSL2_VSCode_Setup_2026-11-24.md).
 
 VS Code extensions are installed in the environment where the code runs, not
 merely where the VS Code window is displayed. On Windows with a WSL workspace,

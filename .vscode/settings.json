@@ -2,5 +2,6 @@
   "files.eol": "\n",
   "files.insertFinalNewline": true,
   "files.trimTrailingWhitespace": true,
-  "sqldeveloper.connections.tnsConfiguration.path": "C:\\Users\\rmleonard\\OneDrive - Cal Poly Pomona\\Oracle\\"
+  "sqldeveloper.connections.tnsConfiguration.path": "C:\\Users\\rmleonard\\OneDrive - Cal Poly Pomona\\Oracle\\",
+  "markdown.styles":["print-styles.css"]
 }

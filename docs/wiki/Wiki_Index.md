@@ -32,7 +32,7 @@ Use it to:
 - [Director Routing Matrix](../agents/system/registry/Director_Routing_Matrix.md)
 - [Agent Workflow Diagram](../agents/system/diagrams/Agent_Workflow_Diagram.md)
 - [New Analyst Reference Guide](../reference/New_Analyst_Reference_Guide.md)
-- [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
+- [Computer Configuration README](../ComputerConfiguration/README.md)
 - [Agent Logging Standard and Runbook](../agents/system/runbooks/Extended_Logging_Runbook.md)
 
 ## Core Operational Docs
@@ -73,7 +73,7 @@ Use it to:
 - [BRONCODW Metadata Source Scan](../BRONCODW/BRONCODW_PeopleSoft_Metadata_Source_Scan_Report.md)
 - [PeopleSoft Truth Candidates](../../truth/EXTERNAL/peoplesoft_truth_candidates.md)
 - [Agent Logging Standard and Runbook](../agents/system/runbooks/Extended_Logging_Runbook.md)
-- [Windows and WSL Developer Setup](../reference/Windows_WSL_Developer_Setup.md)
+- [Computer Configuration README](../ComputerConfiguration/README.md)
 - [Token Efficiency](../token-efficiency.md)
 - [New Analyst Reference Guide](../reference/New_Analyst_Reference_Guide.md)
 - [Manage Team Projects Runbook](../Manage_Runbook.md)

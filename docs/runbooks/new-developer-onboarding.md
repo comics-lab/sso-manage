@@ -40,7 +40,7 @@ Windows Python or the reverse.
 
 The complete workstation baseline is in
 [`REQUIREMENTS.md`](../../REQUIREMENTS.md), and the Windows/WSL notes are in
-[`../reference/Windows_WSL_Developer_Setup.md`](../reference/Windows_WSL_Developer_Setup.md).
+[`../ComputerConfiguration/README.md`](../ComputerConfiguration/README.md).
 
 ## 3. First-session checklist
 

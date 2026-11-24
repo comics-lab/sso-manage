@@ -113,7 +113,7 @@ Arthur created durable handoff and resume files, recorded the current state, and
 ### Artifacts / References
 - `docs/HANDOFF_2026-04-28.md`
 - `docs/RESUME_2026-04-28.md`
-- `docs/Windows_WSL_Developer_Setup.md`
+- `docs/ComputerConfiguration/README.md`
 - `docs/csu_co_pomona_repo_inventory.tsv`
 - `scripts/inventory_csu_repos.py`
 - `scripts/clone_compare_csu_repos.py`

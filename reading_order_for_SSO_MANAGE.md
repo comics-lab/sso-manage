@@ -1,6 +1,6 @@
 # SSO-MANAGE Reading Order and Familiarization Guide
 
-> Last Reviewed: 2026-11-17
+> Last Reviewed: 2026-11-24
 > Status: Working guidance
 > Scope: Repository orientation, runtime precedence, and task-specific reading
 
@@ -82,8 +82,10 @@ Read these in order:
    orientation.
 5. [`REQUIREMENTS.md`](REQUIREMENTS.md) — platform baseline, Codex CLI, and
    cross-repository operating requirements.
-6. [`docs/README.md`](docs/README.md) — documentation collection map.
-7. [`docs/Repository_Documentation_TOC.md`](docs/Repository_Documentation_TOC.md)
+6. [`docs/ComputerConfiguration/README.md`](docs/ComputerConfiguration/README.md)
+   — Windows/WSL, Python, VS Code, and software configuration guidance.
+7. [`docs/README.md`](docs/README.md) — documentation collection map.
+8. [`docs/Repository_Documentation_TOC.md`](docs/Repository_Documentation_TOC.md)
    — human-facing documentation order and domain branches.
 
 ### Stage 2 — Understand the agent system
@@ -203,6 +205,8 @@ Start narrow, route deliberately, and expand only when the task requires it.
 ## Related authoritative guides
 
 - [`Codex_Startup_Guide.md`](Codex_Startup_Guide.md) — runtime startup sequence.
+- [`docs/ComputerConfiguration/README.md`](docs/ComputerConfiguration/README.md)
+  — current workstation and software setup collection.
 - [`docs/Repository_Documentation_TOC.md`](docs/Repository_Documentation_TOC.md)
   — human documentation map.
 - [`docs/reference/New_Analyst_Reference_Guide.md`](docs/reference/New_Analyst_Reference_Guide.md)

@@ -1,14 +1,14 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-11-20T21:48:50.547144+00:00
+> Generated: 2026-11-24T20:05:50.766533+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 3362
-- Sessions: 72
-- Tasks: 400
-- Schema-v2 tasks: 399
+- Event records: 3597
+- Sessions: 92
+- Tasks: 440
+- Schema-v2 tasks: 439
 - Complete schema-v2 tasks: 29
 
 ## Event Counts
@@ -18,23 +18,23 @@
 | agent_loaded | 11 |
 | agent_routed | 11 |
 | contract_applied | 11 |
-| decision_recorded | 204 |
+| decision_recorded | 224 |
 | error_escalated | 4 |
 | error_resolved | 3 |
-| governance_declared | 239 |
-| session_closed | 53 |
-| session_started | 44 |
+| governance_declared | 259 |
+| session_closed | 57 |
+| session_started | 47 |
 | skill_loaded | 13 |
-| task_completed | 273 |
-| task_started | 286 |
-| tool_completed | 2166 |
+| task_completed | 293 |
+| task_started | 306 |
+| tool_completed | 2314 |
 | validation_completed | 44 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 201 |
+| Arthur | 241 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
@@ -50,13 +50,14 @@
 | AGENTS-Managing | 2 |
 | SQL_Cookbook | 56 |
 | app-coding | 8 |
-| app-documentation | 62 |
+| app-documentation | 64 |
 | not_required | 67 |
 | openai-docs | 23 |
 | openai-docs+plugin-management | 1 |
 | oracle-peoplesoft-metadata | 52 |
 | plugin-management | 4 |
 | policy-sentinel | 16 |
+| requirements-audit | 8 |
 | skill-creator | 5 |
 | tableau-twb-lineage | 24 |
 | web-platform | 3 |
@@ -69,7 +70,7 @@
 | BRONCODW_Read_Only_Query_Agent | 28 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 264 |
+| Managing_Agent | 304 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
 | Usage_Accounting_Agent | 1 |
@@ -78,25 +79,25 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 210 |
-| missing | 162 |
-| not_required | 28 |
+| applied | 217 |
+| missing | 182 |
+| not_required | 41 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 152 |
+| implementation | 164 |
 | other | 10 |
-| policy | 38 |
+| policy | 46 |
 | routing | 4 |
 
 ## Decision Governance
 
 | Value | Count |
 | --- | ---: |
-| applied | 188 |
-| not_required | 14 |
+| applied | 195 |
+| not_required | 27 |
 
 ## Task Coverage
 
@@ -353,6 +354,26 @@
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fad7-4ede-7df2-a94d-0c2f29877c5d | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fae3-6f73-7fc3-9e5c-f08435b7452f | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1faea-9ed0-77f0-b748-d683b59543d5 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1faf3-f0ac-7981-bbb6-30ef229d220e | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a1fafb-413a-7f73-aa23-a085726e156d | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a209a1-5658-7fd3-9ef9-067acf501679 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a209a3-3e6d-7531-ab54-b1692a2d40da | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a209a8-c9c7-7823-ab77-ebe861e0c4d2 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a209ac-c0f4-7662-ad1c-ac466867eb0c | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a209ad-cf9f-7c62-9f86-b8111ade16cb | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a209af-3531-7382-944b-f391a5ed53b8 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a209b2-0ccc-7492-9e9c-7cd92a9b473f | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20ea3-8b25-7c23-9ea9-0cab38b4b9bb | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20eab-4587-7833-941a-b5e9222a9cc1 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20eb2-e3f2-78a3-a53b-b25018edcec2 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20edd-6467-77b3-b5d2-2e995dcbed0d | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20ee1-f100-74d0-9608-be2ab7d1b5b0 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20eee-1f34-7fe3-8d3a-f4a146945783 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20ef4-f2a3-7840-b9a7-49cbed105b73 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20ef5-9884-7330-9ba5-6721fc895fdb | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20efc-b24c-7c70-b98c-1ff327b6ce50 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20f06-54f0-7ee1-bde6-1f09c13f33cf | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20f0a-cc2c-74e0-908b-de7b1b946e40 | missing | 0 | no | governance_declared, validation_completed |
 | 2026-11-04-cwd-reset | 01a1a803-36e4-71d3-8c93-32ef5717cabc | not_required | 1 | yes | none |
 | codex-2026-11-13-broncodw-action-plan | 01a1d716-6f65-7910-9031-267df520dd19 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-13-broncodw-catalog-plan | 01a1d710-e15d-7ef2-badc-2ef500ea0a55 | applied | 1 | no | task_completed, task_started, validation_completed |
@@ -409,14 +430,34 @@
 | codex-2026-11-19-ftes-twb-structure-indexes | 01a1f548-2f30-7821-9507-e3f683abb913 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-19-install-tableau-twb-lineage | 01a1f51a-faae-7a31-adde-f92f2179b9c3 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-class-schedule-runtime-analysis | 01a1fad7-4ede-7df2-a94d-0c2f29877c5d | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-20-environment-requirements-audit | 01a1faf3-f0ac-7981-bbb6-30ef229d220e | not_required | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-grade-distribution-environment-rule | 01a1fa29-e086-7163-ac32-8480cb543d46 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-grade-distribution-inventory | 01a1fa1e-4524-78c0-ba0d-8bd91d38a2f0 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-grade-distribution-odi-sql | 01a1fa6d-cc83-7eb1-ad30-dec459ab7029 | applied | 2 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-grade-distribution-runbook | 01a1fa4d-94cc-7bd0-a843-779a6d6ccf17 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-new-ftes-twbx | 01a1fa96-5c7f-7352-a577-bd928be2f068 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-20-requirements-path-audit-skill | 01a1fafb-413a-7f73-aa23-a085726e156d | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-tableau-runtime-analysis-skill | 01a1facc-7d0c-74a0-807d-3d9243ef7a2f | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-tableau-runtime-portability-audit | 01a1fae3-6f73-7fc3-9e5c-f08435b7452f | not_required | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-20-tableau-runtime-portability-upgrade | 01a1faea-9ed0-77f0-b748-d683b59543d5 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-23-gh-auth-verified | 01a209b2-0ccc-7492-9e9c-7cd92a9b473f | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-23-gh-cli-installed-not-authenticated | 01a209ac-c0f4-7662-ad1c-ac466867eb0c | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-23-github-auth-test-guidance | 01a209ad-cf9f-7c62-9f86-b8111ade16cb | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-23-manage-sh-path-update | 01a209a8-c9c7-7823-ab77-ebe861e0c4d2 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-23-os-upgrade-memory-note | 01a209a1-5658-7fd3-9ef9-067acf501679 | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-23-post-upgrade-requirements-audit | 01a209a3-3e6d-7531-ab54-b1692a2d40da | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-23-run-requirements-tests | 01a209af-3531-7382-944b-f391a5ed53b8 | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-computer-configuration-reconcile | 01a20eee-1f34-7fe3-8d3a-f4a146945783 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-exclude-ems-workstation | 01a20ef4-f2a3-7840-b9a7-49cbed105b73 | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-managed-session-permissions | 01a20eb2-e3f2-78a3-a53b-b25018edcec2 | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-master-runbook-assessment | 01a20f06-54f0-7ee1-bde6-1f09c13f33cf | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-python-sync-docs | 01a20edd-6467-77b3-b5d2-2e995dcbed0d | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-reading-order-startup-guide | 01a20efc-b24c-7c70-b98c-1ff327b6ce50 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-runbook-planning-brief | 01a20f0a-cc2c-74e0-908b-de7b1b946e40 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-setup-doc-reconciliation | 01a20ee1-f100-74d0-9608-be2ab7d1b5b0 | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-vscode-extension-inventory | 01a20ea3-8b25-7c23-9ea9-0cab38b4b9bb | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-vscode-setup-guide | 01a20eab-4587-7833-941a-b5e9222a9cc1 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-24-wsl2-guidance-standard | 01a20ef5-9884-7330-9ba5-6721fc895fdb | not_required | 1 | no | task_completed, task_started, validation_completed |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261019-codex | 01a15650-d1a5-7232-a6c2-288c6111d643 | applied | 1 | no | task_completed, task_started, validation_completed |

@@ -20,6 +20,7 @@ SSO-MANAGE.
 | --- | --- |
 | [`agents/`](agents/) | Agent system documentation, contracts, governance, runbooks, and logs |
 | [`BRONCODW/`](BRONCODW/) | Read-only Oracle/PeopleSoft metadata governance and reports |
+| [`ComputerConfiguration/`](ComputerConfiguration/) | Hardware, operating-system, software, interpreter, editor, and workstation setup guidance |
 | [`handoff/`](handoff/) | Current and historical continuation checkpoints |
 | [`operations/`](operations/) | Policy Sentinel, monitoring, and platform operating rules |
 | [`plans/`](plans/) | Proposed implementation and convergence plans |

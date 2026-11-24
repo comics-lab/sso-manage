@@ -1,6 +1,6 @@
 # Codex Startup Guide
 
-> Last Reviewed: 2026-11-13
+> Last Reviewed: 2026-11-24
 
 This is the umbrella guide for starting Codex in the SSO-MANAGE workspace.
 It explains how to start Arthur, understand the agent system, and customize a
@@ -20,6 +20,8 @@ Use this guide when you need a single entry point that explains:
 For the complete workstation baseline, Codex CLI startup procedure, and
 cross-repository operating guidance, also read
 [`REQUIREMENTS.md`](REQUIREMENTS.md).
+For Windows/WSL, Python, VS Code, and software configuration, read the
+[`ComputerConfiguration` collection](docs/ComputerConfiguration/README.md).
 
 This guide is an orientation document, not a replacement for the governing
 files. `AGENTS.md`, `AGENTS-master.md`, contracts, skills, and truth files
@@ -67,6 +69,9 @@ changes. Model names and agent personas do not grant permissions.
 ### `docs/`
 
 Use for durable project knowledge, operating procedures, comparisons, indexes, runbooks, and handoffs.
+
+Computer and software installation guidance is collected in
+[`docs/ComputerConfiguration/`](docs/ComputerConfiguration/).
 
 ### `logs/`
 
@@ -251,6 +256,7 @@ outdated.
 - [`docs/agents/system/runbooks/Extended_Logging_Runbook.md`](docs/agents/system/runbooks/Extended_Logging_Runbook.md)
 - [`docs/Project_Bootstrap_Guide.md`](docs/Project_Bootstrap_Guide.md)
 - [`docs/reference/New_Analyst_Reference_Guide.md`](docs/reference/New_Analyst_Reference_Guide.md)
+- [`docs/ComputerConfiguration/README.md`](docs/ComputerConfiguration/README.md)
 
 ## Operating Summary
 

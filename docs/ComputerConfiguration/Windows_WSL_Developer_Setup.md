@@ -1,5 +1,9 @@
 # Windows and WSL Developer Setup
 
+> Historical user-scope setup note. For the current installation procedure,
+> start with [`README.md`](README.md) and
+> [`Windows11_WSL2_VSCode_Setup_2026-11-24.md`](Windows11_WSL2_VSCode_Setup_2026-11-24.md).
+
 ## Purpose
 
 This note records the current user-scope Python, Git, GitHub, VS Code, EOL, and repo migration setup for the Manage workspace.

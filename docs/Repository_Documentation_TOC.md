@@ -218,8 +218,8 @@ Additional dated and project-specific records:
   — embedded copies of the Core Entry Point documents for offline/PDF use.
 - [`reference/New_Analyst_Reference_Guide.manuscript.md`](reference/New_Analyst_Reference_Guide.manuscript.md)
   — source manuscript for the generated guide.
-- [`reference/Windows_WSL_Developer_Setup.md`](reference/Windows_WSL_Developer_Setup.md)
-  — Windows/WSL setup reference.
+- [`ComputerConfiguration/README.md`](ComputerConfiguration/README.md)
+  — computer, operating-system, and software configuration index.
 - Generated PDF: `reference/New_Analyst_Reference_Guide.pdf`.
 
 ## Runbooks and wiki material
