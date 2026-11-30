@@ -1,14 +1,14 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-11-24T20:05:50.766533+00:00
+> Generated: 2026-11-28T19:46:37.687618+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 3597
-- Sessions: 92
-- Tasks: 440
-- Schema-v2 tasks: 439
+- Event records: 3638
+- Sessions: 95
+- Tasks: 446
+- Schema-v2 tasks: 445
 - Complete schema-v2 tasks: 29
 
 ## Event Counts
@@ -18,23 +18,23 @@
 | agent_loaded | 11 |
 | agent_routed | 11 |
 | contract_applied | 11 |
-| decision_recorded | 224 |
+| decision_recorded | 227 |
 | error_escalated | 4 |
 | error_resolved | 3 |
-| governance_declared | 259 |
-| session_closed | 57 |
-| session_started | 47 |
+| governance_declared | 262 |
+| session_closed | 60 |
+| session_started | 48 |
 | skill_loaded | 13 |
-| task_completed | 293 |
-| task_started | 306 |
-| tool_completed | 2314 |
+| task_completed | 296 |
+| task_started | 309 |
+| tool_completed | 2339 |
 | validation_completed | 44 |
 
 ## Agent Counts
 
 | Value | Count |
 | --- | ---: |
-| Arthur | 241 |
+| Arthur | 247 |
 | agent_app_documentation | 2 |
 | agent_basic | 9 |
 | agent_controller | 10 |
@@ -70,7 +70,7 @@
 | BRONCODW_Read_Only_Query_Agent | 28 |
 | Basic_Agent | 9 |
 | Controller_Agent | 9 |
-| Managing_Agent | 304 |
+| Managing_Agent | 310 |
 | Oracle_PeopleSoft_Metadata_Agent | 16 |
 | Programming_Agent | 34 |
 | Usage_Accounting_Agent | 1 |
@@ -79,15 +79,15 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 217 |
-| missing | 182 |
+| applied | 220 |
+| missing | 185 |
 | not_required | 41 |
 
 ## Decision Types
 
 | Value | Count |
 | --- | ---: |
-| implementation | 164 |
+| implementation | 167 |
 | other | 10 |
 | policy | 46 |
 | routing | 4 |
@@ -96,7 +96,7 @@
 
 | Value | Count |
 | --- | ---: |
-| applied | 195 |
+| applied | 198 |
 | not_required | 27 |
 
 ## Task Coverage
@@ -374,6 +374,9 @@
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20efc-b24c-7c70-b98c-1ff327b6ce50 | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20f06-54f0-7ee1-bde6-1f09c13f33cf | missing | 0 | no | governance_declared, validation_completed |
 | 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a20f0a-cc2c-74e0-908b-de7b1b946e40 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a21831-a8e5-78a2-b9c6-3128eca7bfd1 | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a21837-996e-73d1-a3d2-b5b709da418d | missing | 0 | no | governance_declared, validation_completed |
+| 01a1d5e4-1f3f-7010-b212-c0a0381ad0e8 | 01a2185e-8b50-72e0-b362-8548adf97090 | missing | 0 | no | governance_declared, validation_completed |
 | 2026-11-04-cwd-reset | 01a1a803-36e4-71d3-8c93-32ef5717cabc | not_required | 1 | yes | none |
 | codex-2026-11-13-broncodw-action-plan | 01a1d716-6f65-7910-9031-267df520dd19 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-13-broncodw-catalog-plan | 01a1d710-e15d-7ef2-badc-2ef500ea0a55 | applied | 1 | no | task_completed, task_started, validation_completed |
@@ -458,6 +461,9 @@
 | codex-2026-11-24-vscode-extension-inventory | 01a20ea3-8b25-7c23-9ea9-0cab38b4b9bb | not_required | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-24-vscode-setup-guide | 01a20eab-4587-7833-941a-b5e9222a9cc1 | applied | 1 | no | task_completed, task_started, validation_completed |
 | codex-2026-11-24-wsl2-guidance-standard | 01a20ef5-9884-7330-9ba5-6721fc895fdb | not_required | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-26-gd-cte | 01a2185e-8b50-72e0-b362-8548adf97090 | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-26-gd-quotes | 01a21837-996e-73d1-a3d2-b5b709da418d | applied | 1 | no | task_completed, task_started, validation_completed |
+| codex-2026-11-26-gd-sort | 01a21831-a8e5-78a2-b9c6-3128eca7bfd1 | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20260924-short | task-agent-usage-short-version | missing | 0 | n/a | legacy schema; lifecycle not assessed |
 | session-20261019-codex | 01a15641-a80f-70e2-ad25-9dcd1f09274b | applied | 1 | no | task_completed, task_started, validation_completed |
 | session-20261019-codex | 01a15650-d1a5-7232-a6c2-288c6111d643 | applied | 1 | no | task_completed, task_started, validation_completed |
