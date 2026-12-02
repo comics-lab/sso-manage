@@ -1,6 +1,6 @@
 {
   "agent_counts": {
-    "Arthur": 247,
+    "Arthur": 249,
     "agent_app_documentation": 2,
     "agent_basic": 9,
     "agent_controller": 10,
@@ -15,17 +15,17 @@
     "BRONCODW_Read_Only_Query_Agent": 28,
     "Basic_Agent": 9,
     "Controller_Agent": 9,
-    "Managing_Agent": 310,
+    "Managing_Agent": 312,
     "Oracle_PeopleSoft_Metadata_Agent": 16,
     "Programming_Agent": 34,
     "Usage_Accounting_Agent": 1
   },
   "decision_governance_counts": {
     "applied": 198,
-    "not_required": 27
+    "not_required": 28
   },
   "decision_type_counts": {
-    "implementation": 167,
+    "implementation": 168,
     "other": 10,
     "policy": 46,
     "routing": 4
@@ -34,28 +34,28 @@
     "agent_loaded": 11,
     "agent_routed": 11,
     "contract_applied": 11,
-    "decision_recorded": 227,
+    "decision_recorded": 228,
     "error_escalated": 4,
     "error_resolved": 3,
-    "governance_declared": 262,
-    "session_closed": 60,
-    "session_started": 48,
+    "governance_declared": 263,
+    "session_closed": 62,
+    "session_started": 49,
     "skill_loaded": 13,
-    "task_completed": 296,
-    "task_started": 309,
-    "tool_completed": 2339,
+    "task_completed": 297,
+    "task_started": 310,
+    "tool_completed": 2341,
     "validation_completed": 44
   },
   "event_ledger": "logs/agent_events/agent-events.jsonl",
-  "generated_at": "2026-11-28T19:46:37.687618+00:00",
+  "generated_at": "2026-12-02T18:58:25.795187+00:00",
   "governance_status_counts": {
     "applied": 220,
-    "missing": 185,
-    "not_required": 41
+    "missing": 186,
+    "not_required": 42
   },
-  "record_count": 3638,
+  "record_count": 3647,
   "redaction": "Aggregates and identifiers only; no prompts, tool content, SQL, PII, credentials, or hidden reasoning.",
-  "session_count": 95,
+  "session_count": 96,
   "skill_counts": {
     "AGENTS-Managing": 2,
     "SQL_Cookbook": 56,
@@ -72,7 +72,7 @@
     "tableau-twb-lineage": 24,
     "web-platform": 3
   },
-  "task_count": 446,
+  "task_count": 448,
   "tasks": [
     {
       "actual_agent": "agent_managing",
@@ -4590,6 +4590,22 @@
       "actual_agent": null,
       "actual_contracts": [],
       "actual_skills": [],
+      "complete": false,
+      "decision_count": 0,
+      "event_count": 4,
+      "governance_status": "missing",
+      "missing_lifecycle_events": [
+        "governance_declared",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "01a1d5e4-1f3f-7010-b212-c0a0381ad0e8",
+      "task_id": "01a2381b-1436-7be0-bb27-833efe9ba0fa"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
       "complete": true,
       "decision_count": 1,
       "event_count": 5,
@@ -6059,6 +6075,23 @@
       "schema_version": 2,
       "session_id": "codex-2026-11-26-gd-sort",
       "task_id": "01a21831-a8e5-78a2-b9c6-3128eca7bfd1"
+    },
+    {
+      "actual_agent": null,
+      "actual_contracts": [],
+      "actual_skills": [],
+      "complete": false,
+      "decision_count": 1,
+      "event_count": 2,
+      "governance_status": "not_required",
+      "missing_lifecycle_events": [
+        "task_completed",
+        "task_started",
+        "validation_completed"
+      ],
+      "schema_version": 2,
+      "session_id": "codex-2026-12-02-sql-correction",
+      "task_id": "01a2381b-1436-7be0-bb27-833efe9ba0fa"
     },
     {
       "actual_agent": null,
@@ -7818,5 +7851,5 @@
     "available": false,
     "record_count": 0
   },
-  "v2_task_count": 445
+  "v2_task_count": 447
 }
