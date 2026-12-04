@@ -1,11 +1,11 @@
 # Agent Usage Tracking Report
 
-> Generated: 2026-12-02T18:58:25.795187+00:00
+> Generated: 2026-12-02T22:17:40.785467+00:00
 > Status: observational metadata; not a provider billing statement.
 
 ## Summary
 
-- Event records: 3647
+- Event records: 3648
 - Sessions: 96
 - Tasks: 448
 - Schema-v2 tasks: 447
@@ -22,7 +22,7 @@
 | error_escalated | 4 |
 | error_resolved | 3 |
 | governance_declared | 263 |
-| session_closed | 62 |
+| session_closed | 63 |
 | session_started | 49 |
 | skill_loaded | 13 |
 | task_completed | 297 |

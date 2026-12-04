@@ -20,6 +20,10 @@ scope is clear.
 For the complete workflow, read
 [`references/complete_runtime_analysis.md`](references/complete_runtime_analysis.md).
 
+## External vendor source
+
+Use [Tableau Help](https://www.tableau.com/support/help) as the primary external vendor reference for Tableau product behavior, version-specific guidance, release notes, accessibility, publishing, installation, configuration, and supported workflows. For this site, treat Tableau 2026.2.6 as the local version baseline unless a project explicitly supplies another version. The supplied workbook remains the evidence for the workbook's actual fields, relationships, filters, calculations, worksheets, dashboards, and data-source structure.
+
 ## Required workflow
 
 1. Identify the workbook XML. Accept a plain `.twb` or locate the `.twb` member

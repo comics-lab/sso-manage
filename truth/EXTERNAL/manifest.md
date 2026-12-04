@@ -11,6 +11,7 @@
 | EXT-001 | Python Documentation | https://docs.python.org/3/ | `truth/EXTERNAL/python_docs.md` | <owner> | 2026-02-19 PST | Quarterly | Active |
 | EXT-002 | GitHub Documentation | https://docs.github.com/ | `truth/EXTERNAL/github_docs.md` | <owner> | 2026-02-19 PST | Quarterly | Active |
 | EXT-003 | Docker Reference Docs | https://docs.docker.com/reference/ | `truth/EXTERNAL/docker_reference.md` | <owner> | 2026-02-19 PST | Quarterly | Active |
+| EXT-004 | Tableau Help | https://www.tableau.com/support/help | `truth/EXTERNAL/tableau_help.md` | Tableau / Salesforce | 2026-12-04 PST | Quarterly | Active |
 | EXT-TOOLS | Tooling Candidate Register | N/A (see file) | `truth/EXTERNAL/tooling_candidates.md` | <owner> | 2026-02-19 PST | Monthly | Draft |
 | PS-CAND-001 | PeopleSoft Truth Candidates | N/A (local planning register) | `truth/EXTERNAL/peoplesoft_truth_candidates.md` | EMS Team | 2026-03-24 PST | Quarterly | Draft |
 

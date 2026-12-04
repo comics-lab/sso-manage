@@ -38,7 +38,7 @@
     "error_escalated": 4,
     "error_resolved": 3,
     "governance_declared": 263,
-    "session_closed": 62,
+    "session_closed": 63,
     "session_started": 49,
     "skill_loaded": 13,
     "task_completed": 297,
@@ -47,13 +47,13 @@
     "validation_completed": 44
   },
   "event_ledger": "logs/agent_events/agent-events.jsonl",
-  "generated_at": "2026-12-02T18:58:25.795187+00:00",
+  "generated_at": "2026-12-02T22:17:40.785467+00:00",
   "governance_status_counts": {
     "applied": 220,
     "missing": 186,
     "not_required": 42
   },
-  "record_count": 3647,
+  "record_count": 3648,
   "redaction": "Aggregates and identifiers only; no prompts, tool content, SQL, PII, credentials, or hidden reasoning.",
   "session_count": 96,
   "skill_counts": {

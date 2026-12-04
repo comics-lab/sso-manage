@@ -242,6 +242,7 @@ not all under `docs/`:
 
 - [`../truth/TRUTHS_INDEX.md`](../truth/TRUTHS_INDEX.md) — truth-source index.
 - [`../truth/EXTERNAL/manifest.md`](../truth/EXTERNAL/manifest.md) — external and local candidate manifest.
+- [`../truth/EXTERNAL/tableau_help.md`](../truth/EXTERNAL/tableau_help.md) — official external Tableau Help source, local version baseline, and workbook-evidence boundary.
 - [`../truth/EXTERNAL/peoplesoft_truth_candidates.md`](../truth/EXTERNAL/peoplesoft_truth_candidates.md)
   — PeopleSoft truth-domain candidate register.
 - [`../templates/`](../templates/) — reusable project, handoff, testing, and

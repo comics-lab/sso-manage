@@ -17,6 +17,7 @@ This index is the canonical inventory of truth files for the coding starter pack
 | EXT-001 | `truth/EXTERNAL/python_docs.md` | URL-backed | <owner> | 2026-02-19 PST | Quarterly | Active | Python language and stdlib baseline |
 | EXT-002 | `truth/EXTERNAL/github_docs.md` | URL-backed | <owner> | 2026-02-19 PST | Quarterly | Active | GitHub platform and workflow baseline |
 | EXT-003 | `truth/EXTERNAL/docker_reference.md` | URL-backed | <owner> | 2026-02-19 PST | Quarterly | Active | Container runtime and orchestration reference |
+| EXT-004 | `truth/EXTERNAL/tableau_help.md` | URL-backed | Tableau / Salesforce | 2026-12-04 PST | Quarterly | Active | Official Tableau Help for Desktop, Web Authoring, Cloud, Server, Prep, release notes, accessibility, and vendor workflows; local baseline 2026.2.6 |
 | EXT-TOOLS | `truth/EXTERNAL/tooling_candidates.md` | Candidate list | <owner> | 2026-02-19 PST | Monthly | Draft | Parking list for project-specific tooling sources |
 | EXT-MANIFEST | `truth/EXTERNAL/manifest.md` | Index | <owner> | 2026-02-19 PST | Quarterly | Active | External truth source registry |
 | PS-ARCH-001 | `truth/sources_of_truth_architecture.md` | Operating model | TBD | 2026-08-05 PST | Quarterly | Draft | Bounded source, provenance, refresh, and agent-consumption model; imported from `sso-basic-agent-template-master-active` |
