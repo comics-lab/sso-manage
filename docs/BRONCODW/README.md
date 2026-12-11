@@ -15,6 +15,20 @@ PeopleTools truth layer.
 5. Read [`BRONCODW_Truth_Layer_Reconciliation_2026-11-17.md`](BRONCODW_Truth_Layer_Reconciliation_2026-11-17.md)
    before reorganizing `truth/PEOPLESOFT/` or adding environment-specific truth
    directories.
+6. Review [`BRONCODW_PS_Metadata_Catalog_Prompt_Draft_2026-12-11.md`](BRONCODW_PS_Metadata_Catalog_Prompt_Draft_2026-12-11.md)
+   and resolve its execution clarifications before running a new catalog scan.
+7. Use [`BRONCODW_PS_Metadata_Catalog_Execution_Runbook_2026-12-11.md`](BRONCODW_PS_Metadata_Catalog_Execution_Runbook_2026-12-11.md)
+   to finalize the prompt, pass the preflight gate, and direct an AI executor.
+8. Invoke the reusable [`broncodw-metadata-catalog`](../../.agents/skills/broncodw-metadata-catalog/SKILL.md)
+   skill for natural-language catalog requests.
+
+## Completed catalog outputs
+
+- [`CPPDEV.WORLD owner-context catalog`](catalog/2026-12-11/cppdev_owner_context/README.md)
+  — corrected read-only structural metadata catalog generated 2026-12-11 for
+  owners matching `CPP%` or `US%`.
+- `catalog-1st run - ignore/` — historical overbroad object-name scan retained
+  for diagnostic provenance only; do not treat it as the owner-context catalog.
 
 ## Current contents
 

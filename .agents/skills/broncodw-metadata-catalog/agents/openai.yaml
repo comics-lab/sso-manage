@@ -1,0 +1,4 @@
+interface:
+  display_name: "BRONCODW Metadata Catalog"
+  short_description: "Build read-only Oracle metadata catalogs by connection and owner context"
+  default_prompt: "Use $broncodw-metadata-catalog to create a read-only, provenance-aware Oracle metadata catalog and ask for missing scope details before execution."

@@ -1,0 +1,16 @@
+-- Target: CPPDEV.WORLD
+-- Owner: SYS
+-- Object: USER_PROCEDURES
+-- Object type: VIEW
+-- Definition SHA-256: 702837740f79c342e1950155d899e68c91bbc488599370c349e1576c606ab174
+-- Referenced objects (static extraction): NO_ROOT_SW_FOR_LOCAL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+select OBJECT_NAME, PROCEDURE_NAME, OBJECT_ID, SUBPROGRAM_ID,
+       OVERLOAD, OBJECT_TYPE,
+       AGGREGATE, PIPELINED,
+       IMPLTYPEOWNER, IMPLTYPENAME, PARALLEL,
+       INTERFACE, DETERMINISTIC, AUTHID, RESULT_CACHE, ORIGIN_CON_ID,
+       POLYMORPHIC
+  from NO_ROOT_SW_FOR_LOCAL(INT$DBA_PROCEDURES)
+ where OWNER = SYS_CONTEXT('USERENV', 'CURRENT_USER')

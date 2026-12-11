@@ -1,0 +1,11 @@
+-- Target: CPPDEV.WORLD
+-- Owner: SYS
+-- Object: USER_HIER_LEVELS_AE
+-- Object type: VIEW
+-- Definition SHA-256: 716c681186bd6a59ba6298b28215e43cda6ac55abcfea6b8448293b69c53f40d
+-- Referenced objects (static extraction): NO_ROOT_SW_FOR_LOCAL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+select HIER_NAME, LEVEL_NAME, ORDER_NUM, origin_con_id , edition_name
+from NO_ROOT_SW_FOR_LOCAL(int$dba_hier_levels_ae)
+where owner = SYS_CONTEXT('USERENV','CURRENT_USER')

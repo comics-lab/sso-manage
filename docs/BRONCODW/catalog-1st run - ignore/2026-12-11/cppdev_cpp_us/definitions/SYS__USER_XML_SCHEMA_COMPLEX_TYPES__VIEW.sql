@@ -1,0 +1,12 @@
+-- Target: CPPDEV.WORLD
+-- Owner: SYS
+-- Object: USER_XML_SCHEMA_COMPLEX_TYPES
+-- Object type: VIEW
+-- Definition SHA-256: a4a4b898a4382525d08bf4e71844329b8b9e072a38b3b83712601ec8a66d36b7
+-- Referenced objects (static extraction): DBA_XML_SCHEMA_COMPLEX_TYPES
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+select SCHEMA_URL, TARGET_NAMESPACE, COMPLEX_TYPE_NAME, COMPLEX_TYPE,
+       BASE_NAME, BASE_SCHEMA_URL, BASE_TARGET_NAMESPACE, MAINTAIN_DOM, SQL_TYPE, SQL_SCHEMA
+  from DBA_XML_SCHEMA_COMPLEX_TYPES
+  where NLSSORT(OWNER, 'NLS_SORT=BINARY') = NLSSORT(SYS_CONTEXT('USERENV','CURRENT_USER'), 'NLS_SORT=BINARY')

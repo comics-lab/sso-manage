@@ -1,0 +1,43 @@
+"OWNER","OBJECT_NAME","OBJECT_TYPE","DEFINITION_TEXT"
+"CPP_GLOBAL","BD_CC_HOLIDAY_DIM","MATERIALIZED VIEW","SELECT holiday_schedule, holiday, holiday_descr, holiday_hrs, holiday_type,
+          hol_time_start, hol_time_end, holiday_schedule_descr,
+          holiday_schedule_descrshort
+     FROM polyext.cpp_cc_holiday_dim@webdevglobal_broncodw "
+"CPP_GLOBAL","CLASS_SCHEDULE_SNAP","MATERIALIZED VIEW","SELECT CLASS_TERM_CD,
+     CLASS_CLASS_NBR,
+       CLASS_SUBJECT_CD,
+       CLASS_CATALOG_NBR,
+       CLASS_SECTION,
+       CLASS_TERM_LDESC,
+       CLASS_SESSION_CD,
+      CLASS_SESSION_LDESC,
+      CLASS_CLASS_STAT,
+       CLASS_CLASS_STAT_LDESC,
+     CLASS_ENRL_CAP,
+CLASS_ENRL_TOT,
+      CLASS_COMPONENT_CD,
+       CLASS_COMPONENT_LDESC,
+       CLASS_INSTRUCTION_MODE,
+       CLASS_INSTRUCTION_MODE_LDESC,
+    CLASS_DESCR,
+       CLASS_CRS_TOPIC_ID,
+       CLASSM_MEETING_PAT_DESCR,
+       CLASS_ACAD_GROUP_CD,
+       CLASS_ACAD_GROUP_LDESC,
+      CLASS_ACAD_ORG,
+      CLASS_ACAD_ORG_LDESC
+from (select * from stueval_snaps.class_schedule@stueval_broncodw)"
+"CPP_GLOBAL","INSTR_ENRL_SNAP","MATERIALIZED VIEW","SELECT   classm_instructor_emplid AS ""CLASSM_INSTRUCTOR_EMPLID"",
+         class_term_cd AS ""CLASS_TERM_CD"",
+         class_class_nbr AS ""CLASS_CLASS_NBR"",
+         classm_instructor_role ""CLASSM_INSTRUCTOR_ROLE"",
+         person_name AS ""PERSON_NAME""
+    FROM stueval_snaps.instr_enrl@STUEVAL_BRONCODW
+"
+"CPP_GLOBAL","SPECIAL_TOPICS_SNAP","MATERIALIZED VIEW","SELECT   CLASS_TERM_CD AS ""CLASS_TERM_CD"",
+         CLASS_CLASS_NBR AS ""CLASS_CLASS_NBR"",
+         CLASS_CRS_TOPIC_ID AS ""CLASS_CRS_TOPIC_ID"",
+         CTPCS_DESCR AS ""CTPCS_DESCR""
+    FROM STUEVAL_SNAPS.SPECIAL_TOPICS@STUEVAL_BRONCODW
+
+"

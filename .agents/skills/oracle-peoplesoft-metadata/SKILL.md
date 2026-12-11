@@ -30,7 +30,10 @@ planning or executing a query.
    `ALL_MVIEWS.QUERY` as restricted lineage sources requiring explicit review.
 6. Save exact SQL, execution date, service target, owner/object scope, result
    counts, limitations, and validation notes in an annotated report. Do not
-   save row values, full view text, passwords, tokens, or connection strings.
+   save row values, passwords, tokens, or connection strings. Full view or
+   materialized-view text may be saved only when the user explicitly authorizes
+   local metadata retention for the current task, and must remain separate
+   from ordinary logs and unrestricted publications.
 7. Separate raw restricted evidence from curated dictionary output. Curated
    output may contain approved object names, column names, datatypes,
    relationships, sensitivity labels, and query guidance only.

@@ -1,0 +1,14 @@
+-- Target: CPPDEV.WORLD
+-- Owner: SYS
+-- Object: USER_STATEMENTS
+-- Object type: VIEW
+-- Definition SHA-256: c36fbfbb903ab9e8c7c3722da95287fac91d9d4a1681193a4fa677e9fed21f42
+-- Referenced objects (static extraction): NO_ROOT_SW_FOR_LOCAL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+select SIGNATURE, TYPE, OBJECT_NAME, OBJECT_TYPE,
+USAGE_ID, LINE, COL, USAGE_CONTEXT_ID, SQL_ID, HAS_HINT, HAS_INTO_BULK,
+HAS_INTO_RETURNING, HAS_INTO_RECORD, HAS_CURRENT_OF, HAS_FOR_UPDATE, HAS_IN_BINDS,
+TEXT, FULL_TEXT, ORIGIN_CON_ID
+from NO_ROOT_SW_FOR_LOCAL(INT$DBA_STATEMENTS)
+where OWNER = SYS_CONTEXT('USERENV', 'CURRENT_USER')

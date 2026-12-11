@@ -1,0 +1,13 @@
+-- Target: CPPDEV.WORLD
+-- Owner: SYS
+-- Object: USER_POLICY_ATTRIBUTES
+-- Object type: VIEW
+-- Definition SHA-256: fc64972a0c982849bd4670068657843af81b933e36186f28b99bfd945e34f884
+-- Referenced objects (static extraction): DBA_POLICY_ATTRIBUTES
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT OBJECT_OWNER, OBJECT_NAME, POLICY_GROUP, POLICY_NAME,
+NAMESPACE, ATTRIBUTE, COMMON, INHERITED
+FROM DBA_POLICY_ATTRIBUTES
+WHERE
+OBJECT_OWNER = SYS_CONTEXT('USERENV','CURRENT_USER')

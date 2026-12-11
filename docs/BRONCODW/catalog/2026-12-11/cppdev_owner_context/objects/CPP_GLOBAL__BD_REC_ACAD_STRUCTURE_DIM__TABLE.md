@@ -1,0 +1,84 @@
+# CPP_GLOBAL.BD_REC_ACAD_STRUCTURE_DIM
+
+- Target: `CPPDEV.WORLD`
+- Owner: `CPP_GLOBAL`
+- Object type: `TABLE`
+- Status: `VALID`
+- Owner context match: `CPP`
+- Evidence class: **Observed** Oracle catalog metadata
+
+## DESCRIBE-equivalent fields
+
+| Position | Field | Type | Length | Char length | Precision | Scale | Nullable | Comment |
+|---:|---|---|---:|---:|---:|---:|:---:|---|
+| 1 | `STRUC_EMPLID` | `VARCHAR2` | 11 | 11 |  |  | N |  |
+| 2 | `STRUC_ACAD_CAREER` | `VARCHAR2` | 4 | 4 |  |  | N |  |
+| 3 | `STRUC_STDNT_CAR_NBR` | `NUMBER` | 22 | 0 | 5 | 0 | N |  |
+| 4 | `STRUC_INSTITUTION` | `VARCHAR2` | 5 | 5 |  |  | N |  |
+| 5 | `STRUC_INSTITUTION_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 6 | `STRUC_INSTITUTION_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 7 | `STRUC_ACAD_GROUP` | `VARCHAR2` | 5 | 5 |  |  | Y |  |
+| 8 | `STRUC_ACAD_GROUP_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 9 | `STRUC_ACAD_GROUP_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 10 | `STRUC_ACAD_PROG` | `VARCHAR2` | 5 | 5 |  |  | N |  |
+| 11 | `STRUC_ACAD_PROG_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 12 | `STRUC_ACAD_PROG_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 13 | `STRUC_ACAD_PROG_STATUS` | `VARCHAR2` | 4 | 4 |  |  | N |  |
+| 14 | `STRUC_ACAD_PROG_STATUS_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 15 | `STRUC_ACAD_PROG_STATUS_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 16 | `STRUC_PROG_ACTION` | `VARCHAR2` | 4 | 4 |  |  | N |  |
+| 17 | `STRUC_PROG_ACTION_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 18 | `STRUC_PROG_ACTION_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 19 | `STRUC_ACTION_DT` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 20 | `STRUC_PROG_REASON` | `VARCHAR2` | 4 | 4 |  |  | N |  |
+| 21 | `STRUC_PROG_REASON_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 22 | `STRUC_PROG_REASON_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 23 | `STRUC_PROG_ADMIT_TERM` | `VARCHAR2` | 4 | 4 |  |  | N |  |
+| 24 | `STRUC_PROG_ADMIT_TERM_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 25 | `STRUC_PROG_ADMIT_TERM_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 26 | `STRUC_CAMPUS` | `VARCHAR2` | 5 | 5 |  |  | N |  |
+| 27 | `STRUC_CAMPUS_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 28 | `STRUC_CAMPUS_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 29 | `STRUC_ADM_APPL_NBR` | `VARCHAR2` | 8 | 8 |  |  | N |  |
+| 30 | `STRUC_APPL_PROG_NBR` | `NUMBER` | 22 | 0 | 5 | 0 | N |  |
+| 31 | `STRUC_ACAD_PROG_CIP_CODE` | `VARCHAR2` | 13 | 13 |  |  | Y |  |
+| 32 | `STRUC_ACAD_PROG_HEGIS_CODE` | `VARCHAR2` | 8 | 8 |  |  | Y |  |
+| 33 | `STRUC_ACAD_PLAN` | `VARCHAR2` | 10 | 10 |  |  | N |  |
+| 34 | `STRUC_ACAD_PLAN_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 35 | `STRUC_ACAD_PLAN_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 36 | `STRUC_ACAD_PLAN_TYPE` | `VARCHAR2` | 3 | 3 |  |  | Y |  |
+| 37 | `STRUC_PLAN_TYPE_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 38 | `STRUC_PLAN_TYPE_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 39 | `STRUC_DECLARE_DT` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 40 | `STRUC_ACAD_PLAN_CIP_CODE` | `VARCHAR2` | 13 | 13 |  |  | Y |  |
+| 41 | `STRUC_ACAD_PLAN_HEGIS_CODE` | `VARCHAR2` | 13 | 13 |  |  | Y |  |
+| 42 | `STRUC_ACAD_SUB_PLAN` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 43 | `STRUC_ACAD_SUB_PLAN_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 44 | `STRUC_ACAD_SUB_PLAN_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 45 | `STRUC_ACAD_SUBPLAN_TYPE` | `VARCHAR2` | 3 | 3 |  |  | Y |  |
+| 46 | `STRUC_SUBPLAN_TYPE_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 47 | `STRUC_SUBPLAN_TYPE_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 48 | `STRUC_ACAD_SUB_PLAN_CIP_CODE` | `VARCHAR2` | 13 | 13 |  |  | Y |  |
+| 49 | `STRUC_ACAD_SUB_PLAN_HEGIS_CODE` | `VARCHAR2` | 8 | 8 |  |  | Y |  |
+| 50 | `STRUC_EXP_GRAD_TERM` | `VARCHAR2` | 4 | 4 |  |  | N |  |
+| 51 | `STRUC_EXP_GRAD_TERM_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 52 | `STRUC_EXP_GRAD_TERM_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 53 | `STRUC_REQ_TERM` | `VARCHAR2` | 4 | 4 |  |  | N |  |
+| 54 | `STRUC_REQ_TERM_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 55 | `STRUC_REQ_TERM_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 56 | `STRUC_DEGR_CHECKOUT_STAT` | `VARCHAR2` | 2 | 2 |  |  | N |  |
+| 57 | `STRUC_DEGR_CHECKOUT_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 58 | `STRUC_DEGR_CHECKOUT_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 59 | `APPLN_ACAD_ORG` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 60 | `APPLN_ACAD_ORG_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 61 | `APPLN_ACAD_ORG_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 62 | `APPLN_ACAD_ORG_FDESC` | `VARCHAR2` | 50 | 50 |  |  | Y |  |
+| 63 | `APPLN_COLLEGE_CODE` | `VARCHAR2` | 20 | 20 |  |  | Y |  |
+| 64 | `APPLN_COLLEGE_SDESC` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 65 | `APPLN_COLLEGE_LDESC` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 66 | `APPLN_COLLEGE_FDESC` | `VARCHAR2` | 50 | 50 |  |  | Y |  |
+| 67 | `STRUC_PLAN_SEQUENCE` | `NUMBER` | 22 | 0 | 38 | 0 | Y |  |
+
+## Definition evidence
+
+No view or materialized-view definition applies to this object.
