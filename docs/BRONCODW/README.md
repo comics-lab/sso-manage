@@ -24,6 +24,8 @@ PeopleTools truth layer.
 
 ## Completed catalog outputs
 
+- [`BRONCODW.WORLD PS owner-context catalog`](catalog/2026-12-11/broncodw_ps_owner_context/README.md)
+  — read-only structural metadata catalog for owners matching `PS%`.
 - [`CPPDEV.WORLD owner-context catalog`](catalog/2026-12-11/cppdev_owner_context/README.md)
   — corrected read-only structural metadata catalog generated 2026-12-11 for
   owners matching `CPP%` or `US%`.
@@ -40,3 +42,16 @@ PeopleTools truth layer.
 All outputs must preserve owner-qualified identity, source provenance, and the
 labels **Observed**, **PeopleTools truth**, **Inference**, **Limitation**, and
 **Recommendation**. No application rows queried.
+
+## One line command to trigger the scan:
+
+Create a read-only metadata catalog on **[CONNECTION]**, authenticating as **[SCHEMA]** 
+with case-sensitive **[USER_ID]/[PW]**, discovering owners matching **[OWNER]%** or 
+**[OWNER]%**, inventorying all their tables/views/materialized views and structural 
+metadata, and never querying or retaining application data.
+
+    **CONNECTION**: BRONCODW.WORLD, or CPPDEV.WORLD
+        **SCHEMA**: BRONCODW, US_PETITION, AP_CATALOG
+       **ENV VAR**: UID and PW
+         **OWNER**: could match SCHEMA, or UID...
+     

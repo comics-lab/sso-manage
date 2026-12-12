@@ -1,0 +1,26 @@
+# PS_TABLES.PS_PELL_ORIG_MSG
+
+- Target: `BRONCODW.WORLD`
+- Owner: `PS_TABLES`
+- Object type: `VIEW`
+- Status: `VALID`
+- Owner context match: `PS`
+- Evidence class: **Observed** Oracle catalog metadata
+
+## DESCRIBE-equivalent fields
+
+| Position | Field | Type | Length | Char length | Precision | Scale | Nullable | Comment |
+|---:|---|---|---:|---:|---:|---:|:---:|---|
+| 1 | `EMPLID` | `VARCHAR2` | 11 | 11 |  |  | Y |  |
+| 2 | `INSTITUTION` | `VARCHAR2` | 5 | 5 |  |  | Y |  |
+| 3 | `AID_YEAR` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+| 4 | `PELL_ORIG_ID` | `VARCHAR2` | 23 | 23 |  |  | Y |  |
+| 5 | `PELL_ORIG_ACTN_SEQ` | `NUMBER` | 22 | 0 |  | 0 | Y |  |
+| 6 | `PELL_ORIG_MSG_SEQ` | `NUMBER` | 22 | 0 |  | 0 | Y |  |
+| 7 | `PELL_ORIG_ACTN_MSG` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+
+## Definition evidence
+
+- Local SQL: [`../definitions/PS_TABLES__PS_PELL_ORIG_MSG__VIEW.sql`](../definitions/PS_TABLES__PS_PELL_ORIG_MSG__VIEW.sql)
+- Definition SHA-256: `79f2ae7613823b0aa4d3f801181d88e99fb1b0fa6a04c38352e527a0baf43278`
+- Static referenced objects: `SYSADM.PS_PELL_ORIG_MSG`

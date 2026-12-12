@@ -1,0 +1,10 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_CRSE_COMPONENT
+-- Object type: VIEW
+-- Definition SHA-256: 05c9caa48d7b5ff0fa4447e9d1609059ca6680a1ad78be9de27c02cc3aa1adf3
+-- Referenced objects (static extraction): SYSADM.PS_CRSE_COMPONENT
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT CRSE_ID, EFFDT, SSR_COMPONENT, OPTIONAL_SECTION, DEFAULT_SECT_SIZE, CONTACT_HOURS, FINAL_EXAM, EXAM_SEAT_SPACING, DYN_DT_INCLUDE, AUTO_CREATE_CMPNT, ATTEND_GENERATE, WEEK_WORKLOAD_HRS, OEE_WORKLOAD_HRS, LMS_FILE_TYPE, LMS_PROVIDER
+from sysadm.PS_CRSE_COMPONENT@DWSPRD_LNK with read only

@@ -1,0 +1,30 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_CSU_CAP_QUAL
+-- Object type: VIEW
+-- Definition SHA-256: 6e8af80cf67137650b5ec460c6f4773dca1f383f926c6a3284f9fa595e698872
+-- Referenced objects (static extraction): SYSADM.PS_CSU_CAP_QUAL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT EMPLID,
+  ADMIT_TERM,
+  ACAD_PLAN,
+  ADM_APPL_NBR,
+  CSU_CAP_ELIG,
+  CSU_CAP_PLEDGE,
+  CSU_CAP_PLDG_STAT,
+  CSU_CAP_RESIDENT,
+  CSU_CAP_MATR_PLAN,
+  CSU_CAP_INCOME,
+  CSU_CAP_ELIG_HS,
+  CSU_CAP_FIRST_GEN,
+  CSU_CAP_ADT_EARN,
+  DEGREE,
+  DEGREE_STATUS,
+  CSU_CAP_LEVEL,
+  LS_DATA_SOURCE,
+  COMMENTS_256,
+  LASTUPDOPRID,
+  LASTUPDDTTM
+FROM sysadm.PS_CSU_CAP_QUAL@DWSPRD_LNK
+    WITH READ ONLY

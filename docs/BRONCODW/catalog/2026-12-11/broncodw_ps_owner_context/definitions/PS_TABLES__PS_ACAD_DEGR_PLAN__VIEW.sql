@@ -1,0 +1,10 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_ACAD_DEGR_PLAN
+-- Object type: VIEW
+-- Definition SHA-256: 7305c74b7e0112c808111e5ae5901f88baa4306fd5435e0747492eca0e9a42fe
+-- Referenced objects (static extraction): SYSADM.PS_ACAD_DEGR_PLAN
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT EMPLID, STDNT_DEGR, ACAD_PLAN, ACAD_CAREER, STDNT_CAR_NBR, ACAD_DEGR_STATUS, DEGR_STATUS_DATE, OVERRIDE_FL, DIPLOMA_DESCR, TRNSCR_DESCR, HONORS_PREFIX, HONORS_SUFFIX, GPA_PLAN, CLASS_RANK_NBR, CLASS_RANK_TOT, PLAN_SEQUENCE, OPRID
+from sysadm.PS_ACAD_DEGR_PLAN@DWSPRD_LNK with read only

@@ -1,0 +1,10 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_EXT_TRNSFR_FROM
+-- Object type: VIEW
+-- Definition SHA-256: 38c87f2e7a361fbb2fc6eafcd6299d0491915f69ccf4dd7979b79fa26e1a0a2b
+-- Referenced objects (static extraction): SYSADM.PS_EXT_TRNSFR_FROM
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT INSTITUTION, TRNSFR_SRC_ID, TRNSFR_EQVLNCY, EFFDT, TRNSFR_EQVLNCY_CMP, TRNSFR_CMP_SEQ, WILDCARD_IND, SCHOOL_SUBJECT, SCHOOL_CRSE_NBR, CRSE_ID, CRSE_OFFER_NBR, UNITS_MINIMUM, UNITS_MAXIMUM, GRADE_PTS_MIN, GRADE_PTS_MAX, SSR_MAX_AGE, BEGIN_DT, END_DT, TRNSFR_GRADE_FL
+from sysadm.PS_EXT_TRNSFR_FROM@DWSPRD_LNK with read only

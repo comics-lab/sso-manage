@@ -1,0 +1,28 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PSROLEDEFN
+-- Object type: VIEW
+-- Definition SHA-256: 18eac7901f8f1a1d55843d9909eeb68a0e2ea6516ea3d902c359da8d0b870ad0
+-- Referenced objects (static extraction): SYSADM.PSROLEDEFN
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT
+"ROLENAME",
+"VERSION",
+"ROLETYPE",
+"DESCR",
+"QRYNAME",
+"ROLESTATUS",
+"RECNAME",
+"FIELDNAME",
+"PC_EVENT_TYPE",
+"QRYNAME_SEC",
+"PC_FUNCTION_NAME",
+"ROLE_PCODE_RULE_ON",
+"ROLE_QUERY_RULE_ON",
+"LDAP_RULE_ON",
+"ALLOWNOTIFY",
+"ALLOWLOOKUP",
+"LASTUPDDTTM",
+"LASTUPDOPRID"
+FROM SYSADM.PSROLEDEFN@CPOMDWS WITH READ ONLY

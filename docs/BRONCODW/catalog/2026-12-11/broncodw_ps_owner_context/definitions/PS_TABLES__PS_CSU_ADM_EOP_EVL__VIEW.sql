@@ -1,0 +1,10 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_CSU_ADM_EOP_EVL
+-- Object type: VIEW
+-- Definition SHA-256: 07aa8817692c13bba0cdb3b2e43c35010d4fb154c7cf3fc55aa0174eb2a676cb
+-- Referenced objects (static extraction): SYSADM.PS_CSU_ADM_EOP_EVL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT EMPLID, EFFDT, PROG_ACTION, PROG_REASON, CSU_EOP_INTEREST, CSU_EOP_LIVE_WITH, CSU_EOP_ESTINC, CSU_EOP_FAM_SZ, CSU_EOP_ELIG_REVEW, CSU_EOP_PRIOR_CSU, CSU_EOP_PRIOR_CC, CSU_ADM_APPL_YEAR, CSU_EOP_DEPENDENT, CSU_EOP_INCOME, CSU_EOP_INDEPENDNT, RESIDENCY, CSU_EOP_DEP_CHILDR
+from sysadm.PS_CSU_ADM_EOP_EVL@DWSPRD_LNK with read only

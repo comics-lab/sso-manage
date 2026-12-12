@@ -1,0 +1,9 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_PERSON_COMMENT
+-- Object type: VIEW
+-- Definition SHA-256: 1795b209af2376fc7592c3b31895a8e7941df66004b1de106107aa7208c7b364
+-- Referenced objects (static extraction): SYSADM.PS_PERSON_COMMENT
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT COMMON_ID,SEQ_3C,SA_ID_TYPE,COMMENT_DTTM,ADMIN_FUNCTION,CMNT_CATEGORY,DEPTID,CMNT_ID,COMMENT_DT,INSTITUTION,VAR_DATA_SEQ FROM SYSADM.PS_PERSON_COMMENT@CPOMDWS WITH READ ONLY

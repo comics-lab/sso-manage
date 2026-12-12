@@ -1,0 +1,10 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_ACAD_PLAN
+-- Object type: VIEW
+-- Definition SHA-256: 6e746b52d91ba02958c66def82287141b96349b658dff6f1f5b59e04798fcb13
+-- Referenced objects (static extraction): SYSADM.PS_ACAD_PLAN
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT EMPLID, ACAD_CAREER, STDNT_CAR_NBR, EFFDT, EFFSEQ, ACAD_PLAN, DECLARE_DT, PLAN_SEQUENCE, REQ_TERM, COMPLETION_TERM, STDNT_DEGR, DEGR_CHKOUT_STAT, ADVIS_STATUS, SSR_APT_INSTANCE, SSR_YR_OF_PROG, SCC_ROW_ADD_OPRID, SCC_ROW_ADD_DTTM, SCC_ROW_UPD_OPRID, SCC_ROW_UPD_DTTM
+from sysadm.PS_ACAD_PLAN@DWSPRD_LNK with read only

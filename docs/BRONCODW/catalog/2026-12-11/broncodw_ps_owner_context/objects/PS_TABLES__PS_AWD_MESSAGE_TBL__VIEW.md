@@ -1,0 +1,22 @@
+# PS_TABLES.PS_AWD_MESSAGE_TBL
+
+- Target: `BRONCODW.WORLD`
+- Owner: `PS_TABLES`
+- Object type: `VIEW`
+- Status: `VALID`
+- Owner context match: `PS`
+- Evidence class: **Observed** Oracle catalog metadata
+
+## DESCRIBE-equivalent fields
+
+| Position | Field | Type | Length | Char length | Precision | Scale | Nullable | Comment |
+|---:|---|---|---:|---:|---:|---:|:---:|---|
+| 1 | `SETID` | `VARCHAR2` | 5 | 5 |  |  | Y |  |
+| 2 | `AID_YEAR` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+| 3 | `AWARD_MSG_CD` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+
+## Definition evidence
+
+- Local SQL: [`../definitions/PS_TABLES__PS_AWD_MESSAGE_TBL__VIEW.sql`](../definitions/PS_TABLES__PS_AWD_MESSAGE_TBL__VIEW.sql)
+- Definition SHA-256: `d1a492a272dcbc7a95b458eec7687b242b937700b78f2197343df8b616884598`
+- Static referenced objects: `SYSADM.PS_AWD_MESSAGE_TBL`

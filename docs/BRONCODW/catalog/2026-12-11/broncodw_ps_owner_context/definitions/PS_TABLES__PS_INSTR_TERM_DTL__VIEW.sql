@@ -1,0 +1,10 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_INSTR_TERM_DTL
+-- Object type: VIEW
+-- Definition SHA-256: d327192452d02c1c52f64223dd876103690fe3d6aa8ce1c7b2f1af789c227cc8
+-- Referenced objects (static extraction): SYSADM.PS_INSTR_TERM_DTL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT EMPLID, INSTITUTION, STRM, INST_TRM_DET_SEQ, DESCR, INSTR_ENTRY_TYPE, CONCATENATED_KEYS, EMPL_RCD, ASSIGN_TYPE, WEEK_WORKLOAD_HRS, LOAD_CALC_APPLY, CRSE_ID, CRSE_OFFER_NBR, CLASS_NBR, CLASS_MTG_NBR, ASSIGNMENT_PCT, SESSION_CODE, SCTN_COMBINED_ID
+from sysadm.PS_INSTR_TERM_DTL@DWSPRD_LNK with read only

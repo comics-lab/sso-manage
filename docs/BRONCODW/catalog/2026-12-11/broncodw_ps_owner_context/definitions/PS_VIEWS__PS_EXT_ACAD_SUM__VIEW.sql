@@ -1,0 +1,9 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_EXT_ACAD_SUM
+-- Object type: VIEW
+-- Definition SHA-256: 4f14fc405d34f7d111b339d80a14ea031e694f4e3558a72eb23e42fc7afe569c
+-- Referenced objects (static extraction): SYSADM.PS_EXT_ACAD_SUM
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EMPLID","EXT_ORG_ID","EXT_CAREER","EXT_DATA_NBR","EXT_SUMM_TYPE","EXT_ACAD_LEVEL","TERM_YEAR","EXT_TERM_TYPE","EXT_TERM","INSTITUTION","UNT_TYPE","UNT_ATMP_TOTAL","UNT_COMP_TOTAL","CLASS_RANK","CLASS_SIZE","GPA_TYPE","EXT_GPA","CONVERT_GPA","PERCENTILE","RANK_TYPE" FROM SYSADM.PS_EXT_ACAD_SUM@CPOMDWS WITH READ ONLY

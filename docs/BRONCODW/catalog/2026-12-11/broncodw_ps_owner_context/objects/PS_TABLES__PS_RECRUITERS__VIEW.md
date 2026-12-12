@@ -1,0 +1,25 @@
+# PS_TABLES.PS_RECRUITERS
+
+- Target: `BRONCODW.WORLD`
+- Owner: `PS_TABLES`
+- Object type: `VIEW`
+- Status: `VALID`
+- Owner context match: `PS`
+- Evidence class: **Observed** Oracle catalog metadata
+
+## DESCRIBE-equivalent fields
+
+| Position | Field | Type | Length | Char length | Precision | Scale | Nullable | Comment |
+|---:|---|---|---:|---:|---:|---:|:---:|---|
+| 1 | `INSTITUTION` | `VARCHAR2` | 5 | 5 |  |  | Y |  |
+| 2 | `ACAD_CAREER` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+| 3 | `RECRUITER_ID` | `VARCHAR2` | 11 | 11 |  |  | Y |  |
+| 4 | `EFFDT` | `DATE` | 7 | 0 |  |  | Y |  |
+| 5 | `EFF_STATUS` | `VARCHAR2` | 1 | 1 |  |  | Y |  |
+| 6 | `RECRUITER_TYPE` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+
+## Definition evidence
+
+- Local SQL: [`../definitions/PS_TABLES__PS_RECRUITERS__VIEW.sql`](../definitions/PS_TABLES__PS_RECRUITERS__VIEW.sql)
+- Definition SHA-256: `d85d5d94b1efed71a9856e9e6551617383521456a22bdd2aa8a458b5d7659ca7`
+- Static referenced objects: `SYSADM.PS_RECRUITERS`

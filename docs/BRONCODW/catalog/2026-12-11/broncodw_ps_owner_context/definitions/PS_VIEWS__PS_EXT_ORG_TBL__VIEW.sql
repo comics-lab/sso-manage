@@ -1,0 +1,9 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_EXT_ORG_TBL
+-- Object type: VIEW
+-- Definition SHA-256: 396f263865e45b03eb8701b81fdde75d96f368ec3c003f73bcbc678479320802
+-- Referenced objects (static extraction): SYSADM.PS_EXT_ORG_TBL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EXT_ORG_ID","EFFDT","EFF_STATUS","OTH_NAME_SORT_SRCH","EXT_ORG_TYPE","DESCR","DESCR50","DESCRSHORT","ORG_CONTACT","ORG_LOCATION","ORG_DEPARTMENT","PROPRIETORSHIP","SETID","VENDOR_ID","TAXPAYER_ID_NO","LASTUPDDTTM","LASTUPDOPRID" FROM SYSADM.PS_EXT_ORG_TBL@CPOMDWS WITH READ ONLY

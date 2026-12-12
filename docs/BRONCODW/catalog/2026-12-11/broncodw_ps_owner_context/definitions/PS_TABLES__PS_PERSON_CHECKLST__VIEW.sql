@@ -1,0 +1,10 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_PERSON_CHECKLST
+-- Object type: VIEW
+-- Definition SHA-256: 3aa50220ec8f47ebc9e7c0b04279aa6699e38db95575de91fa61d44d45b7f6f6
+-- Referenced objects (static extraction): SYSADM.PS_PERSON_CHECKLST
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT COMMON_ID, SEQ_3C, SA_ID_TYPE, CHECKLIST_DTTM, ADMIN_FUNCTION, CHECKLIST_CD, CHECKLIST_STATUS, STATUS_DT, STATUS_CHANGE_ID, DUE_DT, CURRENCY_CD, DUE_AMT, DEPTID, RESPONSIBLE_ID, INSTITUTION, TRACKING_SEQ, ORG_CONTACT, CONTACT_NAME, VAR_DATA_SEQ
+from sysadm.PS_PERSON_CHECKLST@DWSPRD_LNK with read only
