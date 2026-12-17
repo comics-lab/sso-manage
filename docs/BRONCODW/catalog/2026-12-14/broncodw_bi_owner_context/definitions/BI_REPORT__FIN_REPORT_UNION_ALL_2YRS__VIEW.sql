@@ -1,0 +1,182 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: FIN_REPORT_UNION_ALL_2YRS
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: ae0a38f49bde863e30095e7d31fd29ced7d0e3bb376a3efef809ecb0d7280cb0
+-- Referenced objects (static extraction): BI_REPORT.FIN_REPORT_ACTUALS, BI_REPORT.FIN_REPORT_BUDGET, BI_REPORT.FIN_REPORT_ENCUMBRANCE
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT BI_REPORT.FIN_REPORT_ACTUALS.ACCOUNT "Account",
+  BI_REPORT.FIN_REPORT_ACTUALS."Budget Report Flag" "Budget Reporting Flag",
+  BI_REPORT.FIN_REPORT_ACTUALS."Account Type" "Account Type",
+  BI_REPORT.FIN_REPORT_ACTUALS.CLASS "Class",
+  BI_REPORT.FIN_REPORT_ACTUALS."Dept ID" "Dept ID",
+  BI_REPORT.FIN_REPORT_ACTUALS.INSTITUTION "Institution",
+  BI_REPORT.FIN_REPORT_ACTUALS.DIVISION "Division",
+  BI_REPORT.FIN_REPORT_ACTUALS."AVP/Dean" "AVP/Dean",
+  BI_REPORT.FIN_REPORT_ACTUALS."VP/Director" "VP/Director",
+  BI_REPORT.FIN_REPORT_ACTUALS.DEPARTMENT "Department",
+  BI_REPORT.FIN_REPORT_ACTUALS."Fund Group" "Fund Group",
+  BI_REPORT.FIN_REPORT_ACTUALS.FUND "Fund",
+  BI_REPORT.FIN_REPORT_ACTUALS.BEGIN_DT "Begin Date",
+  BI_REPORT.FIN_REPORT_ACTUALS.FISCAL_YEAR "Fiscal Year",
+  BI_REPORT.FIN_REPORT_ACTUALS.FY_QUARTER "FY Quarter",
+  BI_REPORT.FIN_REPORT_ACTUALS.FY_PERIOD "FY Period",
+  BI_REPORT.FIN_REPORT_ACTUALS.PERIOD_MONTH "Period Month",
+  BI_REPORT.FIN_REPORT_ACTUALS.QUARTER "Quarter",
+  BI_REPORT.FIN_REPORT_ACTUALS.PROGRAM "Program",
+  BI_REPORT.FIN_REPORT_ACTUALS.PROJECT "Project",
+  BI_REPORT.FIN_REPORT_ACTUALS."Accounting Date" "Accounting Date",
+  BI_REPORT.FIN_REPORT_ACTUALS."Document Date" "Document Date",
+  BI_REPORT.FIN_REPORT_ACTUALS."Document Source" "Document Source",
+  BI_REPORT.FIN_REPORT_ACTUALS."Journal ID" "Journal ID",
+  BI_REPORT.FIN_REPORT_ACTUALS."Appl Journal ID" "Appl Journal ID",
+  BI_REPORT.FIN_REPORT_ACTUALS."Journal Line Ref" "Journal Line Ref",
+   (CASE
+	WHEN BI_REPORT.FIN_REPORT_ACTUALS."Document Source" = 'HCM' AND
+		(BI_REPORT.FIN_REPORT_ACTUALS."Appl Journal ID" = 'HRACTUAL' OR
+			BI_REPORT.FIN_REPORT_ACTUALS."Appl Journal ID" = 'HRADJ')
+		 THEN '' ELSE BI_REPORT.FIN_REPORT_ACTUALS."Voucher ID" END) "Voucher ID",
+  --BI_REPORT.FIN_REPORT_ACTUALS."Voucher ID" "Voucher ID",
+  BI_REPORT.FIN_REPORT_ACTUALS."Invoice ID" "Invoice ID",
+  BI_REPORT.FIN_REPORT_ACTUALS."Line Descriptoin" "Line Description",
+  (CASE
+	WHEN BI_REPORT.FIN_REPORT_ACTUALS."Document Source" = 'HCM' AND
+		(BI_REPORT.FIN_REPORT_ACTUALS."Appl Journal ID" = 'HRACTUAL' OR
+			BI_REPORT.FIN_REPORT_ACTUALS."Appl Journal ID" = 'HRADJ') THEN 'Salaries and Benefits'
+	WHEN BI_REPORT.FIN_REPORT_ACTUALS."Document Source" = 'MJE' THEN BI_REPORT.FIN_REPORT_ACTUALS."Journal Line Ref"
+	ELSE BI_REPORT.FIN_REPORT_ACTUALS."Line Descriptoin" END) "Description",
+  BI_REPORT.FIN_REPORT_ACTUALS.VENDOR "Vendor",
+  BI_REPORT.FIN_REPORT_ACTUALS."Vendor ID" "Vendor ID",
+  (CASE
+	WHEN BI_REPORT.FIN_REPORT_ACTUALS."Document Source" = 'BIL' THEN BI_REPORT.FIN_REPORT_ACTUALS."Customer Name"
+	WHEN BI_REPORT.FIN_REPORT_ACTUALS."Document Source" = 'HCM' AND
+		BI_REPORT.FIN_REPORT_ACTUALS."Appl Journal ID" = 'HRACTUAL' THEN 'HR Expenditures'
+	WHEN BI_REPORT.FIN_REPORT_ACTUALS."Document Source" = 'HCM' AND
+		BI_REPORT.FIN_REPORT_ACTUALS."Appl Journal ID" = 'HRADJ' THEN 'HR Expenditures Adjustments'
+	WHEN BI_REPORT.FIN_REPORT_ACTUALS."Document Source" = 'MJE' THEN BI_REPORT.FIN_REPORT_ACTUALS."Line Descriptoin"
+	ELSE BI_REPORT.FIN_REPORT_ACTUALS.VENDOR END) "Vendor Category",
+  BI_REPORT.FIN_REPORT_ACTUALS.PO_ID "PO_ID",
+  BI_REPORT.FIN_REPORT_ACTUALS."Distr Line Number" "Distr Line Number",
+  BI_REPORT.FIN_REPORT_ACTUALS."Line Number" "Line Number",
+  BI_REPORT.FIN_REPORT_ACTUALS."Customer Name" "Customer Name",
+  BI_REPORT.FIN_REPORT_ACTUALS."Pmt/Rev Amount" "Pmt/Rev Amount",
+  NULL "Adjustment Amount",
+  NULL "Budget Amount",
+  NULL "Original Amount",
+  NULL "B_Journal ID",
+  NULL "B_Document_Date",
+  NULL "B_Line_Description",
+  NULL "E_Document_Date",
+  NULL "E_Vendor",
+  NULL "E Vendor ID",
+  NULL "E_PO_ID",
+  NULL "Encumbrance Amount"
+FROM BI_REPORT.FIN_REPORT_ACTUALS 
+  WHERE BI_REPORT.FIN_REPORT_ACTUALS.FISCAL_YEAR IN ('2018','2019')
+UNION ALL
+SELECT BI_REPORT.FIN_REPORT_BUDGET.ACCOUNT "Account",
+  BI_REPORT.FIN_REPORT_BUDGET."Budget Report Flag" "Budget Reporting Flag",
+  BI_REPORT.FIN_REPORT_BUDGET."Account Type" "Account Type",
+  BI_REPORT.FIN_REPORT_BUDGET.CLASS "Class",
+  BI_REPORT.FIN_REPORT_BUDGET."Dept ID" "Dept ID",
+  BI_REPORT.FIN_REPORT_BUDGET.INSTITUTION "Institution",
+  BI_REPORT.FIN_REPORT_BUDGET.DIVISION "Division",
+  BI_REPORT.FIN_REPORT_BUDGET."AVP/Dean" "AVP/Dean",
+  BI_REPORT.FIN_REPORT_BUDGET."VP/Director" "VP/Director",
+  BI_REPORT.FIN_REPORT_BUDGET.DEPARTMENT "Department",
+  BI_REPORT.FIN_REPORT_BUDGET."Fund Group" "Fund Group",
+  BI_REPORT.FIN_REPORT_BUDGET.FUND "Fund",
+  BI_REPORT.FIN_REPORT_BUDGET.BEGIN_DT "Begin Date",
+  BI_REPORT.FIN_REPORT_BUDGET.FISCAL_YEAR "Fiscal Year",
+  BI_REPORT.FIN_REPORT_BUDGET.FY_QUARTER "FY Quarter",
+  BI_REPORT.FIN_REPORT_BUDGET.FY_PERIOD "FY Period",
+  BI_REPORT.FIN_REPORT_BUDGET.PERIOD_MONTH "Period Month",
+  BI_REPORT.FIN_REPORT_BUDGET.QUARTER "Quarter",
+  BI_REPORT.FIN_REPORT_BUDGET.PROGRAM "Program",
+  BI_REPORT.FIN_REPORT_BUDGET.PROJECT "Project",
+  NULL "Accounting Date",
+  NULL "Document Date",
+  NULL "Document Source",
+  NULL "Journal ID",
+  NULL "Appl Journal ID",
+  NULL "Journal Line Ref",
+  NULL "Voucher ID",
+  NULL "Invoice ID",
+  NULL "Line Description",
+  NULL "Description",
+  NULL "Vendor",
+  NULL "Vendor ID",
+  NULL "Vendor Category",
+  NULL "PO_ID",
+  NULL "Distr Line Number",
+  NULL "Line Number",
+  NULL "Customer Name",
+  NULL "Pmt/Rev Amount",
+  BI_REPORT.FIN_REPORT_BUDGET."Adjustment Amount" "Adjustment Amount",
+  BI_REPORT.FIN_REPORT_BUDGET."Budget Amount" "Budget Amount",
+  BI_REPORT.FIN_REPORT_BUDGET."Original Amount" "Original Amount",
+  BI_REPORT.FIN_REPORT_BUDGET."Journal ID" "B_Journal ID",
+  BI_REPORT.FIN_REPORT_BUDGET."Document Date" "B_Document_Date",
+  BI_REPORT.FIN_REPORT_BUDGET."Line Description" "B_Line_Description",
+  NULL "E_Document_Date",
+  NULL "E_Vendor",
+  NULL "E Vendor ID",
+  NULL "E_PO_ID",
+  NULL "Encumbrance Amount"
+FROM BI_REPORT.FIN_REPORT_BUDGET
+ WHERE   BI_REPORT.FIN_REPORT_BUDGET.FISCAL_YEAR IN ('2018','2019')
+UNION ALL
+SELECT BI_REPORT.FIN_REPORT_ENCUMBRANCE.ACCOUNT "Account",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."Budget Reporting Flag" "Budget Reporting Flag",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."Account Type" "Account Type",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.CLASS "Class",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."Dept ID" "Dept ID",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.INSTITUTION "Institution",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.DIVISION "Division",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."AVP/Dean" "AVP/Dean",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."VP/Director" "VP/Director",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.DEPARTMENT "Department",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."Fund Group" "Fund Group",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.FUND "Fund",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."Begin Date" "Begin Date",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."Fiscal Year" "Fiscal Year",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."FY Quarter" "FY Quarter",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."FY Period" "FY Period",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.PERIOD "Period Month",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.QUARTER "Quarter",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.PROGRAM "Program",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.PROJECT "Project",
+  NULL "Accounting Date",
+  NULL "Document Date",
+  NULL "Document Source",
+  NULL "Journal ID",
+  NULL "Appl Journal ID",
+  NULL "Journal Line Ref",
+  NULL "Voucher ID",
+  NULL "Invoice ID",
+  NULL "Line Description",
+  NULL "Description",
+  NULL "Vendor",
+  NULL "Vendor ID",
+  NULL "Vendor Category",
+  NULL "PO_ID",
+  NULL "Distr Line Number",
+  NULL "Line Number",
+  NULL "Customer Name",
+  NULL "Pmt/Rev Amount",
+  NULL "Adjustment Amount",
+  NULL "Budget Amount",
+  NULL "Original Amount",
+  NULL "B_Journal ID",
+  NULL "B_Document_Date",
+  NULL "B_Line_Description",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."Document Date" "E_Document_Date",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE.VENDOR "E_Vendor",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."E Vendor ID" "E Vendor ID",  
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."PO ID" "E_PO_ID",
+  BI_REPORT.FIN_REPORT_ENCUMBRANCE."Encumbrance Amount" "Encumbrance Amount"
+FROM BI_REPORT.FIN_REPORT_ENCUMBRANCE
+WHERE   BI_REPORT.FIN_REPORT_ENCUMBRANCE."Fiscal Year" IN ('2018','2019')

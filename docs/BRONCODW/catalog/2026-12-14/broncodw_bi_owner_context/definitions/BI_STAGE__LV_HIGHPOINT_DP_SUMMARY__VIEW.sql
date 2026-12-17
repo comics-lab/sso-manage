@@ -1,0 +1,19 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: LV_HIGHPOINT_DP_SUMMARY
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: c57640a36bede2e60965dcbdf9d18673d2a3b97e39cb3eccfc2282a77b6fd700
+-- Referenced objects (static extraction): BI_STAGE.PS_H_DP_SP_PRG_STS
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT EMPLID,INSTITUTION,H_DP_SP_ID,VERSION,UNT_COMP_TOTAL,H_UNITS_IN_PROGRES,H_UNITS_PLANNED,H_UNITS_REMAINING,UNITS_REQUIRED,TOTAL_UNITS
+FROM BI_STAGE.PS_H_DP_SP_PRG_STS a
+WHERE VERSION = (
+    SELECT MAX(b.VERSION)
+    FROM --PS_H_DP_SP_PRG_STS@CPOMDWS  
+    BI_STAGE.PS_H_DP_SP_PRG_STS b
+    WHERE b.EMPLID = a.EMPLID
+    )
+ORDER BY a.EMPLID DESC

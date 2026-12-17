@@ -1,0 +1,44 @@
+# PS_TABLES.PS_SSS_CRSE_PLNR
+
+- Target: `BRONCODW.WORLD`
+- Owner: `PS_TABLES`
+- Object type: `VIEW`
+- Logical object name: `PS_SSS_CRSE_PLNR`
+- Owner presence count: `1`
+- Source presence: `PS_TABLES:VIEW:DWSPRD_LOCAL_SNAPSHOT:DEVELOPMENT`
+- Status: `VALID`
+- Owner context match: `PS`
+- Source classification: **DWSPRD_LOCAL_SNAPSHOT**
+- Expected use: **DEVELOPMENT**
+- Evidence class: **Observed** Oracle catalog metadata
+
+## DESCRIBE-equivalent fields
+
+| Position | Field | Type | Length | Char length | Precision | Scale | Nullable | Comment |
+|---:|---|---|---:|---:|---:|---:|:---:|---|
+| 1 | `EMPLID` | `VARCHAR2` | 11 | 11 |  |  | Y |  |
+| 2 | `ACAD_CAREER` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+| 3 | `INSTITUTION` | `VARCHAR2` | 5 | 5 |  |  | Y |  |
+| 4 | `SAA_PLNR_SEQ` | `NUMBER` | 22 | 0 |  | 0 | Y |  |
+| 5 | `SAA_PLNR_CRSE_SEQ` | `NUMBER` | 22 | 0 |  | 0 | Y |  |
+| 6 | `CRSE_ID` | `VARCHAR2` | 6 | 6 |  |  | Y |  |
+| 7 | `CRSE_OFFER_NBR` | `NUMBER` | 22 | 0 |  | 0 | Y |  |
+| 8 | `CRS_TOPIC_ID` | `NUMBER` | 22 | 0 |  | 0 | Y |  |
+| 9 | `SUBJECT` | `VARCHAR2` | 8 | 8 |  |  | Y |  |
+| 10 | `CATALOG_NBR` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 11 | `UNT_TAKEN` | `NUMBER` | 22 | 0 | 5 | 2 | Y |  |
+| 12 | `STRM` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+| 13 | `SAA_ADD_RG` | `VARCHAR2` | 6 | 6 |  |  | Y |  |
+| 14 | `SAA_ADD_RQ` | `VARCHAR2` | 9 | 9 |  |  | Y |  |
+| 15 | `SAA_ADD_RQL` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+| 16 | `SAA_USED_RG` | `VARCHAR2` | 6 | 6 |  |  | Y |  |
+| 17 | `SAA_USED_RQ` | `VARCHAR2` | 9 | 9 |  |  | Y |  |
+| 18 | `SAA_USED_RQL` | `VARCHAR2` | 4 | 4 |  |  | Y |  |
+| 19 | `LASTUPDOPRID` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 20 | `LASTUPDDTTM` | `TIMESTAMP(6)` | 11 | 0 |  | 6 | Y |  |
+
+## Definition evidence
+
+- Local SQL: [`../definitions/LOGICAL__PS_SSS_CRSE_PLNR__VIEW.sql`](../definitions/LOGICAL__PS_SSS_CRSE_PLNR__VIEW.sql)
+- Definition SHA-256: `c148d2969ec4042f7ea90f9d288671c78a538fadbc56984dd5fbba58ecca5545`
+- Static referenced objects: `SYSADM.PS_SSS_CRSE_PLNR`

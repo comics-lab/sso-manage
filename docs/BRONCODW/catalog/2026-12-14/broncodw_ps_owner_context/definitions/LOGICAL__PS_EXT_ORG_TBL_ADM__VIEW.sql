@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_EXT_ORG_TBL_ADM
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: 03625c77cabea793653778fe40714b13ff0fdd7b33b7a49644514093a4af8bdd
+-- Referenced objects (static extraction): SYSADM.PS_EXT_ORG_TBL_ADM
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EXT_ORG_ID","EFFDT","EFF_STATUS","SCHOOL_CODE","LS_SCHOOL_TYPE","FICE_CD","ATP_CD","OFFERS_COURSES","ACT_CD","IPEDS_CD","SCHOOL_DISTRICT","ACCREDITED","TRANSCRIPT_XLATE","UNT_TYPE","EXT_TERM_TYPE","EXT_CAREER","SHARED_CATALOG","CATALOG_ORG","SCC_NCES_CD" FROM SYSADM.PS_EXT_ORG_TBL_ADM@CPOMDWS WITH READ ONLY

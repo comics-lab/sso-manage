@@ -1,0 +1,12 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_CSU_ADM_APP_FEE
+-- Object type: VIEW
+-- Source classification: DWSPRD_LOCAL_SNAPSHOT
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: b366c5a175dd82364dd36220aa0a46741103d4e747650c0f2b5c50b49857272c
+-- Referenced objects (static extraction): SYSADM.PS_CSU_ADM_APP_FEE
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT EMPLID, ACAD_CAREER, STDNT_CAR_NBR, ADM_APPL_NBR, EFFDT, EFFSEQ, INSTITUTION, CSU_ADM_APPL_NBR, CSU_APP_FEE_SRC, CSU_FEE_STAT_ORIG, CAMPUS, STRM, CSU_APP_ORDER_ID, CSU_APP_USER_ID, CSU_APP_DT_STARTED, CSU_APP_DT_SUBMIT, CSU_APP_CC_PAY_AMT, CSU_APP_DT_EXTRACT, CSU_APP_FEE_POST_S, DESCR254, OPRID
+from sysadm.PS_CSU_ADM_APP_FEE@DWSPRD_LNK with read only

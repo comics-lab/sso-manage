@@ -1,0 +1,39 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: BI_REC_STDNT_CAR_TERM_CPPUNITS
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 37144359178454baf2e084a8891bcac0bbfc85d69ec4b2a2235a5e019de6b29a
+-- Referenced objects (static extraction): BI_REC_STDNT_CAR_TERM_ALLYRS
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+(
+(
+select a.CTERM_EMPLID, a.CTERM_TERM_CD, a.CTERM_ACAD_CAREER,
+
+CASE WHEN b.MAX_TERM > '2186' 
+THEN
+((a.UNT_PASSD_GPA + a.UNT_PASSD_NOGPA)* (0.66667))
+ELSE 
+(a.UNT_PASSD_GPA + a.UNT_PASSD_NOGPA)
+END
+as CPP_UNITS
+
+from BI_REC_STDNT_CAR_TERM_ALLYRS a,
+(select CTERM_EMPLID, CTERM_ACAD_CAREER, max(CTERM_TERM_CD) as MAX_TERM from BI_REC_STDNT_CAR_TERM_ALLYRS where UNT_TAKEN_PRGRSS > 0
+group by CTERM_EMPLID, CTERM_ACAD_CAREER) b
+where 
+a.CTERM_EMPLID = b.CTERM_EMPLID and
+a.CTERM_ACAD_CAREER = b.CTERM_ACAD_CAREER and
+a.CTERM_TERM_CD < '2186' 
+)
+
+UNION ALL
+(
+
+select CTERM_EMPLID, CTERM_TERM_CD, CTERM_ACAD_CAREER, 
+(a.UNT_PASSD_GPA + a.UNT_PASSD_NOGPA)as CPP_UNITS from BI_REC_STDNT_CAR_TERM_ALLYRS a
+where CTERM_TERM_CD > '2186' 
+)
+)

@@ -26,6 +26,9 @@ Write to "<output directory>".
 - Field identity: target, owner, object, type, column position, and name.
 - Definition policy: ask unless explicit local-retention authorization exists.
 - Comparison: do not perform unless requested or clearly required by the task.
+- Consolidated catalog: when requested, deduplicate same-named objects across
+  `PS_TABLES` and `PS_VIEWS` into one logical report while retaining a
+  source-presence index and owner-qualified evidence.
 
 ## Safe metadata sources
 
@@ -50,7 +53,14 @@ The catalog must make each of these lookups possible:
 4. field by datatype/size;
 5. view/mview by referenced object;
 6. object by comparison status;
-7. artifact by source query/hash and extraction date.
+7. object by source classification and expected use;
+8. artifact by source query/hash and extraction date.
+
+For a consolidated PS catalog, add:
+
+9. logical object by source presence (`PS_TABLES`, `PS_VIEWS`, or both);
+10. logical object by expected use (`DEVELOPMENT`, `PRODUCTION`, or
+    `REVIEW_REQUIRED`).
 
 ## BI reuse test
 

@@ -6,14 +6,21 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
-    with path.open(newline="", encoding="utf-8-sig") as handle:
-        return list(csv.DictReader(handle))
+    text = path.read_text(encoding="utf-8-sig")
+    lines = text.splitlines(keepends=True)
+    # SQLcl may spool the command invocation as the first line. Remove only
+    # leading SQL prompt lines; preserve all CSV content, including multiline
+    # view definitions.
+    while lines and lines[0].lstrip().startswith("SQL> "):
+        lines.pop(0)
+    return list(csv.DictReader(io.StringIO("".join(lines))))
 
 
 def clean(value: str | None) -> str:
@@ -48,6 +55,26 @@ def referenced_objects(sql: str) -> list[str]:
     return values
 
 
+def source_route(definition: str | None, object_type: str) -> tuple[str, str]:
+    """Classify source route from definition metadata only."""
+    if object_type == "TABLE":
+        return "LOCAL_BRONCODW", "DEVELOPMENT"
+    if not definition:
+        return "UNKNOWN_PROVENANCE", "REVIEW_REQUIRED"
+    upper = definition.upper()
+    has_cpomdws = "CPOMDWS" in upper
+    has_dwsprd = "DWSPRD_LNK" in upper
+    if has_cpomdws and not has_dwsprd:
+        return "CPOMDWS_CHANCELLOR_PRODUCTION", "PRODUCTION"
+    if has_dwsprd and not has_cpomdws:
+        return "DWSPRD_LOCAL_SNAPSHOT", "DEVELOPMENT"
+    if has_cpomdws and has_dwsprd:
+        return "UNKNOWN_PROVENANCE", "REVIEW_REQUIRED"
+    if "@" in definition:
+        return "UNKNOWN_PROVENANCE", "REVIEW_REQUIRED"
+    return "LOCAL_BRONCODW", "DEVELOPMENT"
+
+
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
@@ -60,6 +87,12 @@ def main() -> int:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--target", required=True)
     parser.add_argument("--prefixes", required=True, help="comma-separated prefixes")
+    parser.add_argument("--credential-vars", default="BRONCODW_UID,BRONCODW_PW", help="credential variable names to document, never values")
+    parser.add_argument(
+        "--deduplicate-logical",
+        action="store_true",
+        help="publish one analysis per case-insensitive object name and retain owner presence",
+    )
     args = parser.parse_args()
 
     root = args.root
@@ -100,6 +133,57 @@ def main() -> int:
         key = (clean(row.get("OWNER")), clean(row.get("OBJECT_NAME")), clean(row.get("OBJECT_TYPE")))
         definitions[key] = clean(row.get("DEFINITION_TEXT"))
 
+    classifications = {}
+    for row in objects:
+        key = (clean(row.get("OWNER")), clean(row.get("OBJECT_NAME")), clean(row.get("OBJECT_TYPE")))
+        classifications[key] = source_route(definitions.get(key), key[2])
+        row["SOURCE_CLASSIFICATION"], row["EXPECTED_USE"] = classifications[key]
+
+    presence_rows = []
+    for row in objects:
+        presence_rows.append({
+            "TARGET": args.target,
+            "LOGICAL_OBJECT_NAME": clean(row.get("OBJECT_NAME")).upper(),
+            "OWNER": clean(row.get("OWNER")),
+            "OBJECT_NAME": clean(row.get("OBJECT_NAME")),
+            "OBJECT_TYPE": clean(row.get("OBJECT_TYPE")),
+            "SOURCE_CLASSIFICATION": clean(row.get("SOURCE_CLASSIFICATION")),
+            "EXPECTED_USE": clean(row.get("EXPECTED_USE")),
+        })
+
+    if args.deduplicate_logical:
+        grouped = defaultdict(list)
+        for row in objects:
+            grouped[clean(row.get("OBJECT_NAME")).upper()].append(row)
+        objects_for_output = []
+        canonical_keys = set()
+        for logical_name, candidates in sorted(grouped.items()):
+            ordered = sorted(candidates, key=lambda row: (
+                {"PS_VIEWS": 0, "PS_TABLES": 1}.get(clean(row.get("OWNER")).upper(), 2),
+                clean(row.get("OWNER")),
+                clean(row.get("OBJECT_TYPE")),
+            ))
+            canonical = dict(ordered[0])
+            canonical["LOGICAL_OBJECT_NAME"] = logical_name
+            canonical["OWNER_PRESENCE_COUNT"] = str(len(ordered))
+            canonical["SOURCE_PRESENCE"] = "; ".join(
+                f"{clean(item.get('OWNER'))}:{clean(item.get('OBJECT_TYPE'))}:"
+                f"{clean(item.get('SOURCE_CLASSIFICATION'))}:{clean(item.get('EXPECTED_USE'))}"
+                for item in ordered
+            )
+            objects_for_output.append(canonical)
+            canonical_keys.add((clean(canonical.get("OWNER")), clean(canonical.get("OBJECT_NAME")), clean(canonical.get("OBJECT_TYPE"))))
+        field_rows = [
+            row for row in field_rows
+            if (clean(row.get("OWNER")), clean(row.get("OBJECT_NAME")), clean(row.get("OBJECT_TYPE"))) in canonical_keys
+        ]
+    else:
+        objects_for_output = objects
+        for row in objects_for_output:
+            row["LOGICAL_OBJECT_NAME"] = clean(row.get("OBJECT_NAME")).upper()
+            row["OWNER_PRESENCE_COUNT"] = "1"
+            row["SOURCE_PRESENCE"] = f"{clean(row.get('OWNER'))}:{clean(row.get('OBJECT_TYPE'))}:{clean(row.get('SOURCE_CLASSIFICATION'))}:{clean(row.get('EXPECTED_USE'))}"
+
     (root / "objects").mkdir(exist_ok=True)
     (root / "definitions").mkdir(exist_ok=True)
     (root / "provenance").mkdir(exist_ok=True)
@@ -110,8 +194,9 @@ def main() -> int:
         key = (clean(row.get("OWNER")), clean(row.get("OBJECT_NAME")), clean(row.get("OBJECT_TYPE")))
         object_fields[key].append(row)
 
-    object_columns = ["TARGET", "OWNER", "OBJECT_NAME", "OBJECT_TYPE", "STATUS", "CREATED", "LAST_DDL_TIME", "OWNER_CONTEXT_MATCH"]
-    write_csv(root / "object_inventory.csv", object_columns, objects)
+    object_columns = ["TARGET", "LOGICAL_OBJECT_NAME", "OWNER", "OBJECT_NAME", "OBJECT_TYPE", "STATUS", "CREATED", "LAST_DDL_TIME", "OWNER_CONTEXT_MATCH", "SOURCE_CLASSIFICATION", "EXPECTED_USE", "OWNER_PRESENCE_COUNT", "SOURCE_PRESENCE"]
+    write_csv(root / "object_inventory.csv", object_columns, objects_for_output)
+    write_csv(root / "source_presence_index.csv", ["TARGET", "LOGICAL_OBJECT_NAME", "OWNER", "OBJECT_NAME", "OBJECT_TYPE", "SOURCE_CLASSIFICATION", "EXPECTED_USE"], presence_rows)
     field_columns = [
         "TARGET", "OWNER", "OBJECT_NAME", "OBJECT_TYPE", "COLUMN_ID", "COLUMN_NAME",
         "NORMALIZED_FIELD_NAME", "DATA_TYPE", "DATA_LENGTH", "CHAR_LENGTH", "CHAR_USED",
@@ -139,10 +224,11 @@ def main() -> int:
         })
     write_csv(root / "field_cross_reference.csv", ["FIELD_NAME", "NORMALIZED_FIELD_NAME", "OCCURRENCE_COUNT", "OCCURRENCES"], cross_rows)
 
-    for row in objects:
+    for row in objects_for_output:
         owner, name, object_type = clean(row["OWNER"]), clean(row["OBJECT_NAME"]), clean(row["OBJECT_TYPE"])
         key = (owner, name, object_type)
-        stem = f"{safe_name(owner)}__{safe_name(name)}__{safe_name(object_type)}"
+        stem = (f"LOGICAL__{safe_name(name)}__{safe_name(object_type)}" if args.deduplicate_logical
+                else f"{safe_name(owner)}__{safe_name(name)}__{safe_name(object_type)}")
         report = root / "objects" / f"{stem}.md"
         lines = [
             f"# {owner}.{name}",
@@ -150,8 +236,13 @@ def main() -> int:
             f"- Target: `{args.target}`",
             f"- Owner: `{owner}`",
             f"- Object type: `{object_type}`",
+            f"- Logical object name: `{row['LOGICAL_OBJECT_NAME']}`",
+            f"- Owner presence count: `{row['OWNER_PRESENCE_COUNT']}`",
+            f"- Source presence: `{row['SOURCE_PRESENCE']}`",
             f"- Status: `{clean(row.get('STATUS'))}`",
             f"- Owner context match: `{row['OWNER_CONTEXT_MATCH']}`",
+            f"- Source classification: **{row['SOURCE_CLASSIFICATION']}**",
+            f"- Expected use: **{row['EXPECTED_USE']}**",
             "- Evidence class: **Observed** Oracle catalog metadata",
             "",
             "## DESCRIBE-equivalent fields",
@@ -172,7 +263,10 @@ def main() -> int:
             refs = referenced_objects(definition)
             definition_path.write_text(
                 f"-- Target: {args.target}\n-- Owner: {owner}\n-- Object: {name}\n"
-                f"-- Object type: {object_type}\n-- Definition SHA-256: {sha256_text(definition)}\n"
+                f"-- Object type: {object_type}\n"
+                f"-- Source classification: {row['SOURCE_CLASSIFICATION']}\n"
+                f"-- Expected use: {row['EXPECTED_USE']}\n"
+                f"-- Definition SHA-256: {sha256_text(definition)}\n"
                 f"-- Referenced objects (static extraction): {', '.join(refs) if refs else 'NONE FOUND'}\n"
                 "-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.\n\n"
                 + definition.rstrip() + "\n",
@@ -186,6 +280,8 @@ def main() -> int:
                 "DEFINITION_FILE": str(definition_path.relative_to(root)),
                 "DEFINITION_SHA256": sha256_text(definition),
                 "REFERENCED_OBJECTS": "; ".join(refs),
+                "SOURCE_CLASSIFICATION": row["SOURCE_CLASSIFICATION"],
+                "EXPECTED_USE": row["EXPECTED_USE"],
                 "PARSER_LIMITATION": "static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs",
             })
             lines.extend([
@@ -202,13 +298,14 @@ def main() -> int:
 
     write_csv(
         root / "dependency_index.csv",
-        ["TARGET", "OWNER", "OBJECT_NAME", "OBJECT_TYPE", "DEFINITION_FILE", "DEFINITION_SHA256", "REFERENCED_OBJECTS", "PARSER_LIMITATION"],
+        ["TARGET", "OWNER", "OBJECT_NAME", "OBJECT_TYPE", "DEFINITION_FILE", "DEFINITION_SHA256", "REFERENCED_OBJECTS", "SOURCE_CLASSIFICATION", "EXPECTED_USE", "PARSER_LIMITATION"],
         dependency_rows,
     )
 
-    type_counts = Counter(clean(row.get("OBJECT_TYPE")) for row in objects)
-    owner_counts = Counter(clean(row.get("OWNER")) for row in objects)
-    prefix_counts = Counter(clean(row.get("OWNER_CONTEXT_MATCH")) for row in objects)
+    type_counts = Counter(clean(row.get("OBJECT_TYPE")) for row in objects_for_output)
+    owner_counts = Counter(clean(row.get("OWNER")) for row in objects_for_output)
+    prefix_counts = Counter(clean(row.get("OWNER_CONTEXT_MATCH")) for row in objects_for_output)
+    route_counts = Counter(clean(row.get("SOURCE_CLASSIFICATION")) for row in objects_for_output)
     summary = [
         f"# {args.target} Metadata Catalog — owner contexts {', '.join(prefix + '%' for prefix in prefixes)}",
         "",
@@ -218,7 +315,8 @@ def main() -> int:
         "",
         "## Counts",
         "",
-        f"- Objects: **{len(objects)}**",
+        f"- Published logical objects: **{len(objects_for_output)}**",
+        f"- Source-presence records: **{len(presence_rows)}**",
         f"- Field metadata rows: **{len(field_rows)}**",
         f"- Distinct normalized fields: **{len(cross_rows)}**",
         f"- View definitions: **{len(view_defs)}**",
@@ -236,12 +334,17 @@ def main() -> int:
         "",
         *(f"- `{key}`: {value}" for key, value in sorted(owner_counts.items(), key=lambda item: (-item[1], item[0]))),
         "",
+        "### Source classifications",
+        "",
+        *(f"- `{key}`: {value}" for key, value in sorted(route_counts.items())),
+        "",
         "## Indexes",
         "",
         "- [`object_inventory.csv`](object_inventory.csv)",
         "- [`field_inventory.csv`](field_inventory.csv)",
         "- [`field_cross_reference.csv`](field_cross_reference.csv)",
         "- [`dependency_index.csv`](dependency_index.csv)",
+        "- [`source_presence_index.csv`](source_presence_index.csv)",
         "- [`object_supplements_normalized.csv`](object_supplements_normalized.csv)",
         "- Per-object DESCRIBE-equivalent reports: [`objects/`](objects/)",
         "- Full authorized view/mview SQL and dependency footers: [`definitions/`](definitions/)",
@@ -258,15 +361,16 @@ def main() -> int:
         f"- Target: `{args.target}`",
         f"- Owner-context scope: {', '.join(prefix + '%' for prefix in prefixes)}",
         "- Object types: `TABLE`, `VIEW`, `MATERIALIZED VIEW`",
-        "- Credential variables: `USPET_UID`, `USPET_PW` (values not recorded)",
+        f"- Credential variables: `{args.credential_vars}` (values not recorded)",
         "- Source SQL: `sql/01_owner_object_preflight.sql`, `sql/02_field_inventory.sql`, `sql/03_view_definitions.sql`, `sql/03b_mview_definitions.sql`, `sql/04_object_supplements.sql`",
-        f"- Object count: {len(objects)}",
+        f"- Published logical object count: {len(objects_for_output)}",
+        f"- Source-presence record count: {len(presence_rows)}",
         f"- Field metadata row count: {len(field_rows)}",
         f"- View definition count: {len(view_defs)}",
         f"- Materialized-view definition count: {len(mview_defs)}",
         "- Full local SQL retention: explicitly authorized by user",
         "- Application data content: prohibited and not queried",
-        "- Validation: field/object identities reconciled against preflight result; definitions written with SHA-256 hashes and static dependency footers",
+        "- Validation: field/object identities reconciled against preflight result; definitions written with SHA-256 hashes, static dependency footers, source classification, and expected-use routing",
         "- Limitation: static dependency extraction may miss synonyms, quoted/dynamic SQL, and unusual nested syntax",
         "",
         "**No application rows queried.**",
@@ -286,6 +390,7 @@ def main() -> int:
         "- [`field_inventory.csv`](field_inventory.csv)",
         "- [`field_cross_reference.csv`](field_cross_reference.csv)",
         "- [`dependency_index.csv`](dependency_index.csv)",
+        "- [`source_presence_index.csv`](source_presence_index.csv)",
         "- [`objects/`](objects/)",
         "- [`definitions/`](definitions/)",
         "- [`sql/`](sql/)",

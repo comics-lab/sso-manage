@@ -1,0 +1,32 @@
+# BI_REPORT.E$_FIN_D_PO
+
+- Target: `BRONCODW.WORLD`
+- Owner: `BI_REPORT`
+- Object type: `TABLE`
+- Logical object name: `E$_FIN_D_PO`
+- Owner presence count: `1`
+- Source presence: `BI_REPORT:TABLE:LOCAL_BRONCODW:DEVELOPMENT`
+- Status: `VALID`
+- Owner context match: `BI`
+- Source classification: **LOCAL_BRONCODW**
+- Expected use: **DEVELOPMENT**
+- Evidence class: **Observed** Oracle catalog metadata
+
+## DESCRIBE-equivalent fields
+
+| Position | Field | Type | Length | Char length | Precision | Scale | Nullable | Comment |
+|---:|---|---|---:|---:|---:|---:|:---:|---|
+| 1 | `ODI_ROW_ID` | `UROWID` | 4000 | 0 |  |  | Y |  |
+| 2 | `ODI_ERR_TYPE` | `VARCHAR2` | 1 | 1 |  |  | Y |  |
+| 3 | `ODI_ERR_MESS` | `VARCHAR2` | 250 | 250 |  |  | Y |  |
+| 4 | `ODI_CHECK_DATE` | `DATE` | 7 | 0 |  |  | Y |  |
+| 5 | `PO_ID` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 6 | `ODI_ORIGIN` | `VARCHAR2` | 250 | 250 |  |  | Y |  |
+| 7 | `ODI_CONS_NAME` | `VARCHAR2` | 128 | 128 |  |  | Y |  |
+| 8 | `ODI_CONS_TYPE` | `VARCHAR2` | 2 | 2 |  |  | Y |  |
+| 9 | `ODI_PK` | `VARCHAR2` | 32 | 32 |  |  | N |  |
+| 10 | `ODI_SESS_NO` | `VARCHAR2` | 36 | 36 |  |  | Y |  |
+
+## Definition evidence
+
+No view or materialized-view definition applies to this object.

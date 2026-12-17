@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: BI_DB_ADM_IPEDS_ETHN
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: ae2775d304fca8bd14d60ffdf9125e00f287897898b896e1cef16ccc7aeb34d0
+-- Referenced objects (static extraction): BRONCODATA.BD_DB_ADM_IPEDS_ETHN
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EMPLID","TERM_CODE","CSU_HISP_LAT_STAT","CSU_HISP_ETHCAT","CSU_MULT_RACE_CD","CSU_IPEDS_RACE_CAT","IPEDS_RACE_CAT_DESCR","CSU_RACE_RPT_CAT","CSU_RACE001_HISPA","CSU_RACE002_WHITE","CSU_RACE003_AFRAM","CSU_RACE004_AMIND","CSU_RACE005_ASIAN","CSU_RACE006_PACIS","AB540_PROJ_FLAG","VISA" FROM BRONCODATA.BD_DB_ADM_IPEDS_ETHN

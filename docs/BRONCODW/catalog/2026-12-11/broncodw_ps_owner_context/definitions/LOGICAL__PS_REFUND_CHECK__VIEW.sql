@@ -1,0 +1,12 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_REFUND_CHECK
+-- Object type: VIEW
+-- Source classification: DWSPRD_LOCAL_SNAPSHOT
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 0823f036a4dae93e46010027e141be85f2bfd055a8b0fe69b41b20e775820e57
+-- Referenced objects (static extraction): SYSADM.PS_REFUND_CHECK
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT BUSINESS_UNIT, REFUND_NBR, EMPLID, CHECK_NUM_SF, THIRD_PARTY, FED_RSRV_BANK_ID, SSF_BNK_ACCT_NUM, BANK_ACCT_TYP, BANK_ACCT_NAME, REF1_DESCR, TENDER_SPEC, TRACER_NBR, PAYCHECK_NBR, CHECK_DT, COMPANY, PAYGROUP, PAY_END_DT, OFF_CYCLE, PAGE_NUM, LINE_NUM, SEPCHK, FORM_ID, EMPL_RCD
+from sysadm.PS_REFUND_CHECK@DWSPRD_LNK with read only

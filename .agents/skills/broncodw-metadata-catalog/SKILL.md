@@ -23,6 +23,8 @@ Before planning or executing, read:
 - [`../oracle-peoplesoft-metadata/SKILL.md`](../oracle-peoplesoft-metadata/SKILL.md)
 - [`../oracle-peoplesoft-metadata/references/metadata-governance.md`](../oracle-peoplesoft-metadata/references/metadata-governance.md)
 - [`references/catalog_contract.md`](references/catalog_contract.md)
+- [`../../../truth/BRONCODW/BRONCODW_PeopleSoft_Object_Provenance_and_Environment_Routing.md`](../../../truth/BRONCODW/BRONCODW_PeopleSoft_Object_Provenance_and_Environment_Routing.md)
+- [`../../../truth/PEOPLESOFT/PS_VIEWS_and_PS_TABLES_Source_Policy.md`](../../../truth/PEOPLESOFT/PS_VIEWS_and_PS_TABLES_Source_Policy.md)
 - The applicable BRONCODW source-selection policy and truth files.
 
 After SQLcl extraction, use
@@ -41,6 +43,7 @@ Parse the user's request into these slots:
 | owner context | `PS`, `BI`, `CPP`, or `US` | Discover owners matching the context; ask if scope remains ambiguous |
 | object-name filter | explicit `PS_%` or exact names | Do not apply one unless the user explicitly supplies it |
 | owners | `PS_TABLES`, `PS_VIEWS` | Use as an explicit allowlist when supplied |
+| logical deduplication | same object name across owners | Publish one logical object analysis and retain owner/source presence |
 | object types | table/view/mview | Default to `TABLE`, `VIEW`, `MATERIALIZED VIEW`; confirm if user narrows it |
 | comparison target | `dwsprd` | Ask whether a second connection should be reconciled |
 | output path | dated catalog directory | Propose a dated path and request confirmation |
@@ -99,14 +102,28 @@ read-only boundary is unknown.
    approved comments, constraints, indexes, and object-specific metadata.
 5. For approved views and materialized views, retain formatted SQL locally when
    authorized. Append owner-qualified dependency footers, definition hashes,
-   parser method, unresolved references, and extraction timestamps.
+   parser method, unresolved references, extraction timestamps, and the
+   `LOCAL_BRONCODW`, `CPOMDWS_CHANCELLOR_PRODUCTION`,
+   `DWSPRD_LOCAL_SNAPSHOT`, or `UNKNOWN_PROVENANCE` source classification.
 6. Build object, field, and normalized-field occurrence inventories.
+   Consolidate same-named `PS_TABLES`/`PS_VIEWS` objects into one logical
+   object report when the user requests a consolidated catalog; retain a
+   source-presence index showing both owners, expected use, and any observed
+   structural differences. Do not run two full analyses of the same logical
+   object. Use `scripts/build_catalog_artifacts.py --deduplicate-logical` for
+   the repository's consolidated output mode. Pass `--credential-vars` to
+   document the variable names used for the approved connection without ever
+   recording their values.
+   Use `scripts/compare_catalogs.py` to compare two dated raw metadata captures
+   by owner-qualified object, field structure, and definition hash.
 7. If a comparison connection is requested, reconcile objects and fields by
    owner-qualified identity and classify missing, matching, and differing
    objects.
 8. Enrich semantics only from registered PeopleTools or documentation truth.
    Mark every statement **Observed**, **PeopleTools truth**, **Inference**,
    **Limitation**, or **Recommendation**.
+   Apply the BRONCODW provenance truth to classify expected use as
+   **DEVELOPMENT**, **PRODUCTION**, or **REVIEW_REQUIRED**.
 9. Validate that no application rows, values, samples, aggregates, or PII
    entered SQL output, logs, or catalog artifacts.
 10. Publish a dated index, machine-readable inventories, linked object reports,
@@ -125,7 +142,11 @@ read-only boundary is unknown.
 - Preserve `(TARGET, OWNER, OBJECT_NAME, OBJECT_TYPE, COLUMN_ID)` identity.
 - Apply context filters to `OWNER` first. An object-name filter is a separate,
   optional condition and must be stated independently.
-- Do not merge same-named objects across owners or connections.
+- Do not merge same-named objects across owners or connections unless the user
+  explicitly requests a consolidated logical catalog.
+- When consolidated logical deduplication is explicitly requested, publish one
+  logical analysis per same-named object and retain owner-qualified presence
+  evidence; do not discard or silently reconcile differences.
 - Stop on scope drift, unknown topology, inaccessible owner scope, unexpected
   data content, or an unsafe query proposal.
 

@@ -1,0 +1,29 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: LV_EXT_ORG_TBL
+-- Object type: VIEW
+-- Source classification: UNKNOWN_PROVENANCE
+-- Expected use: REVIEW_REQUIRED
+-- Definition SHA-256: 0c8a02246677ac2463e4ac9766ef229ee9590707a07c4884aa1d9b39d22fb92c
+-- Referenced objects (static extraction): PS_EXT_ORG_TBL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT
+EXT_ORG_ID,
+EFFDT,
+EFF_STATUS,
+OTH_NAME_SORT_SRCH,
+EXT_ORG_TYPE,
+DESCR,
+DESCR50,
+DESCRSHORT,
+ORG_CONTACT,
+ORG_LOCATION,
+ORG_DEPARTMENT,
+PROPRIETORSHIP,
+SETID,
+VENDOR_ID,
+TAXPAYER_ID_NO,
+LASTUPDDTTM,
+LASTUPDOPRID
+FROM PS_EXT_ORG_TBL@CPOMPRD

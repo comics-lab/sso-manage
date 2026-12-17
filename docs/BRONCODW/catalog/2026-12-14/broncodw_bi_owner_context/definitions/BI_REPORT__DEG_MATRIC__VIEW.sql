@@ -1,0 +1,27 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: DEG_MATRIC
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 3f40da0f8de1ee035e8fb75b8b07e22c41d9e1db0a5f5ff706e6fd56fdf1ec45
+-- Referenced objects (static extraction): BI_REPORT.BI_REC_TERM_DIM, BI_REPORT.BI_REC_ERSD_FREEZE_TABLE
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT 
+DISTINCT EMPLID,
+TERM_STRM,
+MATRIC_PERD_TERM_CODE,
+CSU_CO_MATRIC_PERD,
+TERM_SDESC,
+TERM_LDESC
+--SELECT *
+FROM 
+BI_REPORT.BI_REC_TERM_DIM T
+LEFT JOIN 
+BI_REPORT.BI_REC_ERSD_FREEZE_TABLE F
+    ON T.TERM_STRM = F.MATRIC_PERD_TERM_CODE
+WHERE
+TERM_STRM>'2005'
+AND TERM_LDESC NOT LIKE '%Term%'
+ORDER BY TERM_STRM

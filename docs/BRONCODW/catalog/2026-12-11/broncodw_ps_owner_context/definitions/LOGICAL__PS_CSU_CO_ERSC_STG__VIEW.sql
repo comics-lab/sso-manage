@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_CSU_CO_ERSC_STG
+-- Object type: VIEW
+-- Source classification: DWSPRD_LOCAL_SNAPSHOT
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 8dbc9722f553ad4732bed4e1dfc048891765d615785b81bafe5d6e3c78097e0b
+-- Referenced objects (static extraction): PS_CSU_CO_ERSC_STG
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+select "OPRID","RUN_CNTL_ID","CSU_CO_SCHOOL_CD","CSU_RPT_CODE","EMPLID","CSU_CO_LINE_NBR","SSN","CSU_CO_TERM_CODE","CSU_CO_YEAR","CSU_CO_CRED_WV_CD","CSU_CO_CRED_EMPH","CSU_CO_CRED_CLASS","CSU_CO_ISSUANCE_DT","CSU_CO_COMP_DETERM","CSU_CO_CRED_ACTION","CSU_HISP_LAT_STAT","CSU_HISP_ETHCAT","CSU_MULT_RACE_CD","CSU_IPEDS_RACE_CAT","CSU_RACE_RPT_CAT","CSU_CO_MATRIC_PERD","CSU_CO_CAMPUS_ID","CSU_CO_CITIZEN_CD","CSU_CRED_ADD_AUTH","CSU_CO_SSID","CSU_CO_CASID" from PS_CSU_CO_ERSC_STG@dwsprd_lnk

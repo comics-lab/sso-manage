@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_ADM_APPL_PLAN
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: f4866f13151b30ae5fd250f70db95a6a963061ce3ed78719dd6cad87e5172007
+-- Referenced objects (static extraction): SYSADM.PS_ADM_APPL_PLAN
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EMPLID","ACAD_CAREER","STDNT_CAR_NBR","ADM_APPL_NBR","APPL_PROG_NBR","EFFDT","EFFSEQ","ACAD_PLAN","DECLARE_DT","PLAN_SEQUENCE","REQ_TERM","SSR_APT_INSTANCE","SSR_YR_OF_PROG","SCC_ROW_ADD_OPRID","SCC_ROW_ADD_DTTM","SCC_ROW_UPD_OPRID","SCC_ROW_UPD_DTTM" FROM SYSADM.PS_ADM_APPL_PLAN@CPOMDWS WITH READ ONLY

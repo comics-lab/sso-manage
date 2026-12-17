@@ -1,0 +1,42 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: ADM_APP_CUM_CUR_GPAS
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: b9b41eb1e3205c1bb1365240202f43aa84237b3415c5f0cc35ef90517cb07ba3
+-- Referenced objects (static extraction): PS_VIEWS.PS_CSU_INT_ADM_APP, PS_VIEWS.PS_CSU_ADM_APP_DA2
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+(
+SELECT EMPLID, ADM_APPL_NBR,
+MAX(CUM_GPA) CUM_GPA,
+MAX(CUR_GPA) CUR_GPA
+
+FROM (
+
+
+SELECT
+EMPLID,
+ADM_APPL_NBR,
+CUR_GPA,
+CUM_GPA,
+'I' CSU_SOURCE
+FROM PS_VIEWS.PS_CSU_INT_ADM_APP
+WHERE EMPLID <> ' '
+
+UNION ALL
+
+SELECT
+EMPLID,
+ADM_APPL_NBR,
+CUR_GPA,
+CUM_GPA,
+'D' CSU_SOURCE
+FROM PS_VIEWS.PS_CSU_ADM_APP_DA2 
+
+WHERE EMPLID <> ' '
+
+)
+GROUP BY EMPLID, ADM_APPL_NBR
+)

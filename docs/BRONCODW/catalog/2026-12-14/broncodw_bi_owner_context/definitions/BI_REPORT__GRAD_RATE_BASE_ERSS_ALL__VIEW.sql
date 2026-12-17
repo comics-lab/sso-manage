@@ -1,0 +1,40 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: GRAD_RATE_BASE_ERSS_ALL
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 1e9bd67cfa054370f11466808f74a6b14c08f1eb967c10f1efca26b7effb894b
+-- Referenced objects (static extraction): BI_REPORT.BI_REC_CURR_TERM_ENROLLMENT
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+(
+select a.EMPLID, a.RUN_CNTL_ID, a.CAMPUS_TERM_CODE, a.CSU_CO_TERM_NAME, a.CSU_CO_YEAR,
+a.CSU_CO_BIRTH_DATE, a.CSU_CO_SEX_CODE_LDESC, a.CSU_CO_CITIZEN_CD_LDESC,
+a.CSU_CO_RESID_LOC, a.CSU_CO_RESID_STAT_LDESC, a.CSU_CO_STU_LVL_CD_LDESC,
+a.CSU_CO_ENRL_STATUS_LDESC, a.CSU_CO_MATRIC_TYPE_LDESC, 
+a.CSU_CO_TERMATT_TOTAL,
+
+b.EMPLID EX1_EMPLID, b.RUN_CNTL_ID EX1_RUN_CNTL_ID , b.ACAD_CAREER_LDESC, b.ACAD_PROG,
+b.ACAD_GROUP_LDESC, b.ACAD_ORG_LDESC, b.ACAD_PLAN_LDESC, b.ACAD_SUBPLAN_LDESC,
+
+c.RUN_CNTL_ID EX2_RUN_CNTL_ID, c.EMPLID EX2_EMPLID, c.POM_COHORT_TERM_FR,
+c.POM_URM_FLAG, c.POM_STEM_MAJR_FLAG,
+c.FT_PT_STAT_DESC, c.IPEDS_ETHN_CAT_DESC, c.FIRST_GEN_DESC
+
+
+from BI_REPORT.BI_REC_CURR_TERM_ENROLLMENT a,
+BI_REPORT.BI_REC_ERSS_EX1 b,
+BI_REPORT.BI_REC_ERSS_EX2 c
+
+where a.RUN_CNTL_ID in ('ERSS_2087','ERSS_2097','ERSS_2107','ERSS_2117','ERSS_2127','ERSS_2137','ERSS_2147','ERSS_2157') 
+and a.CSU_CO_STU_LVL_CD_LDESC NOT IN ('Postbaccalaureate')
+and a.CSU_CO_TERMATT_TOTAL > 0
+and a.CSU_CO_ENRL_STATUS_LDESC IN ('First Time')
+
+and a.emplid = b.emplid 
+and a.run_cntl_id = b.run_cntl_id
+
+and a.emplid = c.emplid 
+and a.run_cntl_id = c.run_cntl_id
+)

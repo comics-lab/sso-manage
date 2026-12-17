@@ -1,0 +1,12 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_ACCOMP_TBL
+-- Object type: VIEW
+-- Source classification: DWSPRD_LOCAL_SNAPSHOT
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 2ac18f2f9131e764b838bb7473180cb3b0d9c454c151f2bfb849b9ca89237e86
+-- Referenced objects (static extraction): SYSADM.PS_ACCOMP_TBL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT ACCOMPLISHMENT, DESCR, DESCRSHORT, ACCOMP_CATEGORY, RENEWAL_REQUIRED, RENEWAL_PERIOD, RENEWAL_LENGTH, YEARS_OF_EDUCATN, EDUCATION_LVL, COUNTRY, FIELD_OF_STUDY_GER, TYPE_OF_STUDY_GER, DURATION_MONTH, NVQ_TITLE, NVQ_LEVEL, NVQ_EXPDATE, HP_STATS_DEG_LVL, FP_DEGREE_LVL
+from sysadm.PS_ACCOMP_TBL@DWSPRD_LNK with read only

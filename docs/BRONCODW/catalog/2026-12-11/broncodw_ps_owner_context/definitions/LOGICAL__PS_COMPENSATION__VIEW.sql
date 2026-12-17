@@ -1,0 +1,31 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_COMPENSATION
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: a7ec79cc432fae7c27f07c59998aa82f0ab9857482dac0151931ded58a87a073
+-- Referenced objects (static extraction): PS_COMPENSATION
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT
+EMPLID
+,EMPL_RCD
+,EFFDT
+,EFFSEQ
+,COMP_EFFSEQ
+,COMP_RATECD
+,COMP_RATE_POINTS
+,COMPRATE
+,COMP_PCT
+,COMP_FREQUENCY
+,CURRENCY_CD
+,MANUAL_SW
+,CONVERT_COMPRT
+,RATE_CODE_GROUP
+,CHANGE_AMT
+,CHANGE_PCT
+,CHANGE_PTS
+,FTE_INDICATOR
+,CMP_SRC_IND
+  FROM PS_COMPENSATION@CPOMDWS

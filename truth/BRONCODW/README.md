@@ -25,6 +25,7 @@ has been independently verified.
 
 ## Handoff planning
 
+- [PeopleSoft object provenance and environment routing](BRONCODW_PeopleSoft_Object_Provenance_and_Environment_Routing.md)
 - [Catalog handoff gap summary](BRONCODW_Catalog_Handoff_Gap_Summary_2026-11-17.md)
 - [Truth handoff action plan](BRONCODW_Truth_Handoff_Action_Plan_2026-11-17.md)
 

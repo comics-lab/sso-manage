@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_EXT_TRNSFR_RULE
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: 31bac925169d0851d334bc92407f3604673af7b72dc4ce0e56f35487292c3ec4
+-- Referenced objects (static extraction): SYSADM.PS_EXT_TRNSFR_RULE
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "INSTITUTION","TRNSFR_SRC_ID","TRNSFR_EQVLNCY","EFFDT","EFF_STATUS","DESCR","TC_CATLG_ORG_TYPE","CATALOG_ORG","TRNSFR_GRADE_FL","EXT_TERM_TYPE","GRADE_PTS_MIN","GRADE_PTS_MAX","UNITS_MINIMUM","UNITS_MAXIMUM" FROM SYSADM.PS_EXT_TRNSFR_RULE@CPOMDWS WITH READ ONLY

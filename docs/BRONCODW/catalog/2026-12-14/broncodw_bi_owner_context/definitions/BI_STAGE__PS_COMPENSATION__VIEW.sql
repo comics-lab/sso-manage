@@ -1,0 +1,31 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: PS_COMPENSATION
+-- Object type: VIEW
+-- Source classification: UNKNOWN_PROVENANCE
+-- Expected use: REVIEW_REQUIRED
+-- Definition SHA-256: 48a25caf2a1686916fc4a7a86401cbb0bbd831c6ea4116ca9a199924cb811721
+-- Referenced objects (static extraction): SYSADM.PS_COMPENSATION
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT 
+  EMPLID
+,EMPL_RCD
+,EFFDT
+,EFFSEQ
+,COMP_EFFSEQ
+,COMP_RATECD
+,COMP_RATE_POINTS
+,COMPRATE
+,COMP_PCT
+,COMP_FREQUENCY
+,CURRENCY_CD
+,MANUAL_SW
+,CONVERT_COMPRT
+,RATE_CODE_GROUP
+,CHANGE_AMT
+,CHANGE_PCT
+,CHANGE_PTS
+,FTE_INDICATOR
+,CMP_SRC_IND
+  FROM SYSADM.PS_COMPENSATION@HPOMDWS

@@ -1,0 +1,12 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: BI_COLLEGE_DEPT
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 5d6fb835b14afc48c845a5df4a0ea8932deda891df6e4ec0bcab50733971fd50
+-- Referenced objects (static extraction): BRONCODATA.BD_ACADEMIC_STRUCTURE
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT DISTINCT COLLEGE_CODE, COLLEGE_DESCR as COLLEGE_LDESC, COLLEGE_DESCR_FORMAL AS COLLEGE_FDESC, DEPT_CODE AS ACAD_ORG, DEPT_DESCR AS ACAD_ORG_LDESC,
+DEPT_DESCR_FORMAL AS ACAD_ORG_FDESC FROM BRONCODATA.BD_ACADEMIC_STRUCTURE ORDER BY 1,4

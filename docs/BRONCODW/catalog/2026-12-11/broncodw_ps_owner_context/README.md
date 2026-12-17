@@ -10,6 +10,7 @@ This dated catalog contains Oracle structural metadata only. It was generated fr
 - [`field_inventory.csv`](field_inventory.csv)
 - [`field_cross_reference.csv`](field_cross_reference.csv)
 - [`dependency_index.csv`](dependency_index.csv)
+- [`source_presence_index.csv`](source_presence_index.csv)
 - [`objects/`](objects/)
 - [`definitions/`](definitions/)
 - [`sql/`](sql/)

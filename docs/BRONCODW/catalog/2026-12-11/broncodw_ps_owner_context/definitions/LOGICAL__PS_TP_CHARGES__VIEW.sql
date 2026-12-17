@@ -1,0 +1,12 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_TABLES
+-- Object: PS_TP_CHARGES
+-- Object type: VIEW
+-- Source classification: DWSPRD_LOCAL_SNAPSHOT
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 0af63050a26659c2880a198400ec5288564c835593d451638f88b5e59f88de4e
+-- Referenced objects (static extraction): SYSADM.PS_TP_CHARGES
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT BUSINESS_UNIT, CONTRACT_NUM, LINE_SEQ_NBR, SSF_TP_NODE_STATUS, TREE_NODE, TP_ALLOW_CAP, TP_ALLOW_PERCENT, CURRENCY_CD, MAX_DEFER_AMT, ITEM_TYPE, TP_DISC_PERCENT, TP_DISC_ITEM_TYPE, SF_TP_INCLUDE_TAX, SF_TP_TAX_ITEM_TYP, SCC_ROW_ADD_OPRID, SCC_ROW_ADD_DTTM, SCC_ROW_UPD_OPRID, SCC_ROW_UPD_DTTM
+from sysadm.PS_TP_CHARGES@DWSPRD_LNK with read only

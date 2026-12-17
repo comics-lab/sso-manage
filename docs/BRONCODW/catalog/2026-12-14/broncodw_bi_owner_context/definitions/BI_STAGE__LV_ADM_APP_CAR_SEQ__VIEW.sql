@@ -1,0 +1,31 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: LV_ADM_APP_CAR_SEQ
+-- Object type: VIEW
+-- Source classification: UNKNOWN_PROVENANCE
+-- Expected use: REVIEW_REQUIRED
+-- Definition SHA-256: 70a18a5cec3923da103bd3d9ec38cd113735352993e10e88a7eeabc211fead6d
+-- Referenced objects (static extraction): PS_ADM_APP_CAR_SEQ
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT
+EMPLID,
+ACAD_CAREER,
+STDNT_CAR_NBR,
+ADM_APPL_NBR,
+APPL_PROG_NBR,
+EVALUATN_STATUS,
+EVALUATION_DT,
+EVALUATION_CHG,
+SUMMARY_NEW,
+TEST_SCORE_NEW,
+COURSE_NEW,
+SUBJECT_NEW,
+GENL_MATL_NEW,
+AUTO_UPDATE,
+STDNT_CAR_NBR_SR,
+CREATE_PROG_STATUS,
+DEP_CALC_NEEDED,
+DEP_CALC_DT,
+PROCESS_INSTANCE
+FROM PS_ADM_APP_CAR_SEQ@CPOMPRD

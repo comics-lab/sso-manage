@@ -1,0 +1,29 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: LV_SMO_ORNT_MAJH_VW
+-- Object type: VIEW
+-- Source classification: UNKNOWN_PROVENANCE
+-- Expected use: REVIEW_REQUIRED
+-- Definition SHA-256: 35f271299c1db03db506a03fbc30b8dd8ccb1f2202e0db1a3a1069e56b7668b8
+-- Referenced objects (static extraction): PS_SMO_ORNT_MJR_TO, BI_STAGE.LV_SMO_ORNT_COL_TO
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+(
+SELECT SMO_WRKSP_NUM,
+ACAD_PLAN,
+ACAD_SUB_PLAN,
+SMO_ORNT_MAX_HDCNT 
+FROM PS_SMO_ORNT_MJR_TO@CPOMPRD
+)
+
+UNION 
+
+(
+SELECT SMO_WRKSP_NUM, 
+'HRM_BS_B' ACAD_PLAN,  
+--' ' ACAD_SUB_PLAN, - NEW COMMENT 20250326
+TO_CHAR(NULL) AS ACAD_SUB_PLAN, -- NEW 20250326
+SMO_ORNT_MAX_HDCNT 
+FROM BI_STAGE.LV_SMO_ORNT_COL_TO
+WHERE SMO_ORNT_COLL_TOT = '94-CSHM'
+)

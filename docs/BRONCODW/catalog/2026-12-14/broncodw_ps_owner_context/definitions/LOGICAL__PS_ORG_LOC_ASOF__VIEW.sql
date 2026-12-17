@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_ORG_LOC_ASOF
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: 00c931781007cb101053ea161e05d1535acde5786324f4efd668a7733983d86d
+-- Referenced objects (static extraction): SYSADM.PS_ORG_LOC_ASOF
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EXT_ORG_ID","ORG_LOCATION","AS_OF_DATE","EFF_STATUS","DESCR","DESCRSHORT","COUNTRY","ADDRESS1","ADDRESS2","ADDRESS3","ADDRESS4","CITY","NUM1","NUM2","HOUSE_TYPE","ADDR_FIELD1","ADDR_FIELD2","ADDR_FIELD3","COUNTY","STATE","POSTAL","GEO_CODE","IN_CITY_LIMIT" FROM SYSADM.PS_ORG_LOC_ASOF@CPOMDWS WITH READ ONLY

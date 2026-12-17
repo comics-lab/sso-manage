@@ -1,0 +1,37 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: LV_HIGHPOINT_PS_H_DP_LINE
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: d9d46212fe18ad08619147f5a25a92f7d51dd8cfdf2960ae8d37d2ad27779e40
+-- Referenced objects (static extraction): PS_H_DP_LINE
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT
+H_PLAN_ID
+,H_PATH_ID
+,VERSION
+,H_LINE_ID
+,RQ_GRP_LINE_NBR
+,DISPLAYED_FLAG
+,EXCLUDE
+,H_DEFERRED
+,H_OWNED_BY_PARENT
+,H_EXCLUDE_AA
+,H_SKIP_REQ_LN
+,DESCR100
+,RQRMNT_GROUP
+,REQUIREMENT
+,H_RG_LINE_KEY_NBR
+,RQ_LINE_KEY_NBR
+,RQ_LINE_NBR
+,H_DP_REQ_GRP_DESCR
+,H_DP_REQ_DESCR
+,H_DP_LINE_DESCR
+,MIN_CRSES_REQD
+,MIN_UNITS_REQD
+,H_DP_LINE_TYPE
+,REQ_LINE_TYPE
+,H_DP_EXCLUDE_UNITS
+FROM ps_h_dp_line@CPOMDWS

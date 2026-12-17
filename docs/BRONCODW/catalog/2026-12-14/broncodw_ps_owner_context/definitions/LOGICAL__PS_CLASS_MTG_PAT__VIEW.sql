@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_CLASS_MTG_PAT
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: 34b3aa064eb7277850123d3c03f8a3a9d98d9ff328240635ad48569f021c7d59
+-- Referenced objects (static extraction): SYSADM.PS_CLASS_MTG_PAT
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "CRSE_ID","CRSE_OFFER_NBR","STRM","SESSION_CODE","CLASS_SECTION","CLASS_MTG_NBR","FACILITY_ID","MEETING_TIME_START","MEETING_TIME_END","MON","TUES","WED","THURS","FRI","SAT","SUN","START_DT","END_DT","CRS_TOPIC_ID","DESCR","STND_MTG_PAT","PRINT_TOPIC_ON_XCR" FROM SYSADM.PS_CLASS_MTG_PAT@CPOMDWS WITH READ ONLY

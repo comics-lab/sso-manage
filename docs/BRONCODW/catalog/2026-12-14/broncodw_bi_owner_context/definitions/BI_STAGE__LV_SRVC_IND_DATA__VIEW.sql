@@ -1,0 +1,13 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: LV_SRVC_IND_DATA
+-- Object type: VIEW
+-- Source classification: UNKNOWN_PROVENANCE
+-- Expected use: REVIEW_REQUIRED
+-- Definition SHA-256: 1fa7d4121bc00584c2788b18b4facd6885bca82fabea0432e4a46bfe126247a7
+-- Referenced objects (static extraction): PS_SRVC_IND_DATA
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EMPLID", "SRVC_IND_DTTM", "OPRID", "INSTITUTION", "SRVC_IND_CD", "SRVC_IND_REASON", "SRVC_IND_ACT_TERM", "SRVC_IND_ACTIVE_DT", "SCC_SI_END_TERM",
+  "SCC_SI_END_DT", "POS_SRVC_INDICATOR", "SRVC_IND_REFRNCE", "DEPTID", "POSITION_NBR", "CONTACT", "CONTACT_ID", "CURRENCY_CD", "AMOUNT", "SEQ_3C", "PLACED_METHOD", "PLACED_PERSON", "PLACED_PERSON_ID", "PLACED_PROCESS",
+  "RELEASE_PROCESS" FROM PS_SRVC_IND_DATA@CPOMPRD

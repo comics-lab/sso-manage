@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_MLSTN_ATMPT
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: 0cd7e656b6b90a99bf54885284c63b45d212c6b3b5e894a5608b2c2b32481b37
+-- Referenced objects (static extraction): SYSADM.PS_MLSTN_ATMPT
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EMPLID","INSTITUTION","ACAD_CAREER","ACAD_PROG","EFFDT","ACAD_PLAN","MILESTONE_NBR","ATTEMPT_NBR","GRADING_SCHEME","GRADING_BASIS","CRSE_GRADE_INPUT","MILESTONE_COMPLETE","HOW_ATTEMPTED","DATE_ATTEMPTED" FROM SYSADM.PS_MLSTN_ATMPT@CPOMDWS WITH READ ONLY

@@ -1,0 +1,133 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: WORK_SCHEDULE_VW
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 6425b746fcdd66f9697cc3e49e808f4507983b2892735136d793fd61fd6c39dd
+-- Referenced objects (static extraction): BI_STAGE.S_PS_EMAIL_ADDRESSES, BI_STAGE.S_PS_JOB, BI_STAGE.LV_POM_EMPL_WKSCHD, BI_STAGE.S_PS_PERSON, BI_STAGE.S_PS_NAMES, BI_STAGE.S_PS_POSITION_DATA, BI_STAGE.S_PS_FACILITY_TBL
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT
+  A.EMPLID
+  , NM.NAME
+  -- personal data
+  , NM.LAST_NAME
+  , NM.FIRST_NAME
+  , NM.MIDDLE_NAME
+  /*, ( SELECT EMAIL_ADDR 
+      FROM BI_STAGE.S_PS_EMAIL_ADDRESSES E 
+      WHERE EMPLID = A.EMPLID 
+      AND E_ADDR_TYPE IN('BUSN','CAMP') ) EMAIL_ADDR
+    */
+   , EP.EMAIL_ADDR
+   , EP.PHONE
+   , EP.PHONE_TYPE
+  -- job record
+  , A.EMPL_RCD
+  , JB.HR_STATUS
+  , JB.POSITION_NBR
+  , PD.DESCR  POSITION_TITLE
+  , JB.JOBCODE, JB.UNION_CD
+  , JB.DEPTID 
+  ,  (CASE WHEN JB.UNION_CD = 'R03' THEN 'Faculty'
+WHEN ( JB.UNION_CD = 'R11' OR 
+JB.JOBCODE IN ('1868','1870','1871','1872','1874','1875','1876') ) 
+    THEN 'Student Workers'
+ELSE 'Staff'
+END) EMPLOYEE_TYPE
+  , DP.DEPTNAME
+  , DP.POM_DIVISION_ID AS DIVISION_ID
+  , DP.POM_DIVISION_NAME AS DIVISION_NAME
+  , DP.POM_COLLEGE_ID AS COLLEGE_ID
+  , DP.POM_COLLEGE_NAME  AS COLLEGE_NAME
+  --          MANAGER NAME
+  , ( SELECT MIN(EMPLID) FROM BI_STAGE.S_PS_JOB J1
+       WHERE J1.POSITION_NBR = PD.REPORTS_TO
+         AND J1.EFFDT = ( SELECT MAX(EFFDT) 
+                          FROM BI_STAGE.S_PS_JOB 
+                          WHERE EMPLID = J1.EMPLID 
+                          AND EMPL_RCD = J1.EMPL_RCD 
+                          AND EFFDT <= SYSDATE )
+         AND J1.EFFSEQ = ( SELECT MAX(EFFSEQ) 
+                           FROM BI_STAGE.S_PS_JOB 
+                           WHERE EMPLID = J1.EMPLID 
+                           AND EMPL_RCD = J1.EMPL_RCD 
+                           AND EFFDT = J1.EFFDT )
+         AND J1.HR_STATUS = 'A' )   MANAGER_ID
+  --                           EMPLOYEE TYPE - faculty/staff/student worker ??
+  -- work schedule
+ , D.C_DATE
+  , TO_CHAR(D.C_DATE,'DAY')  C_DAY
+  , A.START_TIME
+  , A.END_TIME
+  , A.FACILITY_ID
+  , A.POM_OFFICE_LOC
+  , FT.BLDG_CD, FT.ROOM, FT.DESCR, FT.FACILITY_TYPE
+  --, TO_CHAR(SUBSTR(A.NOTES,1,3999)) NOTES
+    --, A.NOTES --CLOB
+  , A.LASTUPDDTTM
+  , A.LASTUPDOPRID
+  , A.CREATEDTTM
+  , A.CREATEOPRID
+  , A.POM_WKS_REQ_ID
+  , A.VARIABLE_FLAG1
+  , A.VARIABLE_FLAG2
+FROM
+  BI_STAGE.LV_POM_EMPL_WKSCHD   A
+  , BI_STAGE.S_PS_NAMES           NM
+  , BI_REPORT.PS_POM_PERS_DEMO_V  EP
+  , BI_STAGE.S_PS_FACILITY_TBL    FT
+  , BI_STAGE.S_PS_JOB             JB
+  , BI_STAGE.S_PS_POSITION_DATA   PD
+  , BI_STAGE.LV_POM_DEPT_TREE   DP
+  , ( SELECT (rownum+to_date('12312019','mmddyyyy')) C_DATE 
+  FROM BI_STAGE.S_PS_PERSON P WHERE ROWNUM < 1000 )  D
+WHERE 1=1
+  --
+  AND NM.EMPLID = A.EMPLID
+  AND NM.NAME_TYPE = 'PRI'
+  AND NM.EFFDT = ( SELECT MAX(EFFDT) 
+                   FROM BI_STAGE.S_PS_NAMES N1 
+                   WHERE EMPLID = NM.EMPLID 
+                   AND NAME_TYPE = NM.NAME_TYPE 
+                   AND EFFDT <= SYSDATE )
+  --
+  AND EP.EMPLID = A.EMPLID
+  --
+  AND JB.EMPLID = A.EMPLID AND JB.EMPL_RCD = A.EMPL_RCD
+  AND JB.EFFDT = ( SELECT MAX(EFFDT) 
+                   FROM BI_STAGE.S_PS_JOB 
+                   WHERE EMPLID = JB.EMPLID 
+                   AND EMPL_RCD = JB.EMPL_RCD 
+                   AND EFFDT <= SYSDATE )
+  AND JB.EFFSEQ = ( SELECT MAX(EFFSEQ) 
+                    FROM BI_STAGE.S_PS_JOB 
+                    WHERE EMPLID = JB.EMPLID 
+                    AND EMPL_RCD = JB.EMPL_RCD 
+                    AND EFFDT = JB.EFFDT )
+  AND PD.POSITION_NBR = JB.POSITION_NBR
+  AND PD.EFFDT = ( SELECT MAX(EFFDT) 
+  FROM BI_STAGE.S_PS_POSITION_DATA 
+  WHERE POSITION_NBR = PD.POSITION_NBR AND EFFDT <= SYSDATE )
+  AND DP.DEPTID = JB.DEPTID
+  --
+  AND FT.SETID (+)= 'POCMP'
+  AND FT.FACILITY_ID (+)= A.FACILITY_ID
+  AND FT.EFFDT (+)<= SYSDATE
+  AND ( FT.ROWID IS NULL
+        OR FT.EFFDT = (SELECT MAX(EFFDT) 
+        FROM BI_STAGE.S_PS_FACILITY_TBL 
+        WHERE SETID = FT.SETID 
+        AND FACILITY_ID = FT.FACILITY_ID 
+        AND EFFDT <= SYSDATE) )
+  --
+ AND D.C_DATE BETWEEN A.START_DATE AND A.END_DATE
+  AND ( (A.MON = 'Y' AND TO_CHAR(D.C_DATE,'DY')='MON')
+        OR (A.TUES = 'Y' AND TO_CHAR(D.C_DATE,'DY')='TUE')
+        OR (A.WED = 'Y' AND TO_CHAR(D.C_DATE,'DY')='WED')
+        OR (A.THURS = 'Y' AND TO_CHAR(D.C_DATE,'DY')='THU')
+        OR (A.FRI = 'Y' AND TO_CHAR(D.C_DATE,'DY')='FRI')
+        OR (A.SAT = 'Y' AND TO_CHAR(D.C_DATE,'DY')='SAT')
+        OR (A.SUN = 'Y' AND TO_CHAR(D.C_DATE,'DY')='SUN') )
+ORDER BY A.EMPLID, D.C_DATE

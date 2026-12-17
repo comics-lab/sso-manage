@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_ORG_CONTACT
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: f4a8f394280c0d83d701c544df5419c916535f4b69bdaf94b2f1ffb62672fe6d
+-- Referenced objects (static extraction): SYSADM.PS_ORG_CONTACT
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EXT_ORG_ID","ORG_CONTACT","EFFDT","EFF_STATUS","EMPLID","CONTACT_NAME","JOBTITLE","ORG_LOCATION","ORG_DEPARTMENT","EMAILID","ORG_CONTACT_TYPE","URL_ADDRESS","SCC_CNTC_ADDR_TYPE","ADDRESS_TYPE","LASTUPDDTTM","LASTUPDOPRID" FROM SYSADM.PS_ORG_CONTACT@CPOMDWS WITH READ ONLY

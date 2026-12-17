@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_CRSE_TOPICS
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: 526a6a96d3f672b7e3c1cb11d54233f0860c26f53f21fa58a383e416ce195aaa
+-- Referenced objects (static extraction): SYSADM.PS_CRSE_TOPICS
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "CRSE_ID","EFFDT","CRS_TOPIC_ID","DESCR","DESCRSHORT","CRSE_REPEATABLE","UNITS_REPEAT_LIMIT","CRSE_REPEAT_LIMIT","DESCRFORMAL","CRS_TOPIC_LINK","SCC_ROW_ADD_OPRID","SCC_ROW_ADD_DTTM","SCC_ROW_UPD_OPRID","SCC_ROW_UPD_DTTM" FROM SYSADM.PS_CRSE_TOPICS@CPOMDWS WITH READ ONLY

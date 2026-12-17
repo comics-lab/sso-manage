@@ -1,0 +1,30 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: MYCPP_APE_LOAD_VW
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: d9678cb30d381e1dc7d24ac97f4437f37abeea9e783fe9097cb62e3756240e7a
+-- Referenced objects (static extraction): BI_STAGE.MYCPP_APE_OTHER, BI_STAGE.MYCPP_APE_MAX_EVENT_ID
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT 
+EVENT_ID,
+SESSION_ID,
+EVENT_TYPE,
+TIMESTAMP,
+USER_NAME,
+EVENT,
+EVENT_DATA,
+SERVERID,
+EVENTSESSIONID,
+EVENTDATE,
+TYPE,
+URL,
+TAB_NAME,
+PORTLET_ID,
+PORTLET_NAME
+FROM BI_STAGE.MYCPP_APE_OTHER  --RECENT DATA
+WHERE
+EVENT_ID > (SELECT EVENT_ID 
+            FROM BI_STAGE.MYCPP_APE_MAX_EVENT_ID)

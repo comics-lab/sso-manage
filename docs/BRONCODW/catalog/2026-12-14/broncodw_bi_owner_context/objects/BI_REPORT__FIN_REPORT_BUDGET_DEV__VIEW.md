@@ -1,0 +1,67 @@
+# BI_REPORT.FIN_REPORT_BUDGET_DEV
+
+- Target: `BRONCODW.WORLD`
+- Owner: `BI_REPORT`
+- Object type: `VIEW`
+- Logical object name: `FIN_REPORT_BUDGET_DEV`
+- Owner presence count: `1`
+- Source presence: `BI_REPORT:VIEW:LOCAL_BRONCODW:DEVELOPMENT`
+- Status: `VALID`
+- Owner context match: `BI`
+- Source classification: **LOCAL_BRONCODW**
+- Expected use: **DEVELOPMENT**
+- Evidence class: **Observed** Oracle catalog metadata
+
+## DESCRIBE-equivalent fields
+
+| Position | Field | Type | Length | Char length | Precision | Scale | Nullable | Comment |
+|---:|---|---|---:|---:|---:|---:|:---:|---|
+| 1 | `ACCOUNT_SID` | `NUMBER` | 22 | 0 |  |  | N |  |
+| 2 | `ACCOUNT_NBR` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+| 3 | `ACCOUNT` | `VARCHAR2` | 43 | 43 |  |  | Y |  |
+| 4 | `Budget Report Flag` | `VARCHAR2` | 1 | 1 |  |  | Y |  |
+| 5 | `Account Type` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 6 | `Account Category Code` | `VARCHAR2` | 10 | 10 |  |  | N |  |
+| 7 | `Account Category Code Description` | `VARCHAR2` | 60 | 60 |  |  | Y |  |
+| 8 | `FIRMS Object Code` | `VARCHAR2` | 6 | 6 |  |  | N |  |
+| 9 | `Account Summary` | `VARCHAR2` | 20 | 20 |  |  | Y |  |
+| 10 | `CLASS_SID` | `NUMBER` | 22 | 0 |  |  | N |  |
+| 11 | `CLASS` | `VARCHAR2` | 38 | 38 |  |  | Y |  |
+| 12 | `Class Code` | `VARCHAR2` | 5 | 5 |  |  | N |  |
+| 13 | `Class Designation` | `VARCHAR2` | 20 | 20 |  |  | Y |  |
+| 14 | `Class Sub Designation` | `VARCHAR2` | 20 | 20 |  |  | Y |  |
+| 15 | `PROGRAM_SID` | `NUMBER` | 22 | 0 |  |  | N |  |
+| 16 | `PROGRAM` | `VARCHAR2` | 38 | 38 |  |  | Y |  |
+| 17 | `PROJECT_SID` | `NUMBER` | 22 | 0 |  |  | N |  |
+| 18 | `PROJECT` | `VARCHAR2` | 48 | 48 |  |  | Y |  |
+| 19 | `DEPARTMENT_SID` | `NUMBER` | 22 | 0 |  |  | N |  |
+| 20 | `Dept ID` | `VARCHAR2` | 45 | 45 |  |  | Y |  |
+| 21 | `DEPARTMENT` | `VARCHAR2` | 32 | 32 |  |  | Y |  |
+| 22 | `VP/Director` | `VARCHAR2` | 32 | 32 |  |  | Y |  |
+| 23 | `AVP/Dean` | `VARCHAR2` | 32 | 32 |  |  | Y |  |
+| 24 | `DIVISION` | `VARCHAR2` | 32 | 32 |  |  | Y |  |
+| 25 | `INSTITUTION` | `VARCHAR2` | 32 | 32 |  |  | Y |  |
+| 26 | `FY_PERIOD` | `VARCHAR2` | 6 | 6 |  |  | Y |  |
+| 27 | `PERIOD_SID` | `NUMBER` | 22 | 0 |  |  | N |  |
+| 28 | `ACCOUNTING_PERIOD` | `NUMBER` | 22 | 0 |  |  | Y |  |
+| 29 | `PERIOD_MONTH` | `VARCHAR2` | 8 | 8 |  |  | Y |  |
+| 30 | `FY_QUARTER` | `VARCHAR2` | 6 | 6 |  |  | Y |  |
+| 31 | `QUARTER` | `VARCHAR2` | 2 | 2 |  |  | Y |  |
+| 32 | `FISCAL_YEAR` | `NUMBER` | 22 | 0 |  |  | Y |  |
+| 33 | `BEGIN_DT` | `DATE` | 7 | 0 |  |  | Y |  |
+| 34 | `FUND_SID` | `NUMBER` | 22 | 0 |  |  | N |  |
+| 35 | `Fund Group` | `VARCHAR2` | 50 | 50 |  |  | Y |  |
+| 36 | `FUND` | `VARCHAR2` | 38 | 38 |  |  | Y |  |
+| 37 | `Adjustment Amount` | `NUMBER` | 22 | 0 | 26 | 3 | Y |  |
+| 38 | `Budget Amount` | `NUMBER` | 22 | 0 | 26 | 3 | Y |  |
+| 39 | `Original Amount` | `NUMBER` | 22 | 0 | 26 | 3 | Y |  |
+| 40 | `Journal ID` | `VARCHAR2` | 22 | 22 |  |  | Y |  |
+| 41 | `Document Date` | `DATE` | 7 | 0 |  |  | Y |  |
+| 42 | `Line Description` | `VARCHAR2` | 30 | 30 |  |  | Y |  |
+| 43 | `Journal Line Reference` | `VARCHAR2` | 10 | 10 |  |  | Y |  |
+
+## Definition evidence
+
+- Local SQL: [`../definitions/BI_REPORT__FIN_REPORT_BUDGET_DEV__VIEW.sql`](../definitions/BI_REPORT__FIN_REPORT_BUDGET_DEV__VIEW.sql)
+- Definition SHA-256: `c0e3cfc2570e35770ae4ac11652beda987a5f203248c8aba221f6645886d30f8`
+- Static referenced objects: `BI_REPORT.FIN_D_ACCOUNT`, `BI_REPORT.FIN_F_GL_BUDGET`, `BI_REPORT.FIN_D_FUND`, `BI_REPORT.FIN_D_PERIOD`, `BI_REPORT.FIN_D_DEPARTMENT`, `BI_STAGE.LV_FIN_DEPT_HIST_DEV`, `BI_REPORT.FIN_D_CLASS`, `BI_REPORT.FIN_D_PROJECT`, `BI_REPORT.FIN_D_PROGRAM`, `BI_REPORT.FIN_D_CLASS_ATTRIBUTE`, `BI_REPORT.FIN_D_ACCOUNT_ATTRIBUTE`

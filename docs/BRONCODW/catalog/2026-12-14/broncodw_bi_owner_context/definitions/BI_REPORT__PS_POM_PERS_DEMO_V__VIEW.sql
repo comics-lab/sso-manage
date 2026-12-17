@@ -1,0 +1,32 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_REPORT
+-- Object: PS_POM_PERS_DEMO_V
+-- Object type: VIEW
+-- Source classification: LOCAL_BRONCODW
+-- Expected use: DEVELOPMENT
+-- Definition SHA-256: 9cdc78b35c44908f4398ba40b600653490af54d91e2fdfaf67782b41b28e37c2
+-- Referenced objects (static extraction): PS_TABLES.PS_PERSON
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT
+  P.EMPLID
+  , NF.NAME
+  , NF.NAME_DISPLAY
+  , NF.LAST_NAME
+  , NF.FIRST_NAME
+  , NF.MIDDLE_NAME
+  , EM.EMAIL_ADDR
+  , PS.FERPA
+  , DECODE(P.DT_OF_DEATH,NULL,'N','Y')	DECEASED
+  , PH.PHONE, PH.COUNTRY_CODE, PH.EXTENSION, PH.PHONE_TYPE
+FROM
+  PS_TABLES.PS_PERSON 		P
+  , PS_TABLES.PS_PERSON_SA	PS
+  , BI_REPORT.PS_POM_NAME_QVW 		NF
+  , BI_REPORT.PS_POM_EMAIL_VW  		EM
+  , BI_REPORT.PS_POM_PHONE_VW  		PH
+WHERE
+  PS.EMPLID = P.EMPLID
+  AND NF.EMPLID  (+)= P.EMPLID
+  AND EM.EMPLID  (+)= P.EMPLID
+  AND PH.EMPLID  (+)= P.EMPLID

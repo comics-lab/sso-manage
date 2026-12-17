@@ -1,0 +1,21 @@
+-- Target: BRONCODW.WORLD
+-- Owner: BI_STAGE
+-- Object: LV_HIGHPOINT_LOGIN
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: 9dee9b0f84723e941753178487e8da4981c9ab858b20562071fa05f0b7738683
+-- Referenced objects (static extraction): BI_STAGE.PS_H_DP_SP_VISIT
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT 
+EMPLID AS STUDENT_ID
+/* UPDATES TO THIS WILL BE REFLECTED IN ODI THE NEXT DAY*/
+
+,USERID AS VIEWER_ID
+,CASE WHEN EMPLID=USERID THEN 'Student' ELSE 'Advisor' END AS VIEWER
+,trunc(LASTSIGNONDTTM) AS VIEW_DT
+FROM
+BI_STAGE.PS_H_DP_SP_VISIT
+--SYSADM.PS_H_DP_SP_VISIT@CPOMDWS
+ORDER BY EMPLID,LASTSIGNONDTTM

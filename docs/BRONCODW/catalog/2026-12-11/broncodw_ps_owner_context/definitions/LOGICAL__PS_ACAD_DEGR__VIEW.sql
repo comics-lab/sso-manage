@@ -1,0 +1,11 @@
+-- Target: BRONCODW.WORLD
+-- Owner: PS_VIEWS
+-- Object: PS_ACAD_DEGR
+-- Object type: VIEW
+-- Source classification: CPOMDWS_CHANCELLOR_PRODUCTION
+-- Expected use: PRODUCTION
+-- Definition SHA-256: 9794887c741676e53f1edbfc4c3fd55f7ed3a76d6247531aa6e457c76095966f
+-- Referenced objects (static extraction): SYSADM.PS_ACAD_DEGR
+-- Parser limitation: static FROM/JOIN extraction may miss synonyms, quoted/dynamic SQL, and nested constructs.
+
+SELECT "EMPLID","STDNT_DEGR","DEGREE","INSTITUTION","ACAD_CAREER","COMPLETION_TERM","DEGR_CONFER_DT","HONORS_PREFIX","HONORS_SUFFIX","GPA_DEGREE","CLASS_RANK_NBR","CLASS_RANK_TOT","ACAD_DEGR_STATUS","DEGR_STATUS_DATE","OPRID" FROM SYSADM.PS_ACAD_DEGR@CPOMDWS WITH READ ONLY
